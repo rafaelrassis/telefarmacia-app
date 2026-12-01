@@ -4,13 +4,10 @@ import PDFDocument from 'pdfkit';
 import { logAction } from '../utils/logAction.js';
 import { criarNotificacao } from './NotificacaoController.js';
 import { notifyConsultaAceita, notifyReceitaPronta, notifyEstorno, sendPushToUser } from '../services/pushService.js';
-import { createWriteStream, createReadStream, existsSync, mkdirSync } from 'fs';
-import { join, dirname } from 'path';
-import { fileURLToPath } from 'url';
+import { putObject, pipeObject } from '../utils/storage.js';
 import { logger } from '../utils/logger.js';
 
 const prisma    = new PrismaClient();
-const __dirname = dirname(fileURLToPath(import.meta.url));
 
 const tableName = (tipo) => (tipo === 'urgente' ? 'FilaUrgente' : 'FilaAgendada');
 
@@ -435,16 +432,11 @@ async function gerarReceitaPdfInterno({ id, tipo, pharmacistId }) {
 
   const itens = Array.isArray(row.receita) ? row.receita : [];
 
-  const UPLOAD_DIR = process.env.UPLOAD_DIR || join(__dirname, '../../../uploads');
-  const receitasDir = join(UPLOAD_DIR, 'receitas');
-  mkdirSync(receitasDir, { recursive: true });
-
   const filename = `receita-${id}.pdf`;
-  const filepath = join(receitasDir, filename);
-  const pdfUrl   = `/uploads/receitas/${filename}`;
+  const key      = `receitas/${filename}`;
+  const pdfUrl   = `/uploads/${key}`;
 
-  await buildPdf({
-    filepath,
+  const pdf = await buildPdf({
     pacienteNome: row.pacienteNome,
     dataHora:     row.data_hora,
     farmNome:     pharmUser?.name ?? '—',
@@ -452,6 +444,8 @@ async function gerarReceitaPdfInterno({ id, tipo, pharmacistId }) {
     itens,
     observacoes:  row.observacoes ?? '',
   });
+
+  await putObject(key, pdf, 'application/pdf');
 
   await prisma.$executeRawUnsafe(
     `UPDATE "${table}" SET "receita_pdf_url" = $1 WHERE id = $2`, pdfUrl, id
@@ -1135,89 +1129,96 @@ export const getHistoricoCompleto = async (req, res) => {
 
 // ── PDF helper ───────────────────────────────────────────────────────────────
 
-async function buildPdf({ filepath, pacienteNome, dataHora, farmNome, farmCrf, itens, observacoes }) {
+// Os PDFs (receita/encaminhamento) são montados em memória e entregues ao
+// storage como Buffer — antes eram gravados direto em disco via
+// createWriteStream, o que amarrava a geração ao volume persistente.
+function pdfToBuffer(doc) {
   return new Promise((resolve, reject) => {
-    const doc = new PDFDocument({ size: 'A4', margin: 50 });
-    const out = createWriteStream(filepath);
-    doc.pipe(out);
+    const chunks = [];
+    doc.on('data', (c) => chunks.push(c));
+    doc.on('end', () => resolve(Buffer.concat(chunks)));
+    doc.on('error', reject);
+    doc.end();
+  });
+}
 
-    const W        = doc.page.width - 100; // 495pt usable width
-    const dateStr  = new Date(dataHora).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
-    const VIOLET   = '#7c3aed';
-    const DARK     = '#111827';
-    const GRAY     = '#6b7280';
-    const DIVIDER  = '#e5e7eb';
+async function buildPdf({ pacienteNome, dataHora, farmNome, farmCrf, itens, observacoes }) {
+  const doc = new PDFDocument({ size: 'A4', margin: 50 });
 
-    // ── Header ────────────────────────────────────────────────────────────────
-    doc.rect(50, 45, W, 65).fill(VIOLET);
-    doc.fillColor('white')
-       .font('Helvetica-Bold').fontSize(20).text('FarmaConsulta', 50, 57, { align: 'center', width: W })
-       .font('Helvetica').fontSize(11).text('Receita Farmacêutica', 50, 83, { align: 'center', width: W });
+  const W        = doc.page.width - 100; // 495pt usable width
+  const dateStr  = new Date(dataHora).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+  const VIOLET   = '#7c3aed';
+  const DARK     = '#111827';
+  const GRAY     = '#6b7280';
+  const DIVIDER  = '#e5e7eb';
 
-    // ── Info block ────────────────────────────────────────────────────────────
-    const iY = 128;
-    doc.fillColor(DARK).font('Helvetica-Bold').fontSize(10)
-       .text('Farmacêutico(a):', 50, iY);
-    doc.font('Helvetica')
-       .text(farmNome, 170, iY)
-       .text(`CRF: ${farmCrf}`, 50, iY + 16)
-       .text(`Data: ${dateStr}`, 50, iY, { align: 'right', width: W });
+  // ── Header ────────────────────────────────────────────────────────────────
+  doc.rect(50, 45, W, 65).fill(VIOLET);
+  doc.fillColor('white')
+     .font('Helvetica-Bold').fontSize(20).text('FarmaConsulta', 50, 57, { align: 'center', width: W })
+     .font('Helvetica').fontSize(11).text('Receita Farmacêutica', 50, 83, { align: 'center', width: W });
 
-    doc.font('Helvetica-Bold').text('Paciente:', 50, iY + 34);
-    doc.font('Helvetica').text(pacienteNome, 115, iY + 34);
+  // ── Info block ────────────────────────────────────────────────────────────
+  const iY = 128;
+  doc.fillColor(DARK).font('Helvetica-Bold').fontSize(10)
+     .text('Farmacêutico(a):', 50, iY);
+  doc.font('Helvetica')
+     .text(farmNome, 170, iY)
+     .text(`CRF: ${farmCrf}`, 50, iY + 16)
+     .text(`Data: ${dateStr}`, 50, iY, { align: 'right', width: W });
 
-    // ── Divider ───────────────────────────────────────────────────────────────
-    let y = iY + 56;
-    const hr = (atY) => doc.moveTo(50, atY).lineTo(50 + W, atY).strokeColor(DIVIDER).lineWidth(1).stroke();
+  doc.font('Helvetica-Bold').text('Paciente:', 50, iY + 34);
+  doc.font('Helvetica').text(pacienteNome, 115, iY + 34);
+
+  // ── Divider ───────────────────────────────────────────────────────────────
+  let y = iY + 56;
+  const hr = (atY) => doc.moveTo(50, atY).lineTo(50 + W, atY).strokeColor(DIVIDER).lineWidth(1).stroke();
+  hr(y);
+  y += 14;
+
+  // ── Medications ───────────────────────────────────────────────────────────
+  doc.fillColor(DARK).font('Helvetica-Bold').fontSize(11).text('PRESCRIÇÃO:', 50, y);
+  y += 18;
+
+  if (itens.length === 0) {
+    doc.font('Helvetica').fontSize(10).fillColor(GRAY).text('Nenhum medicamento prescrito.', 50, y);
+    y += 16;
+  } else {
+    itens.forEach((med, i) => {
+      const label = `${i + 1}. ${(med.medicamento || '').trim()}${med.dosagem ? `  ${med.dosagem}` : ''}`;
+      doc.font('Helvetica-Bold').fontSize(10).fillColor(DARK).text(label, 50, y);
+      y += 15;
+      if (med.posologia) {
+        doc.font('Helvetica').text(`   Posologia: ${med.posologia}`, 50, y);
+        y += 14;
+      }
+      if (med.duracao) {
+        doc.font('Helvetica').text(`   Duração: ${med.duracao}`, 50, y);
+        y += 14;
+      }
+      y += 5;
+    });
+  }
+
+  // ── Observations ──────────────────────────────────────────────────────────
+  if (observacoes.trim()) {
+    y += 4;
     hr(y);
     y += 14;
-
-    // ── Medications ───────────────────────────────────────────────────────────
-    doc.fillColor(DARK).font('Helvetica-Bold').fontSize(11).text('PRESCRIÇÃO:', 50, y);
+    doc.fillColor(DARK).font('Helvetica-Bold').fontSize(11).text('OBSERVAÇÕES:', 50, y);
     y += 18;
+    const obsText = observacoes.trim();
+    doc.font('Helvetica').fontSize(10).text(obsText, 50, y, { width: W });
+    y += doc.heightOfString(obsText, { width: W }) + 4;
+  }
 
-    if (itens.length === 0) {
-      doc.font('Helvetica').fontSize(10).fillColor(GRAY).text('Nenhum medicamento prescrito.', 50, y);
-      y += 16;
-    } else {
-      itens.forEach((med, i) => {
-        const label = `${i + 1}. ${(med.medicamento || '').trim()}${med.dosagem ? `  ${med.dosagem}` : ''}`;
-        doc.font('Helvetica-Bold').fontSize(10).fillColor(DARK).text(label, 50, y);
-        y += 15;
-        if (med.posologia) {
-          doc.font('Helvetica').text(`   Posologia: ${med.posologia}`, 50, y);
-          y += 14;
-        }
-        if (med.duracao) {
-          doc.font('Helvetica').text(`   Duração: ${med.duracao}`, 50, y);
-          y += 14;
-        }
-        y += 5;
-      });
-    }
+  // ── Footer ────────────────────────────────────────────────────────────────
+  const footY = doc.page.height - 52;
+  hr(footY - 10);
+  doc.font('Helvetica-Oblique').fontSize(9).fillColor(GRAY)
+     .text('Orientação farmacêutica — não substitui prescrição médica', 50, footY, { align: 'center', width: W });
 
-    // ── Observations ──────────────────────────────────────────────────────────
-    if (observacoes.trim()) {
-      y += 4;
-      hr(y);
-      y += 14;
-      doc.fillColor(DARK).font('Helvetica-Bold').fontSize(11).text('OBSERVAÇÕES:', 50, y);
-      y += 18;
-      const obsText = observacoes.trim();
-      doc.font('Helvetica').fontSize(10).text(obsText, 50, y, { width: W });
-      y += doc.heightOfString(obsText, { width: W }) + 4;
-    }
-
-    // ── Footer ────────────────────────────────────────────────────────────────
-    const footY = doc.page.height - 52;
-    hr(footY - 10);
-    doc.font('Helvetica-Oblique').fontSize(9).fillColor(GRAY)
-       .text('Orientação farmacêutica — não substitui prescrição médica', 50, footY, { align: 'center', width: W });
-
-    doc.end();
-    out.on('finish', resolve);
-    out.on('error', reject);
-  });
+  return pdfToBuffer(doc);
 }
 
 // ── Encaminhamento PDF ────────────────────────────────────────────────────────
@@ -1249,16 +1250,11 @@ async function gerarEncaminhamentoPdfInterno({ id, tipo, pharmacistId, especiali
     prisma.user.findUnique({ where: { id: pharmacistId }, select: { name: true } }),
   ]);
 
-  const UPLOAD_DIR  = process.env.UPLOAD_DIR || join(__dirname, '../../../uploads');
-  const receitasDir = join(UPLOAD_DIR, 'receitas');
-  mkdirSync(receitasDir, { recursive: true });
-
   const filename = `encaminhamento-${id}.pdf`;
-  const filepath = join(receitasDir, filename);
-  const pdfUrl   = `/uploads/receitas/${filename}`;
+  const key      = `receitas/${filename}`;
+  const pdfUrl   = `/uploads/${key}`;
 
-  await buildEncaminhamentoPdf({
-    filepath,
+  const pdf = await buildEncaminhamentoPdf({
     pacienteNome:  row.pacienteNome,
     dataHora:      row.data_hora,
     farmNome:      pharmUser?.name ?? '—',
@@ -1267,6 +1263,8 @@ async function gerarEncaminhamentoPdfInterno({ id, tipo, pharmacistId, especiali
     resumoClinico: resumoClinico?.trim() || row.encaminhamento_detalhe || '',
     observacoes:   row.observacoes ?? '',
   });
+
+  await putObject(key, pdf, 'application/pdf');
 
   await prisma.$executeRawUnsafe(
     `UPDATE "${table}" SET "encaminhamento_pdf_url" = $1 WHERE id = $2`, pdfUrl, id
@@ -1292,77 +1290,71 @@ export const gerarEncaminhamentoPdf = async (req, res) => {
   }
 };
 
-async function buildEncaminhamentoPdf({ filepath, pacienteNome, dataHora, farmNome, farmCrf, especialidade, resumoClinico, observacoes }) {
-  return new Promise((resolve, reject) => {
-    const doc = new PDFDocument({ size: 'A4', margin: 50 });
-    const out = createWriteStream(filepath);
-    doc.pipe(out);
+async function buildEncaminhamentoPdf({ pacienteNome, dataHora, farmNome, farmCrf, especialidade, resumoClinico, observacoes }) {
+  const doc = new PDFDocument({ size: 'A4', margin: 50 });
 
-    const W       = doc.page.width - 100;
-    const dateStr = new Date(dataHora).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
-    const VIOLET  = '#7c3aed';
-    const DARK    = '#111827';
-    const GRAY    = '#6b7280';
-    const DIVIDER = '#e5e7eb';
+  const W       = doc.page.width - 100;
+  const dateStr = new Date(dataHora).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+  const VIOLET  = '#7c3aed';
+  const DARK    = '#111827';
+  const GRAY    = '#6b7280';
+  const DIVIDER = '#e5e7eb';
 
-    // ── Header ────────────────────────────────────────────────────────────────
-    doc.rect(50, 45, W, 65).fill(VIOLET);
-    doc.fillColor('white')
-       .font('Helvetica-Bold').fontSize(20).text('FarmaConsulta', 50, 57, { align: 'center', width: W })
-       .font('Helvetica').fontSize(11).text('Documento de Encaminhamento', 50, 83, { align: 'center', width: W });
+  // ── Header ────────────────────────────────────────────────────────────────
+  doc.rect(50, 45, W, 65).fill(VIOLET);
+  doc.fillColor('white')
+     .font('Helvetica-Bold').fontSize(20).text('FarmaConsulta', 50, 57, { align: 'center', width: W })
+     .font('Helvetica').fontSize(11).text('Documento de Encaminhamento', 50, 83, { align: 'center', width: W });
 
-    // ── Info block ────────────────────────────────────────────────────────────
-    const iY = 128;
-    doc.fillColor(DARK).font('Helvetica-Bold').fontSize(10).text('Farmacêutico(a):', 50, iY);
-    doc.font('Helvetica')
-       .text(farmNome, 170, iY)
-       .text(`CRF: ${farmCrf}`, 50, iY + 16)
-       .text(`Data: ${dateStr}`, 50, iY, { align: 'right', width: W });
+  // ── Info block ────────────────────────────────────────────────────────────
+  const iY = 128;
+  doc.fillColor(DARK).font('Helvetica-Bold').fontSize(10).text('Farmacêutico(a):', 50, iY);
+  doc.font('Helvetica')
+     .text(farmNome, 170, iY)
+     .text(`CRF: ${farmCrf}`, 50, iY + 16)
+     .text(`Data: ${dateStr}`, 50, iY, { align: 'right', width: W });
 
-    doc.font('Helvetica-Bold').text('Paciente:', 50, iY + 34);
-    doc.font('Helvetica').text(pacienteNome, 115, iY + 34);
+  doc.font('Helvetica-Bold').text('Paciente:', 50, iY + 34);
+  doc.font('Helvetica').text(pacienteNome, 115, iY + 34);
 
-    // ── Divider ───────────────────────────────────────────────────────────────
-    let y = iY + 56;
-    const hr = (atY) => doc.moveTo(50, atY).lineTo(50 + W, atY).strokeColor(DIVIDER).lineWidth(1).stroke();
+  // ── Divider ───────────────────────────────────────────────────────────────
+  let y = iY + 56;
+  const hr = (atY) => doc.moveTo(50, atY).lineTo(50 + W, atY).strokeColor(DIVIDER).lineWidth(1).stroke();
+  hr(y);
+  y += 14;
+
+  // ── Especialidade ─────────────────────────────────────────────────────────
+  doc.fillColor(DARK).font('Helvetica-Bold').fontSize(11).text('ESPECIALIDADE / SERVIÇO DE DESTINO:', 50, y);
+  y += 18;
+  doc.font('Helvetica').fontSize(10).text(especialidade, 50, y, { width: W });
+  y += doc.heightOfString(especialidade, { width: W }) + 10;
+
+  // ── Resumo clínico ────────────────────────────────────────────────────────
+  if (resumoClinico?.trim()) {
     hr(y);
     y += 14;
-
-    // ── Especialidade ─────────────────────────────────────────────────────────
-    doc.fillColor(DARK).font('Helvetica-Bold').fontSize(11).text('ESPECIALIDADE / SERVIÇO DE DESTINO:', 50, y);
+    doc.fillColor(DARK).font('Helvetica-Bold').fontSize(11).text('RESUMO CLÍNICO:', 50, y);
     y += 18;
-    doc.font('Helvetica').fontSize(10).text(especialidade, 50, y, { width: W });
-    y += doc.heightOfString(especialidade, { width: W }) + 10;
+    doc.font('Helvetica').fontSize(10).text(resumoClinico.trim(), 50, y, { width: W });
+    y += doc.heightOfString(resumoClinico.trim(), { width: W }) + 10;
+  }
 
-    // ── Resumo clínico ────────────────────────────────────────────────────────
-    if (resumoClinico?.trim()) {
-      hr(y);
-      y += 14;
-      doc.fillColor(DARK).font('Helvetica-Bold').fontSize(11).text('RESUMO CLÍNICO:', 50, y);
-      y += 18;
-      doc.font('Helvetica').fontSize(10).text(resumoClinico.trim(), 50, y, { width: W });
-      y += doc.heightOfString(resumoClinico.trim(), { width: W }) + 10;
-    }
+  // ── Observações ───────────────────────────────────────────────────────────
+  if (observacoes?.trim()) {
+    hr(y);
+    y += 14;
+    doc.fillColor(DARK).font('Helvetica-Bold').fontSize(11).text('OBSERVAÇÕES:', 50, y);
+    y += 18;
+    doc.font('Helvetica').fontSize(10).text(observacoes.trim(), 50, y, { width: W });
+  }
 
-    // ── Observações ───────────────────────────────────────────────────────────
-    if (observacoes?.trim()) {
-      hr(y);
-      y += 14;
-      doc.fillColor(DARK).font('Helvetica-Bold').fontSize(11).text('OBSERVAÇÕES:', 50, y);
-      y += 18;
-      doc.font('Helvetica').fontSize(10).text(observacoes.trim(), 50, y, { width: W });
-    }
+  // ── Footer ────────────────────────────────────────────────────────────────
+  const footY = doc.page.height - 52;
+  hr(footY - 10);
+  doc.font('Helvetica-Oblique').fontSize(9).fillColor(GRAY)
+     .text('Documento gerado por farmacêutico responsável — Telefarmácia', 50, footY, { align: 'center', width: W });
 
-    // ── Footer ────────────────────────────────────────────────────────────────
-    const footY = doc.page.height - 52;
-    hr(footY - 10);
-    doc.font('Helvetica-Oblique').fontSize(9).fillColor(GRAY)
-       .text('Documento gerado por farmacêutico responsável — Telefarmácia', 50, footY, { align: 'center', width: W });
-
-    doc.end();
-    out.on('finish', resolve);
-    out.on('error', reject);
-  });
+  return pdfToBuffer(doc);
 }
 
 // ── Recibo PDF (paciente) ─────────────────────────────────────────────────────
@@ -1548,14 +1540,10 @@ export const getDocumentoUpload = async (req, res) => {
       return res.status(403).json({ error: 'Acesso negado.' });
     }
 
-    const UPLOAD_DIR  = process.env.UPLOAD_DIR || join(__dirname, '../../../uploads');
-    const filepath    = join(UPLOAD_DIR, 'receitas', filename);
-    if (!existsSync(filepath)) return res.status(404).json({ error: 'Arquivo não encontrado.' });
-
-    res.setHeader('Content-Type', 'application/pdf');
-    createReadStream(filepath).pipe(res);
+    await pipeObject(res, `receitas/${filename}`, { contentType: 'application/pdf' });
   } catch (err) {
     console.error('getDocumentoUpload error:', err);
+    if (res.headersSent) return res.destroy(err);
     return res.status(500).json({ error: 'Erro ao buscar documento.' });
   }
 };
@@ -1622,14 +1610,11 @@ export const getAnexoReceita = async (req, res) => {
       return res.status(403).json({ error: 'Acesso negado.' });
     }
 
-    const UPLOAD_DIR = process.env.UPLOAD_DIR || join(__dirname, '../../../uploads');
-    const filepath    = join(UPLOAD_DIR, 'anexos', filename);
-    if (!existsSync(filepath)) return res.status(404).json({ error: 'Arquivo não encontrado.' });
-
-    res.setHeader('Content-Type', ANEXO_CONTENT_TYPE[ext.toLowerCase()] || 'application/octet-stream');
-    createReadStream(filepath).pipe(res);
+    const contentType = ANEXO_CONTENT_TYPE[ext.toLowerCase()] || 'application/octet-stream';
+    await pipeObject(res, `anexos/${filename}`, { contentType });
   } catch (err) {
     console.error('getAnexoReceita error:', err);
+    if (res.headersSent) return res.destroy(err);
     return res.status(500).json({ error: 'Erro ao buscar anexo.' });
   }
 };

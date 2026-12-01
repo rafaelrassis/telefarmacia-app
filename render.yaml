@@ -50,3 +50,15 @@ services:
         value: "1.0"
       - key: SENTRY_DSN
         sync: false
+      # Storage de uploads (documentos de saúde). Com S3_BUCKET definido o
+      # backend deixa de depender de volume persistente.
+      - key: S3_BUCKET
+        sync: false
+      - key: AWS_REGION
+        value: sa-east-1
+      - key: S3_PREFIX
+        value: uploads/
+      - key: AWS_ACCESS_KEY_ID
+        sync: false
+      - key: AWS_SECRET_ACCESS_KEY
+        sync: false

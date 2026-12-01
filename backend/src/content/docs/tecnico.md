@@ -97,7 +97,7 @@ Configura, na ordem:
 1. CORS — lista de origens permitidas lida de `FRONTEND_URL` (suporta múltiplas origens separadas por vírgula)
 2. `express.json()` + `express.urlencoded()`
 3. Rate limiters (instâncias independentes por grupo de rotas)
-4. Servir arquivos de upload em `/uploads` (estático)
+4. Servir arquivos de upload em `/uploads` — rotas que leem da camada de storage (`utils/storage.js`), nunca `express.static`
 5. `GET /api/health` — health check sem autenticação
 6. Todas as rotas prefixadas em `/api`
 7. Handler 404 global
@@ -303,7 +303,7 @@ Usa Nodemailer com transporte SMTP configurável. Se `SMTP_HOST` não estiver de
 
 #### PDFKit
 
-Geração de receita e encaminhamento em PDF server-side. O PDF é salvo em disco (diretório `UPLOAD_DIR`) e o caminho é armazenado nos campos raw `receita_pdf_url` / `encaminhamento_pdf_url` da tabela `FilaAgendada` / `FilaUrgente`. O download é sempre autenticado — nunca há URL pública.
+Geração de receita e encaminhamento em PDF server-side. O PDF é montado em memória (`pdfToBuffer`) e gravado na camada de storage (S3 em produção), e o caminho `/uploads/receitas/...` é armazenado nos campos raw `receita_pdf_url` / `encaminhamento_pdf_url` da tabela `FilaAgendada` / `FilaUrgente`. O download é sempre autenticado — nunca há URL pública.
 
 O recibo (`POST /consulta/:id/recibo/pdf`) segue um padrão diferente: é gerado sob demanda e enviado direto na resposta (`doc.pipe(res)`), sem gravar arquivo em disco nem persistir URL — documento puramente financeiro (sem dados clínicos), disponível apenas ao paciente dono de uma consulta `concluido`.
 
@@ -767,7 +767,7 @@ aguardando
     ├─ Preenche itens da receita (JSON)
     ├─ POST /consulta/:id/receita/pdf
     │       └─ PDFKit gera PDF em memória
-    │       └─ Salva em UPLOAD_DIR
+    │       └─ putObject('receitas/receita-<id>.pdf') no storage
     │       └─ Armazena caminho em receita_pdf_url (raw)
     │
 [ReceitaViewer — paciente]
@@ -775,7 +775,7 @@ aguardando
     ├─ GET /paciente/consulta/:id/pdf
     │       └─ Verifica ownership (pacienteId ou dependentId)
     │       └─ Lê arquivo do disco
-    │       └─ res.sendFile(caminho) com Content-Type: application/pdf
+    │       └─ pipeObject(res, key) com Content-Type: application/pdf
     │
     ├─ [Download] → abre PDF no browser
     └─ [Compartilhar]
@@ -979,7 +979,7 @@ A exclusão de conta:
 
 ### 6.4 Hardening (cabeçalhos, erros, logs)
 
-- **Cabeçalhos HTTP**: `helmet` ativo em `src/app.js`. CSP desligada (a API só responde JSON, nunca HTML) e `Cross-Origin-Resource-Policy: cross-origin` — necessário porque `/uploads` é consumido via `<img>`/`<a>` a partir do domínio do frontend, uma origem diferente da do backend.
+- **Cabeçalhos HTTP**: `helmet` ativo em `src/app.js`. CSP desligada (a API só responde JSON, nunca HTML) e `Cross-Origin-Resource-Policy: cross-origin` — necessário porque `/uploads` é consumido via `<img>`/`<a>` a partir do domínio do frontend, uma origem diferente da do backend. Os bytes vêm do S3 pelo backend (o bucket é privado, sem URL pública), não do disco.
 - **Monitoramento de erros**: `@sentry/node` (backend, `src/monitoring/instrument.js`) e `@sentry/react` (frontend, `src/monitoring/sentry.js`), ambos só inicializados se `SENTRY_DSN`/`VITE_SENTRY_DSN` estiverem configurados — sem a variável, é um no-op completo. O backend captura qualquer erro encaminhado via `next(err)` (`Sentry.setupExpressErrorHandler`); o frontend usa `AppErrorBoundary` (`Sentry.ErrorBoundary`) envolvendo toda a árvore de componentes, com uma tela de fallback em vez de página em branco.
 - **Logs estruturados**: `backend/src/utils/logger.js` — JSON por linha, níveis `info`/`warn`/`error`, com uma trava de redação recursiva (`redact()`) que nunca deixa passar `senha`/`password`/`token`/`dados_saude`/`dadosSaude`/`Authorization` em nenhum nível de aninhamento. Um middleware em `src/app.js` gera um `X-Request-Id` curto por requisição (propagado no header de resposta) e loga método/path/status/duração ao final de cada requisição (desligado em `NODE_ENV=test`); o handler de erro final do Express usa o mesmo logger, incluindo o request id, o que permite correlacionar um erro relatado por um usuário com a linha de log correspondente. Esse padrão (logger + redação) é o recomendado para novos pontos de log — não houve migração retroativa de todo `console.*` já existente no repo.
 
@@ -1007,7 +1007,11 @@ Ver também `backend/.env.example` e `frontend/.env.example` (arquivos versionad
 | `SMTP_PASS` | Para e-mail | Senha/chave SMTP |
 | `SMTP_FROM_EMAIL` | Opcional | Endereço remetente mostrado ao destinatário (precisa ser verificado no provedor); sem essa variável, cai de volta em `SMTP_USER` |
 | `ADMIN_NOTIFICATION_EMAIL` | Para e-mail | Destinatário de alertas (novo cadastro de farmacêutico) |
-| `UPLOAD_DIR` | Não (calculado) | Diretório de arquivos enviados |
+| `S3_BUCKET` | Sim em produção | Bucket de uploads. Definido → driver S3; vazio → driver de disco (dev/teste) |
+| `AWS_REGION` | Com S3 | Região do bucket — `sa-east-1` (dado de saúde, LGPD art. 11) |
+| `S3_PREFIX` | Opcional | Prefixo das keys no bucket (default `uploads/`) |
+| `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY` | Com S3 | Credencial IAM restrita ao bucket (`PutObject`, `GetObject`, `HeadObject`, `DeleteObject`) |
+| `UPLOAD_DIR` | Não (calculado) | Diretório do driver de disco (dev/teste) |
 | `VAPID_PUBLIC_KEY` | Para Web Push | Chave pública VAPID (gerar com `npx web-push generate-vapid-keys`) |
 | `VAPID_PRIVATE_KEY` | Para Web Push | Chave privada VAPID |
 | `VAPID_SUBJECT` | Para Web Push | `mailto:` ou URL de contato exigido pelo protocolo VAPID |
