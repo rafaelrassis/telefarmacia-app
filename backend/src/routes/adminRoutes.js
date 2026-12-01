@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { getDocsTecnico } from '../controllers/DocsController.js';
+import { listDocsMarkdown, getDocMarkdown } from '../controllers/DocsMarkdownController.js';
 import {
   getMetricas,
   listPharmacists,
@@ -149,5 +150,7 @@ router.patch('/admin/config/onde-comprar',           ...guard, toggleOndeComprar
 
 // Documentação técnica (endpoints, env, internos) — só admin
 router.get('/admin/docs',                         ...guard, getDocsTecnico);
+router.get('/admin/docs-md',                      ...guard, listDocsMarkdown);
+router.get('/admin/docs-md/:id',                  ...guard, getDocMarkdown);
 
 export default router;

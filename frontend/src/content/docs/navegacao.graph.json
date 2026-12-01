@@ -1,0 +1,1401 @@
+{
+  "versao": 1,
+  "auditadoEm": "2026-12-01",
+  "fonte": "frontend/src — auditado por grep/sed; ver docs/NAVEGACAO.md",
+  "dominios": [
+    {
+      "id": "publico",
+      "label": "Entrada e cadastro",
+      "cor": "brand"
+    },
+    {
+      "id": "sessao",
+      "label": "Sessão e ambientes",
+      "cor": "brand"
+    },
+    {
+      "id": "paciente",
+      "label": "Área do paciente",
+      "cor": "brand"
+    },
+    {
+      "id": "farmaceutico",
+      "label": "Área do farmacêutico",
+      "cor": "brand"
+    },
+    {
+      "id": "admin",
+      "label": "Painel administrativo",
+      "cor": "muted"
+    },
+    {
+      "id": "global",
+      "label": "Camada global (Navbar/Layout)",
+      "cor": "muted"
+    }
+  ],
+  "telas": [
+    {
+      "id": "landing",
+      "label": "Landing page",
+      "dominio": "publico",
+      "tipo": "rota",
+      "rota": "/",
+      "arquivo": "frontend/src/pages/LandingPage.jsx",
+      "acesso": "publico",
+      "resumo": "Vitrine do produto: hero, FAQ e CTAs para entrar."
+    },
+    {
+      "id": "login",
+      "label": "Entrar / cadastrar",
+      "dominio": "publico",
+      "tipo": "rota",
+      "rota": "/entrar",
+      "arquivo": "frontend/src/pages/LoginPage.jsx",
+      "acesso": "publico",
+      "resumo": "Google OAuth ou e-mail+senha; cadastro de paciente e farmacêutico."
+    },
+    {
+      "id": "login-email",
+      "label": "Formulário de e-mail",
+      "dominio": "publico",
+      "tipo": "estado",
+      "arquivo": "frontend/src/components/Login.jsx",
+      "acesso": "publico",
+      "resumo": "authMethod='email', mode login|register. Sem URL própria."
+    },
+    {
+      "id": "esqueci-senha",
+      "label": "Esqueci minha senha",
+      "dominio": "publico",
+      "tipo": "estado",
+      "arquivo": "frontend/src/components/EsqueciSenhaForm.jsx",
+      "acesso": "publico"
+    },
+    {
+      "id": "confirmacao-pendente",
+      "label": "Confirmação de e-mail pendente",
+      "dominio": "publico",
+      "tipo": "estado",
+      "arquivo": "frontend/src/components/ConfirmacaoPendenteAviso.jsx",
+      "acesso": "publico",
+      "resumo": "Disparado por 403 EMAIL_NOT_VERIFIED."
+    },
+    {
+      "id": "totp-verify",
+      "label": "Verificação 2FA",
+      "dominio": "publico",
+      "tipo": "estado",
+      "arquivo": "frontend/src/components/TotpVerifyForm.jsx",
+      "acesso": "publico",
+      "resumo": "Segundo passo do login quando requiresTotp; usa tempToken curto."
+    },
+    {
+      "id": "redefinir-senha",
+      "label": "Redefinir senha",
+      "dominio": "publico",
+      "tipo": "rota",
+      "rota": "/redefinir-senha",
+      "arquivo": "frontend/src/pages/RedefinirSenhaPage.jsx",
+      "acesso": "publico",
+      "resumo": "Aberta por link de e-mail com ?token=."
+    },
+    {
+      "id": "confirmar-email",
+      "label": "Confirmar e-mail",
+      "dominio": "publico",
+      "tipo": "rota",
+      "rota": "/confirmar-email",
+      "arquivo": "frontend/src/pages/ConfirmarEmailPage.jsx",
+      "acesso": "publico",
+      "resumo": "Aberta por link de e-mail com ?token=."
+    },
+    {
+      "id": "convite",
+      "label": "Cadastro por convite",
+      "dominio": "publico",
+      "tipo": "rota",
+      "rota": "/convite/:token",
+      "arquivo": "frontend/src/components/InviteRegistro.jsx",
+      "acesso": "publico",
+      "resumo": "Única rota renderizada FORA do Layout — sem Navbar e sem Footer."
+    },
+    {
+      "id": "ajuda-notificacoes",
+      "label": "Ajuda: notificações",
+      "dominio": "publico",
+      "tipo": "rota",
+      "rota": "/ajuda/notificacoes",
+      "arquivo": "frontend/src/pages/AjudaNotificacoesPage.jsx",
+      "acesso": "publico"
+    },
+    {
+      "id": "documentacao",
+      "label": "Documentação",
+      "dominio": "publico",
+      "tipo": "rota",
+      "rota": "/documentacao",
+      "arquivo": "frontend/src/pages/DocumentacaoPage.jsx",
+      "acesso": "publico",
+      "resumo": "Hub de toda a documentação. Seções técnicas exigem admin."
+    },
+    {
+      "id": "wizard-farmaceutico",
+      "label": "Cadastro de farmacêutico",
+      "dominio": "publico",
+      "tipo": "modal",
+      "arquivo": "frontend/src/components/pharmacist/PharmacistSignupWizard.jsx",
+      "acesso": "publico",
+      "resumo": "Aberto pela Navbar, pelo Footer ou pela LoginPage via outlet context."
+    },
+    {
+      "id": "selecionar-perfil",
+      "label": "Selecionar perfil",
+      "dominio": "sessao",
+      "tipo": "rota",
+      "rota": "/selecionar-perfil",
+      "arquivo": "frontend/src/pages/SelecionarPerfilPage.jsx",
+      "acesso": "autenticado",
+      "resumo": "Só aparece quando o usuário tem mais de um ambiente."
+    },
+    {
+      "id": "dashboard",
+      "label": "Dashboard (hub)",
+      "dominio": "sessao",
+      "tipo": "rota",
+      "rota": "/dashboard",
+      "arquivo": "frontend/src/pages/DashboardPage.jsx",
+      "acesso": "autenticado",
+      "resumo": "Única rota autenticada. Ramifica por activeEnv; não há URL para aba."
+    },
+    {
+      "id": "onboarding",
+      "label": "Onboarding do paciente",
+      "dominio": "paciente",
+      "tipo": "gate",
+      "arquivo": "frontend/src/components/OnboardingSlider.jsx",
+      "acesso": "paciente",
+      "resumo": "Gate: onboardingConcluido === false. Substitui a tela inteira."
+    },
+    {
+      "id": "cadastro-paciente",
+      "label": "Completar cadastro (LGPD)",
+      "dominio": "paciente",
+      "tipo": "gate",
+      "arquivo": "frontend/src/components/PatientProfileForm.jsx",
+      "acesso": "paciente",
+      "resumo": "Gate: sem pacienteProfile. Bloqueia o uso do sistema."
+    },
+    {
+      "id": "home-paciente",
+      "label": "Home do paciente",
+      "dominio": "paciente",
+      "tipo": "tela",
+      "arquivo": "frontend/src/components/PatientDashboard.jsx",
+      "acesso": "paciente",
+      "resumo": "Carteira, próxima consulta, 'Para você', agendamento, minhas consultas e lembretes."
+    },
+    {
+      "id": "checkout-pix",
+      "label": "Recarga PIX",
+      "dominio": "paciente",
+      "tipo": "tela",
+      "arquivo": "frontend/src/components/CheckoutPix.jsx",
+      "acesso": "paciente",
+      "resumo": "Tela cheia com ← Voltar. PIX permanece simulado (guardrail)."
+    },
+    {
+      "id": "agendar-consulta",
+      "label": "Agendar consulta",
+      "dominio": "paciente",
+      "tipo": "modal",
+      "arquivo": "frontend/src/components/patient/AgendarConsultaModal.jsx",
+      "acesso": "paciente"
+    },
+    {
+      "id": "triagem",
+      "label": "Triagem",
+      "dominio": "paciente",
+      "tipo": "modal",
+      "arquivo": "frontend/src/components/TriagemForm.jsx",
+      "acesso": "paciente",
+      "resumo": "Multi-passo, reaproveitado no fluxo agendado e no urgente. 7 seções em components/triagem/."
+    },
+    {
+      "id": "termo",
+      "label": "Termo de consentimento",
+      "dominio": "paciente",
+      "tipo": "modal",
+      "arquivo": "frontend/src/components/TermoConsentimento.jsx",
+      "acesso": "paciente",
+      "resumo": "Exigido antes do primeiro atendimento urgente. Texto sob validação jurídica."
+    },
+    {
+      "id": "passar-agora",
+      "label": "Resultado 'Quero passar agora'",
+      "dominio": "paciente",
+      "tipo": "estado",
+      "arquivo": "frontend/src/components/patient/PassarAgoraResultPanel.jsx",
+      "acesso": "paciente",
+      "resumo": "Painel inline: aguardando, sem crédito, nenhum disponível ou erro."
+    },
+    {
+      "id": "minhas-consultas",
+      "label": "Minhas consultas",
+      "dominio": "paciente",
+      "tipo": "tela",
+      "arquivo": "frontend/src/components/MyAppointments.jsx",
+      "acesso": "paciente",
+      "resumo": "Usada pelo paciente e pelo farmacêutico (aba Consultas)."
+    },
+    {
+      "id": "consulta-detalhes",
+      "label": "Detalhe da consulta",
+      "dominio": "paciente",
+      "tipo": "modal",
+      "arquivo": "frontend/src/components/ConsultaDetalhesPaciente.jsx",
+      "acesso": "paciente"
+    },
+    {
+      "id": "remarcar",
+      "label": "Remarcar consulta",
+      "dominio": "paciente",
+      "tipo": "modal",
+      "arquivo": "frontend/src/components/RemarcarModal.jsx",
+      "acesso": "paciente"
+    },
+    {
+      "id": "meus-documentos",
+      "label": "Meus documentos",
+      "dominio": "paciente",
+      "tipo": "modal",
+      "arquivo": "frontend/src/components/MeusDocumentos.jsx",
+      "acesso": "paciente",
+      "resumo": "Bottom-sheet com filtro por pessoa e busca client-side."
+    },
+    {
+      "id": "receita-viewer",
+      "label": "Visualizar receita",
+      "dominio": "paciente",
+      "tipo": "modal",
+      "arquivo": "frontend/src/components/ReceitaViewer.jsx",
+      "acesso": "paciente",
+      "resumo": "Download autenticado do PDF e Web Share API — sem URL pública."
+    },
+    {
+      "id": "onde-comprar",
+      "label": "Onde comprar",
+      "dominio": "paciente",
+      "tipo": "estado",
+      "arquivo": "frontend/src/components/OndeComprar.jsx",
+      "acesso": "paciente",
+      "resumo": "Atrás de flag; modelo de afiliados depende de validação jurídica."
+    },
+    {
+      "id": "dependente",
+      "label": "Cadastrar dependente",
+      "dominio": "paciente",
+      "tipo": "modal",
+      "arquivo": "frontend/src/components/patient/CadastroDependenteModal.jsx",
+      "acesso": "paciente"
+    },
+    {
+      "id": "dados-saude",
+      "label": "Dados de saúde",
+      "dominio": "paciente",
+      "tipo": "modal",
+      "arquivo": "frontend/src/components/patient/DadosSaudeForm.jsx",
+      "acesso": "paciente"
+    },
+    {
+      "id": "doc-upload",
+      "label": "Envio de documentos",
+      "dominio": "farmaceutico",
+      "tipo": "gate",
+      "arquivo": "frontend/src/components/DocUploadForm.jsx",
+      "acesso": "farmaceutico",
+      "resumo": "Farmacêutico não aprovado só vê isso até o admin liberar."
+    },
+    {
+      "id": "estacao",
+      "label": "Estação de trabalho",
+      "dominio": "farmaceutico",
+      "tipo": "tela",
+      "arquivo": "frontend/src/components/PharmacistDashboard.jsx",
+      "acesso": "farmaceutico",
+      "resumo": "Resumo do dia + 3 painéis de fila + 7 abas."
+    },
+    {
+      "id": "fila-urgentes",
+      "label": "Fila urgente disponível",
+      "dominio": "farmaceutico",
+      "tipo": "estado",
+      "arquivo": "frontend/src/components/pharmacist/UrgentesPanel.jsx",
+      "acesso": "farmaceutico"
+    },
+    {
+      "id": "fila-urgentes-aceitas",
+      "label": "Urgentes aceitas",
+      "dominio": "farmaceutico",
+      "tipo": "estado",
+      "arquivo": "frontend/src/components/pharmacist/UrgentesAceitasPanel.jsx",
+      "acesso": "farmaceutico"
+    },
+    {
+      "id": "fila-agendadas",
+      "label": "Fila de agendadas",
+      "dominio": "farmaceutico",
+      "tipo": "estado",
+      "arquivo": "frontend/src/components/pharmacist/FilaPanel.jsx",
+      "acesso": "farmaceutico"
+    },
+    {
+      "id": "aba-calendario",
+      "label": "Aba: Calendário",
+      "dominio": "farmaceutico",
+      "tipo": "aba",
+      "arquivo": "frontend/src/components/pharmacist/CalendarioTab.jsx",
+      "acesso": "farmaceutico"
+    },
+    {
+      "id": "aba-agenda",
+      "label": "Aba: Minha agenda",
+      "dominio": "farmaceutico",
+      "tipo": "aba",
+      "arquivo": "frontend/src/components/pharmacist/AgendaTab.jsx",
+      "acesso": "farmaceutico",
+      "resumo": "Grade semanal via ScheduleManager: slots e bloqueios."
+    },
+    {
+      "id": "aba-templates",
+      "label": "Aba: Templates",
+      "dominio": "farmaceutico",
+      "tipo": "aba",
+      "arquivo": "frontend/src/components/pharmacist/TemplatesTab.jsx",
+      "acesso": "farmaceutico"
+    },
+    {
+      "id": "aba-consultas-farm",
+      "label": "Aba: Consultas",
+      "dominio": "farmaceutico",
+      "tipo": "aba",
+      "arquivo": "frontend/src/components/MyAppointments.jsx",
+      "acesso": "farmaceutico"
+    },
+    {
+      "id": "aba-ganhos",
+      "label": "Aba: Ganhos",
+      "dominio": "farmaceutico",
+      "tipo": "aba",
+      "arquivo": "frontend/src/components/GanhosTab.jsx",
+      "acesso": "farmaceutico"
+    },
+    {
+      "id": "aba-avaliacoes-farm",
+      "label": "Aba: Avaliações",
+      "dominio": "farmaceutico",
+      "tipo": "aba",
+      "arquivo": "frontend/src/components/AvaliacoesTab.jsx",
+      "acesso": "farmaceutico"
+    },
+    {
+      "id": "aba-metricas",
+      "label": "Aba: Métricas",
+      "dominio": "farmaceutico",
+      "tipo": "aba",
+      "arquivo": "frontend/src/components/pharmacist/MetricasTab.jsx",
+      "acesso": "farmaceutico"
+    },
+    {
+      "id": "perfil-farmaceutico",
+      "label": "Editor de perfil do farmacêutico",
+      "dominio": "farmaceutico",
+      "tipo": "orfa",
+      "arquivo": "frontend/src/components/PharmacistProfileEditor.jsx",
+      "acesso": "farmaceutico",
+      "resumo": "INALCANÇÁVEL: renderiza em activeTab==='perfil', que não existe em TABS."
+    },
+    {
+      "id": "consulta-modal",
+      "label": "Atendimento (ConsultaModal)",
+      "dominio": "farmaceutico",
+      "tipo": "modal",
+      "arquivo": "frontend/src/components/ConsultaModal.jsx",
+      "acesso": "farmaceutico",
+      "resumo": "Tela crítica sob guardrail: botão único de WhatsApp e PDF automático não se alteram."
+    },
+    {
+      "id": "template-picker",
+      "label": "Escolher template",
+      "dominio": "farmaceutico",
+      "tipo": "modal",
+      "arquivo": "frontend/src/components/TemplatePicker.jsx",
+      "acesso": "farmaceutico"
+    },
+    {
+      "id": "historico-detalhe",
+      "label": "Detalhe do histórico",
+      "dominio": "farmaceutico",
+      "tipo": "modal",
+      "arquivo": "frontend/src/components/consulta/HistoricoDetalheModal.jsx",
+      "acesso": "farmaceutico"
+    },
+    {
+      "id": "bloqueio",
+      "label": "Bloquear agenda",
+      "dominio": "farmaceutico",
+      "tipo": "modal",
+      "arquivo": "frontend/src/components/BloqueioModal.jsx",
+      "acesso": "farmaceutico"
+    },
+    {
+      "id": "template-form",
+      "label": "Criar/editar template",
+      "dominio": "farmaceutico",
+      "tipo": "modal",
+      "arquivo": "frontend/src/components/pharmacist/TemplateFormModal.jsx",
+      "acesso": "farmaceutico"
+    },
+    {
+      "id": "admin-panel",
+      "label": "Painel administrativo",
+      "dominio": "admin",
+      "tipo": "tela",
+      "arquivo": "frontend/src/components/AdminPanel.jsx",
+      "acesso": "admin",
+      "resumo": "13 abas. Admin vem de ADMIN_EMAILS, não existe role no schema."
+    },
+    {
+      "id": "admin-overview",
+      "label": "Aba: Visão geral",
+      "dominio": "admin",
+      "tipo": "aba",
+      "arquivo": "frontend/src/components/admin/OverviewTab.jsx",
+      "acesso": "admin"
+    },
+    {
+      "id": "admin-horarios",
+      "label": "Aba: Horários",
+      "dominio": "admin",
+      "tipo": "aba",
+      "arquivo": "frontend/src/components/admin/HorariosTab.jsx",
+      "acesso": "admin"
+    },
+    {
+      "id": "admin-consultas",
+      "label": "Aba: Consultas",
+      "dominio": "admin",
+      "tipo": "aba",
+      "arquivo": "frontend/src/components/admin/ConsultasTab.jsx",
+      "acesso": "admin"
+    },
+    {
+      "id": "admin-farmaceuticos",
+      "label": "Aba: Farmacêuticos",
+      "dominio": "admin",
+      "tipo": "aba",
+      "arquivo": "frontend/src/components/admin/PharmacistsTab.jsx",
+      "acesso": "admin",
+      "resumo": "Aprovação de cadastro: ocorrências, documentos e cadastro manual."
+    },
+    {
+      "id": "admin-pacientes",
+      "label": "Aba: Pacientes",
+      "dominio": "admin",
+      "tipo": "aba",
+      "arquivo": "frontend/src/components/admin/PatientsTab.jsx",
+      "acesso": "admin"
+    },
+    {
+      "id": "admin-avaliacoes",
+      "label": "Aba: Avaliações",
+      "dominio": "admin",
+      "tipo": "aba",
+      "arquivo": "frontend/src/components/admin/AvaliacoesAdminTab.jsx",
+      "acesso": "admin"
+    },
+    {
+      "id": "admin-financeiro",
+      "label": "Aba: Financeiro",
+      "dominio": "admin",
+      "tipo": "aba",
+      "arquivo": "frontend/src/components/admin/FinanceiroTab.jsx",
+      "acesso": "admin"
+    },
+    {
+      "id": "admin-repasses",
+      "label": "Aba: Repasses",
+      "dominio": "admin",
+      "tipo": "aba",
+      "arquivo": "frontend/src/components/admin/RepassesTab.jsx",
+      "acesso": "admin"
+    },
+    {
+      "id": "admin-convites",
+      "label": "Aba: Convites",
+      "dominio": "admin",
+      "tipo": "aba",
+      "arquivo": "frontend/src/components/admin/ConvitesTab.jsx",
+      "acesso": "admin",
+      "resumo": "Gera os links /convite/:token."
+    },
+    {
+      "id": "admin-parceiros",
+      "label": "Aba: Parceiros",
+      "dominio": "admin",
+      "tipo": "aba",
+      "arquivo": "frontend/src/components/admin/ParceirosTab.jsx",
+      "acesso": "admin"
+    },
+    {
+      "id": "admin-admins",
+      "label": "Aba: Admins",
+      "dominio": "admin",
+      "tipo": "aba",
+      "arquivo": "frontend/src/components/admin/AdminsTab.jsx",
+      "acesso": "admin"
+    },
+    {
+      "id": "admin-logs",
+      "label": "Aba: Logs",
+      "dominio": "admin",
+      "tipo": "aba",
+      "arquivo": "frontend/src/components/admin/LogsTabContainer.jsx",
+      "acesso": "admin",
+      "resumo": "LogsPanel + AuditPanel, ambos paginados."
+    },
+    {
+      "id": "admin-docs",
+      "label": "Aba: Doc. técnica",
+      "dominio": "admin",
+      "tipo": "aba",
+      "arquivo": "frontend/src/components/admin/DocsTecnicoTab.jsx",
+      "acesso": "admin",
+      "resumo": "Endpoints, env vars e crons vivos, de GET /api/admin/docs."
+    },
+    {
+      "id": "admin-ocorrencias",
+      "label": "Ocorrências do farmacêutico",
+      "dominio": "admin",
+      "tipo": "modal",
+      "arquivo": "frontend/src/components/admin/OcorrenciasModal.jsx",
+      "acesso": "admin"
+    },
+    {
+      "id": "admin-documento-viewer",
+      "label": "Visualizar documento",
+      "dominio": "admin",
+      "tipo": "modal",
+      "arquivo": "frontend/src/components/admin/DocumentoViewerModal.jsx",
+      "acesso": "admin"
+    },
+    {
+      "id": "admin-cadastro-farm",
+      "label": "Cadastrar farmacêutico",
+      "dominio": "admin",
+      "tipo": "modal",
+      "arquivo": "frontend/src/components/admin/CadastroFarmaceuticoModal.jsx",
+      "acesso": "admin"
+    },
+    {
+      "id": "admin-carteira",
+      "label": "Ajustar carteira",
+      "dominio": "admin",
+      "tipo": "modal",
+      "arquivo": "frontend/src/components/admin/AjusteCarteiraModal.jsx",
+      "acesso": "admin"
+    },
+    {
+      "id": "navbar",
+      "label": "Navbar",
+      "dominio": "global",
+      "tipo": "tela",
+      "arquivo": "frontend/src/components/layout/Navbar.jsx",
+      "acesso": "publico",
+      "resumo": "Presente em todas as rotas menos /convite/:token."
+    },
+    {
+      "id": "notif-bell",
+      "label": "Sino de notificações",
+      "dominio": "global",
+      "tipo": "modal",
+      "arquivo": "frontend/src/components/layout/Navbar.jsx",
+      "acesso": "autenticado",
+      "resumo": "Só para paciente e farmacêutico. Toggle de push e envio de teste."
+    },
+    {
+      "id": "push-blocked",
+      "label": "Push bloqueado",
+      "dominio": "global",
+      "tipo": "estado",
+      "arquivo": "frontend/src/components/layout/PushBlockedHelp.jsx",
+      "acesso": "autenticado",
+      "resumo": "Chrome não reabre o prompt por ~90 dias — estado explicado, nunca forçado."
+    },
+    {
+      "id": "perfil-modal",
+      "label": "Meu perfil",
+      "dominio": "global",
+      "tipo": "modal",
+      "arquivo": "frontend/src/components/layout/PerfilModal.jsx",
+      "acesso": "autenticado"
+    },
+    {
+      "id": "alterar-senha",
+      "label": "Alterar senha",
+      "dominio": "global",
+      "tipo": "estado",
+      "arquivo": "frontend/src/components/AlterarSenhaForm.jsx",
+      "acesso": "autenticado"
+    },
+    {
+      "id": "totp-setup",
+      "label": "Configurar 2FA",
+      "dominio": "global",
+      "tipo": "estado",
+      "arquivo": "frontend/src/components/TotpSetupForm.jsx",
+      "acesso": "autenticado",
+      "resumo": "Opcional para PACIENTE e FARMACEUTICO."
+    },
+    {
+      "id": "assinatura",
+      "label": "Assinatura",
+      "dominio": "global",
+      "tipo": "estado",
+      "arquivo": "frontend/src/components/AssinaturaSection.jsx",
+      "acesso": "autenticado"
+    },
+    {
+      "id": "excluir-conta",
+      "label": "Excluir conta",
+      "dominio": "global",
+      "tipo": "modal",
+      "arquivo": "frontend/src/components/ExcluirContaModal.jsx",
+      "acesso": "autenticado"
+    },
+    {
+      "id": "footer",
+      "label": "Footer",
+      "dominio": "global",
+      "tipo": "tela",
+      "arquivo": "frontend/src/components/home/Footer.jsx",
+      "acesso": "publico"
+    }
+  ],
+  "ligacoes": [
+    {
+      "de": "landing",
+      "para": "login",
+      "gatilho": "CTA do hero, FAQ ou Footer",
+      "tipo": "navegacao"
+    },
+    {
+      "de": "landing",
+      "para": "dashboard",
+      "gatilho": "guarda: activeEnv definido",
+      "tipo": "guarda"
+    },
+    {
+      "de": "landing",
+      "para": "selecionar-perfil",
+      "gatilho": "guarda: needsEnvSelection",
+      "tipo": "guarda"
+    },
+    {
+      "de": "login",
+      "para": "login-email",
+      "gatilho": "authMethod = 'email'",
+      "tipo": "estado"
+    },
+    {
+      "de": "login-email",
+      "para": "esqueci-senha",
+      "gatilho": "'Esqueci minha senha'",
+      "tipo": "estado"
+    },
+    {
+      "de": "login-email",
+      "para": "confirmacao-pendente",
+      "gatilho": "403 EMAIL_NOT_VERIFIED",
+      "tipo": "estado"
+    },
+    {
+      "de": "login",
+      "para": "totp-verify",
+      "gatilho": "resposta com requiresTotp",
+      "tipo": "estado"
+    },
+    {
+      "de": "totp-verify",
+      "para": "dashboard",
+      "gatilho": "código válido → login()",
+      "tipo": "navegacao"
+    },
+    {
+      "de": "login",
+      "para": "dashboard",
+      "gatilho": "login() com 1 ambiente",
+      "tipo": "navegacao"
+    },
+    {
+      "de": "login",
+      "para": "selecionar-perfil",
+      "gatilho": "login() com N ambientes",
+      "tipo": "navegacao"
+    },
+    {
+      "de": "login",
+      "para": "wizard-farmaceutico",
+      "gatilho": "'Sou farmacêutico'",
+      "tipo": "modal"
+    },
+    {
+      "de": "login",
+      "para": "landing",
+      "gatilho": "voltar",
+      "tipo": "navegacao"
+    },
+    {
+      "de": "esqueci-senha",
+      "para": "redefinir-senha",
+      "gatilho": "link enviado por e-mail",
+      "tipo": "externo"
+    },
+    {
+      "de": "redefinir-senha",
+      "para": "login",
+      "gatilho": "senha redefinida",
+      "tipo": "navegacao"
+    },
+    {
+      "de": "confirmar-email",
+      "para": "login",
+      "gatilho": "e-mail confirmado",
+      "tipo": "navegacao"
+    },
+    {
+      "de": "admin-convites",
+      "para": "convite",
+      "gatilho": "link de convite gerado",
+      "tipo": "externo"
+    },
+    {
+      "de": "convite",
+      "para": "landing",
+      "gatilho": "cadastro concluído (2,5 s)",
+      "tipo": "navegacao"
+    },
+    {
+      "de": "footer",
+      "para": "documentacao",
+      "gatilho": "link do rodapé",
+      "tipo": "navegacao"
+    },
+    {
+      "de": "footer",
+      "para": "login",
+      "gatilho": "link do rodapé",
+      "tipo": "navegacao"
+    },
+    {
+      "de": "footer",
+      "para": "wizard-farmaceutico",
+      "gatilho": "'Seja farmacêutico parceiro'",
+      "tipo": "modal"
+    },
+    {
+      "de": "documentacao",
+      "para": "ajuda-notificacoes",
+      "gatilho": "link interno",
+      "tipo": "navegacao"
+    },
+    {
+      "de": "documentacao",
+      "para": "dashboard",
+      "gatilho": "link para o painel admin",
+      "tipo": "navegacao"
+    },
+    {
+      "de": "ajuda-notificacoes",
+      "para": "landing",
+      "gatilho": "voltar",
+      "tipo": "navegacao"
+    },
+    {
+      "de": "selecionar-perfil",
+      "para": "dashboard",
+      "gatilho": "escolhe o ambiente → setActiveEnv",
+      "tipo": "navegacao"
+    },
+    {
+      "de": "selecionar-perfil",
+      "para": "login",
+      "gatilho": "guarda: sem user",
+      "tipo": "guarda"
+    },
+    {
+      "de": "dashboard",
+      "para": "login",
+      "gatilho": "guarda: sem user",
+      "tipo": "guarda"
+    },
+    {
+      "de": "dashboard",
+      "para": "selecionar-perfil",
+      "gatilho": "guarda: needsEnvSelection",
+      "tipo": "guarda"
+    },
+    {
+      "de": "dashboard",
+      "para": "home-paciente",
+      "gatilho": "activeEnv = patient",
+      "tipo": "ramificacao"
+    },
+    {
+      "de": "dashboard",
+      "para": "estacao",
+      "gatilho": "activeEnv = pharmacist",
+      "tipo": "ramificacao"
+    },
+    {
+      "de": "dashboard",
+      "para": "admin-panel",
+      "gatilho": "activeEnv = admin",
+      "tipo": "ramificacao"
+    },
+    {
+      "de": "home-paciente",
+      "para": "onboarding",
+      "gatilho": "gate: onboardingConcluido = false",
+      "tipo": "guarda"
+    },
+    {
+      "de": "home-paciente",
+      "para": "cadastro-paciente",
+      "gatilho": "gate: sem pacienteProfile",
+      "tipo": "guarda"
+    },
+    {
+      "de": "onboarding",
+      "para": "home-paciente",
+      "gatilho": "onConcluido → refreshUser",
+      "tipo": "navegacao"
+    },
+    {
+      "de": "cadastro-paciente",
+      "para": "home-paciente",
+      "gatilho": "onClose → refreshUser",
+      "tipo": "navegacao"
+    },
+    {
+      "de": "home-paciente",
+      "para": "checkout-pix",
+      "gatilho": "recarregar carteira",
+      "tipo": "navegacao"
+    },
+    {
+      "de": "checkout-pix",
+      "para": "home-paciente",
+      "gatilho": "onSuccess ou ← Voltar",
+      "tipo": "navegacao"
+    },
+    {
+      "de": "home-paciente",
+      "para": "dependente",
+      "gatilho": "PerfilSelector: adicionar dependente",
+      "tipo": "modal"
+    },
+    {
+      "de": "home-paciente",
+      "para": "dados-saude",
+      "gatilho": "DadosSaudeBanner",
+      "tipo": "modal"
+    },
+    {
+      "de": "home-paciente",
+      "para": "consulta-detalhes",
+      "gatilho": "ProximaConsultaCard",
+      "tipo": "modal"
+    },
+    {
+      "de": "home-paciente",
+      "para": "agendar-consulta",
+      "gatilho": "'Agendar horário' ou RetornoSugeridoCard",
+      "tipo": "modal"
+    },
+    {
+      "de": "home-paciente",
+      "para": "termo",
+      "gatilho": "'Quero passar agora' sem termo aceito",
+      "tipo": "modal"
+    },
+    {
+      "de": "termo",
+      "para": "triagem",
+      "gatilho": "termo aceito",
+      "tipo": "modal"
+    },
+    {
+      "de": "home-paciente",
+      "para": "triagem",
+      "gatilho": "'Quero passar agora' com termo aceito",
+      "tipo": "modal"
+    },
+    {
+      "de": "agendar-consulta",
+      "para": "triagem",
+      "gatilho": "render direto",
+      "tipo": "modal"
+    },
+    {
+      "de": "agendar-consulta",
+      "para": "checkout-pix",
+      "gatilho": "onAddCredits",
+      "tipo": "navegacao"
+    },
+    {
+      "de": "triagem",
+      "para": "passar-agora",
+      "gatilho": "envio da triagem urgente",
+      "tipo": "estado"
+    },
+    {
+      "de": "triagem",
+      "para": "minhas-consultas",
+      "gatilho": "onBooked (fluxo agendado)",
+      "tipo": "estado"
+    },
+    {
+      "de": "passar-agora",
+      "para": "checkout-pix",
+      "gatilho": "sem crédito",
+      "tipo": "navegacao"
+    },
+    {
+      "de": "passar-agora",
+      "para": "agendar-consulta",
+      "gatilho": "nenhum farmacêutico disponível",
+      "tipo": "modal"
+    },
+    {
+      "de": "passar-agora",
+      "para": "fila-urgentes",
+      "gatilho": "entra na fila → aparece para o farmacêutico",
+      "tipo": "backend"
+    },
+    {
+      "de": "triagem",
+      "para": "fila-agendadas",
+      "gatilho": "consulta agendada → fila do farmacêutico",
+      "tipo": "backend"
+    },
+    {
+      "de": "home-paciente",
+      "para": "minhas-consultas",
+      "gatilho": "bloco 'Minhas consultas'",
+      "tipo": "estado"
+    },
+    {
+      "de": "home-paciente",
+      "para": "meus-documentos",
+      "gatilho": "botão 'Meus documentos'",
+      "tipo": "modal"
+    },
+    {
+      "de": "minhas-consultas",
+      "para": "consulta-detalhes",
+      "gatilho": "card da consulta",
+      "tipo": "modal"
+    },
+    {
+      "de": "minhas-consultas",
+      "para": "receita-viewer",
+      "gatilho": "ver receita",
+      "tipo": "modal"
+    },
+    {
+      "de": "minhas-consultas",
+      "para": "remarcar",
+      "gatilho": "remarcar",
+      "tipo": "modal"
+    },
+    {
+      "de": "minhas-consultas",
+      "para": "consulta-modal",
+      "gatilho": "farmacêutico abre o atendimento",
+      "tipo": "modal"
+    },
+    {
+      "de": "meus-documentos",
+      "para": "receita-viewer",
+      "gatilho": "card do documento",
+      "tipo": "modal"
+    },
+    {
+      "de": "consulta-detalhes",
+      "para": "receita-viewer",
+      "gatilho": "ver receita",
+      "tipo": "modal"
+    },
+    {
+      "de": "receita-viewer",
+      "para": "onde-comprar",
+      "gatilho": "flag Onde Comprar ativa",
+      "tipo": "estado"
+    },
+    {
+      "de": "consulta-detalhes",
+      "para": "onde-comprar",
+      "gatilho": "flag Onde Comprar ativa",
+      "tipo": "estado"
+    },
+    {
+      "de": "estacao",
+      "para": "doc-upload",
+      "gatilho": "gate: farmacêutico não aprovado",
+      "tipo": "guarda"
+    },
+    {
+      "de": "doc-upload",
+      "para": "admin-farmaceuticos",
+      "gatilho": "documentos entram na fila de aprovação",
+      "tipo": "backend"
+    },
+    {
+      "de": "admin-farmaceuticos",
+      "para": "estacao",
+      "gatilho": "admin aprova o cadastro",
+      "tipo": "backend"
+    },
+    {
+      "de": "wizard-farmaceutico",
+      "para": "dashboard",
+      "gatilho": "cadastro concluído",
+      "tipo": "navegacao"
+    },
+    {
+      "de": "estacao",
+      "para": "fila-urgentes",
+      "gatilho": "painel da estação",
+      "tipo": "estado"
+    },
+    {
+      "de": "estacao",
+      "para": "fila-urgentes-aceitas",
+      "gatilho": "painel da estação",
+      "tipo": "estado"
+    },
+    {
+      "de": "estacao",
+      "para": "fila-agendadas",
+      "gatilho": "painel da estação",
+      "tipo": "estado"
+    },
+    {
+      "de": "fila-urgentes",
+      "para": "consulta-modal",
+      "gatilho": "aceitar e atender",
+      "tipo": "modal"
+    },
+    {
+      "de": "fila-urgentes-aceitas",
+      "para": "consulta-modal",
+      "gatilho": "abrir atendimento",
+      "tipo": "modal"
+    },
+    {
+      "de": "fila-agendadas",
+      "para": "consulta-modal",
+      "gatilho": "abrir atendimento",
+      "tipo": "modal"
+    },
+    {
+      "de": "estacao",
+      "para": "aba-calendario",
+      "gatilho": "aba (default)",
+      "tipo": "aba"
+    },
+    {
+      "de": "estacao",
+      "para": "aba-agenda",
+      "gatilho": "aba",
+      "tipo": "aba"
+    },
+    {
+      "de": "estacao",
+      "para": "aba-templates",
+      "gatilho": "aba",
+      "tipo": "aba"
+    },
+    {
+      "de": "estacao",
+      "para": "aba-consultas-farm",
+      "gatilho": "aba",
+      "tipo": "aba"
+    },
+    {
+      "de": "estacao",
+      "para": "aba-ganhos",
+      "gatilho": "aba",
+      "tipo": "aba"
+    },
+    {
+      "de": "estacao",
+      "para": "aba-avaliacoes-farm",
+      "gatilho": "aba",
+      "tipo": "aba"
+    },
+    {
+      "de": "estacao",
+      "para": "aba-metricas",
+      "gatilho": "aba",
+      "tipo": "aba"
+    },
+    {
+      "de": "aba-calendario",
+      "para": "consulta-modal",
+      "gatilho": "clique no evento (onEventClick)",
+      "tipo": "modal"
+    },
+    {
+      "de": "aba-agenda",
+      "para": "bloqueio",
+      "gatilho": "bloquear horário",
+      "tipo": "modal"
+    },
+    {
+      "de": "aba-templates",
+      "para": "template-form",
+      "gatilho": "criar ou editar template",
+      "tipo": "modal"
+    },
+    {
+      "de": "aba-consultas-farm",
+      "para": "consulta-modal",
+      "gatilho": "abrir consulta do histórico",
+      "tipo": "modal"
+    },
+    {
+      "de": "consulta-modal",
+      "para": "template-picker",
+      "gatilho": "MotivoObservacoesForm: usar template",
+      "tipo": "modal"
+    },
+    {
+      "de": "consulta-modal",
+      "para": "historico-detalhe",
+      "gatilho": "HistoricoSection: ver atendimento anterior",
+      "tipo": "modal"
+    },
+    {
+      "de": "consulta-modal",
+      "para": "receita-viewer",
+      "gatilho": "conclusão gera PDF e envia por WhatsApp",
+      "tipo": "backend"
+    },
+    {
+      "de": "admin-panel",
+      "para": "admin-overview",
+      "gatilho": "aba (default)",
+      "tipo": "aba"
+    },
+    {
+      "de": "admin-panel",
+      "para": "admin-horarios",
+      "gatilho": "aba",
+      "tipo": "aba"
+    },
+    {
+      "de": "admin-panel",
+      "para": "admin-consultas",
+      "gatilho": "aba",
+      "tipo": "aba"
+    },
+    {
+      "de": "admin-panel",
+      "para": "admin-farmaceuticos",
+      "gatilho": "aba",
+      "tipo": "aba"
+    },
+    {
+      "de": "admin-panel",
+      "para": "admin-pacientes",
+      "gatilho": "aba",
+      "tipo": "aba"
+    },
+    {
+      "de": "admin-panel",
+      "para": "admin-avaliacoes",
+      "gatilho": "aba",
+      "tipo": "aba"
+    },
+    {
+      "de": "admin-panel",
+      "para": "admin-financeiro",
+      "gatilho": "aba",
+      "tipo": "aba"
+    },
+    {
+      "de": "admin-panel",
+      "para": "admin-repasses",
+      "gatilho": "aba",
+      "tipo": "aba"
+    },
+    {
+      "de": "admin-panel",
+      "para": "admin-convites",
+      "gatilho": "aba",
+      "tipo": "aba"
+    },
+    {
+      "de": "admin-panel",
+      "para": "admin-parceiros",
+      "gatilho": "aba",
+      "tipo": "aba"
+    },
+    {
+      "de": "admin-panel",
+      "para": "admin-admins",
+      "gatilho": "aba",
+      "tipo": "aba"
+    },
+    {
+      "de": "admin-panel",
+      "para": "admin-logs",
+      "gatilho": "aba",
+      "tipo": "aba"
+    },
+    {
+      "de": "admin-panel",
+      "para": "admin-docs",
+      "gatilho": "aba",
+      "tipo": "aba"
+    },
+    {
+      "de": "admin-consultas",
+      "para": "consulta-modal",
+      "gatilho": "abrir consulta",
+      "tipo": "modal"
+    },
+    {
+      "de": "admin-avaliacoes",
+      "para": "consulta-modal",
+      "gatilho": "abrir consulta avaliada",
+      "tipo": "modal"
+    },
+    {
+      "de": "admin-logs",
+      "para": "consulta-modal",
+      "gatilho": "abrir consulta do log",
+      "tipo": "modal"
+    },
+    {
+      "de": "admin-farmaceuticos",
+      "para": "admin-ocorrencias",
+      "gatilho": "ver ocorrências",
+      "tipo": "modal"
+    },
+    {
+      "de": "admin-farmaceuticos",
+      "para": "admin-documento-viewer",
+      "gatilho": "ver documento enviado",
+      "tipo": "modal"
+    },
+    {
+      "de": "admin-farmaceuticos",
+      "para": "admin-cadastro-farm",
+      "gatilho": "cadastrar farmacêutico",
+      "tipo": "modal"
+    },
+    {
+      "de": "admin-pacientes",
+      "para": "admin-carteira",
+      "gatilho": "ajustar saldo",
+      "tipo": "modal"
+    },
+    {
+      "de": "admin-docs",
+      "para": "documentacao",
+      "gatilho": "ver documentação completa",
+      "tipo": "navegacao"
+    },
+    {
+      "de": "navbar",
+      "para": "dashboard",
+      "gatilho": "logo ou troca de ambiente",
+      "tipo": "navegacao"
+    },
+    {
+      "de": "navbar",
+      "para": "landing",
+      "gatilho": "logo sem sessão",
+      "tipo": "navegacao"
+    },
+    {
+      "de": "navbar",
+      "para": "login",
+      "gatilho": "'Entrar' ou logout",
+      "tipo": "navegacao"
+    },
+    {
+      "de": "navbar",
+      "para": "notif-bell",
+      "gatilho": "sino (paciente e farmacêutico)",
+      "tipo": "modal"
+    },
+    {
+      "de": "navbar",
+      "para": "perfil-modal",
+      "gatilho": "'Meu perfil'",
+      "tipo": "modal"
+    },
+    {
+      "de": "navbar",
+      "para": "wizard-farmaceutico",
+      "gatilho": "'Sou farmacêutico'",
+      "tipo": "modal"
+    },
+    {
+      "de": "notif-bell",
+      "para": "push-blocked",
+      "gatilho": "permissão de push negada",
+      "tipo": "estado"
+    },
+    {
+      "de": "push-blocked",
+      "para": "ajuda-notificacoes",
+      "gatilho": "'Como desbloquear'",
+      "tipo": "navegacao"
+    },
+    {
+      "de": "perfil-modal",
+      "para": "alterar-senha",
+      "gatilho": "seção de segurança",
+      "tipo": "estado"
+    },
+    {
+      "de": "perfil-modal",
+      "para": "totp-setup",
+      "gatilho": "seção de segurança",
+      "tipo": "estado"
+    },
+    {
+      "de": "perfil-modal",
+      "para": "assinatura",
+      "gatilho": "seção de assinatura",
+      "tipo": "estado"
+    },
+    {
+      "de": "perfil-modal",
+      "para": "termo",
+      "gatilho": "rever termo aceito",
+      "tipo": "modal"
+    },
+    {
+      "de": "perfil-modal",
+      "para": "excluir-conta",
+      "gatilho": "excluir conta (LGPD)",
+      "tipo": "modal"
+    }
+  ]
+}

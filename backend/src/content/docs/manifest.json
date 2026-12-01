@@ -1,0 +1,290 @@
+[
+  {
+    "id": "tecnico",
+    "titulo": "Documentação técnica",
+    "resumo": "Arquitetura, backend, schema, fluxos de dados, segurança, env vars.",
+    "arquivo": "docs/TECHNICAL.md",
+    "acesso": "admin",
+    "grupo": "Engenharia"
+  },
+  {
+    "id": "operacoes",
+    "titulo": "Operações",
+    "resumo": "Backup, restauração, rotação de segredos, checklist de deploy.",
+    "arquivo": "docs/OPERACOES.md",
+    "acesso": "admin",
+    "grupo": "Engenharia"
+  },
+  {
+    "id": "constituicao",
+    "titulo": "Constituição do projeto",
+    "resumo": "Princípios invioláveis — autoridade máxima sobre specs e PRs.",
+    "arquivo": ".specify/memory/constitution.md",
+    "acesso": "admin",
+    "grupo": "Engenharia"
+  },
+  {
+    "id": "spec-spec-admin",
+    "titulo": "Spec — Painel Administrativo",
+    "resumo": "especificacoes/spec-admin.md",
+    "arquivo": "especificacoes/spec-admin.md",
+    "acesso": "admin",
+    "grupo": "Especificações"
+  },
+  {
+    "id": "spec-spec-alterar-recuperar-senha",
+    "titulo": "Spec — Alterar e Recuperar Senha",
+    "resumo": "especificacoes/spec-alterar-recuperar-senha.md",
+    "arquivo": "especificacoes/spec-alterar-recuperar-senha.md",
+    "acesso": "admin",
+    "grupo": "Especificações"
+  },
+  {
+    "id": "spec-spec-auth",
+    "titulo": "Spec — Autenticação e Onboarding",
+    "resumo": "especificacoes/spec-auth.md",
+    "arquivo": "especificacoes/spec-auth.md",
+    "acesso": "admin",
+    "grupo": "Especificações"
+  },
+  {
+    "id": "spec-spec-confirmacao-email",
+    "titulo": "Spec — Confirmação de E-mail no Cadastro",
+    "resumo": "especificacoes/spec-confirmacao-email.md",
+    "arquivo": "especificacoes/spec-confirmacao-email.md",
+    "acesso": "admin",
+    "grupo": "Especificações"
+  },
+  {
+    "id": "spec-spec-dependentes",
+    "titulo": "Spec: Cadastro e Gestão de Dependentes",
+    "resumo": "especificacoes/spec-dependentes.md",
+    "arquivo": "especificacoes/spec-dependentes.md",
+    "acesso": "admin",
+    "grupo": "Especificações"
+  },
+  {
+    "id": "spec-spec-design-system",
+    "titulo": "Spec — Sistema de Design",
+    "resumo": "especificacoes/spec-design-system.md",
+    "arquivo": "especificacoes/spec-design-system.md",
+    "acesso": "admin",
+    "grupo": "Especificações"
+  },
+  {
+    "id": "spec-spec-evolucao-paciente",
+    "titulo": "Spec — Evolução do Paciente",
+    "resumo": "especificacoes/spec-evolucao-paciente.md",
+    "arquivo": "especificacoes/spec-evolucao-paciente.md",
+    "acesso": "admin",
+    "grupo": "Especificações"
+  },
+  {
+    "id": "spec-spec-farmaceutico-dashboard",
+    "titulo": "Spec — Evolução do Dashboard do Farmacêutico",
+    "resumo": "especificacoes/spec-farmaceutico-dashboard.md",
+    "arquivo": "especificacoes/spec-farmaceutico-dashboard.md",
+    "acesso": "admin",
+    "grupo": "Especificações"
+  },
+  {
+    "id": "spec-spec-farmaceutico",
+    "titulo": "Spec — Farmacêutico: Perfil, Agenda Semanal e Disponibilidade",
+    "resumo": "especificacoes/spec-farmaceutico.md",
+    "arquivo": "especificacoes/spec-farmaceutico.md",
+    "acesso": "admin",
+    "grupo": "Especificações"
+  },
+  {
+    "id": "spec-spec-fluxos-cadastro",
+    "titulo": "Spec — Fluxos de Cadastro",
+    "resumo": "especificacoes/spec-fluxos-cadastro.md",
+    "arquivo": "especificacoes/spec-fluxos-cadastro.md",
+    "acesso": "admin",
+    "grupo": "Especificações"
+  },
+  {
+    "id": "spec-spec-hardening",
+    "titulo": "Spec — Hardening de Produção",
+    "resumo": "especificacoes/spec-hardening.md",
+    "arquivo": "especificacoes/spec-hardening.md",
+    "acesso": "admin",
+    "grupo": "Especificações"
+  },
+  {
+    "id": "spec-spec-onde-comprar",
+    "titulo": "Spec: Onde Comprar (Farmácias Parceiras)",
+    "resumo": "especificacoes/spec-onde-comprar.md",
+    "arquivo": "especificacoes/spec-onde-comprar.md",
+    "acesso": "admin",
+    "grupo": "Especificações"
+  },
+  {
+    "id": "spec-spec-refatoracao-frontend",
+    "titulo": "Spec — Refatoração Estrutural do Frontend",
+    "resumo": "especificacoes/spec-refatoracao-frontend.md",
+    "arquivo": "especificacoes/spec-refatoracao-frontend.md",
+    "acesso": "admin",
+    "grupo": "Especificações"
+  },
+  {
+    "id": "spec-spec-testes-automatizados",
+    "titulo": "Spec — Testes Automatizados",
+    "resumo": "especificacoes/spec-testes-automatizados.md",
+    "arquivo": "especificacoes/spec-testes-automatizados.md",
+    "acesso": "admin",
+    "grupo": "Especificações"
+  },
+  {
+    "id": "spec-spec-validacao-docs-admin",
+    "titulo": "Spec — Validação da documentação (`/documentacao` + Doc. técnica admin)",
+    "resumo": "especificacoes/spec-validacao-docs-admin.md",
+    "arquivo": "especificacoes/spec-validacao-docs-admin.md",
+    "acesso": "admin",
+    "grupo": "Especificações"
+  },
+  {
+    "id": "spec-termo-telefarmacia-v1-0",
+    "titulo": "TERMO DE CONSENTIMENTO PARA TELECONSULTA FARMACÊUTICA",
+    "resumo": "especificacoes/termo-telefarmacia-v1.0.md",
+    "arquivo": "especificacoes/termo-telefarmacia-v1.0.md",
+    "acesso": "admin",
+    "grupo": "Especificações"
+  },
+  {
+    "id": "uc-farm-001-listar-farmaceuticos",
+    "titulo": "Listar farmacêuticos aprovados (sem filtro)",
+    "resumo": "casos-de-uso/farm-001-listar-farmaceuticos.md",
+    "arquivo": "casos-de-uso/farm-001-listar-farmaceuticos.md",
+    "acesso": "admin",
+    "grupo": "Casos de uso"
+  },
+  {
+    "id": "uc-farm-002-filtrar-por-tag",
+    "titulo": "Listar farmacêuticos filtrados por tag",
+    "resumo": "casos-de-uso/farm-002-filtrar-por-tag.md",
+    "arquivo": "casos-de-uso/farm-002-filtrar-por-tag.md",
+    "acesso": "admin",
+    "grupo": "Casos de uso"
+  },
+  {
+    "id": "uc-farm-003-filtrar-disponivel-hoje",
+    "titulo": "Listar farmacêuticos com disponibilidade hoje",
+    "resumo": "casos-de-uso/farm-003-filtrar-disponivel-hoje.md",
+    "arquivo": "casos-de-uso/farm-003-filtrar-disponivel-hoje.md",
+    "acesso": "admin",
+    "grupo": "Casos de uso"
+  },
+  {
+    "id": "uc-farm-004-filtrar-online",
+    "titulo": "Listar farmacêuticos online",
+    "resumo": "casos-de-uso/farm-004-filtrar-online.md",
+    "arquivo": "casos-de-uso/farm-004-filtrar-online.md",
+    "acesso": "admin",
+    "grupo": "Casos de uso"
+  },
+  {
+    "id": "uc-farm-005-consultar-slots-disponiveis",
+    "titulo": "Consultar slots disponíveis de um farmacêutico",
+    "resumo": "casos-de-uso/farm-005-consultar-slots-disponiveis.md",
+    "arquivo": "casos-de-uso/farm-005-consultar-slots-disponiveis.md",
+    "acesso": "admin",
+    "grupo": "Casos de uso"
+  },
+  {
+    "id": "uc-farm-006-farmaceutico-consulta-agenda",
+    "titulo": "Farmacêutico consulta própria agenda futura",
+    "resumo": "casos-de-uso/farm-006-farmaceutico-consulta-agenda.md",
+    "arquivo": "casos-de-uso/farm-006-farmaceutico-consulta-agenda.md",
+    "acesso": "admin",
+    "grupo": "Casos de uso"
+  },
+  {
+    "id": "uc-farm-007-consultar-agenda-semanal",
+    "titulo": "Farmacêutico consulta agenda semanal recorrente",
+    "resumo": "casos-de-uso/farm-007-consultar-agenda-semanal.md",
+    "arquivo": "casos-de-uso/farm-007-consultar-agenda-semanal.md",
+    "acesso": "admin",
+    "grupo": "Casos de uso"
+  },
+  {
+    "id": "uc-farm-008-salvar-agenda-semanal",
+    "titulo": "Farmacêutico salva agenda semanal e regenera slots",
+    "resumo": "casos-de-uso/farm-008-salvar-agenda-semanal.md",
+    "arquivo": "casos-de-uso/farm-008-salvar-agenda-semanal.md",
+    "acesso": "admin",
+    "grupo": "Casos de uso"
+  },
+  {
+    "id": "uc-farm-009-gerar-slots-por-data",
+    "titulo": "Farmacêutico gera slots para data específica (legado)",
+    "resumo": "casos-de-uso/farm-009-gerar-slots-por-data.md",
+    "arquivo": "casos-de-uso/farm-009-gerar-slots-por-data.md",
+    "acesso": "admin",
+    "grupo": "Casos de uso"
+  },
+  {
+    "id": "uc-farm-010-remover-slot",
+    "titulo": "Farmacêutico remove slot livre",
+    "resumo": "casos-de-uso/farm-010-remover-slot.md",
+    "arquivo": "casos-de-uso/farm-010-remover-slot.md",
+    "acesso": "admin",
+    "grupo": "Casos de uso"
+  },
+  {
+    "id": "uc-farm-011-atualizar-perfil",
+    "titulo": "Farmacêutico atualiza perfil público",
+    "resumo": "casos-de-uso/farm-011-atualizar-perfil.md",
+    "arquivo": "casos-de-uso/farm-011-atualizar-perfil.md",
+    "acesso": "admin",
+    "grupo": "Casos de uso"
+  },
+  {
+    "id": "uc-farm-012-nao-aprovado-tenta-salvar-agenda",
+    "titulo": "Farmacêutico não aprovado tenta salvar agenda semanal",
+    "resumo": "casos-de-uso/farm-012-nao-aprovado-tenta-salvar-agenda.md",
+    "arquivo": "casos-de-uso/farm-012-nao-aprovado-tenta-salvar-agenda.md",
+    "acesso": "admin",
+    "grupo": "Casos de uso"
+  },
+  {
+    "id": "uc-farm-013-deletar-slot-reservado",
+    "titulo": "Farmacêutico tenta remover slot já reservado",
+    "resumo": "casos-de-uso/farm-013-deletar-slot-reservado.md",
+    "arquivo": "casos-de-uso/farm-013-deletar-slot-reservado.md",
+    "acesso": "admin",
+    "grupo": "Casos de uso"
+  },
+  {
+    "id": "uc-farm-014-deletar-slot-de-outro",
+    "titulo": "Farmacêutico tenta remover slot de outro farmacêutico",
+    "resumo": "casos-de-uso/farm-014-deletar-slot-de-outro.md",
+    "arquivo": "casos-de-uso/farm-014-deletar-slot-de-outro.md",
+    "acesso": "admin",
+    "grupo": "Casos de uso"
+  },
+  {
+    "id": "uc-farm-015-agenda-invalida",
+    "titulo": "Agenda semanal inválida ou com horário impossível",
+    "resumo": "casos-de-uso/farm-015-agenda-invalida.md",
+    "arquivo": "casos-de-uso/farm-015-agenda-invalida.md",
+    "acesso": "admin",
+    "grupo": "Casos de uso"
+  },
+  {
+    "id": "sdd-001-documentacao-navegacao",
+    "titulo": "Especificação: Documentação de navegação e grafos de tela",
+    "resumo": "specs/001-documentacao-navegacao/spec.md",
+    "arquivo": "specs/001-documentacao-navegacao/spec.md",
+    "acesso": "admin",
+    "grupo": "Especificações SDD"
+  },
+  {
+    "id": "sdd-002-documentacao-na-plataforma",
+    "titulo": "Especificação: Toda a documentação dentro da plataforma",
+    "resumo": "specs/002-documentacao-na-plataforma/spec.md",
+    "arquivo": "specs/002-documentacao-na-plataforma/spec.md",
+    "acesso": "admin",
+    "grupo": "Especificações SDD"
+  }
+]

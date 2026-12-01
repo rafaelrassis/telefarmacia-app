@@ -53,6 +53,8 @@ telefarmacia-app/
 │   ├── DESIGN.md                  # Sistema de design
 │   └── OPERACOES.md               # Runbook de operações
 ├── specs/                         # Specs no formato Spec Kit (SDD)
+├── scripts/
+│   └── docs-sync.mjs              # Publica a documentação em /documentacao
 └── .specify/                      # Spec Kit: constituição, templates, scripts
 ```
 
@@ -163,6 +165,10 @@ A tag `v0.1-testado-2x2` marca a versão validada pelo roteiro de testes 2×2 (2
 ---
 
 ## Documentação
+
+Tudo isso é publicado em **https://telefarmacia-app.vercel.app/documentacao** —
+produto e mapa de navegação abertos, documentação técnica e specs só para administradores.
+Depois de editar qualquer `.md`, rode `node scripts/docs-sync.mjs` (o CI falha se esquecer).
 
 | Documento | Quando usar |
 |---|---|

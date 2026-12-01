@@ -1,0 +1,18 @@
+[
+  {
+    "id": "navegacao",
+    "titulo": "Mapa de navegação",
+    "resumo": "Rotas, guardas, abas, modais e fluxos ponta a ponta, com grafos.",
+    "arquivo": "docs/NAVEGACAO.md",
+    "acesso": "publico",
+    "grupo": "Plataforma"
+  },
+  {
+    "id": "design",
+    "titulo": "Sistema de design",
+    "resumo": "Cor, tipografia, espaçamento, acessibilidade e componentes base.",
+    "arquivo": "docs/DESIGN.md",
+    "acesso": "publico",
+    "grupo": "Plataforma"
+  }
+]

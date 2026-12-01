@@ -7,6 +7,20 @@ on:
     branches: [main]
 
 jobs:
+  docs-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      # Gate de drift: a documentação publicada em /documentacao é cópia de docs/,
+      # especificacoes/, casos-de-uso/, specs/ e .specify/memory/. Se alguém editar
+      # a fonte e não rodar o sync, o site serve conteúdo velho — isso falha aqui.
+      # Valida também o grafo de navegação (arestas e arquivos existentes).
+      - name: Verificar sincronia da documentação
+        run: node scripts/docs-sync.mjs --check
+
   backend-tests:
     runs-on: ubuntu-latest
     defaults:

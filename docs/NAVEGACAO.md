@@ -7,6 +7,10 @@
 > Este documento é gerado por auditoria de repositório (`grep`/`sed`), não por memória.
 > Ao alterar rota, aba, modal ou guarda, atualize o grafo correspondente no mesmo commit
 > (ver §10, critérios de manutenção).
+>
+> **Versão navegável:** https://telefarmacia-app.vercel.app/documentacao?secao=navegacao —
+> mesmo conteúdo como explorador interativo (domínio → tela → "entram de" / "leva para"),
+> alimentado por [`docs/navegacao.graph.json`](./navegacao.graph.json).
 
 ---
 
@@ -520,6 +524,8 @@ Toda mudança nos pontos abaixo exige atualizar o grafo correspondente **no mesm
 | array `TABS` de `AdminPanel` ou `PharmacistDashboard` | §5 ou §6 |
 | novo modal/bottom-sheet | §4–§7 e §9 |
 | novo ponto de entrada do `ConsultaModal` | §5 (lista de entradas) |
+| qualquer um dos itens acima | `docs/navegacao.graph.json` (telas e ligações do explorador) |
+| qualquer `.md` de documentação | nada — `node scripts/docs-sync.mjs` republica em /documentacao |
 
 Verificação rápida de drift (as contagens são o gate):
 
@@ -528,6 +534,9 @@ grep -c "<Route " frontend/src/App.jsx                                  # espera
 grep -c "{ id: '" frontend/src/components/AdminPanel.jsx                # esperado: 13 abas
 grep -c "{ id: '" frontend/src/components/PharmacistDashboard.jsx       # esperado: 7 abas
 grep -rc "<ConsultaModal" frontend/src --include=*.jsx | grep -v ":0"   # pontos de entrada do atendimento
+
+# Grafo do explorador: valida arestas, domínios e existência dos arquivos
+node scripts/docs-sync.mjs --check
 ```
 
 ### 10.5 Propostas de backlog (não implementadas)
@@ -539,5 +548,7 @@ grep -rc "<ConsultaModal" frontend/src --include=*.jsx | grep -v ":0"   # pontos
 3. **Teste de fumaça do grafo** — um teste Vitest que renderiza cada rota de
    `App.jsx` e falha se alguma `navigate()` do código aponte para rota inexistente
    (pegaria §10.1 automaticamente).
-4. **Geração automática** — script `npm run docs:navegacao` que extrai rotas, abas
-   e modais por AST e falha o CI se o grafo estiver defasado.
+4. **Geração automática** — hoje `docs/navegacao.graph.json` é curado à mão e o CI só
+   valida que cada tela aponta para um arquivo que existe e que toda ligação resolve.
+   O passo seguinte é extrair telas e ligações por AST, para o grafo não depender de
+   disciplina humana.
