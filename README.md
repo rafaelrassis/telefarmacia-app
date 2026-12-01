@@ -47,8 +47,13 @@ telefarmacia-app/
 │   └── vite.config.js
 ├── casos-de-uso/                  # Especificações UC
 ├── especificacoes/                # Specs por módulo
-└── docs/
-    └── TECHNICAL.md               # Documentação técnica completa
+├── docs/
+│   ├── NAVEGACAO.md               # Mapa de navegação (grafos de tela)
+│   ├── TECHNICAL.md               # Documentação técnica completa
+│   ├── DESIGN.md                  # Sistema de design
+│   └── OPERACOES.md               # Runbook de operações
+├── specs/                         # Specs no formato Spec Kit (SDD)
+└── .specify/                      # Spec Kit: constituição, templates, scripts
 ```
 
 ---
@@ -159,6 +164,13 @@ A tag `v0.1-testado-2x2` marca a versão validada pelo roteiro de testes 2×2 (2
 
 ## Documentação
 
-- [Documentação Técnica Completa](docs/TECHNICAL.md)
-- [Especificações por módulo](especificacoes/)
-- [Casos de uso](casos-de-uso/)
+| Documento | Quando usar |
+|---|---|
+| [Mapa de Navegação](docs/NAVEGACAO.md) | Entender como as telas se ligam: rotas, guardas, abas, modais e fluxos ponta a ponta (com grafos) |
+| [Documentação Técnica](docs/TECHNICAL.md) | Arquitetura, backend, schema, fluxos de dados, segurança, env vars |
+| [Sistema de Design](docs/DESIGN.md) | Cor, tipografia, espaçamento, acessibilidade, componentes base |
+| [Operações](docs/OPERACOES.md) | Backup, restauração, rotação de segredos, checklist de deploy |
+| [Constituição do projeto](.specify/memory/constitution.md) | Princípios invioláveis — autoridade máxima sobre specs e PRs |
+| [Especificações por módulo](especificacoes/) | Spec de cada módulo já entregue ou planejado |
+| [Especificações SDD](specs/) | Specs no formato Spec Kit (`/speckit-*`) |
+| [Casos de uso](casos-de-uso/) | UCs numerados com critérios de aceite |

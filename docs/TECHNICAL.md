@@ -1,5 +1,9 @@
 # Documentação Técnica — FarmaConsulta
 
+> **Navegação de telas:** rotas, guardas, abas, modais e fluxos ponta a ponta estão em
+> [`NAVEGACAO.md`](./NAVEGACAO.md), com grafos Mermaid. Este documento cobre arquitetura,
+> backend, dados e segurança.
+
 ## Índice
 
 1. [Visão geral da arquitetura](#1-visão-geral-da-arquitetura)
@@ -500,15 +504,25 @@ Scripts manuais em `backend/scripts/` adicionam as colunas raw (`triagem`, `obse
 
 ### 4.1 Estrutura de rotas
 
+> Grafo completo de navegação (rotas, guardas, abas, modais e fluxos):
+> [`docs/NAVEGACAO.md`](./NAVEGACAO.md).
+
 ```
-/                    LandingPage        (pública)
-/entrar              LoginPage          (pública)
-/redefinir-senha     RedefinirSenhaPage (pública, ?token=...)
-/confirmar-email     ConfirmarEmailPage (pública, ?token=..., §5.8)
-/selecionar-perfil   SelecionarPerfilPage  (pós-login, múltiplos ambientes)
-/dashboard           DashboardPage      (autenticada)
-*                    → redirect para /
+/                      LandingPage           (pública)
+/entrar                LoginPage             (pública)
+/redefinir-senha       RedefinirSenhaPage    (pública, ?token=...)
+/confirmar-email       ConfirmarEmailPage    (pública, ?token=..., §5.8)
+/convite/:token        InviteRegistro        (pública, SEM Layout)
+/ajuda/notificacoes    AjudaNotificacoesPage (pública)
+/documentacao          DocumentacaoPage      (pública)
+/selecionar-perfil     SelecionarPerfilPage  (pós-login, múltiplos ambientes)
+/dashboard             DashboardPage         (autenticada)
+*                      → redirect para /
 ```
+
+Não há componente `PrivateRoute`: cada página aplica sua própria guarda com
+`<Navigate replace>` (tabela completa em `NAVEGACAO.md` §3).
+Abas e modais **não têm URL** — não existe deep link para aba nem para modal.
 
 `DashboardPage` renderiza condicionalmente:
 - `PatientDashboard` quando `activeEnv === 'patient'`
@@ -549,24 +563,44 @@ localStorage:
 ### 4.3 Componentes principais
 
 #### PatientDashboard
-Dashboard central do paciente. Renderiza:
-- Cartão de saldo + botão de recarga
-- Próxima consulta agendada
-- Minhas consultas (histórico, agendamentos ativos)
-- Acesso rápido: Meus Documentos, Extrato, Onde Comprar
+Dashboard central do paciente. **Três gates substituem a tela inteira** antes da home
+(ordem importa): onboarding pendente → `OnboardingSlider`; sem `pacienteProfile` →
+`PatientProfileForm` (bloqueio LGPD); recarga aberta → `CheckoutPix`.
 
-**Modais gerados dentro do PatientDashboard:**
+Home renderiza:
+- `CarteiraCard` (saldo + recarga) e `AssinaturaBadge`
+- `PerfilSelector` (titular / dependentes)
+- `ProximaConsultaCard`
+- Carrossel "Para você": `AvaliacaoPendenteCard`, `RetornoSugeridoCard`, `DadosSaudeBanner`
+- `AgendamentoButtons` (agendar horário / "Quero Passar Agora")
+- `MyAppointments` + botão "Meus documentos"
+- `LembretesMedicacao`
+
+**Modais abertos a partir do PatientDashboard:**
+- `AgendarConsultaModal` → `TriagemForm`
 - `MeusDocumentos` — bottom-sheet com filtro por pessoa + busca
 - `ReceitaViewer` — visualizador de receita com compartilhamento
-- `ExcluirContaModal` — confirmação de exclusão de conta
+- `ConsultaDetalhesPaciente`, `RemarcarModal`, `CadastroDependenteModal`, `DadosSaudeForm`
+
+`ExcluirContaModal` e `AlterarSenhaForm` ficam no `PerfilModal` (Navbar), não aqui.
 
 #### PharmacistDashboard
-Dashboard do farmacêutico. Tabs:
-- **Calendário** — visão semanal das consultas de fila aceitas (agendadas e urgentes) e dos bloqueios de agenda
-- **Minha agenda** (`ScheduleManager`) — grade semanal, geração de slots (`Availability`) e bloqueios (`BloqueioModal`)
-- **Templates** — modelos reutilizáveis de orientação/receita
-- **Consultas** — histórico com filtros e paginação
-- **Ganhos** — relatório financeiro
+Dashboard do farmacêutico. Farmacêutico não aprovado vê `DocUploadForm`; aprovado vê a
+estação de trabalho (`ResumoDoDia`, `UrgentesPanel`, `UrgentesAceitasPanel`, `FilaPanel`),
+todos abrindo `ConsultaModal`.
+
+Abas (7, array `TABS`; default `calendario`):
+- **Calendário** (`CalendarioTab` + `WeekCalendar`) — visão semanal das consultas de fila aceitas (agendadas e urgentes) e dos bloqueios de agenda
+- **Minha agenda** (`AgendaTab` → `ScheduleManager`) — grade semanal, geração de slots e bloqueios (`BloqueioModal`)
+- **Templates** (`TemplatesTab` + `TemplateFormModal`) — modelos reutilizáveis de orientação/receita
+- **Consultas** (`MyAppointments`) — histórico com filtros e paginação
+- **Ganhos** (`GanhosTab`) — relatório financeiro
+- **Avaliações** (`AvaliacoesTab`)
+- **Métricas** (`MetricasTab`)
+
+`PharmacistProfileEditor` é renderizado para `activeTab === 'perfil'`, mas `'perfil'` não
+existe em `TABS` e nada chama `setActiveTab('perfil')` — **tela inalcançável**
+(ver `NAVEGACAO.md` §10.2).
 
 #### TriagemForm
 Formulário pré-consulta preenchido pelo paciente antes de ser atendido. Campos:
