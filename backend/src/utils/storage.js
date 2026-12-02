@@ -4,6 +4,9 @@
 //   • s3    — usado sempre que `S3_BUCKET` estiver definido (produção). Bucket
 //             privado, Server-Side Encryption obrigatória, região sa-east-1 por
 //             padrão (dado de saúde de paciente brasileiro — LGPD).
+//             Fala o protocolo S3, não só a AWS: com `S3_ENDPOINT` apontando
+//             para Cloudflare R2, Backblaze B2, Supabase Storage ou MinIO, o
+//             resto do código não muda. Trocar de provedor é trocar env var.
 //   • local — fallback em disco sob `UPLOAD_DIR`, para desenvolvimento e testes.
 //
 // As "keys" são sempre caminhos relativos e espelham exatamente o que já era
@@ -19,9 +22,15 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 export const UPLOAD_DIR = process.env.UPLOAD_DIR || path.join(__dirname, '../../../uploads');
 
-const BUCKET = (process.env.S3_BUCKET || '').trim();
-const REGION = (process.env.AWS_REGION || 'sa-east-1').trim();
-const PREFIX = (process.env.S3_PREFIX ?? 'uploads/').replace(/^\/+/, '');
+const BUCKET   = (process.env.S3_BUCKET || '').trim();
+const REGION   = (process.env.AWS_REGION || 'sa-east-1').trim();
+const PREFIX   = (process.env.S3_PREFIX ?? 'uploads/').replace(/^\/+/, '');
+const ENDPOINT = (process.env.S3_ENDPOINT || '').trim();
+
+// Provedores S3-compatíveis que não são a AWS (R2, B2, MinIO) não suportam
+// SSE por header nem virtual-hosted style de forma uniforme — a criptografia
+// em repouso ali é configurada no bucket, não na requisição.
+const IS_AWS = !ENDPOINT;
 
 export const storageDriver = BUCKET ? 's3' : 'local';
 
@@ -47,7 +56,10 @@ async function s3() {
   const mod = await import('@aws-sdk/client-s3');
   _s3 = {
     mod,
-    client: new mod.S3Client({ region: REGION }),
+    client: new mod.S3Client({
+      region: REGION,
+      ...(ENDPOINT ? { endpoint: ENDPOINT, forcePathStyle: true } : {}),
+    }),
   };
   return _s3;
 }
@@ -72,7 +84,7 @@ export async function putObject(key, body, contentType = 'application/octet-stre
       Key: s3Key(key),
       Body: body,
       ContentType: contentType,
-      ServerSideEncryption: 'AES256',
+      ...(IS_AWS ? { ServerSideEncryption: 'AES256' } : {}),
     }));
     return key;
   }

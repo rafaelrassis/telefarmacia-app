@@ -58,6 +58,9 @@ services:
         value: sa-east-1
       - key: S3_PREFIX
         value: uploads/
+      # Vazio = AWS S3. Preencher para usar R2/B2/Supabase/MinIO.
+      - key: S3_ENDPOINT
+        sync: false
       - key: AWS_ACCESS_KEY_ID
         sync: false
       - key: AWS_SECRET_ACCESS_KEY

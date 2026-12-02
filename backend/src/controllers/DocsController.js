@@ -84,6 +84,7 @@ const ENV_BACKEND = [
   ['S3_BUCKET', 'Bucket S3 de uploads — define o driver de storage; vazio = disco local'],
   ['AWS_REGION', 'Região do bucket (sa-east-1)'],
   ['S3_PREFIX', 'Prefixo das keys no bucket (default uploads/)'],
+  ['S3_ENDPOINT', 'Endpoint S3-compatível (R2/B2/Supabase/MinIO); vazio = AWS S3'],
   ['AWS_ACCESS_KEY_ID', 'Credencial IAM com acesso restrito ao bucket'],
   ['AWS_SECRET_ACCESS_KEY', 'Credencial IAM — secret'],
   ['UPLOAD_DIR', 'Diretório de uploads do driver local (dev/teste)'],

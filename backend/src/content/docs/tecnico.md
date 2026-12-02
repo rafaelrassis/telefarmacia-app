@@ -1010,6 +1010,7 @@ Ver também `backend/.env.example` e `frontend/.env.example` (arquivos versionad
 | `S3_BUCKET` | Sim em produção | Bucket de uploads. Definido → driver S3; vazio → driver de disco (dev/teste) |
 | `AWS_REGION` | Com S3 | Região do bucket — `sa-east-1` (dado de saúde, LGPD art. 11) |
 | `S3_PREFIX` | Opcional | Prefixo das keys no bucket (default `uploads/`) |
+| `S3_ENDPOINT` | Opcional | Endpoint de provedor S3-compatível (Cloudflare R2, Backblaze B2, Supabase Storage, MinIO). Vazio = AWS S3. Com endpoint, usa path-style e não envia header SSE — a criptografia em repouso é configurada no bucket |
 | `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY` | Com S3 | Credencial IAM restrita ao bucket (`PutObject`, `GetObject`, `HeadObject`, `DeleteObject`) |
 | `UPLOAD_DIR` | Não (calculado) | Diretório do driver de disco (dev/teste) |
 | `VAPID_PUBLIC_KEY` | Para Web Push | Chave pública VAPID (gerar com `npx web-push generate-vapid-keys`) |
