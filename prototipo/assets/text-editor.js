@@ -55,7 +55,7 @@
         '<button type="button" class="btn secondary sm" id="txtedOpen">Abrir arquivo…</button>' +
         '<button type="button" class="btn ghost sm" id="txtedNew">Novo</button>' +
         '<span class="txted-spacer"></span>' +
-        '<button type="button" class="btn primary sm" id="txtedSave">Salvar como…</button>' +
+        '<button type="button" class="btn primary sm" id="txtedSave">Download</button>' +
       '</div>' +
     '</div>';
   document.body.appendChild(overlay);
