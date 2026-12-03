@@ -13,8 +13,7 @@ push na `main`).
 prototipo/
 ├── index.html              home: lista os protótipos
 ├── assets/proto.css        tokens e componentes, compartilhado
-├── pronto-atendimento/     o fluxo do paciente na UPA (7 telas)
-└── painel-sla/             painel de indicadores do piloto
+└── pronto-atendimento/     o fluxo do paciente na UPA, com o painel de SLA da gestão (8 telas)
 ```
 
 ## Pronto-atendimento
@@ -28,6 +27,7 @@ prototipo/
 | 5 | Espera na fila | Celular |
 | 6 | Home do paciente, só "Falar com farmacêutico" | Celular |
 | 7 | Atendimento em vídeo | Cabine ou celular |
+| 8 | Painel de SLA: resolutividade, tempos por etapa, retorno em 72h | Gestão, desktop |
 
 A tela do farmacêutico não entra: ela é a que já existe no app, sem alteração.
 
