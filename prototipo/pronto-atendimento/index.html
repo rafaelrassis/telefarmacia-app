@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pronto-atendimento — Protótipo FarmaConsulta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/proto.css">
+</head>
+<body data-device="desktop">
+<div class="shell">
+
+<aside class="nav" id="nav">
+  <a class="backlink" href="../">← Protótipos</a>
+  <h1 style="margin-top:14px">Pronto-atendimento</h1>
+  <p class="sub">Da triagem na unidade até a conversa com o farmacêutico</p>
+
+  <div class="navgroup">
+    <span>Fluxo</span>
+    <button class="navlink" data-screen="s1"><i>1</i>Triagem</button>
+    <button class="navlink" data-screen="s2"><i>2</i>QR code na unidade</button>
+    <button class="navlink" data-screen="s3"><i>3</i>Cadastro por tablet</button>
+    <button class="navlink" data-screen="s4"><i>4</i>Login por CPF</button>
+    <button class="navlink" data-screen="s5"><i>5</i>Espera na fila</button>
+    <button class="navlink" data-screen="s6"><i>6</i>Home do paciente</button>
+    <button class="navlink" data-screen="s7"><i>7</i>Atendimento</button>
+  </div>
+
+  <div class="navtools">
+    <div class="tool"><span>Tema</span>
+      <div class="seg" id="segTheme">
+        <button data-theme="light" class="on">Claro</button>
+        <button data-theme="dark">Escuro</button>
+      </div>
+    </div>
+    <div class="tool"><span>Tela</span>
+      <div class="seg" id="segDevice">
+        <button data-device="desktop" class="on">Cabine</button>
+        <button data-device="mobile">Celular</button>
+      </div>
+    </div>
+    <p style="font-size:10.5px;color:var(--muted);line-height:1.5;margin-top:4px">As telas 2 a 7 são do paciente, no celular ou na cabine. A tela do farmacêutico não entra neste protótipo.</p>
+  </div>
+</aside>
+
+<main class="stage">
+  <div class="stagebar">
+    <div style="display:flex;align-items:center;gap:10px">
+      <button class="navtoggle" id="navToggle">☰ Telas</button>
+      <p class="crumb" id="crumb"></p>
+    </div>
+    <div class="steps">
+      <button class="stepbtn" id="prev">← Anterior</button>
+      <button class="stepbtn" id="next">Próxima →</button>
+    </div>
+  </div>
+
+  <div class="device" id="device">
+
+  <!-- ═══════ 1 · TRIAGEM ═══════ -->
+  <section class="screen" id="s1">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta · Triagem</div>
+      <div class="who"><b>Enf. Ana Paula Ramos</b>COREN 000.000 · Posto 2</div>
+    </div>
+    <div class="body">
+      <p class="kicker">Enfermagem · tablet da unidade</p>
+      <h2 class="title">Triagem</h2>
+      <p class="lead">A enfermagem classifica o risco, afere os sinais vitais e define o destino do paciente. É aqui que começa o fluxo.</p>
+
+      <div class="card mt2">
+        <div class="grid g2">
+          <div class="field"><label>CPF do paciente</label><input class="inp" value="000.000.000-00"></div>
+          <div class="field"><label>Nome</label><input class="inp" value="Maria Aparecida Souza"></div>
+        </div>
+        <div class="row mt" style="align-items:center;gap:9px">
+          <span class="badge ok"><span class="dot"></span>Cadastro encontrado</span>
+          <span style="font-size:11.5px;color:var(--muted)">46 anos · sem cadastro? a triagem cria com perfil de PA</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <label style="font-size:11px;font-weight:600;color:var(--muted)">Classificação de risco · Manchester</label>
+        <div class="row mt" style="gap:8px">
+          <button class="pill" style="color:var(--error)">Vermelho</button>
+          <button class="pill" style="color:var(--alert)">Laranja</button>
+          <button class="pill" style="color:var(--alert)">Amarelo</button>
+          <button class="pill on">Verde</button>
+          <button class="pill">Azul</button>
+        </div>
+        <div class="note info mt">⌾ Verde e azul seguem para o farmacêutico. As demais cores vão direto para o médico.</div>
+      </div>
+
+      <div class="card">
+        <div class="row between mb"><b style="font-size:13px">Sinais vitais aferidos</b><span class="mock">aferição desta triagem</span></div>
+        <div class="vitals">
+          <div class="vital"><small>PA</small><b>128/82</b></div>
+          <div class="vital"><small>FC</small><b>76</b></div>
+          <div class="vital"><small>SpO₂</small><b>98%</b></div>
+          <div class="vital"><small>Temp.</small><b>36,7°</b></div>
+          <div class="vital"><small>Peso</small><b>68 kg</b></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="field"><label>Queixa principal</label>
+          <textarea class="inp">Dúvida sobre dois remédios de pressão que começou a tomar na semana passada; relata tontura leve pela manhã.</textarea>
+        </div>
+      </div>
+
+      <div class="card">
+        <b style="font-size:13px;display:block;margin-bottom:11px">Destino</b>
+        <div class="grid g2">
+          <button class="card" style="text-align:left;border-color:var(--brand);background:var(--brand-wash);box-shadow:none">
+            <span class="badge info">Selecionado</span>
+            <b style="display:block;font-size:13.5px;margin:8px 0 4px">Atendimento farmacêutico</b>
+            <p style="font-size:11.5px;color:var(--muted);line-height:1.5">Medicamentos, adesão, interação, MIP, receita e exames.</p>
+          </button>
+          <button class="card" style="text-align:left;box-shadow:none">
+            <span class="badge neutral">Direto</span>
+            <b style="display:block;font-size:13.5px;margin:8px 0 4px">Fila médica</b>
+            <p style="font-size:11.5px;color:var(--muted);line-height:1.5">Fora do escopo farmacêutico ou com sinais de gravidade.</p>
+          </button>
+        </div>
+      </div>
+
+      <div class="row between mt2" style="align-items:center">
+        <div><b style="font-size:12px;display:block">Senha gerada</b><small style="font-size:11px;color:var(--muted)">entregue ao paciente</small></div>
+        <div class="row" style="align-items:center;gap:14px">
+          <div style="font-family:var(--font-heading);font-size:28px;font-weight:800;color:var(--brand)">F-42</div>
+          <button class="btn primary" data-go="s2">Confirmar</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ 2 · QR CODE ═══════ -->
+  <section class="screen" id="s2">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta</div>
+      <div class="who"><b>Totem da unidade</b>Sala de espera</div>
+    </div>
+    <div class="body" style="text-align:center">
+      <p class="kicker">Senha F-42</p>
+      <h2 class="title">Aponte a câmera do celular</h2>
+      <p class="lead" style="margin:0 auto">Faça seu cadastro enquanto aguarda. Leva menos de um minuto e adianta o seu atendimento.</p>
+
+      <div style="margin:22px auto 0;width:208px;height:208px;border-radius:18px;border:1px solid var(--line);background:var(--canvas);display:grid;place-items:center;padding:14px;box-shadow:0 1px 3px rgba(28,43,58,.07)">
+        <svg viewBox="0 0 29 29" style="width:100%;height:100%;image-rendering:pixelated" role="img" aria-label="QR code ilustrativo, não funcional">
+          <rect width="29" height="29" fill="var(--canvas)"/>
+          <g fill="var(--ink)" id="qrcells"></g>
+        </svg>
+      </div>
+      <p style="font-size:11px;color:var(--muted);margin-top:10px">
+        <span class="mock">QR ilustrativo · não leva a lugar nenhum</span>
+      </p>
+
+      <div class="card mt2" style="text-align:left;max-width:430px;margin-left:auto;margin-right:auto">
+        <b style="font-size:13px;display:block;margin-bottom:9px">Sem celular à mão?</b>
+        <p style="font-size:12.5px;color:var(--muted);line-height:1.55;margin-bottom:12px">A equipe faz o cadastro para você no tablet da recepção.</p>
+        <button class="btn secondary block" data-go="s3">Pedir cadastro na recepção</button>
+      </div>
+
+      <div class="row mt2" style="justify-content:center">
+        <button class="btn primary" data-go="s4">Já me cadastrei</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ 3 · CADASTRO POR TABLET ═══════ -->
+  <section class="screen" id="s3">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta · Recepção</div>
+      <div class="who"><b>Tablet 1</b>Cadastro assistido</div>
+    </div>
+    <div class="body">
+      <p class="kicker">Senha F-42</p>
+      <h2 class="title">Cadastro do paciente</h2>
+      <p class="lead">Preenchido pela equipe quando o paciente não tem celular ou prefere ajuda. O usuário é criado com perfil de pronto-atendimento.</p>
+
+      <div class="card mt2">
+        <div class="grid g2">
+          <div class="field"><label>CPF *</label><input class="inp" value="000.000.000-00"></div>
+          <div class="field"><label>Nome completo *</label><input class="inp" value="Maria Aparecida Souza"></div>
+          <div class="field"><label>Data de nascimento *</label><input class="inp" value="14/03/1979"></div>
+          <div class="field"><label>Nome da mãe *</label><input class="inp" value="Therezinha Souza"></div>
+          <div class="field"><label>Celular *</label><input class="inp" value="(11) 90000-0000"></div>
+          <div class="field"><label>Cartão Nacional de Saúde</label><input class="inp" placeholder="Opcional"></div>
+        </div>
+
+        <div class="sep"></div>
+
+        <label class="check"><input type="checkbox" checked><span>O paciente autoriza o atendimento farmacêutico a distância e o registro das informações no prontuário.</span></label>
+        <label class="check" style="margin-top:9px"><input type="checkbox" checked><span>O paciente autoriza o compartilhamento do registro com o médico, caso seja encaminhado.</span></label>
+      </div>
+
+      <div class="note warn mt">⚠ Perfil criado como <b>pronto-atendimento</b>: sem cobrança, sem carteira e sem agendamento.</div>
+
+      <div class="row end mt2">
+        <button class="btn ghost" data-go="s2">Voltar</button>
+        <button class="btn primary" data-go="s4">Concluir cadastro</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ 4 · LOGIN POR CPF ═══════ -->
+  <section class="screen" id="s4">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta</div>
+      <div class="who"><b>Cabine 2</b>Pronto-atendimento</div>
+    </div>
+    <div class="body" style="text-align:center">
+      <p class="kicker">Entrada</p>
+      <h2 class="title">Digite seu CPF</h2>
+      <p class="lead" style="margin:0 auto">Só o CPF. Sem senha, sem e-mail. Seus dados são apagados desta tela ao fim do atendimento.</p>
+
+      <div style="max-width:330px;margin:20px auto 0">
+        <input class="inp big" id="cpfField" value="000.000.0" readonly>
+      </div>
+
+      <div class="kb mt">
+        <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+        <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+        <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+        <button class="wide" data-k="clear">Limpar</button><button data-k="0">0</button><button class="wide" data-k="back">Apagar</button>
+      </div>
+
+      <div style="max-width:330px;margin:16px auto 0">
+        <button class="btn primary lg block" data-go="s5">Entrar</button>
+      </div>
+      <p style="font-size:11px;color:var(--muted);margin-top:13px">Não se cadastrou ainda? Chame a recepção.</p>
+    </div>
+  </section>
+
+  <!-- ═══════ 5 · ESPERA NA FILA (CELULAR) ═══════ -->
+  <section class="screen" id="s5">
+    <div class="phone">
+      <div class="appbar">
+        <div class="brand"><div class="mark">F</div>FarmaConsulta</div>
+        <div class="who"><b>F-42</b>Maria A.</div>
+      </div>
+      <div class="body">
+        <div class="queue">
+          <p class="kicker">Você está na fila</p>
+          <div class="num">2</div>
+          <p style="font-size:13px;color:var(--muted);margin-top:4px">pessoas à sua frente</p>
+          <div style="margin:16px auto 0">
+            <div class="bar"><i style="width:62%"></i></div>
+            <p style="font-size:12px;color:var(--muted);margin-top:8px">Tempo estimado: <b style="color:var(--ink)">6 minutos</b></p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="row between" style="align-items:center">
+            <div><b style="font-size:12.5px;display:block">Sua senha</b><small style="font-size:11px;color:var(--muted)">acompanhe no painel da unidade</small></div>
+            <div style="font-family:var(--font-heading);font-size:26px;font-weight:800;color:var(--brand)">F-42</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <b style="font-size:12.5px;display:block;margin-bottom:7px">Enquanto você espera</b>
+          <p style="font-size:12.5px;color:var(--muted);line-height:1.6">Separe as caixas ou a receita dos remédios que você usa. O farmacêutico vai querer ver os nomes e as doses.</p>
+        </div>
+
+        <div class="note info mt">⌾ Avisamos nesta tela e por notificação quando for a sua vez.</div>
+
+        <div class="row mt2"><button class="btn primary block" data-go="s6">Chegou a minha vez</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ 6 · HOME DO PACIENTE ═══════ -->
+  <section class="screen" id="s6">
+    <div class="phone">
+      <div class="appbar">
+        <div class="brand"><div class="mark">F</div>FarmaConsulta</div>
+        <div class="who"><b>Maria A.</b>Pronto-atendimento</div>
+      </div>
+      <div class="body">
+        <h2 class="title" style="font-size:19px">Olá, Maria</h2>
+        <p style="font-size:12.5px;color:var(--muted);margin-top:2px">Você está no atendimento da unidade. Fale com um farmacêutico agora.</p>
+
+        <div class="mt2">
+          <button class="card" style="width:100%;text-align:left;border-color:var(--brand);background:var(--brand-wash);display:flex;flex-direction:column;align-items:flex-start;gap:9px;padding:17px">
+            <span style="width:38px;height:38px;border-radius:999px;background:var(--brand-deep);color:#fff;display:grid;place-items:center;font-size:17px">⚡</span>
+            <b style="font-family:var(--font-heading);font-size:15px">Falar com farmacêutico</b>
+            <span style="font-size:12px;color:var(--muted);line-height:1.5">2 farmacêuticos online agora</span>
+          </button>
+        </div>
+
+        <div class="note info mt">⌾ No modo pronto-atendimento não há agendamento, carteira nem cobrança: um botão só.</div>
+
+        <div class="card mt2">
+          <div class="row between mb">
+            <h3 style="font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0">Meus atendimentos</h3>
+            <button class="btn sm secondary">Documentos</button>
+          </div>
+          <div class="soft" style="text-align:center;padding:20px 14px">
+            <p style="font-size:12.5px;color:var(--muted);line-height:1.55">Nenhum atendimento anterior.<br>O de hoje aparece aqui quando terminar.</p>
+          </div>
+        </div>
+
+        <div class="row mt2"><button class="btn primary block" data-go="s7">Falar com farmacêutico</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ 7 · ATENDIMENTO ═══════ -->
+  <section class="screen" id="s7">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta</div>
+      <div class="who"><b>Em atendimento</b>F-42 · 04:12</div>
+    </div>
+    <div class="body">
+      <div class="video">
+        <div class="live"><span class="dot"></span>AO VIVO</div>
+        <div class="peer">
+          <div class="av">RC</div>
+          <b style="font-size:14px;display:block">Dr. Rogério Camargo</b>
+          <small style="font-size:11.5px;color:var(--muted)">Farmacêutico clínico · CRF 00.000</small>
+        </div>
+        <div class="self">você</div>
+      </div>
+
+      <div class="row mt" style="justify-content:center;gap:9px">
+        <button class="btn secondary sm">Microfone</button>
+        <button class="btn secondary sm">Câmera</button>
+        <button class="btn danger sm">Encerrar</button>
+      </div>
+
+      <div class="card mt2">
+        <div class="row between mb"><b style="font-size:12.5px">O farmacêutico já recebeu</b><span class="mock">da triagem</span></div>
+        <div class="vitals">
+          <div class="vital"><small>PA</small><b>128/82</b></div>
+          <div class="vital"><small>FC</small><b>76</b></div>
+          <div class="vital"><small>SpO₂</small><b>98%</b></div>
+          <div class="vital"><small>Temp.</small><b>36,7°</b></div>
+        </div>
+        <div class="kv mt"><span>Classificação</span><b>Verde</b></div>
+        <div class="kv"><span>Queixa</span><b>Dúvida sobre anti-hipertensivos</b></div>
+      </div>
+
+      <div class="note info mt">⌾ Este atendimento está sendo registrado no seu prontuário.</div>
+
+      <div class="row end mt2">
+        <button class="btn ghost" data-go="s1">Recomeçar o fluxo</button>
+        <a class="btn secondary" href="../">Voltar aos protótipos</a>
+      </div>
+    </div>
+  </section>
+
+  </div>
+</main>
+</div>
+
+<script>
+(function(){
+  var order = ['s1','s2','s3','s4','s5','s6','s7'];
+  var names = {
+    s1:['1 · Enfermagem','Triagem'],
+    s2:['2 · Paciente','QR code na unidade'],
+    s3:['3 · Recepção','Cadastro por tablet'],
+    s4:['4 · Paciente','Login por CPF'],
+    s5:['5 · Paciente','Espera na fila'],
+    s6:['6 · Paciente','Home do paciente'],
+    s7:['7 · Paciente','Atendimento com farmacêutico']
+  };
+  var phoneOnly = {s5:1, s6:1};
+  var nav = document.getElementById('nav');
+  var crumb = document.getElementById('crumb');
+
+  function show(id){
+    if(order.indexOf(id) < 0) id = order[0];
+    document.querySelectorAll('.screen').forEach(function(s){ s.classList.toggle('on', s.id === id); });
+    document.querySelectorAll('.navlink').forEach(function(b){ b.classList.toggle('on', b.dataset.screen === id); });
+    var n = names[id];
+    crumb.innerHTML = n[0] + ' · <b>' + n[1] + '</b>';
+    var i = order.indexOf(id);
+    document.getElementById('prev').disabled = i === 0;
+    document.getElementById('next').disabled = i === order.length - 1;
+    // as telas de celular já vêm estreitas; o seletor segue valendo para as demais
+    document.getElementById('device').style.maxWidth = phoneOnly[id] ? '430px' : '';
+    try{ history.replaceState(null, '', '#' + id); }catch(e){}
+    window.scrollTo({top:0, behavior:'smooth'});
+    nav.classList.remove('open');
+  }
+  function current(){ var on = document.querySelector('.screen.on'); return on ? on.id : order[0]; }
+
+  document.querySelectorAll('.navlink').forEach(function(b){
+    b.addEventListener('click', function(){ show(b.dataset.screen); });
+  });
+  document.querySelectorAll('[data-go]').forEach(function(b){
+    b.addEventListener('click', function(){ show(b.dataset.go); });
+  });
+  document.getElementById('prev').addEventListener('click', function(){
+    var i = order.indexOf(current()); if(i > 0) show(order[i-1]);
+  });
+  document.getElementById('next').addEventListener('click', function(){
+    var i = order.indexOf(current()); if(i < order.length-1) show(order[i+1]);
+  });
+  document.getElementById('navToggle').addEventListener('click', function(){ nav.classList.toggle('open'); });
+
+  document.querySelectorAll('#segTheme button').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.documentElement.setAttribute('data-theme', b.dataset.theme);
+      try{ localStorage.setItem('proto-theme', b.dataset.theme); }catch(e){}
+      document.querySelectorAll('#segTheme button').forEach(function(x){ x.classList.toggle('on', x === b); });
+    });
+  });
+  document.querySelectorAll('#segDevice button').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.body.setAttribute('data-device', b.dataset.device);
+      document.querySelectorAll('#segDevice button').forEach(function(x){ x.classList.toggle('on', x === b); });
+    });
+  });
+  try{
+    var saved = localStorage.getItem('proto-theme');
+    if(saved){
+      document.documentElement.setAttribute('data-theme', saved);
+      document.querySelectorAll('#segTheme button').forEach(function(x){ x.classList.toggle('on', x.dataset.theme === saved); });
+    }
+  }catch(e){}
+
+  // teclado virtual
+  var cpf = document.getElementById('cpfField');
+  function fmt(d){
+    var o = '';
+    for(var i = 0; i < d.length && i < 11; i++){
+      if(i === 3 || i === 6) o += '.';
+      if(i === 9) o += '-';
+      o += d[i];
+    }
+    return o;
+  }
+  document.querySelectorAll('.kb button').forEach(function(b){
+    b.addEventListener('click', function(){
+      var d = cpf.value.replace(/\D/g, '');
+      var k = b.dataset.k;
+      if(k === 'clear') d = '';
+      else if(k === 'back') d = d.slice(0, -1);
+      else if(d.length < 11) d += k;
+      cpf.value = fmt(d);
+    });
+  });
+
+  // QR ilustrativo: padrão fixo, sem significado
+  var cells = document.getElementById('qrcells');
+  if(cells){
+    var seed = 7, out = '';
+    function rnd(){ seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
+    function finder(x, y){
+      out += '<rect x="' + x + '" y="' + y + '" width="7" height="7"/>';
+      out += '<rect x="' + (x+1) + '" y="' + (y+1) + '" width="5" height="5" fill="var(--canvas)"/>';
+      out += '<rect x="' + (x+2) + '" y="' + (y+2) + '" width="3" height="3"/>';
+    }
+    for(var y = 0; y < 29; y++){
+      for(var x = 0; x < 29; x++){
+        var inFinder = (x < 8 && y < 8) || (x > 20 && y < 8) || (x < 8 && y > 20);
+        if(!inFinder && rnd() > 0.52) out += '<rect x="' + x + '" y="' + y + '" width="1" height="1"/>';
+      }
+    }
+    finder(0,0); finder(22,0); finder(0,22);
+    cells.innerHTML = out;
+  }
+
+  show((window.location.hash || '').slice(1) || 's1');
+})();
+</script>
+</body>
+</html>

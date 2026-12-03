@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel de SLA — Protótipo FarmaConsulta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/proto.css">
+</head>
+<body data-device="desktop">
+<main class="stage" style="padding-top:26px">
+  <div class="stagebar">
+    <a class="backlink" href="../">← Protótipos</a>
+    <div class="seg" id="segTheme">
+      <button data-theme="light" class="on">Claro</button>
+      <button data-theme="dark">Escuro</button>
+    </div>
+  </div>
+
+  <div class="device">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta · Gestão</div>
+      <div class="who"><b>Piloto · Unidade de Pronto Atendimento</b>Últimos 30 dias</div>
+    </div>
+    <div class="body">
+      <div class="row between mb">
+        <div><p class="kicker">Indicadores do piloto</p><h2 class="title">Painel de SLA</h2></div>
+        <span class="mock">números fictícios</span>
+      </div>
+      <p class="lead">É este painel que sustenta a renovação do contrato: mostra quanto de fila médica foi liberado e se o desfecho foi seguro.</p>
+
+      <div class="grid g4 mt2">
+        <div class="card metric"><small>Resolutividade</small><b style="color:var(--success)">63%</b><p>encerrados sem médico</p></div>
+        <div class="card metric"><small>1º contato</small><b>5,4 min</b><p>da cabine ao vídeo</p></div>
+        <div class="card metric"><small>Duração média</small><b>11 min</b><p>por atendimento</p></div>
+        <div class="card metric"><small>Retorno em 72h</small><b style="color:var(--success)">2,1%</b><p>segurança do desfecho</p></div>
+      </div>
+
+      <div class="card mt">
+        <div class="row between mb"><b style="font-size:13px">Atendimentos por dia</b><span class="badge info">últimas 2 semanas</span></div>
+        <svg viewBox="0 0 620 150" style="width:100%;height:auto" role="img" aria-label="Atendimentos por dia, resolvidos e encaminhados">
+          <g id="bars"></g>
+          <line x1="0" y1="130" x2="620" y2="130" stroke="var(--line)"/>
+        </svg>
+        <div class="row mt" style="gap:16px;font-size:11px;color:var(--muted)">
+          <span><span class="dot" style="background:var(--brand)"></span> resolvidos</span>
+          <span><span class="dot" style="background:var(--line)"></span> encaminhados</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <b style="font-size:13px;display:block;margin-bottom:11px">Motivos de encaminhamento</b>
+        <table class="tb">
+          <thead><tr><th>Motivo</th><th style="width:70px">Casos</th><th style="width:96px">Participação</th></tr></thead>
+          <tbody>
+            <tr><td>Necessidade de prescrição</td><td>48</td><td><div class="bar"><i style="width:72%"></i></div></td></tr>
+            <tr><td>Suspeita de efeito adverso</td><td>23</td><td><div class="bar"><i style="width:35%"></i></div></td></tr>
+            <tr><td>Sinal de gravidade</td><td>14</td><td><div class="bar"><i style="width:21%"></i></div></td></tr>
+            <tr><td>Exame ou procedimento</td><td>9</td><td><div class="bar"><i style="width:14%"></i></div></td></tr>
+            <tr><td>Dúvida clínica do farmacêutico</td><td>4</td><td><div class="bar"><i style="width:6%"></i></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <b style="font-size:13px;display:block;margin-bottom:11px">SLA por etapa</b>
+        <table class="tb">
+          <thead><tr><th>Etapa</th><th>Meta</th><th>Médio</th><th>Dentro</th></tr></thead>
+          <tbody>
+            <tr><td>Triagem → cabine</td><td>10 min</td><td>7,8 min</td><td><span class="badge ok">91%</span></td></tr>
+            <tr><td>Cabine → farmacêutico</td><td>8 min</td><td>5,4 min</td><td><span class="badge ok">94%</span></td></tr>
+            <tr><td>Atendimento</td><td>15 min</td><td>11 min</td><td><span class="badge ok">88%</span></td></tr>
+            <tr><td>Encaminhamento → médico</td><td>5 min</td><td>6,2 min</td><td><span class="badge warn">72%</span></td></tr>
+          </tbody>
+        </table>
+        <div class="note warn mt">⚠ O gargalo está na passagem para o médico — é o indicador que a integração com a Calltech deve corrigir.</div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+(function(){
+  document.querySelectorAll('#segTheme button').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.documentElement.setAttribute('data-theme', b.dataset.theme);
+      try{ localStorage.setItem('proto-theme', b.dataset.theme); }catch(e){}
+      document.querySelectorAll('#segTheme button').forEach(function(x){ x.classList.toggle('on', x === b); });
+    });
+  });
+  try{
+    var saved = localStorage.getItem('proto-theme');
+    if(saved){
+      document.documentElement.setAttribute('data-theme', saved);
+      document.querySelectorAll('#segTheme button').forEach(function(x){ x.classList.toggle('on', x.dataset.theme === saved); });
+    }
+  }catch(e){}
+
+  var dias = [[14,6],[17,9],[12,7],[19,8],[16,11],[9,4],[6,3],[18,10],[21,9],[15,8],[20,12],[17,7],[11,5],[8,4]];
+  var max = 0;
+  dias.forEach(function(d){ if(d[0] + d[1] > max) max = d[0] + d[1]; });
+  var g = document.getElementById('bars');
+  if(g){
+    var w = 620 / dias.length, bw = w - 12, out = '';
+    dias.forEach(function(d, i){
+      var x = i * w + 6, hr = (d[0] / max) * 112, he = (d[1] / max) * 112;
+      out += '<rect x="' + x + '" y="' + (130 - hr - he) + '" width="' + bw + '" height="' + he + '" rx="3" fill="var(--line)"/>' +
+             '<rect x="' + x + '" y="' + (130 - hr) + '" width="' + bw + '" height="' + hr + '" rx="3" fill="var(--brand)"/>';
+    });
+    g.innerHTML = out;
+  }
+})();
+</script>
+</body>
+</html>
