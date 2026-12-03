@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remédio em Casa — Protótipo FarmaConsulta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/proto.css">
+</head>
+<body data-device="desktop">
+<div class="shell">
+
+<aside class="nav" id="nav">
+  <a class="backlink" href="../">← Protótipos</a>
+  <h1 style="margin-top:14px">Remédio em Casa</h1>
+  <p class="sub">Entrega domiciliar de uso contínuo com consulta farmacêutica agendada</p>
+
+  <div class="navgroup">
+    <span>Farmácia central</span>
+    <button class="navlink" data-screen="f1"><i>1</i>Pacientes e entregas</button>
+    <button class="navlink" data-screen="f2"><i>2</i>Agendar a consulta</button>
+  </div>
+
+  <div class="navgroup">
+    <span>Celular do paciente</span>
+    <button class="navlink" data-screen="p1"><i>3</i>Mensagem recebida</button>
+    <button class="navlink" data-screen="p2"><i>4</i>Login por CPF</button>
+    <button class="navlink" data-screen="p3"><i>5</i>Home · Remédio em Casa</button>
+    <button class="navlink" data-screen="p4"><i>6</i>Sala de espera</button>
+    <button class="navlink" data-screen="p5"><i>7</i>Atendimento</button>
+    <button class="navlink" data-screen="p6"><i>8</i>Plano de uso</button>
+  </div>
+
+  <div class="navgroup">
+    <span>Gestão</span>
+    <button class="navlink" data-screen="g1"><i>◧</i>Indicadores do programa</button>
+    <button class="navlink" data-screen="m1"><i>$</i>Modelo de contratação</button>
+  </div>
+
+  <div class="navtools">
+    <div class="tool"><span>Tema</span>
+      <div class="seg" id="segTheme">
+        <button data-theme="light" class="on">Claro</button>
+        <button data-theme="dark">Escuro</button>
+      </div>
+    </div>
+    <div class="tool"><span>Tela</span>
+      <div class="seg" id="segDevice">
+        <button data-device="desktop" class="on">Operador</button>
+        <button data-device="mobile">Celular</button>
+      </div>
+    </div>
+    <p style="font-size:10.5px;color:var(--muted);line-height:1.5;margin-top:4px">O fluxo do farmacêutico não muda: é a agenda que já existe no app. Todos os dados aqui são fictícios.</p>
+  </div>
+</aside>
+
+<main class="stage">
+  <div class="stagebar">
+    <div style="display:flex;align-items:center;gap:10px">
+      <button class="navtoggle" id="navToggle">☰ Telas</button>
+      <p class="crumb" id="crumb"></p>
+    </div>
+    <div class="steps">
+      <button class="stepbtn" id="prev">← Anterior</button>
+      <button class="stepbtn" id="next">Próxima →</button>
+    </div>
+  </div>
+
+  <div class="device" id="device">
+
+  <!-- ═══════ 1 · FARMÁCIA CENTRAL · PACIENTES E ENTREGAS ═══════ -->
+  <section class="screen" id="f1">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta · Farmácia Central</div>
+      <div class="who">Farmácia Central Municipal<b>Operação · Rosângela M.</b></div>
+    </div>
+    <div class="body">
+      <p class="kicker">Farmácia central · operação</p>
+      <h2 class="title">Entregas do mês e pacientes do programa</h2>
+      <p class="lead">Base de pacientes acamados e com mobilidade reduzida que já recebem medicamento de uso contínuo em casa. Os dados chegam do sistema da farmácia central; a chave entre os dois sistemas é o <b>CPF</b>.</p>
+
+      <div class="grid g4 mt2">
+        <div class="card metric"><small>No programa</small><b>412</b><p>pacientes com entrega domiciliar ativa</p></div>
+        <div class="card metric"><small>Entregas do mês</small><b>388</b><p>rotas fechadas até 02/12</p></div>
+        <div class="card metric"><small>Consultas agendadas</small><b>263</b><p>vinculadas a uma entrega</p></div>
+        <div class="card metric"><small>A agendar</small><b>125</b><p>entrega saiu, consulta pendente</p></div>
+      </div>
+
+      <div class="panel">
+        <div class="ph">
+          <h3>Pacientes com entrega em dezembro</h3>
+          <span class="mock">base fictícia</span>
+        </div>
+        <div class="filters mb">
+          <div class="field"><label>Rota</label><select class="inp"><option>Todas as rotas</option><option>Rota 3 · Centro</option><option>Rota 7 · Zona norte</option></select></div>
+          <div class="field"><label>Situação da consulta</label><select class="inp"><option>A agendar</option><option>Agendada</option><option>Realizada</option></select></div>
+          <div class="field"><label>Buscar por CPF</label><input class="inp" placeholder="000.000.000-00"></div>
+        </div>
+        <table class="tb">
+          <thead><tr><th>Paciente</th><th>CPF</th><th>Entrega</th><th>Medicamentos</th><th>Consulta</th><th></th></tr></thead>
+          <tbody>
+            <tr>
+              <td><b>Benedita A. S.</b><br><small style="color:var(--muted)">78 anos · acamada · cuidadora: filha</small></td>
+              <td>000.000.000-01</td>
+              <td>02/12 · entregue</td>
+              <td>5 itens</td>
+              <td><span class="badge warn"><span class="dot"></span>A agendar</span></td>
+              <td><button class="btn primary sm" data-go="f2">Agendar</button></td>
+            </tr>
+            <tr>
+              <td><b>Antônio C. P.</b><br><small style="color:var(--muted)">81 anos · mobilidade reduzida</small></td>
+              <td>000.000.000-02</td>
+              <td>02/12 · entregue</td>
+              <td>3 itens</td>
+              <td><span class="badge info"><span class="dot"></span>11/12 · 09h</span></td>
+              <td><button class="btn ghost sm">Ver</button></td>
+            </tr>
+            <tr>
+              <td><b>Maria do C. L.</b><br><small style="color:var(--muted)">69 anos · pós-AVC · cuidador contratado</small></td>
+              <td>000.000.000-03</td>
+              <td>01/12 · entregue</td>
+              <td>7 itens</td>
+              <td><span class="badge ok"><span class="dot"></span>Realizada 03/12</span></td>
+              <td><button class="btn ghost sm">Ver</button></td>
+            </tr>
+            <tr>
+              <td><b>José R. F.</b><br><small style="color:var(--muted)">74 anos · acamado · oxigenoterapia</small></td>
+              <td>000.000.000-04</td>
+              <td>03/12 · em rota</td>
+              <td>4 itens</td>
+              <td><span class="badge neutral">Aguarda entrega</span></td>
+              <td><button class="btn ghost sm" disabled style="opacity:.45">Agendar</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note info mt2">⌾ O paciente nunca agenda. A consulta nasce da entrega: quem dispensa o medicamento é quem marca o acompanhamento farmacêutico.</div>
+    </div>
+  </section>
+
+  <!-- ═══════ 2 · AGENDAR A CONSULTA ═══════ -->
+  <section class="screen" id="f2">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta · Farmácia Central</div>
+      <div class="who">Farmácia Central Municipal<b>Operação · Rosângela M.</b></div>
+    </div>
+    <div class="body">
+      <div class="stepper">
+        <div class="on"><span>1</span>Paciente</div><hr>
+        <div class="on"><span>2</span>Entrega</div><hr>
+        <div class="on"><span>3</span>Agenda</div><hr>
+        <div><span>4</span>Aviso enviado</div>
+      </div>
+
+      <p class="kicker">Farmácia central · agendamento</p>
+      <h2 class="title">Agendar consulta farmacêutica</h2>
+
+      <div class="card mt">
+        <div class="row between mb">
+          <b style="font-size:13px">Benedita A. S. · 000.000.000-01</b>
+          <span class="mock">dados fictícios</span>
+        </div>
+        <div class="kv"><span>Entrega</span><b>02/12 · rota 3 · recebida pela cuidadora</b></div>
+        <div class="kv"><span>Endereço</span><b>Cadastro da farmácia central</b></div>
+        <div class="kv"><span>Contato para aviso</span><b>WhatsApp da cuidadora (filha)</b></div>
+        <div class="kv"><span>Última consulta</span><b>Nunca atendida pelo programa</b></div>
+      </div>
+
+      <div class="card">
+        <b style="font-size:13px;display:block;margin-bottom:11px">Medicamentos desta entrega</b>
+        <label class="check"><input type="checkbox" checked><span><b>Losartana 50 mg</b> — 60 comprimidos · 2x/dia</span></label>
+        <label class="check mt"><input type="checkbox" checked><span><b>Metformina 850 mg</b> — 60 comprimidos · 2x/dia</span></label>
+        <label class="check mt"><input type="checkbox" checked><span><b>Sinvastatina 20 mg</b> — 30 comprimidos · 1x/dia à noite</span></label>
+        <label class="check mt"><input type="checkbox" checked><span><b>Omeprazol 20 mg</b> — 30 cápsulas · 1x/dia em jejum</span></label>
+        <label class="check mt"><input type="checkbox" checked><span><b>Furosemida 40 mg</b> — 30 comprimidos · 1x/dia pela manhã</span></label>
+        <div class="note warn mt">⚠ 5 medicamentos de uso contínuo, 3 horários diferentes. É o perfil que mais erra dose e horário sem orientação.</div>
+      </div>
+
+      <div class="card">
+        <div class="grid g3">
+          <div class="field"><label>Data</label><input class="inp" value="11/12/2026"></div>
+          <div class="field"><label>Hora</label><input class="inp" value="14:00"></div>
+          <div class="field"><label>Duração</label><select class="inp"><option>20 minutos</option><option>30 minutos</option></select></div>
+        </div>
+        <div class="grid g2 mt">
+          <div class="field"><label>Farmacêutico</label><select class="inp"><option>Dra. Juliana Prado · CRF 00000</option><option>Primeiro disponível na agenda</option></select></div>
+          <div class="field"><label>Canal do aviso</label><select class="inp"><option>WhatsApp</option><option>WhatsApp + SMS</option></select></div>
+        </div>
+        <div class="row end mt2">
+          <button class="btn secondary">Cancelar</button>
+          <button class="btn primary" data-go="p1">Confirmar e avisar o paciente</button>
+        </div>
+      </div>
+
+      <div class="note info mt">⌾ Do lado do farmacêutico nada muda: a consulta entra na mesma agenda que ele já usa hoje no app.</div>
+    </div>
+  </section>
+
+  <!-- ═══════ 3 · MENSAGEM RECEBIDA ═══════ -->
+  <section class="screen" id="p1">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>Celular do paciente</div>
+      <span class="badge neutral">11/12 · 13h50</span>
+    </div>
+    <div class="msg">
+      <div class="mhead">
+        <div class="av">F</div>
+        <div><b>FarmaConsulta</b><small>Remédio em Casa · mensagem automática</small></div>
+      </div>
+      <div class="bubble">
+        <b>Olá! Aqui é a FarmaConsulta.</b>
+        <p>Os medicamentos de dezembro de <b>Benedita</b> foram entregues em 02/12.</p>
+        <p>Uma farmacêutica vai conversar com vocês para explicar como tomar cada um, nos horários certos.</p>
+        <div class="soft" style="margin:11px 0 4px">
+          <div class="kv"><span>Dia</span><b>Quinta, 11/12</b></div>
+          <div class="kv"><span>Hora</span><b>14h00</b></div>
+          <div class="kv"><span>Farmacêutica</span><b>Dra. Juliana Prado · CRF 00000</b></div>
+        </div>
+        <p>No horário, toque no botão abaixo. Não precisa instalar nada.</p>
+        <button class="btn primary block mt" data-go="p2">Abrir a consulta</button>
+        <small class="meta">13h50 · entregue</small>
+      </div>
+      <div class="bubble">
+        <p>Se não puder nesse horário, responda <b>1</b> e a farmácia central reagenda.</p>
+        <small class="meta">13h50</small>
+      </div>
+    </div>
+    <div class="body" style="padding-top:16px">
+      <div class="note info">⌾ O paciente não precisa lembrar de nada nem procurar o sistema. O aviso chega junto com a caixa de medicamento, e o link abre direto na tela de entrada.</div>
+    </div>
+  </section>
+
+  <!-- ═══════ 4 · LOGIN POR CPF ═══════ -->
+  <section class="screen" id="p2">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta</div>
+      <span class="badge info">Remédio em Casa</span>
+    </div>
+    <div class="body">
+      <p class="kicker">Entrar</p>
+      <h2 class="title">Digite o CPF do paciente</h2>
+      <p class="lead">É o mesmo CPF do cadastro da farmácia central. Quem segura o celular pode ser o cuidador, mas o acesso é sempre pelo CPF de quem recebe o medicamento.</p>
+
+      <div class="card mt">
+        <div class="field"><label>CPF do paciente</label><input class="inp big" id="cpfField" value="000.000.000-01" readonly></div>
+        <div class="kb mt">
+          <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+          <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+          <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+          <button class="wide" data-k="clear">Limpar</button><button data-k="0">0</button><button class="wide" data-k="back">Apagar</button>
+        </div>
+        <button class="btn primary block lg mt2" data-go="p3">Entrar</button>
+      </div>
+
+      <div class="note info mt">⌾ Sem senha, sem e-mail, sem app para instalar. O teclado é grande e fica na própria tela: desenhado para idoso e para quem está no celular de outra pessoa.</div>
+    </div>
+  </section>
+
+  <!-- ═══════ 5 · HOME · REMÉDIO EM CASA ═══════ -->
+  <section class="screen" id="p3">
+    <div class="navbar">
+      <div class="logo"><div class="mk">F</div><div class="wd">Farma<em>Consulta</em></div></div>
+      <div class="navr">
+        <span class="badge info">Remédio em Casa</span>
+        <span class="hi">Olá, <b>Benedita</b></span>
+        <button class="bell">◔<em>1</em></button>
+        <button class="chipbtn">Sair</button>
+      </div>
+    </div>
+    <div class="body">
+      <div class="hello">
+        <h1>Olá, Benedita</h1>
+        <p>Bem-vindo(a) de volta. Sua consulta de hoje começa às 14h.</p>
+      </div>
+
+      <div class="actions">
+        <button class="action hot" data-go="p4">
+          <div class="ic">▶</div>
+          <b>Entrar na consulta agendada</b>
+          <span>Hoje, 11/12 às 14h00 · Dra. Juliana Prado. O botão abre a sala alguns minutos antes do horário.</span>
+        </button>
+      </div>
+
+      <div class="card mt2">
+        <div class="row between mb">
+          <b style="font-size:13px">Sua entrega de dezembro</b>
+          <span class="badge ok"><span class="dot"></span>Entregue 02/12</span>
+        </div>
+        <div class="kv"><span>Losartana 50 mg</span><b>60 comprimidos</b></div>
+        <div class="kv"><span>Metformina 850 mg</span><b>60 comprimidos</b></div>
+        <div class="kv"><span>Sinvastatina 20 mg</span><b>30 comprimidos</b></div>
+        <div class="kv"><span>Omeprazol 20 mg</span><b>30 cápsulas</b></div>
+        <div class="kv"><span>Furosemida 40 mg</span><b>30 comprimidos</b></div>
+        <span class="mock mt" style="display:inline-flex">dados fictícios</span>
+      </div>
+
+      <div class="panel">
+        <div class="ph"><h3>Minhas consultas</h3><span class="mock">histórico fictício</span></div>
+        <div class="filters mb">
+          <div class="field"><label>Situação</label><select class="inp"><option>Todas</option><option>Agendadas</option><option>Concluídas</option></select></div>
+          <div class="field"><label>Período</label><select class="inp"><option>Últimos 6 meses</option><option>Este mês</option></select></div>
+        </div>
+        <h4>1 consulta agendada</h4>
+        <div class="list">
+          <div class="item"><div class="av">JP</div><div class="meta"><b>Dra. Juliana Prado · CRF 00000</b><small>Hoje às 14h · orientação da entrega de dezembro</small></div><span class="badge info">Agendada</span></div>
+          <div class="item"><div class="av">RS</div><div class="meta"><b>Dr. Rodrigo Serra · CRF 00000</b><small>Há 1 mês · ajuste de horários · plano de uso enviado</small></div><span class="badge neutral">Concluída</span></div>
+        </div>
+      </div>
+
+      <div class="note info mt2">⌾ Modo domiciliar: um botão só, sem carteira, sem cobrança e sem agendamento pelo paciente. A navbar, a saudação e o painel “Minhas consultas” são os mesmos do app.</div>
+    </div>
+  </section>
+
+  <!-- ═══════ 6 · SALA DE ESPERA ═══════ -->
+  <section class="screen" id="p4">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta</div>
+      <span class="badge info">Remédio em Casa</span>
+    </div>
+    <div class="body">
+      <p class="kicker">Consulta agendada</p>
+      <h2 class="title">Já estamos com você na linha</h2>
+
+      <div class="card mt">
+        <div class="queue">
+          <small style="font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)">Começa em</small>
+          <div class="num">02:14</div>
+          <p style="font-size:12.5px;color:var(--muted);margin-top:6px">Dra. Juliana Prado está finalizando o atendimento anterior</p>
+        </div>
+        <div class="bar mt"><i style="width:82%"></i></div>
+        <div class="row between mt" style="font-size:11.5px;color:var(--muted)">
+          <span>Agendada para 14h00</span><span>Sua vez é a próxima</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <b style="font-size:13px;display:block;margin-bottom:11px">Antes de começar</b>
+        <div class="row">
+          <button class="btn secondary sm">Testar câmera</button>
+          <button class="btn secondary sm">Testar som</button>
+          <button class="btn ghost sm">Deixar a caixa de medicamentos por perto</button>
+        </div>
+        <div class="note ok mt">✓ Se o cuidador for responder pelo paciente, pode entrar agora mesmo. A farmacêutica registra quem participou.</div>
+      </div>
+
+      <button class="btn primary block lg mt" data-go="p5">Entrar na consulta</button>
+    </div>
+  </section>
+
+  <!-- ═══════ 7 · ATENDIMENTO ═══════ -->
+  <section class="screen" id="p5">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta · Atendimento</div>
+      <span class="badge info">Remédio em Casa</span>
+    </div>
+    <div class="body">
+      <p class="kicker">Paciente · em casa</p>
+      <h2 class="title">Atendimento com a farmacêutica</h2>
+
+      <div class="video mt">
+        <div class="live"><span class="dot"></span>Ao vivo · 06:38</div>
+        <div class="peer"><div class="av">JP</div><b style="font-size:14px">Dra. Juliana Prado</b><p style="font-size:11.5px;color:var(--muted);margin-top:3px">Farmacêutica clínica · CRF 00000</p></div>
+        <div class="self">você</div>
+      </div>
+
+      <div class="row mt" style="justify-content:center">
+        <button class="btn secondary">Microfone</button>
+        <button class="btn secondary">Câmera</button>
+        <button class="btn danger" data-go="p6">Encerrar</button>
+      </div>
+
+      <div class="card mt2">
+        <div class="row between mb"><b style="font-size:13px">O que a farmacêutica está registrando</b><span class="mock">lado do farmacêutico, sem alteração</span></div>
+        <div class="kv"><span>Quem participou</span><b>Paciente + cuidadora (filha)</b></div>
+        <div class="kv"><span>Queixa</span><b>Toma os 5 medicamentos juntos de manhã</b></div>
+        <div class="kv"><span>Revisão</span><b>5 medicamentos conferidos com a caixa na mão</b></div>
+        <div class="kv"><span>Conduta</span><b>Plano de uso por horário + orientação de jejum</b></div>
+        <div class="kv"><span>Encaminhamento médico</span><b>Não necessário</b></div>
+      </div>
+
+      <div class="note info mt">⌾ É a mesma tela de atendimento do app. A diferença do modo domiciliar é o contexto: a entrega já aconteceu e a conversa é sobre como usar o que chegou.</div>
+    </div>
+  </section>
+
+  <!-- ═══════ 8 · PLANO DE USO ═══════ -->
+  <section class="screen" id="p6">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta</div>
+      <span class="badge ok"><span class="dot"></span>Consulta concluída</span>
+    </div>
+    <div class="body">
+      <p class="kicker">Depois da consulta</p>
+      <h2 class="title">Seu plano de uso ficou pronto</h2>
+      <p class="lead">O documento é gerado automaticamente no fim do atendimento e chega no mesmo WhatsApp que recebeu o aviso.</p>
+
+      <div class="doc mt"><div class="ic">▤</div><div><b>Plano de uso dos medicamentos · 11/12/2026</b><small>PDF · Dra. Juliana Prado · CRF 00000</small></div></div>
+      <div class="doc mt"><div class="ic">◉</div><div><b>Enviado no WhatsApp da cuidadora</b><small>11h · com os horários em letra grande para imprimir</small></div></div>
+
+      <div class="card mt2">
+        <div class="row between mb"><b style="font-size:13px">Como tomar</b><span class="mock">exemplo fictício</span></div>
+        <table class="tb">
+          <thead><tr><th>Horário</th><th>Medicamento</th><th>Observação</th></tr></thead>
+          <tbody>
+            <tr><td><b>Jejum · 6h</b></td><td>Omeprazol 20 mg</td><td>30 min antes do café</td></tr>
+            <tr><td><b>Manhã · 7h</b></td><td>Losartana · Metformina · Furosemida</td><td>Metformina depois de comer</td></tr>
+            <tr><td><b>Noite · 19h</b></td><td>Metformina · Losartana</td><td>Com o jantar</td></tr>
+            <tr><td><b>Dormir · 22h</b></td><td>Sinvastatina 20 mg</td><td>Sempre à noite</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid g2 mt">
+        <div class="card"><small style="font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)">Próxima entrega</small><b style="display:block;font-family:var(--font-heading);font-size:20px;font-weight:800;margin-top:5px">02/01</b><p style="font-size:11.5px;color:var(--muted);line-height:1.45">Rota 3 · mesmos 5 medicamentos</p></div>
+        <div class="card"><small style="font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)">Próxima consulta</small><b style="display:block;font-family:var(--font-heading);font-size:20px;font-weight:800;margin-top:5px">08/01 · 14h</b><p style="font-size:11.5px;color:var(--muted);line-height:1.45">Já agendada pela farmácia central</p></div>
+      </div>
+
+      <div class="note ok mt2">✓ O ciclo se fecha: entrega → consulta → plano de uso → próxima entrega. É isso que transforma uma entrega de caixa em acompanhamento farmacêutico.</div>
+      <div class="row mt"><button class="btn secondary" data-go="f1">Voltar ao início do fluxo</button></div>
+    </div>
+  </section>
+
+  <!-- ═══════ INDICADORES DO PROGRAMA ═══════ -->
+  <section class="screen" id="g1">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta · Gestão do programa</div>
+      <span class="mock">metas do piloto, não resultado medido</span>
+    </div>
+    <div class="body">
+      <p class="kicker">Gestão · contratante</p>
+      <h2 class="title">Indicadores do Remédio em Casa</h2>
+      <p class="lead">O que a farmácia central acompanha para renovar o programa. Os números abaixo são <b>metas propostas para o piloto</b>, não resultados medidos — o painel só exibe valor real depois do primeiro mês de operação.</p>
+
+      <div class="grid g3 mt2">
+        <div class="card metric"><small>Cobertura</small><b>80%</b><p>das entregas do mês com consulta realizada</p></div>
+        <div class="card metric"><small>Comparecimento</small><b>75%</b><p>consultas agendadas que acontecem</p></div>
+        <div class="card metric"><small>Resolutividade</small><b>85%</b><p>dúvidas resolvidas sem acionar o médico</p></div>
+      </div>
+      <div class="grid g3 mt">
+        <div class="card metric"><small>Erros de uso identificados</small><b>—</b><p>horário, dose ou duplicidade encontrados na consulta</p></div>
+        <div class="card metric"><small>Encaminhamento médico</small><b>—</b><p>casos que exigem ato médico, já estruturados</p></div>
+        <div class="card metric"><small>Tempo por consulta</small><b>20 min</b><p>duração alvo do atendimento domiciliar</p></div>
+      </div>
+
+      <div class="card mt2">
+        <b style="font-size:13px;display:block;margin-bottom:11px">O que é medido por paciente</b>
+        <div class="kv"><span>Medicamentos revisados</span><b>Contagem por consulta</b></div>
+        <div class="kv"><span>Divergência entre o entregue e o em uso</span><b>Sim / não + descrição</b></div>
+        <div class="kv"><span>Plano de uso entregue</span><b>PDF com data e CRF</b></div>
+        <div class="kv"><span>Retorno em 30 dias</span><b>Vinculado à próxima entrega</b></div>
+      </div>
+
+      <div class="note warn mt2">⚠ Nenhum indicador aqui pode ser apresentado como resultado antes do piloto. Este painel existe para mostrar <b>o que será medido</b> e como o contrato é avaliado.</div>
+    </div>
+  </section>
+
+  <!-- ═══════ MODELO DE CONTRATAÇÃO ═══════ -->
+  <section class="screen" id="m1">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta · Comercial</div>
+      <span class="mock">valores ilustrativos</span>
+    </div>
+    <div class="body">
+      <p class="kicker">Comercial</p>
+      <h2 class="title">Como o programa é contratado</h2>
+      <p class="lead">O contratante é a farmácia central — municipal, no caso do SUS. Não há cobrança do paciente em nenhum dos modelos. Os valores abaixo são <b>ilustrativos</b>, para discutir a estrutura.</p>
+
+      <div class="grid g3 mt2">
+        <div class="model">
+          <h4>Por consulta realizada</h4>
+          <div class="pz">R$ —<em> / consulta</em></div>
+          <ul>
+            <li>Paga só o atendimento que aconteceu</li>
+            <li>Risco de volume fica com a FarmaConsulta</li>
+            <li>Melhor para começar o piloto</li>
+          </ul>
+        </div>
+        <div class="model pick">
+          <h4>Por paciente no programa</h4>
+          <div class="pz">R$ —<em> / paciente / mês</em></div>
+          <ul>
+            <li>Acompanhamento contínuo, não avulso</li>
+            <li>Previsível para o orçamento público</li>
+            <li>Inclui consulta, plano de uso e retorno</li>
+            <li>Modelo recomendado após o piloto</li>
+          </ul>
+        </div>
+        <div class="model">
+          <h4>Pacote de programa</h4>
+          <div class="pz">R$ —<em> / mês</em></div>
+          <ul>
+            <li>Teto de pacientes e consultas contratado</li>
+            <li>Inclui painel de indicadores</li>
+            <li>Para rede grande, com várias rotas</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card mt2">
+        <b style="font-size:13px;display:block;margin-bottom:11px">O que está incluso em qualquer modelo</b>
+        <div class="kv"><span>Agenda e corpo farmacêutico</span><b>FarmaConsulta</b></div>
+        <div class="kv"><span>Plataforma, vídeo e PDF automático</span><b>FarmaConsulta</b></div>
+        <div class="kv"><span>Base de pacientes e entregas</span><b>Farmácia central</b></div>
+        <div class="kv"><span>Envio do aviso ao paciente</span><b>FarmaConsulta, no contato do cadastro</b></div>
+        <div class="kv"><span>Painel de indicadores do contrato</span><b>FarmaConsulta</b></div>
+      </div>
+
+      <div class="note info mt2">⌾ O mesmo motor atende os três canais: UPA, farmácias parceiras e Remédio em Casa. Muda a porta de entrada do paciente e quem paga, não o produto.</div>
+    </div>
+  </section>
+
+  </div>
+  <p class="foot" style="max-width:1040px;width:100%;margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted);line-height:1.6">Protótipo navegável. Todos os dados exibidos são fictícios: nomes, CPFs, CRFs, medicamentos e números. Nenhum dado real de paciente foi usado.</p>
+</main>
+</div>
+
+<script>
+(function(){
+  var order = ['f1','f2','p1','p2','p3','p4','p5','p6','g1','m1'];
+  var names = {
+    f1:['1 · Farmácia central','Pacientes e entregas do mês'],
+    f2:['2 · Farmácia central','Agendar a consulta'],
+    p1:['3 · Celular','Mensagem recebida'],
+    p2:['4 · Celular','Login por CPF do paciente'],
+    p3:['5 · Celular','Home · Remédio em Casa'],
+    p4:['6 · Celular','Sala de espera'],
+    p5:['7 · Celular','Atendimento'],
+    p6:['8 · Celular','Plano de uso'],
+    g1:['Gestão','Indicadores do programa'],
+    m1:['Comercial','Modelo de contratação']
+  };
+  var phoneOnly = {p1:1,p2:1,p3:1,p4:1,p5:1,p6:1};
+  var nav = document.getElementById('nav');
+  var crumb = document.getElementById('crumb');
+
+  function show(id){
+    if(order.indexOf(id) < 0) id = order[0];
+    document.querySelectorAll('.screen').forEach(function(s){ s.classList.toggle('on', s.id === id); });
+    document.querySelectorAll('.navlink').forEach(function(b){ b.classList.toggle('on', b.dataset.screen === id); });
+    var n = names[id];
+    crumb.innerHTML = n[0] + ' · <b>' + n[1] + '</b>';
+    var i = order.indexOf(id);
+    document.getElementById('prev').disabled = i === 0;
+    document.getElementById('next').disabled = i === order.length - 1;
+    document.getElementById('device').style.maxWidth = phoneOnly[id] ? '430px' : '';
+    try{ history.replaceState(null, '', '#' + id); }catch(e){}
+    window.scrollTo({top:0, behavior:'smooth'});
+    nav.classList.remove('open');
+  }
+  function current(){ var on = document.querySelector('.screen.on'); return on ? on.id : order[0]; }
+
+  document.querySelectorAll('.navlink').forEach(function(b){
+    b.addEventListener('click', function(){ show(b.dataset.screen); });
+  });
+  document.querySelectorAll('[data-go]').forEach(function(b){
+    b.addEventListener('click', function(){ show(b.dataset.go); });
+  });
+  document.getElementById('prev').addEventListener('click', function(){
+    var i = order.indexOf(current()); if(i > 0) show(order[i-1]);
+  });
+  document.getElementById('next').addEventListener('click', function(){
+    var i = order.indexOf(current()); if(i < order.length-1) show(order[i+1]);
+  });
+  document.getElementById('navToggle').addEventListener('click', function(){ nav.classList.toggle('open'); });
+
+  document.querySelectorAll('#segTheme button').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.documentElement.setAttribute('data-theme', b.dataset.theme);
+      try{ localStorage.setItem('proto-theme', b.dataset.theme); }catch(e){}
+      document.querySelectorAll('#segTheme button').forEach(function(x){ x.classList.toggle('on', x === b); });
+    });
+  });
+  document.querySelectorAll('#segDevice button').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.body.setAttribute('data-device', b.dataset.device);
+      document.querySelectorAll('#segDevice button').forEach(function(x){ x.classList.toggle('on', x === b); });
+    });
+  });
+  try{
+    var saved = localStorage.getItem('proto-theme');
+    if(saved){
+      document.documentElement.setAttribute('data-theme', saved);
+      document.querySelectorAll('#segTheme button').forEach(function(x){ x.classList.toggle('on', x.dataset.theme === saved); });
+    }
+  }catch(e){}
+
+  // teclado virtual do login por CPF
+  var cpf = document.getElementById('cpfField');
+  function fmt(d){
+    var o = '';
+    for(var i = 0; i < d.length && i < 11; i++){
+      if(i === 3 || i === 6) o += '.';
+      if(i === 9) o += '-';
+      o += d[i];
+    }
+    return o;
+  }
+  document.querySelectorAll('.kb button').forEach(function(b){
+    b.addEventListener('click', function(){
+      var d = cpf.value.replace(/\D/g, '');
+      var k = b.dataset.k;
+      if(k === 'clear') d = '';
+      else if(k === 'back') d = d.slice(0, -1);
+      else if(d.length < 11) d += k;
+      cpf.value = fmt(d);
+    });
+  });
+
+  show((window.location.hash || '').slice(1) || 'f1');
+})();
+</script>
+</body>
+</html>
