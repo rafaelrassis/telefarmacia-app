@@ -69,6 +69,7 @@
   var resizeHandle = overlay.querySelector('#txtedResize');
 
   var MIN_W = 300;
+  var GAP = 22;
   var width = parseInt(localStorage.getItem('proto-doc-width'), 10) || 420;
 
   function maxWidth(){ return Math.max(MIN_W, window.innerWidth - 320); }
@@ -78,8 +79,9 @@
     if(overlay.classList.contains('on')) pushBody();
   }
   function pushBody(){
-    document.body.style.marginLeft = overlay.dataset.side === 'left' ? width + 'px' : '';
-    document.body.style.marginRight = overlay.dataset.side === 'right' ? width + 'px' : '';
+    var pushed = (width + GAP) + 'px';
+    document.body.style.marginLeft = overlay.dataset.side === 'left' ? pushed : '';
+    document.body.style.marginRight = overlay.dataset.side === 'right' ? pushed : '';
   }
   function releaseBody(){
     document.body.style.marginLeft = '';
