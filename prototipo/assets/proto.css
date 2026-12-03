@@ -331,7 +331,11 @@ body.txted-resizing{transition:none}
 .txted-tb{height:28px;min-width:28px;padding:0 8px;border-radius:7px;font-size:12px;font-weight:700;color:var(--muted)}
 .txted-tb:hover{background:var(--canvas);color:var(--ink);border:1px solid var(--line)}
 .txted-sep{width:1px;height:18px;background:var(--line);margin:0 4px}
-.txted-area{flex:1;min-height:320px;overflow-y:auto;outline:none;padding:18px 22px;font-family:var(--font-body);font-size:13.5px;line-height:1.65;color:var(--ink);background:var(--canvas)}
+.txted-area{flex:1;min-height:320px;overflow:auto;outline:none;padding:18px 22px;font-family:var(--font-body);font-size:13.5px;line-height:1.65;color:var(--ink);background:var(--canvas)}
+.txted-area table{border-collapse:collapse;margin:10px 0 18px;font-size:12px;min-width:100%}
+.txted-area th,.txted-area td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.txted-area th{background:var(--surface);font-weight:700;color:var(--ink)}
+.txted-area tr:nth-child(even) td{background:var(--surface)}
 .txted-area h1{font-family:var(--font-heading);font-size:21px;font-weight:800;margin:4px 0 10px}
 .txted-area h2{font-family:var(--font-heading);font-size:15px;font-weight:700;margin:16px 0 8px;color:var(--brand-deep)}
 .txted-area p{margin:0 0 10px}
