@@ -52,17 +52,4 @@ window.PROTO_DOCS = {
       '<p>Realizada pelo auxiliar da unidade, com orientação verbal sobre posologia.</p>' +
       '<p><i>Documento fictício, apenas para demonstração do protótipo.</i></p>'
   },
-  'painel-sla': {
-    name: 'Relatório de Indicadores do Piloto.doc',
-    html:
-      '<h1>Relatório de Indicadores — Piloto</h1>' +
-      '<p><b>Período:</b> Novembro/2026 &nbsp; <b>Unidade:</b> UPA Vila Nova</p>' +
-      '<h2>Resolutividade</h2>' +
-      '<p>87% dos casos resolvidos sem necessidade de encaminhamento presencial.</p>' +
-      '<h2>SLA por etapa</h2>' +
-      '<ul><li>Triagem → fila: 3 min (meta: 5 min)</li><li>Fila → atendimento: 11 min (meta: 15 min)</li><li>Atendimento: 8 min em média</li></ul>' +
-      '<h2>Retorno em 72h</h2>' +
-      '<p>4,2% dos pacientes retornaram à unidade com a mesma queixa em até 72h.</p>' +
-      '<p><i>Documento fictício, apenas para demonstração do protótipo.</i></p>'
-  }
 };
