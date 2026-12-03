@@ -1,6 +1,12 @@
 /* Documento padrão de cada protótipo, pré-carregado no editor de texto.
    Conteúdo fictício — troque pelo texto real quando quiser. */
 window.PROTO_DOCS = {
+  'home': {
+    name: 'Notas gerais.doc',
+    html:
+      '<h1>Tópicos gerais</h1>' +
+      '<p>Anotações soltas sobre os protótipos, que não pertencem a um fluxo específico.</p>'
+  },
   'pronto-atendimento': {
     name: 'Ficha de Triagem — UPA.doc',
     html:
