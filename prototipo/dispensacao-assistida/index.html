@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dispensação Assistida — Protótipo FarmaConsulta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/proto.css">
+</head>
+<body data-device="desktop">
+<div class="shell">
+
+<aside class="nav" id="nav">
+  <a class="backlink" href="../">← Protótipos</a>
+  <h1 style="margin-top:14px">Dispensação Assistida</h1>
+  <p class="sub">Dispensação e entrega de medicamentos em unidades sem farmacêutico presente</p>
+
+  <div class="navgroup">
+    <span>Auxiliar da unidade</span>
+    <button class="navlink" data-screen="a1"><i>1</i>Recepção do paciente</button>
+    <button class="navlink" data-screen="a2"><i>2</i>Receita e documentos</button>
+    <button class="navlink" data-screen="a3"><i>3</i>Enviado para a fila</button>
+    <button class="navlink" data-screen="a4"><i>4</i>Fila da unidade</button>
+    <button class="navlink" data-screen="a5"><i>5</i>Chamada do paciente</button>
+  </div>
+
+  <div class="navgroup">
+    <span>Totem da unidade</span>
+    <button class="navlink" data-screen="t1"><i>6</i>Confirmação no totem</button>
+    <button class="navlink" data-screen="t2"><i>7</i>Atendimento</button>
+  </div>
+
+  <div class="navgroup">
+    <span>Farmacêutico</span>
+    <button class="navlink" data-screen="d1"><i>8</i>Chamados de dispensação</button>
+    <button class="navlink" data-screen="d2"><i>9</i>Avaliação e liberação</button>
+  </div>
+
+  <div class="navgroup">
+    <span>Entrega</span>
+    <button class="navlink" data-screen="e1"><i>10</i>Liberação no balcão</button>
+    <button class="navlink" data-screen="e2"><i>11</i>Entrega registrada</button>
+  </div>
+
+  <div class="navgroup">
+    <span>Gestão</span>
+    <button class="navlink" data-screen="g1"><i>◧</i>Metas do piloto</button>
+    <button class="navlink" data-screen="m1"><i>$</i>Modelo de contratação</button>
+  </div>
+
+  <div class="navtools">
+    <div class="tool"><span>Tema</span>
+      <div class="seg" id="segTheme">
+        <button data-theme="light" class="on">Claro</button>
+        <button data-theme="dark">Escuro</button>
+      </div>
+    </div>
+    <p style="font-size:10.5px;color:var(--muted);line-height:1.5;margin-top:4px">Telas mocadas a partir do design system do app. Todos os dados são fictícios; nenhum dado real de paciente foi usado.</p>
+  </div>
+</aside>
+
+<main class="stage">
+  <div class="stagebar">
+    <div style="display:flex;align-items:center;gap:10px">
+      <button class="navtoggle" id="navToggle">☰ Telas</button>
+      <p class="crumb" id="crumb"></p>
+    </div>
+    <div class="steps">
+      <button class="stepbtn" id="prev">← Anterior</button>
+      <button class="stepbtn" id="next">Próxima →</button>
+    </div>
+  </div>
+
+  <div class="device" id="device">
+
+  <!-- ═══════ 1 · AUXILIAR · RECEPÇÃO ═══════ -->
+  <section class="screen" id="a1">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta · Dispensação Assistida</div>
+      <div class="who">Unidade Básica de Saúde<b>Auxiliar · Marcos T.</b></div>
+    </div>
+    <div class="body">
+      <div class="stepper">
+        <div class="on"><span>1</span>Recepção</div><hr>
+        <div><span>2</span>Receita</div><hr>
+        <div><span>3</span>Fila</div><hr>
+        <div><span>4</span>Totem</div><hr>
+        <div><span>5</span>Entrega</div>
+      </div>
+
+      <p class="kicker">Balcão da unidade</p>
+      <h2 class="title">Receber o paciente e identificar</h2>
+      <p class="lead">A unidade não tem farmacêutico presente. O auxiliar recebe a receita e os documentos, identifica o paciente pelo CPF e encaminha o caso para o primeiro farmacêutico disponível na fila de dispensação.</p>
+
+      <div class="card mt2">
+        <div class="grid g2">
+          <div class="field"><label>CPF do paciente</label><input class="inp" value="000.000.000-01"></div>
+          <div class="field"><label>Nome completo</label><input class="inp" value="Benedita A. S."></div>
+          <div class="field"><label>Data de nascimento</label><input class="inp" value="14/03/1948"></div>
+          <div class="field"><label>Cartão SUS</label><input class="inp" value="000 0000 0000 0000"></div>
+          <div class="field"><label>Telefone de contato</label><input class="inp" value="(00) 00000-0000"></div>
+          <div class="field"><label>Quem está retirando</label>
+            <select class="inp"><option>O próprio paciente</option><option>Cuidador ou familiar</option></select>
+          </div>
+        </div>
+        <div class="note info mt"><span>i</span><span>Paciente já cadastrado na base da unidade. Em caso de primeiro atendimento, o auxiliar cria o cadastro aqui mesmo, com os dados do documento.</span></div>
+        <div class="row end mt">
+          <span class="mock">dados fictícios</span>
+          <button class="btn primary" data-go="a2">Continuar · receita e documentos</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ 2 · AUXILIAR · RECEITA E DOCUMENTOS ═══════ -->
+  <section class="screen" id="a2">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta · Dispensação Assistida</div>
+      <div class="who">Unidade Básica de Saúde<b>Auxiliar · Marcos T.</b></div>
+    </div>
+    <div class="body">
+      <div class="stepper">
+        <div><span>1</span>Recepção</div><hr>
+        <div class="on"><span>2</span>Receita</div><hr>
+        <div><span>3</span>Fila</div><hr>
+        <div><span>4</span>Totem</div><hr>
+        <div><span>5</span>Entrega</div>
+      </div>
+
+      <p class="kicker">Balcão da unidade</p>
+      <h2 class="title">Receita e documentos do paciente</h2>
+      <p class="lead">O auxiliar fotografa a receita e os documentos no tablet. É esse conjunto que chega ao farmacêutico antes da conversa, para que ele já abra o atendimento com o caso na tela.</p>
+
+      <div class="split mt2">
+        <div>
+          <div class="card">
+            <div class="row between mb"><b style="font-size:13px">Anexos do atendimento</b><span class="mock">arquivos fictícios</span></div>
+            <div class="list">
+              <div class="doc"><div class="ic">℞</div><div style="flex:1"><b>Receita.jpg</b><small>Receita de controle especial · 2 vias · 02/12</small></div><span class="badge ok"><span class="dot"></span>Anexada</span></div>
+              <div class="doc"><div class="ic">ID</div><div style="flex:1"><b>Documento-foto.jpg</b><small>RG com foto legível</small></div><span class="badge ok"><span class="dot"></span>Anexado</span></div>
+              <div class="doc"><div class="ic">SUS</div><div style="flex:1"><b>Cartao-sus.jpg</b><small>Cartão Nacional de Saúde</small></div><span class="badge ok"><span class="dot"></span>Anexado</span></div>
+              <div class="doc"><div class="ic">+</div><div style="flex:1"><b>Exame ou laudo</b><small>Opcional — anexe se houver</small></div><span class="badge neutral">Opcional</span></div>
+            </div>
+            <div class="row mt"><button class="btn secondary sm">📷 Tirar foto</button><button class="btn ghost sm">Anexar arquivo</button></div>
+          </div>
+
+          <div class="card">
+            <div class="field"><label>Observação do auxiliar (opcional)</label><textarea class="inp" placeholder="Ex.: paciente relata que terminou a caixa anterior há 3 dias."></textarea></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="rx">
+            <header>
+              <div><b>Receita recebida</b><small>Prescritor: médico da unidade · CRM 000000<br>Emitida em 01/12 · validade 30 dias</small></div>
+              <span class="badge info"><span class="dot"></span>Em conferência</span>
+            </header>
+            <div class="items">
+              <div class="it"><b>Losartana 50 mg — 60 comprimidos</b><small>1 comprimido de 12 em 12 horas · uso contínuo</small></div>
+              <div class="it"><b>Metformina 850 mg — 60 comprimidos</b><small>1 comprimido após o almoço e o jantar</small></div>
+              <div class="it"><b>Dipirona 500 mg — 20 comprimidos</b><small>Se dor ou febre, até 6 em 6 horas</small></div>
+              <div class="it"><b>Clonazepam 2 mg — 30 comprimidos</b><small>1 comprimido à noite · receita de controle especial</small></div>
+            </div>
+            <footer><span>Os itens são conferidos pelo farmacêutico no atendimento.</span><span class="mock">receita fictícia</span></footer>
+          </div>
+
+          <div class="note warn mt"><span>!</span><span>Itens sujeitos a controle especial seguem a retenção de receita prevista na unidade. O farmacêutico registra a decisão item por item.</span></div>
+
+          <button class="btn primary block mt" data-go="a3">Enviar para a fila de farmacêuticos</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ 3 · AUXILIAR · ENVIADO PARA A FILA ═══════ -->
+  <section class="screen" id="a3">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta · Dispensação Assistida</div>
+      <div class="who">Unidade Básica de Saúde<b>Auxiliar · Marcos T.</b></div>
+    </div>
+    <div class="body">
+      <div class="stepper">
+        <div><span>1</span>Recepção</div><hr>
+        <div><span>2</span>Receita</div><hr>
+        <div class="on"><span>3</span>Fila</div><hr>
+        <div><span>4</span>Totem</div><hr>
+        <div><span>5</span>Entrega</div>
+      </div>
+
+      <p class="kicker">Enviado</p>
+      <h2 class="title">Na fila do próximo farmacêutico disponível</h2>
+      <p class="lead">O caso entra na fila de dispensação por ordem de chegada. O paciente aguarda na recepção com a senha; o auxiliar é avisado na tela quando o farmacêutico chamar.</p>
+
+      <div class="card mt2">
+        <div class="queue">
+          <span class="badge info"><span class="dot"></span>Aguardando farmacêutico</span>
+          <div class="num">D-042</div>
+          <p style="font-size:12.5px;color:var(--muted);margin-top:6px">Senha entregue ao paciente</p>
+        </div>
+        <div class="sep"></div>
+        <div class="grid g3">
+          <div class="soft"><small style="font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)">Posição na fila</small><b style="display:block;font-size:22px;font-family:var(--font-heading);margin-top:4px">2º</b></div>
+          <div class="soft"><small style="font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)">Espera estimada</small><b style="display:block;font-size:22px;font-family:var(--font-heading);margin-top:4px">~8 min</b></div>
+          <div class="soft"><small style="font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)">Enviado às</small><b style="display:block;font-size:22px;font-family:var(--font-heading);margin-top:4px">09:12</b></div>
+        </div>
+        <div class="note info mt"><span>i</span><span>O paciente não precisa de celular, aplicativo nem login. Toda a operação acontece no tablet do auxiliar e no totem da unidade.</span></div>
+        <div class="row end mt">
+          <span class="mock">fila fictícia</span>
+          <button class="btn secondary" data-go="a4">Ver fila da unidade</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ 4 · AUXILIAR · FILA DA UNIDADE ═══════ -->
+  <section class="screen" id="a4">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta · Dispensação Assistida</div>
+      <div class="who">Unidade Básica de Saúde<b>Auxiliar · Marcos T.</b></div>
+    </div>
+    <div class="body">
+      <p class="kicker">Painel do auxiliar</p>
+      <h2 class="title">Fila da unidade</h2>
+      <p class="lead">O auxiliar acompanha todos os pacientes da unidade em uma tela: quem está aguardando, quem está em atendimento no totem e quem já teve a medicação liberada para entrega.</p>
+
+      <div class="grid g4 mt2">
+        <div class="card metric"><small>Aguardando</small><b>4</b><p>na fila de dispensação</p></div>
+        <div class="card metric"><small>Em atendimento</small><b>1</b><p>no totem da unidade</p></div>
+        <div class="card metric"><small>Liberados</small><b>2</b><p>prontos para entrega</p></div>
+        <div class="card metric"><small>Entregues hoje</small><b>17</b><p>com registro no sistema</p></div>
+      </div>
+
+      <div class="panel">
+        <div class="ph">
+          <h3>Pacientes na unidade · hoje</h3>
+          <span class="mock">base fictícia</span>
+        </div>
+        <div class="filters mb">
+          <div class="field"><label>Situação</label><select class="inp"><option>Todas</option><option>Aguardando</option><option>Em atendimento</option><option>Liberado</option></select></div>
+          <div class="field"><label>Buscar por senha</label><input class="inp" placeholder="D-000"></div>
+          <div class="field"><label>Buscar por CPF</label><input class="inp" placeholder="000.000.000-00"></div>
+        </div>
+        <table class="tb">
+          <thead><tr><th>Senha</th><th>Paciente</th><th>Enviado</th><th>Itens</th><th>Situação</th><th></th></tr></thead>
+          <tbody>
+            <tr>
+              <td><b>D-041</b></td>
+              <td><b>Antônio C. P.</b><br><small style="color:var(--muted)">000.000.000-02</small></td>
+              <td>09:05</td><td>3 itens</td>
+              <td><span class="badge info"><span class="dot"></span>Em atendimento · totem 1</span></td>
+              <td><button class="btn ghost sm">Acompanhar</button></td>
+            </tr>
+            <tr>
+              <td><b>D-042</b></td>
+              <td><b>Benedita A. S.</b><br><small style="color:var(--muted)">000.000.000-01</small></td>
+              <td>09:12</td><td>4 itens</td>
+              <td><span class="badge warn"><span class="dot"></span>Chamado · levar ao totem</span></td>
+              <td><button class="btn primary sm" data-go="a5">Ver chamada</button></td>
+            </tr>
+            <tr>
+              <td><b>D-043</b></td>
+              <td><b>Maria J. O.</b><br><small style="color:var(--muted)">000.000.000-03</small></td>
+              <td>09:18</td><td>2 itens</td>
+              <td><span class="badge neutral"><span class="dot"></span>Aguardando · 3º</span></td>
+              <td><button class="btn ghost sm">Ver</button></td>
+            </tr>
+            <tr>
+              <td><b>D-039</b></td>
+              <td><b>José R. F.</b><br><small style="color:var(--muted)">000.000.000-04</small></td>
+              <td>08:47</td><td>5 itens</td>
+              <td><span class="badge ok"><span class="dot"></span>Liberado · aguardando entrega</span></td>
+              <td><button class="btn secondary sm" data-go="e1">Separar e entregar</button></td>
+            </tr>
+            <tr>
+              <td><b>D-038</b></td>
+              <td><b>Cícero N. L.</b><br><small style="color:var(--muted)">000.000.000-05</small></td>
+              <td>08:31</td><td>1 item</td>
+              <td><span class="badge ok"><span class="dot"></span>Entregue · 08:58</span></td>
+              <td><button class="btn ghost sm">Comprovante</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ 5 · AUXILIAR · CHAMADA DO PACIENTE ═══════ -->
+  <section class="screen" id="a5">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta · Dispensação Assistida</div>
+      <div class="who">Unidade Básica de Saúde<b>Auxiliar · Marcos T.</b></div>
+    </div>
+    <div class="call">
+      <span class="badge warn"><span class="dot"></span>Farmacêutico chamando</span>
+      <div class="sen">D-042</div>
+      <h2>Benedita A. S. · levar ao totem 1</h2>
+      <p>Dra. Juliana R. · CRF 00000 assumiu o atendimento. Acompanhe a paciente até o totem e permaneça ao lado para apoio durante a conversa.</p>
+      <button class="btn primary lg" data-go="t1">Paciente no totem</button>
+      <span class="mock" style="margin-top:6px">chamada fictícia</span>
+    </div>
+  </section>
+
+  <!-- ═══════ 6 · TOTEM · CONFIRMAÇÃO ═══════ -->
+  <section class="screen" id="t1">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta · Totem 1</div>
+      <div class="who">Unidade Básica de Saúde<b>Senha D-042</b></div>
+    </div>
+    <div class="body">
+      <p class="kicker">Totem da unidade</p>
+      <h2 class="title">Confirme o CPF do paciente</h2>
+      <p class="lead">O auxiliar digita ou ajuda o paciente a digitar o CPF no totem. É a confirmação de que a pessoa à frente da tela é a mesma do cadastro e da receita enviada.</p>
+
+      <div class="card mt2" style="max-width:420px;margin-left:auto;margin-right:auto">
+        <div class="field mb"><label>CPF</label><input class="inp big" id="cpfField" value="000.000.000-01" readonly></div>
+        <div class="kb">
+          <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+          <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+          <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+          <button class="wide" data-k="clear">Limpar</button><button data-k="0">0</button><button class="wide" data-k="back">Apagar</button>
+        </div>
+        <button class="btn primary block mt2" data-go="t2">Iniciar atendimento</button>
+        <p style="font-size:11px;color:var(--muted);text-align:center;margin-top:10px;line-height:1.5">Sem senha e sem cadastro no totem: o acesso é sempre pelo CPF do paciente.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ 7 · TOTEM · ATENDIMENTO ═══════ -->
+  <section class="screen" id="t2">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta · Totem 1</div>
+      <div class="who">Senha D-042<b>Benedita A. S.</b></div>
+    </div>
+    <div class="body">
+      <p class="kicker">Em atendimento</p>
+      <h2 class="title">Conversa com o farmacêutico</h2>
+
+      <div class="split mt2">
+        <div>
+          <div class="video">
+            <div class="live"><span class="dot"></span>ao vivo</div>
+            <div class="peer">
+              <div class="av">JR</div>
+              <b style="font-size:14px">Dra. Juliana R.</b>
+              <p style="font-size:11.5px;color:var(--muted);margin-top:3px">Farmacêutica · CRF 00000</p>
+            </div>
+            <div class="self">Totem</div>
+          </div>
+          <div class="row mt"><button class="btn secondary sm">🎤 Microfone</button><button class="btn secondary sm">🔊 Volume</button><button class="btn danger sm" data-go="d1">Encerrar</button></div>
+          <div class="note info mt"><span>i</span><span>O auxiliar permanece ao lado para apoiar o paciente: ajusta o som, repete a orientação e aciona o suporte se a conexão cair.</span></div>
+        </div>
+
+        <div>
+          <div class="card">
+            <div class="row between mb"><b style="font-size:13px">O que o farmacêutico está vendo</b><span class="mock">dados fictícios</span></div>
+            <div class="kv"><span>Paciente</span><b>Benedita A. S. · 78 anos</b></div>
+            <div class="kv"><span>CPF</span><b>000.000.000-01</b></div>
+            <div class="kv"><span>Unidade</span><b>Unidade Básica de Saúde</b></div>
+            <div class="kv"><span>Receita</span><b>4 itens · 01/12</b></div>
+            <div class="kv"><span>Documentos</span><b>RG e Cartão SUS anexados</b></div>
+            <div class="kv"><span>Último atendimento</span><b>há 62 dias</b></div>
+          </div>
+          <div class="soft mt">
+            <b style="font-size:12.5px;display:block;margin-bottom:7px">Roteiro do atendimento</b>
+            <p style="font-size:12px;color:var(--muted);line-height:1.6">Confere a receita e a identidade · pergunta sobre uso atual, alergias e outros medicamentos · orienta horários e cuidados · decide item por item o que é liberado · registra a dispensação.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ 8 · FARMACÊUTICO · CHAMADOS ═══════ -->
+  <section class="screen" id="d1">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta · Farmacêutico</div>
+      <div class="who">Habilitada para dispensação<b>Dra. Juliana R. · CRF 00000</b></div>
+    </div>
+    <div class="body">
+      <p class="kicker">Fila de dispensação</p>
+      <h2 class="title">Chamados das unidades</h2>
+      <p class="lead">Somente farmacêuticos cadastrados para dispensação recebem esta fila. Os chamados aparecem por ordem de chegada, com a receita e os documentos já anexados, e são atendidos conforme a lista.</p>
+
+      <div class="grid g3 mt2">
+        <div class="card metric"><small>Na fila agora</small><b>4</b><p>chamados aguardando</p></div>
+        <div class="card metric"><small>Unidades conectadas</small><b>6</b><p>sem farmacêutico presente</p></div>
+        <div class="card metric"><small>Atendidos hoje</small><b>23</b><p>por esta farmacêutica</p></div>
+      </div>
+
+      <div class="panel">
+        <div class="ph">
+          <h3>Próximos chamados</h3>
+          <span class="mock">fila fictícia</span>
+        </div>
+        <div class="list">
+          <button class="item" data-go="d2">
+            <div class="av">BS</div>
+            <div class="meta"><b>D-042 · Benedita A. S.</b><small>Unidade Básica de Saúde · 4 itens · 1 item de controle especial</small></div>
+            <span class="badge warn"><span class="dot"></span>espera 8 min</span>
+          </button>
+          <button class="item">
+            <div class="av">MO</div>
+            <div class="meta"><b>D-043 · Maria J. O.</b><small>Unidade Básica de Saúde · 2 itens</small></div>
+            <span class="badge neutral"><span class="dot"></span>espera 2 min</span>
+          </button>
+          <button class="item">
+            <div class="av">PL</div>
+            <div class="meta"><b>D-017 · Paulo L. M.</b><small>Unidade rural · 3 itens</small></div>
+            <span class="badge neutral"><span class="dot"></span>espera 1 min</span>
+          </button>
+          <button class="item">
+            <div class="av">IS</div>
+            <div class="meta"><b>D-008 · Ivone S. T.</b><small>Unidade ribeirinha · 6 itens · uso contínuo</small></div>
+            <span class="badge neutral"><span class="dot"></span>acabou de entrar</span>
+          </button>
+        </div>
+        <div class="note info mt"><span>i</span><span>O farmacêutico atende a partir de onde estiver: uma mesma escala cobre várias unidades, o que torna viável manter atendimento farmacêutico em lugares onde não há profissional fixo.</span></div>
+        <div class="row end mt"><button class="btn primary" data-go="d2">Atender o próximo · D-042</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ 9 · FARMACÊUTICO · AVALIAÇÃO E LIBERAÇÃO ═══════ -->
+  <section class="screen" id="d2">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta · Farmacêutico</div>
+      <div class="who">Atendendo D-042<b>Dra. Juliana R. · CRF 00000</b></div>
+    </div>
+    <div class="body">
+      <p class="kicker">Atendimento em curso</p>
+      <h2 class="title">Avaliar a receita e liberar item por item</h2>
+      <p class="lead">O farmacêutico decide o que pode ser dispensado, registra o motivo do que não libera e escreve a orientação que o auxiliar vai entregar junto com o medicamento.</p>
+
+      <div class="split mt2">
+        <div>
+          <div class="lib">
+            <div class="ln yes">
+              <div class="qt">60</div>
+              <div class="tx">
+                <b>Losartana 50 mg</b>
+                <small>1 comprimido de 12 em 12 horas · uso contínuo</small>
+                <div class="decide"><button class="ok">✓ Liberar</button><button>Parcial</button><button>Não liberar</button></div>
+              </div>
+            </div>
+            <div class="ln yes">
+              <div class="qt">60</div>
+              <div class="tx">
+                <b>Metformina 850 mg</b>
+                <small>1 comprimido após o almoço e o jantar</small>
+                <div class="decide"><button class="ok">✓ Liberar</button><button>Parcial</button><button>Não liberar</button></div>
+              </div>
+            </div>
+            <div class="ln yes">
+              <div class="qt">10</div>
+              <div class="tx">
+                <b>Dipirona 500 mg</b>
+                <small>Liberação parcial: 10 de 20 comprimidos · estoque da unidade</small>
+                <div class="decide"><button>Liberar</button><button class="ok">✓ Parcial</button><button>Não liberar</button></div>
+              </div>
+            </div>
+            <div class="ln no">
+              <div class="qt">—</div>
+              <div class="tx">
+                <b>Clonazepam 2 mg</b>
+                <small>Não liberado: receita de controle especial fora do prazo de validade. Paciente orientada a procurar o prescritor para nova receita.</small>
+                <div class="decide"><button>Liberar</button><button>Parcial</button><button class="bad">✕ Não liberar</button></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="field"><label>Orientação ao paciente (vai impressa com a medicação)</label><textarea class="inp" style="height:94px">Tomar a losartana sempre nos mesmos horários, manhã e noite. Metformina sempre após a refeição, para não embaralhar o estômago. Dipirona só se sentir dor. Levar a receita do clonazepam ao médico antes da próxima semana.</textarea></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <div class="row between mb"><b style="font-size:13px">Paciente no totem</b><span class="badge info"><span class="dot"></span>ao vivo</span></div>
+            <div class="video" style="aspect-ratio:4/3">
+              <div class="peer"><div class="av">BS</div><b style="font-size:13.5px">Benedita A. S.</b><p style="font-size:11px;color:var(--muted);margin-top:3px">Totem 1 · com o auxiliar</p></div>
+              <div class="self">Você</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <b style="font-size:13px;display:block;margin-bottom:9px">Anexos recebidos</b>
+            <div class="list">
+              <div class="doc"><div class="ic">℞</div><div style="flex:1"><b>Receita.jpg</b><small>Controle especial · 2 vias</small></div><button class="btn ghost sm">Abrir</button></div>
+              <div class="doc"><div class="ic">ID</div><div style="flex:1"><b>Documento-foto.jpg</b><small>Identidade confirmada</small></div><button class="btn ghost sm">Abrir</button></div>
+            </div>
+            <div class="sep"></div>
+            <div class="kv"><span>Encaminhar ao prescritor</span><b>Sim · 1 item</b></div>
+            <div class="kv"><span>Registro do atendimento</span><b>Automático no sistema</b></div>
+          </div>
+
+          <button class="btn primary block mt" data-go="e1">Liberar para o balcão da unidade</button>
+          <span class="mock" style="display:block;text-align:center;margin-top:10px">decisões fictícias</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ 10 · AUXILIAR · LIBERAÇÃO NO BALCÃO ═══════ -->
+  <section class="screen" id="e1">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta · Dispensação Assistida</div>
+      <div class="who">Unidade Básica de Saúde<b>Auxiliar · Marcos T.</b></div>
+    </div>
+    <div class="body">
+      <div class="stepper">
+        <div><span>1</span>Recepção</div><hr>
+        <div><span>2</span>Receita</div><hr>
+        <div><span>3</span>Fila</div><hr>
+        <div><span>4</span>Totem</div><hr>
+        <div class="on"><span>5</span>Entrega</div>
+      </div>
+
+      <p class="kicker">Tela do auxiliar</p>
+      <h2 class="title">Medicação liberada para separar e entregar</h2>
+      <p class="lead">O auxiliar recebe a lista pronta: o que separar, em que quantidade, o que não foi liberado e por quê. Ele não decide nada — apenas confere, separa e entrega o que o farmacêutico liberou.</p>
+
+      <div class="split mt2">
+        <div>
+          <div class="lib">
+            <div class="ln yes"><div class="qt">60</div><div class="tx"><b>Losartana 50 mg</b><small>60 comprimidos · 1 caixa</small></div><span class="badge ok"><span class="dot"></span>Separar</span></div>
+            <div class="ln yes"><div class="qt">60</div><div class="tx"><b>Metformina 850 mg</b><small>60 comprimidos · 2 caixas de 30</small></div><span class="badge ok"><span class="dot"></span>Separar</span></div>
+            <div class="ln yes"><div class="qt">10</div><div class="tx"><b>Dipirona 500 mg</b><small>10 comprimidos · liberação parcial</small></div><span class="badge warn"><span class="dot"></span>Parcial</span></div>
+            <div class="ln no"><div class="qt">✕</div><div class="tx"><b>Clonazepam 2 mg</b><small>Não entregar. Receita fora da validade — paciente orientada a procurar o prescritor.</small></div><span class="badge bad"><span class="dot"></span>Não liberado</span></div>
+          </div>
+
+          <div class="card mt">
+            <b style="font-size:13px;display:block;margin-bottom:9px">Conferência antes da entrega</b>
+            <div class="list">
+              <label class="check"><input type="checkbox" checked>Itens separados conforme a lista liberada</label>
+              <label class="check"><input type="checkbox" checked>Orientação do farmacêutico impressa e anexada</label>
+              <label class="check"><input type="checkbox">Paciente ou responsável conferiu e assinou a retirada</label>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <div class="row between mb"><b style="font-size:13px">Atendimento</b><span class="mock">dados fictícios</span></div>
+            <div class="kv"><span>Senha</span><b>D-042</b></div>
+            <div class="kv"><span>Paciente</span><b>Benedita A. S.</b></div>
+            <div class="kv"><span>CPF</span><b>000.000.000-01</b></div>
+            <div class="kv"><span>Farmacêutico</span><b>Dra. Juliana R. · CRF 00000</b></div>
+            <div class="kv"><span>Atendimento</span><b>09:20 – 09:29</b></div>
+            <div class="kv"><span>Itens liberados</span><b>3 de 4</b></div>
+          </div>
+
+          <div class="stamp mt">
+            <b>Orientação impressa com a medicação</b>
+            <p style="margin-top:7px;color:var(--muted)">Tomar a losartana sempre nos mesmos horários, manhã e noite. Metformina sempre após a refeição. Dipirona só se sentir dor. Levar a receita do clonazepam ao médico antes da próxima semana.</p>
+          </div>
+
+          <button class="btn primary block mt" data-go="e2">Confirmar entrega ao paciente</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ 11 · AUXILIAR · ENTREGA REGISTRADA ═══════ -->
+  <section class="screen" id="e2">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta · Dispensação Assistida</div>
+      <div class="who">Unidade Básica de Saúde<b>Auxiliar · Marcos T.</b></div>
+    </div>
+    <div class="body">
+      <div class="queue">
+        <span class="badge ok"><span class="dot"></span>Entrega registrada</span>
+        <div class="num" style="color:var(--success)">D-042</div>
+        <p style="font-size:12.5px;color:var(--muted);margin-top:6px">09:31 · Benedita A. S.</p>
+      </div>
+
+      <div class="card mt2">
+        <b style="font-size:13px;display:block;margin-bottom:9px">Comprovante do atendimento</b>
+        <div class="kv"><span>Paciente</span><b>Benedita A. S. · 000.000.000-01</b></div>
+        <div class="kv"><span>Unidade</span><b>Unidade Básica de Saúde</b></div>
+        <div class="kv"><span>Farmacêutico responsável</span><b>Dra. Juliana R. · CRF 00000</b></div>
+        <div class="kv"><span>Itens entregues</span><b>Losartana 50 mg · Metformina 850 mg · Dipirona 500 mg</b></div>
+        <div class="kv"><span>Item não liberado</span><b>Clonazepam 2 mg · receita fora da validade</b></div>
+        <div class="kv"><span>Encaminhamento</span><b>Retorno ao prescritor</b></div>
+        <div class="kv"><span>Entregue por</span><b>Auxiliar Marcos T.</b></div>
+        <div class="note ok mt"><span>✓</span><span>Dispensação registrada com farmacêutico identificado, orientação entregue e rastro do que foi e do que não foi liberado.</span></div>
+        <div class="row mt">
+          <button class="btn secondary">Imprimir comprovante</button>
+          <button class="btn ghost" data-go="a4">Voltar à fila da unidade</button>
+          <button class="btn primary" data-go="a1">Novo atendimento</button>
+        </div>
+        <div class="row end mt"><span class="mock">comprovante fictício</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ GESTÃO · METAS DO PILOTO ═══════ -->
+  <section class="screen" id="g1">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta · Gestão</div>
+      <div class="who">Secretaria de Saúde<b>Painel do piloto</b></div>
+    </div>
+    <div class="body">
+      <p class="kicker">Gestão do programa</p>
+      <h2 class="title">Metas do piloto</h2>
+      <div class="note warn mt"><span>!</span><span>O produto está em pré-lançamento. Os números abaixo são <b>metas propostas para o piloto</b>, não resultados medidos. Eles passam a ser acompanhados no painel a partir da primeira unidade em operação.</span></div>
+
+      <div class="grid g4 mt2">
+        <div class="card metric"><small>Meta · espera no balcão</small><b>≤ 10 min</b><p>da receita enviada ao início do atendimento</p></div>
+        <div class="card metric"><small>Meta · atendimento</small><b>≤ 12 min</b><p>duração média da conversa no totem</p></div>
+        <div class="card metric"><small>Meta · itens liberados</small><b>≥ 85%</b><p>dos itens prescritos, sem nova ida ao médico</p></div>
+        <div class="card metric"><small>Meta · registro completo</small><b>100%</b><p>das dispensações com farmacêutico identificado</p></div>
+      </div>
+
+      <div class="panel">
+        <div class="ph"><h3>O que o painel acompanha por unidade</h3><span class="mock">metas, não medições</span></div>
+        <table class="tb">
+          <thead><tr><th>Indicador</th><th>Como é medido</th><th>Meta do piloto</th></tr></thead>
+          <tbody>
+            <tr><td><b>Tempo até o farmacêutico</b></td><td>Envio da receita → início do atendimento</td><td><span class="badge info">≤ 10 min</span></td></tr>
+            <tr><td><b>Fila abandonada</b></td><td>Paciente que sai antes de ser chamado</td><td><span class="badge info">≤ 5%</span></td></tr>
+            <tr><td><b>Itens não liberados</b></td><td>Decisão do farmacêutico, com motivo registrado</td><td><span class="badge info">≤ 15%</span></td></tr>
+            <tr><td><b>Encaminhamento ao prescritor</b></td><td>Casos devolvidos ao médico, por motivo</td><td><span class="badge info">monitorado</span></td></tr>
+            <tr><td><b>Cobertura da escala</b></td><td>Horas de funcionamento com farmacêutico disponível</td><td><span class="badge info">100%</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ COMERCIAL · MODELO DE CONTRATAÇÃO ═══════ -->
+  <section class="screen" id="m1">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta · Comercial</div>
+      <div class="who">Proposta<b>Modelos de contratação</b></div>
+    </div>
+    <div class="body">
+      <p class="kicker">Comercial</p>
+      <h2 class="title">Modelos de contratação</h2>
+      <p class="lead">A contratante é a gestão da rede de saúde — a unidade não paga por paciente e o paciente não paga nada. Três formatos possíveis, a definir com o contratante no piloto.</p>
+
+      <div class="grid g3 mt2">
+        <div class="model">
+          <h4>Por atendimento</h4>
+          <div class="pz">R$ —<em> / dispensação assistida</em></div>
+          <ul>
+            <li>Paga só o que for atendido</li>
+            <li>Entrada simples para o piloto</li>
+            <li>Custo variável com a demanda</li>
+          </ul>
+        </div>
+        <div class="model pick">
+          <h4>Por unidade, mensal</h4>
+          <div class="pz">R$ —<em> / unidade / mês</em></div>
+          <ul>
+            <li>Atendimento ilimitado no horário contratado</li>
+            <li>Previsibilidade no orçamento da secretaria</li>
+            <li>Totem, treinamento e suporte incluídos</li>
+            <li>Formato sugerido para o piloto</li>
+          </ul>
+        </div>
+        <div class="model">
+          <h4>Plantão regional</h4>
+          <div class="pz">R$ —<em> / escala / mês</em></div>
+          <ul>
+            <li>Uma escala de farmacêuticos cobre várias unidades</li>
+            <li>Menor custo por unidade conforme a rede cresce</li>
+            <li>Indicado para redes com muitas unidades pequenas</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card mt2">
+        <b style="font-size:13px;display:block;margin-bottom:9px">O que está incluído em qualquer modelo</b>
+        <div class="grid g2">
+          <div class="soft"><b style="font-size:12.5px">Operação</b><p style="font-size:12px;color:var(--muted);line-height:1.6;margin-top:5px">Fila de dispensação, totem da unidade, tela do auxiliar e registro de cada entrega.</p></div>
+          <div class="soft"><b style="font-size:12.5px">Escala farmacêutica</b><p style="font-size:12px;color:var(--muted);line-height:1.6;margin-top:5px">Farmacêuticos habilitados para dispensação, com cobertura no horário de funcionamento contratado.</p></div>
+          <div class="soft"><b style="font-size:12.5px">Implantação</b><p style="font-size:12px;color:var(--muted);line-height:1.6;margin-top:5px">Instalação do totem, treinamento dos auxiliares e acompanhamento das primeiras semanas.</p></div>
+          <div class="soft"><b style="font-size:12.5px">Gestão</b><p style="font-size:12px;color:var(--muted);line-height:1.6;margin-top:5px">Painel por unidade com os indicadores do programa e exportação para a secretaria.</p></div>
+        </div>
+        <div class="row end mt"><span class="mock">valores a definir</span></div>
+      </div>
+    </div>
+  </section>
+
+  </div>
+</main>
+</div>
+
+<script>
+(function(){
+  var order = ['a1','a2','a3','a4','a5','t1','t2','d1','d2','e1','e2','g1','m1'];
+  var names = {
+    a1:['1 · Auxiliar','Recepção do paciente'],
+    a2:['2 · Auxiliar','Receita e documentos'],
+    a3:['3 · Auxiliar','Enviado para a fila'],
+    a4:['4 · Auxiliar','Fila da unidade'],
+    a5:['5 · Auxiliar','Chamada do paciente'],
+    t1:['6 · Totem','Confirmação do CPF'],
+    t2:['7 · Totem','Atendimento'],
+    d1:['8 · Farmacêutico','Chamados de dispensação'],
+    d2:['9 · Farmacêutico','Avaliação e liberação'],
+    e1:['10 · Auxiliar','Liberação no balcão'],
+    e2:['11 · Auxiliar','Entrega registrada'],
+    g1:['Gestão','Metas do piloto'],
+    m1:['Comercial','Modelos de contratação']
+  };
+  var nav = document.getElementById('nav');
+  var crumb = document.getElementById('crumb');
+
+  function show(id){
+    if(order.indexOf(id) < 0) id = order[0];
+    document.querySelectorAll('.screen').forEach(function(s){ s.classList.toggle('on', s.id === id); });
+    document.querySelectorAll('.navlink').forEach(function(b){ b.classList.toggle('on', b.dataset.screen === id); });
+    var n = names[id];
+    crumb.innerHTML = n[0] + ' · <b>' + n[1] + '</b>';
+    var i = order.indexOf(id);
+    document.getElementById('prev').disabled = i === 0;
+    document.getElementById('next').disabled = i === order.length - 1;
+    try{ history.replaceState(null, '', '#' + id); }catch(e){}
+    window.scrollTo({top:0, behavior:'smooth'});
+    nav.classList.remove('open');
+  }
+  function current(){ var on = document.querySelector('.screen.on'); return on ? on.id : order[0]; }
+
+  document.querySelectorAll('.navlink').forEach(function(b){
+    b.addEventListener('click', function(){ show(b.dataset.screen); });
+  });
+  document.querySelectorAll('[data-go]').forEach(function(b){
+    b.addEventListener('click', function(){ show(b.dataset.go); });
+  });
+  document.getElementById('prev').addEventListener('click', function(){
+    var i = order.indexOf(current()); if(i > 0) show(order[i-1]);
+  });
+  document.getElementById('next').addEventListener('click', function(){
+    var i = order.indexOf(current()); if(i < order.length-1) show(order[i+1]);
+  });
+  document.getElementById('navToggle').addEventListener('click', function(){ nav.classList.toggle('open'); });
+
+  document.querySelectorAll('#segTheme button').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.documentElement.setAttribute('data-theme', b.dataset.theme);
+      try{ localStorage.setItem('proto-theme', b.dataset.theme); }catch(e){}
+      document.querySelectorAll('#segTheme button').forEach(function(x){ x.classList.toggle('on', x === b); });
+    });
+  });
+  try{
+    var saved = localStorage.getItem('proto-theme');
+    if(saved){
+      document.documentElement.setAttribute('data-theme', saved);
+      document.querySelectorAll('#segTheme button').forEach(function(x){ x.classList.toggle('on', x.dataset.theme === saved); });
+    }
+  }catch(e){}
+
+  // teclado virtual do CPF no totem
+  var cpf = document.getElementById('cpfField');
+  function fmt(d){
+    var o = '';
+    for(var i = 0; i < d.length && i < 11; i++){
+      if(i === 3 || i === 6) o += '.';
+      if(i === 9) o += '-';
+      o += d[i];
+    }
+    return o;
+  }
+  document.querySelectorAll('.kb button').forEach(function(b){
+    b.addEventListener('click', function(){
+      var d = cpf.value.replace(/\D/g, '');
+      var k = b.dataset.k;
+      if(k === 'clear') d = '';
+      else if(k === 'back') d = d.slice(0, -1);
+      else if(d.length < 11) d += k;
+      cpf.value = fmt(d);
+    });
+  });
+
+  // decisão item por item na tela do farmacêutico
+  document.querySelectorAll('.decide').forEach(function(g){
+    g.querySelectorAll('button').forEach(function(b){
+      b.addEventListener('click', function(){
+        var line = g.closest('.ln');
+        var txt = b.textContent.replace(/[^A-Za-zÀ-ú ]/g, '').trim();
+        g.querySelectorAll('button').forEach(function(x){
+          x.classList.remove('ok','bad');
+          x.textContent = x.textContent.replace(/^[✓✕]\s*/, '');
+        });
+        if(txt.indexOf('Não') === 0){ b.classList.add('bad'); b.textContent = '✕ ' + b.textContent; }
+        else { b.classList.add('ok'); b.textContent = '✓ ' + b.textContent; }
+        if(line){ line.classList.toggle('no', txt.indexOf('Não') === 0); line.classList.toggle('yes', txt.indexOf('Não') !== 0); }
+      });
+    });
+  });
+
+  show((window.location.hash || '').slice(1) || 'a1');
+})();
+</script>
+</body>
+</html>
