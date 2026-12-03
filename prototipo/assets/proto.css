@@ -228,3 +228,41 @@ a.proto ul li{font-size:10.5px;color:var(--muted);background:var(--surface);bord
 .panel .ph h3{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:0}
 .panel h4{font-family:var(--font-heading);font-size:21px;font-weight:700;color:var(--ink);margin-bottom:14px}
 .filters{display:grid;gap:11px;align-items:end;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));padding-bottom:16px;border-bottom:1px solid var(--line)}
+
+/* ── Farmácias parceiras: totem, receita e carrinho ────────────────────── */
+.totem{background:linear-gradient(170deg,var(--brand-wash),var(--canvas) 60%);padding:46px 34px 40px;text-align:center;min-height:470px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px}
+.totem h2{font-family:var(--font-heading);font-size:34px;font-weight:800;letter-spacing:-.02em;max-width:22ch;line-height:1.15}
+.totem p{font-size:14.5px;color:var(--muted);max-width:46ch;line-height:1.6}
+.totem .btn.lg{margin-top:20px;min-width:300px}
+.pharm{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);background:var(--canvas);border-radius:999px;padding:6px 15px 6px 7px;font-size:12.5px;font-weight:600;color:var(--ink)}
+.pharm .mk{width:27px;height:27px;border-radius:999px;background:var(--success-wash);color:var(--success);display:grid;place-items:center;font-size:12px;font-weight:800}
+.pharm small{color:var(--muted);font-weight:500}
+.rx{border:1px solid var(--line);border-radius:14px;background:var(--canvas);overflow:hidden}
+.rx header{padding:15px 17px;border-bottom:1px solid var(--line);background:var(--surface);display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.rx header b{font-family:var(--font-heading);font-size:14px;display:block}
+.rx header small{font-size:11px;color:var(--muted);display:block;margin-top:2px;line-height:1.45}
+.rx .items{padding:6px 17px}
+.rx .it{padding:13px 0;border-bottom:1px dashed var(--line)}
+.rx .it:last-child{border-bottom:none}
+.rx .it b{font-size:13.5px;font-weight:600;display:block}
+.rx .it small{font-size:11.5px;color:var(--muted);display:block;margin-top:3px;line-height:1.5}
+.rx footer{padding:13px 17px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);line-height:1.5;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.qrbox{width:140px;height:140px;border:1px solid var(--line);border-radius:12px;background:var(--canvas);padding:9px;flex:0 0 140px}
+.qrbox svg{width:100%;height:100%;display:block;fill:var(--ink)}
+.cart{display:flex;flex-direction:column;gap:0}
+.cart .ln{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.cart .ln:last-of-type{border-bottom:none}
+.cart .ln .th{width:42px;height:42px;border-radius:10px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;font-size:17px;flex:0 0 42px}
+.cart .ln .mt0{flex:1;min-width:0}
+.cart .ln .mt0 b{display:block;font-size:13px;font-weight:600}
+.cart .ln .mt0 small{font-size:11.5px;color:var(--muted)}
+.cart .ln .pr{font-size:13.5px;font-weight:700;font-family:var(--font-heading);white-space:nowrap}
+.total{display:flex;justify-content:space-between;align-items:baseline;padding-top:13px;margin-top:4px;border-top:1px solid var(--line)}
+.total b{font-family:var(--font-heading);font-size:22px;font-weight:800}
+.model{border:1px solid var(--line);border-radius:16px;background:var(--canvas);padding:18px;display:flex;flex-direction:column;gap:9px}
+.model.pick{border-color:var(--brand);background:var(--brand-wash)}
+.model h4{font-family:var(--font-heading);font-size:15px;font-weight:800;color:var(--ink)}
+.model .pz{font-family:var(--font-heading);font-size:25px;font-weight:800;color:var(--brand-deep);line-height:1}
+.model .pz em{font-style:normal;font-size:12px;font-weight:600;color:var(--muted)}
+.model ul{list-style:none;display:flex;flex-direction:column;gap:6px;font-size:11.5px;color:var(--muted);line-height:1.5}
+.model ul li:before{content:'▪ ';color:var(--brand)}

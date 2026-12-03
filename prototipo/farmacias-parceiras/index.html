@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farmácias parceiras — Protótipo FarmaConsulta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/proto.css">
+</head>
+<body data-device="desktop">
+<div class="shell">
+
+<aside class="nav" id="nav">
+  <a class="backlink" href="../">← Protótipos</a>
+  <h1 style="margin-top:14px">Farmácias parceiras</h1>
+  <p class="sub">Totem na loja, atendimento, receita e a compra que sai dela</p>
+
+  <div class="navgroup">
+    <span>Rede</span>
+    <button class="navlink" data-screen="a1"><i>0</i>Cadastro da farmácia</button>
+  </div>
+
+  <div class="navgroup">
+    <span>Totem na farmácia</span>
+    <button class="navlink" data-screen="t1"><i>1</i>Totem em repouso</button>
+    <button class="navlink" data-screen="t2"><i>2</i>Entrar ou se cadastrar</button>
+    <button class="navlink" data-screen="t3"><i>3</i>Home · Falar agora</button>
+    <button class="navlink" data-screen="t4"><i>4</i>Atendimento</button>
+    <button class="navlink" data-screen="t5"><i>5</i>Receita emitida</button>
+    <button class="navlink" data-screen="t6"><i>6</i>Balcão da farmácia</button>
+  </div>
+
+  <div class="navgroup">
+    <span>Celular do paciente</span>
+    <button class="navlink" data-screen="c1"><i>1</i>Entrar pela farmácia</button>
+    <button class="navlink" data-screen="c2"><i>2</i>Home · Agendar</button>
+    <button class="navlink" data-screen="c3"><i>3</i>Agendamento</button>
+    <button class="navlink" data-screen="c4"><i>4</i>Atendimento na agenda</button>
+    <button class="navlink" data-screen="c5"><i>5</i>Receita e compra online</button>
+  </div>
+
+  <div class="navgroup">
+    <span>Comercial</span>
+    <button class="navlink" data-screen="m1"><i>$</i>Modelos de remuneração</button>
+  </div>
+
+  <div class="navtools">
+    <div class="tool"><span>Tema</span>
+      <div class="seg" id="segTheme">
+        <button data-theme="light" class="on">Claro</button>
+        <button data-theme="dark">Escuro</button>
+      </div>
+    </div>
+    <div class="tool"><span>Tela</span>
+      <div class="seg" id="segDevice">
+        <button data-device="desktop" class="on">Totem</button>
+        <button data-device="mobile">Celular</button>
+      </div>
+    </div>
+    <p style="font-size:10.5px;color:var(--muted);line-height:1.5;margin-top:4px">O fluxo do farmacêutico não muda: é a tela que já existe no app. Todos os dados aqui são fictícios.</p>
+  </div>
+</aside>
+
+<main class="stage">
+  <div class="stagebar">
+    <div style="display:flex;align-items:center;gap:10px">
+      <button class="navtoggle" id="navToggle">☰ Telas</button>
+      <p class="crumb" id="crumb"></p>
+    </div>
+    <div class="steps">
+      <button class="stepbtn" id="prev">← Anterior</button>
+      <button class="stepbtn" id="next">Próxima →</button>
+    </div>
+  </div>
+
+  <div class="device" id="device">
+
+  <!-- ═══════ 0 · CADASTRO DA FARMÁCIA ═══════ -->
+  <section class="screen" id="a1">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta · Rede</div>
+      <div class="who"><b>Operação FarmaConsulta</b>Cadastro de parceiros</div>
+    </div>
+    <div class="body">
+      <p class="kicker">Backoffice · time FarmaConsulta</p>
+      <h2 class="title">Cadastrar farmácia parceira</h2>
+      <p class="lead">Cada loja entra como um ponto de atendimento. O cadastro gera o código da farmácia, vincula o totem e define o modelo comercial do contrato.</p>
+
+      <div class="card mt2">
+        <div class="row between mb"><b style="font-size:13px">Dados da loja</b><span class="mock">dados fictícios</span></div>
+        <div class="grid g2">
+          <div class="field"><label>Razão social</label><input class="inp" value="Drogaria Vida Plena Ltda."></div>
+          <div class="field"><label>CNPJ</label><input class="inp" value="00.000.000/0000-00"></div>
+          <div class="field"><label>Nome de exibição</label><input class="inp" value="Vida Plena · Centro"></div>
+          <div class="field"><label>Código da farmácia</label><input class="inp" value="VIDAPLENA-01"></div>
+          <div class="field"><label>Responsável técnico (CRF)</label><input class="inp" value="CRF-00 00000"></div>
+          <div class="field"><label>Horário de funcionamento</label><input class="inp" value="07h–22h, todos os dias"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <b style="font-size:13px;display:block;margin-bottom:11px">Canais habilitados</b>
+        <div class="grid g2">
+          <label class="check"><input type="checkbox" checked><span><b>Totem na loja</b><br>Atendimento imediato, sem agendamento, pelo totem da farmácia.</span></label>
+          <label class="check"><input type="checkbox" checked><span><b>Celular do paciente</b><br>Agendamento pelo app usando o código da farmácia.</span></label>
+          <label class="check"><input type="checkbox" checked><span><b>Venda no balcão</b><br>A receita vira pedido no PDV, com leitura do QR.</span></label>
+          <label class="check"><input type="checkbox" checked><span><b>Venda online</b><br>A receita gera link de compra na loja virtual da farmácia.</span></label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row between mb"><b style="font-size:13px">Totens vinculados</b><button class="btn secondary sm">+ Vincular totem</button></div>
+        <table class="tb">
+          <tr><th>Identificação</th><th>Local na loja</th><th>Último sinal</th><th>Status</th></tr>
+          <tr><td><b>TOTEM-01</b></td><td>Ao lado do balcão</td><td>há 2 min</td><td><span class="badge ok"><span class="dot"></span>On-line</span></td></tr>
+          <tr><td><b>TOTEM-02</b></td><td>Entrada da loja</td><td>há 4 h</td><td><span class="badge warn"><span class="dot"></span>Sem sinal</span></td></tr>
+        </table>
+      </div>
+
+      <div class="card">
+        <b style="font-size:13px;display:block;margin-bottom:11px">Modelo comercial do contrato</b>
+        <div class="row" style="gap:8px">
+          <button class="pill">Assinatura por loja</button>
+          <button class="pill">Por atendimento</button>
+          <button class="pill on">Assinatura + comissão na venda</button>
+        </div>
+        <div class="note info mt">⌾ O modelo escolhido aqui define o que a farmácia vê no extrato e o que o painel mede. Ver tela <b>Modelos de remuneração</b>.</div>
+      </div>
+
+      <div class="row end mt2">
+        <button class="btn ghost">Cancelar</button>
+        <button class="btn primary" data-go="t1">Salvar e ativar loja</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ 1 · TOTEM EM REPOUSO ═══════ -->
+  <section class="screen" id="t1">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta</div>
+      <div class="pharm"><div class="mk">V</div>Vida Plena · Centro <small>TOTEM-01</small></div>
+    </div>
+    <div class="totem">
+      <span class="badge ok"><span class="dot"></span>Farmacêutico disponível agora</span>
+      <h2>Fale com um farmacêutico sem sair da farmácia</h2>
+      <p>Dúvida sobre um remédio, receita, dose ou interação. O atendimento é por vídeo, leva poucos minutos e é gratuito para você.</p>
+      <button class="btn primary lg" data-go="t2">Falar com farmacêutico</button>
+      <button class="btn ghost" data-go="t2" style="margin-top:2px">Já tenho cadastro</button>
+      <span class="mock" style="margin-top:14px">tela de atração do totem · conteúdo fictício</span>
+    </div>
+    <div class="body" style="border-top:1px solid var(--line);padding-top:16px">
+      <div class="grid g3">
+        <div class="soft"><b style="font-size:12.5px">1. Toque na tela</b><p style="font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:4px">Entre com seu CPF ou faça o cadastro ali mesmo.</p></div>
+        <div class="soft"><b style="font-size:12.5px">2. Fale por vídeo</b><p style="font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:4px">Um farmacêutico clínico atende na hora.</p></div>
+        <div class="soft"><b style="font-size:12.5px">3. Leve ao balcão</b><p style="font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:4px">Se sair receita, a farmácia já recebe os itens.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ 2 · ENTRAR OU CADASTRAR ═══════ -->
+  <section class="screen" id="t2">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta</div>
+      <div class="pharm"><div class="mk">V</div>Vida Plena · Centro <small>TOTEM-01</small></div>
+    </div>
+    <div class="body">
+      <p class="kicker">Paciente · totem da loja</p>
+      <h2 class="title">Entrar ou se cadastrar</h2>
+      <p class="lead">Só o CPF. Se já existir cadastro, o totem reconhece; se não, abre um cadastro curto, assistido, ali na tela.</p>
+
+      <div class="grid g2 mt2">
+        <div class="card">
+          <b style="font-size:13px;display:block;margin-bottom:11px">Digite seu CPF</b>
+          <input class="inp big" id="cpfField" value="000.000.000-00" readonly>
+          <div class="kb mt">
+            <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+            <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+            <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+            <button class="wide" data-k="clear">Limpar</button><button data-k="0">0</button><button class="wide" data-k="back">Apagar</button>
+          </div>
+          <button class="btn primary block mt" data-go="t3">Continuar</button>
+        </div>
+
+        <div>
+          <div class="card">
+            <span class="badge ok"><span class="dot"></span>Cadastro encontrado</span>
+            <b style="display:block;font-size:14px;margin:9px 0 3px">Carlos Eduardo Lima</b>
+            <p style="font-size:11.5px;color:var(--muted);line-height:1.5">Último atendimento há 3 meses. Confirme o nome e siga.</p>
+            <span class="mock mt">paciente fictício</span>
+          </div>
+          <div class="card">
+            <b style="font-size:13px;display:block;margin-bottom:9px">Primeira vez aqui?</b>
+            <div class="list">
+              <button class="item"><div class="av">+</div><div class="meta"><b>Fazer cadastro no totem</b><small>Nome, nascimento e celular. Leva 1 minuto.</small></div></button>
+              <button class="item"><div class="av">⌾</div><div class="meta"><b>Pedir ajuda no balcão</b><small>Um atendente da farmácia faz o cadastro para você.</small></div></button>
+            </div>
+            <div class="note info mt">⌾ O cadastro feito aqui nasce vinculado à farmácia <b>VIDAPLENA-01</b>. É o que permite atribuir o atendimento e a venda à loja.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ 3 · HOME NO TOTEM ═══════ -->
+  <section class="screen" id="t3">
+    <div class="navbar">
+      <div class="logo"><div class="mk">F</div><div class="wd">Farma<em>Consulta</em></div></div>
+      <div class="navr">
+        <div class="pharm"><div class="mk">V</div>Vida Plena · Centro</div>
+        <span class="hi">Olá, <b>Carlos</b></span>
+        <button class="chipbtn">Sair</button>
+      </div>
+    </div>
+    <div class="body">
+      <div class="hello">
+        <h1>Olá, Carlos</h1>
+        <p>Bem-vindo(a) de volta. Um farmacêutico está disponível agora.</p>
+      </div>
+
+      <div class="actions">
+        <button class="action hot" data-go="t4">
+          <div class="ic">▶</div>
+          <b>Falar agora</b>
+          <span>Atendimento imediato por vídeo, sem agendamento. Tempo de espera estimado: 2 min.</span>
+        </button>
+      </div>
+
+      <div class="panel">
+        <div class="ph"><h3>Minhas consultas</h3><span class="mock">histórico fictício</span></div>
+        <h4>Nenhuma consulta em andamento</h4>
+        <div class="list">
+          <div class="item"><div class="av">JP</div><div class="meta"><b>Dra. Juliana Prado · CRF 00000</b><small>Há 3 meses · orientação sobre uso contínuo · receita emitida</small></div><span class="badge neutral">Concluída</span></div>
+        </div>
+      </div>
+
+      <div class="note info mt2">⌾ No totem a home traz um único botão de ação, no padrão do card “Falar agora” do app. Sem carteira, sem cobrança e sem agendamento: quem está na loja quer ser atendido agora.</div>
+    </div>
+  </section>
+
+  <!-- ═══════ 4 · ATENDIMENTO NO TOTEM ═══════ -->
+  <section class="screen" id="t4">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta · Atendimento</div>
+      <div class="pharm"><div class="mk">V</div>Vida Plena · Centro</div>
+    </div>
+    <div class="body">
+      <p class="kicker">Paciente · totem da loja</p>
+      <h2 class="title">Atendimento com o farmacêutico</h2>
+
+      <div class="video mt">
+        <div class="live"><span class="dot"></span>Ao vivo · 04:12</div>
+        <div class="peer"><div class="av">JP</div><b style="font-size:14px">Dra. Juliana Prado</b><p style="font-size:11.5px;color:var(--muted);margin-top:3px">Farmacêutica clínica · CRF 00000</p></div>
+        <div class="self">você</div>
+      </div>
+
+      <div class="row mt" style="justify-content:center">
+        <button class="btn secondary">Microfone</button>
+        <button class="btn secondary">Câmera</button>
+        <button class="btn danger" data-go="t5">Encerrar</button>
+      </div>
+
+      <div class="card mt2">
+        <div class="row between mb"><b style="font-size:13px">O que o farmacêutico está registrando</b><span class="mock">lado do farmacêutico, sem alteração</span></div>
+        <div class="kv"><span>Queixa</span><b>Dúvida sobre dose e horário de dois medicamentos</b></div>
+        <div class="kv"><span>Conduta</span><b>Orientação de uso + prescrição farmacêutica (MIP)</b></div>
+        <div class="kv"><span>Encaminhamento</span><b>Não necessário</b></div>
+      </div>
+      <div class="note info mt">⌾ Esta é a tela que o paciente vê. A tela do farmacêutico é a que já existe no app e não muda neste protótipo.</div>
+    </div>
+  </section>
+
+  <!-- ═══════ 5 · RECEITA EMITIDA (TOTEM) ═══════ -->
+  <section class="screen" id="t5">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta</div>
+      <div class="pharm"><div class="mk">V</div>Vida Plena · Centro</div>
+    </div>
+    <div class="body">
+      <span class="badge ok"><span class="dot"></span>Atendimento concluído</span>
+      <h2 class="title" style="margin-top:8px">Sua receita está pronta</h2>
+      <p class="lead">A receita foi assinada digitalmente pela farmacêutica e já está na farmácia. Leve o código ao balcão para retirar os itens.</p>
+
+      <div class="grid g2 mt2" style="align-items:start">
+        <div class="rx">
+          <header>
+            <div><b>Prescrição farmacêutica</b><small>Dra. Juliana Prado · CRF 00000<br>03/12/2026 · 14:38 · assinada digitalmente</small></div>
+            <span class="mock">receita fictícia</span>
+          </header>
+          <div class="items">
+            <div class="it"><b>Item 1 · medicamento isento de prescrição</b><small>1 comprimido a cada 8 horas, se dor. Máximo de 3 ao dia, por até 3 dias.</small></div>
+            <div class="it"><b>Item 2 · solução nasal</b><small>2 jatos em cada narina, 3 vezes ao dia.</small></div>
+            <div class="it"><b>Orientações</b><small>Manter o anti-hipertensivo sempre no mesmo horário. Retornar se a tontura persistir por mais de 3 dias.</small></div>
+          </div>
+          <footer><span>Código da receita <b>RX-7KQ92</b></span><span>Válida por 30 dias</span></footer>
+        </div>
+
+        <div>
+          <div class="card" style="display:flex;gap:15px;align-items:center">
+            <div class="qrbox"><svg viewBox="0 0 29 29" id="qrcells"></svg></div>
+            <div>
+              <b style="font-size:13.5px;display:block">Leve ao balcão</b>
+              <p style="font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:5px">Mostre este código. O atendente lê e os itens já aparecem no caixa.</p>
+              <span class="mock mt">QR ilustrativo</span>
+            </div>
+          </div>
+          <div class="card">
+            <div class="list">
+              <button class="item" data-go="t6"><div class="av">⌾</div><div class="meta"><b>Imprimir no totem</b><small>Sai a via em papel com o código.</small></div></button>
+              <button class="item" data-go="c5"><div class="av">✆</div><div class="meta"><b>Enviar para meu celular</b><small>Recebe no app e pode comprar online depois.</small></div></button>
+            </div>
+          </div>
+          <div class="note ok mt">✓ A farmácia foi avisada. A receita aparece no balcão em tempo real.</div>
+        </div>
+      </div>
+
+      <div class="row end mt2"><button class="btn primary" data-go="t6">Ver o que a farmácia vê →</button></div>
+    </div>
+  </section>
+
+  <!-- ═══════ 6 · BALCÃO ═══════ -->
+  <section class="screen" id="t6">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta · Balcão</div>
+      <div class="who"><b>Vida Plena · Centro</b>Atendente: Bruno S.</div>
+    </div>
+    <div class="body">
+      <p class="kicker">Farmácia · tela do balcão</p>
+      <h2 class="title">Receita recebida</h2>
+      <p class="lead">O atendente lê o QR ou digita o código. Os itens vêm prontos para o caixa — ninguém reinterpreta a receita à mão.</p>
+
+      <div class="card mt2">
+        <div class="row between" style="align-items:flex-end">
+          <div class="field" style="max-width:260px"><label>Código da receita</label><input class="inp" value="RX-7KQ92"></div>
+          <button class="btn secondary">Ler QR</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row between mb">
+          <div><b style="font-size:13px">Carlos Eduardo Lima</b><br><small style="font-size:11.5px;color:var(--muted)">Atendido às 14:38 por Dra. Juliana Prado · CRF 00000</small></div>
+          <span class="badge info"><span class="dot"></span>Aguardando retirada</span>
+        </div>
+        <div class="cart">
+          <div class="ln"><div class="th">▣</div><div class="mt0"><b>Item 1 · medicamento isento de prescrição</b><small>1 caixa · 20 comprimidos · em estoque</small></div><div class="pr">R$ 00,00</div></div>
+          <div class="ln"><div class="th">▣</div><div class="mt0"><b>Item 2 · solução nasal</b><small>1 frasco · em estoque</small></div><div class="pr">R$ 00,00</div></div>
+          <div class="total"><span style="font-size:12.5px;color:var(--muted)">Total do pedido</span><b>R$ 00,00</b></div>
+        </div>
+        <span class="mock mt">preços e estoque fictícios</span>
+      </div>
+
+      <div class="grid g2">
+        <div class="card"><b style="font-size:13px;display:block;margin-bottom:9px">Ações do balcão</b>
+          <div class="row"><button class="btn primary sm">Enviar ao caixa</button><button class="btn secondary sm">Imprimir via</button><button class="btn ghost sm">Item sem estoque</button></div>
+          <div class="note warn mt">⚠ Se faltar item, a farmácia marca aqui. O paciente recebe aviso no app e a métrica de conversão separa “sem estoque” de “desistiu”.</div>
+        </div>
+        <div class="card"><b style="font-size:13px;display:block;margin-bottom:9px">Hoje nesta loja</b>
+          <div class="kv"><span>Atendimentos pelo totem</span><b>00</b></div>
+          <div class="kv"><span>Receitas emitidas</span><b>00</b></div>
+          <div class="kv"><span>Receitas que viraram venda</span><b>00%</b></div>
+          <div class="kv"><span>Ticket médio da receita</span><b>R$ 00,00</b></div>
+          <span class="mock mt">indicadores fictícios</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ C1 · ENTRAR PELA FARMÁCIA ═══════ -->
+  <section class="screen" id="c1">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta</div>
+      <span class="badge neutral">Celular</span>
+    </div>
+    <div class="body">
+      <div class="pharm mb"><div class="mk">V</div>Vida Plena · Centro <small>VIDAPLENA-01</small></div>
+      <h2 class="title">Entrar</h2>
+      <p class="lead">Você chegou pelo QR ou pelo link da farmácia. O cadastro já vem vinculado à loja.</p>
+
+      <div class="card mt2">
+        <div class="field"><label>CPF</label><input class="inp" value="000.000.000-00"></div>
+        <div class="field mt"><label>Senha</label><input class="inp" type="password" value="000000"></div>
+        <button class="btn primary block mt" data-go="c2">Entrar</button>
+        <button class="btn ghost block" data-go="c2">Criar cadastro</button>
+      </div>
+
+      <div class="card">
+        <div class="field"><label>Código da farmácia</label><input class="inp" value="VIDAPLENA-01"></div>
+        <div class="note info mt">⌾ Quem se cadastra fora da loja pode digitar o código para ficar vinculado à farmácia. Sem código, o paciente cai no atendimento geral do FarmaConsulta.</div>
+      </div>
+      <span class="mock">dados fictícios</span>
+    </div>
+  </section>
+
+  <!-- ═══════ C2 · HOME CELULAR ═══════ -->
+  <section class="screen" id="c2">
+    <div class="navbar">
+      <div class="logo"><div class="mk">F</div><div class="wd">Farma<em>Consulta</em></div></div>
+      <div class="navr"><div class="bell">◔<em>1</em></div><button class="chipbtn">Menu</button></div>
+    </div>
+    <div class="body">
+      <div class="pharm mb"><div class="mk">V</div>Vida Plena · Centro</div>
+      <div class="hello"><h1>Olá, Carlos</h1><p>Bem-vindo(a) de volta.</p></div>
+
+      <div class="actions">
+        <button class="action hot" data-go="c3">
+          <div class="ic">▦</div>
+          <b>Agendar consulta</b>
+          <span>Escolha dia e horário com um farmacêutico da sua farmácia.</span>
+        </button>
+        <button class="action" data-go="c4">
+          <div class="ic">▶</div>
+          <b>Falar agora</b>
+          <span>Se houver farmacêutico livre, entra na fila imediata.</span>
+        </button>
+      </div>
+
+      <div class="panel">
+        <div class="ph"><h3>Minhas consultas</h3><span class="mock">fictício</span></div>
+        <div class="filters">
+          <div class="field"><label>Status</label><select class="inp"><option>Todas</option><option>Agendadas</option><option>Concluídas</option></select></div>
+          <div class="field"><label>Período</label><select class="inp"><option>Últimos 90 dias</option></select></div>
+        </div>
+        <div class="list mt">
+          <div class="item"><div class="av">JP</div><div class="meta"><b>Dra. Juliana Prado</b><small>Amanhã, 09:30 · por vídeo</small></div><span class="badge info">Agendada</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ C3 · AGENDAMENTO ═══════ -->
+  <section class="screen" id="c3">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta</div>
+      <span class="badge neutral">Celular</span>
+    </div>
+    <div class="body">
+      <div class="stepper">
+        <div class="on"><span>1</span>Data</div><hr>
+        <div class="on"><span>2</span>Horário</div><hr>
+        <div><span>3</span>Confirmação</div>
+      </div>
+      <h2 class="title">Agendar consulta</h2>
+      <p class="lead">Agenda dos farmacêuticos vinculados à Vida Plena · Centro.</p>
+
+      <div class="card mt2">
+        <b style="font-size:13px;display:block;margin-bottom:10px">Dezembro</b>
+        <div class="row" style="gap:7px">
+          <button class="pill">Qui 04</button>
+          <button class="pill on">Sex 05</button>
+          <button class="pill">Sáb 06</button>
+          <button class="pill">Seg 08</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <b style="font-size:13px;display:block;margin-bottom:10px">Horários livres</b>
+        <div class="row" style="gap:7px">
+          <button class="pill">08:30</button>
+          <button class="pill on">09:30</button>
+          <button class="pill">11:00</button>
+          <button class="pill">15:30</button>
+          <button class="pill">17:00</button>
+        </div>
+        <span class="mock mt">agenda fictícia</span>
+      </div>
+
+      <div class="card">
+        <div class="kv"><span>Farmacêutico</span><b>Dra. Juliana Prado · CRF 00000</b></div>
+        <div class="kv"><span>Quando</span><b>Sex, 05/12 · 09:30</b></div>
+        <div class="kv"><span>Como</span><b>Vídeo, pelo app</b></div>
+        <div class="kv"><span>Farmácia vinculada</span><b>Vida Plena · Centro</b></div>
+      </div>
+
+      <button class="btn primary block mt" data-go="c4">Confirmar agendamento</button>
+    </div>
+  </section>
+
+  <!-- ═══════ C4 · ATENDIMENTO CELULAR ═══════ -->
+  <section class="screen" id="c4">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta</div>
+      <span class="badge bad"><span class="dot"></span>Ao vivo</span>
+    </div>
+    <div class="body">
+      <div class="video">
+        <div class="live"><span class="dot"></span>Ao vivo · 03:04</div>
+        <div class="peer"><div class="av">JP</div><b style="font-size:14px">Dra. Juliana Prado</b><p style="font-size:11.5px;color:var(--muted);margin-top:3px">Farmacêutica clínica · CRF 00000</p></div>
+        <div class="self">você</div>
+      </div>
+      <div class="row mt" style="justify-content:center">
+        <button class="btn secondary sm">Mic</button>
+        <button class="btn secondary sm">Câmera</button>
+        <button class="btn danger sm" data-go="c5">Encerrar</button>
+      </div>
+      <div class="note info mt2">⌾ Mesmo atendimento do totem, no horário agendado. A tela do farmacêutico é a do app e não muda.</div>
+    </div>
+  </section>
+
+  <!-- ═══════ C5 · RECEITA + COMPRA ONLINE ═══════ -->
+  <section class="screen" id="c5">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta</div>
+      <span class="badge ok"><span class="dot"></span>Concluída</span>
+    </div>
+    <div class="body">
+      <h2 class="title">Sua receita</h2>
+      <p class="lead">Emitida por Dra. Juliana Prado, assinada digitalmente. Você escolhe como comprar.</p>
+
+      <div class="rx mt">
+        <header>
+          <div><b>Prescrição farmacêutica</b><small>CRF 00000 · 05/12/2026 · 09:52</small></div>
+          <span class="mock">receita fictícia</span>
+        </header>
+        <div class="items">
+          <div class="it"><b>Item 1 · medicamento isento de prescrição</b><small>1 comprimido a cada 8 horas, se dor. Máximo de 3 ao dia.</small></div>
+          <div class="it"><b>Item 2 · solução nasal</b><small>2 jatos em cada narina, 3 vezes ao dia.</small></div>
+        </div>
+        <footer><span>Código <b>RX-7KQ92</b></span><span>Válida por 30 dias</span></footer>
+      </div>
+
+      <div class="card mt">
+        <div class="row between mb"><b style="font-size:13px">Comprar na Vida Plena</b><span class="badge info">Carrinho pronto</span></div>
+        <div class="cart">
+          <div class="ln"><div class="th">▣</div><div class="mt0"><b>Item 1</b><small>1 caixa · 20 comprimidos</small></div><div class="pr">R$ 00,00</div></div>
+          <div class="ln"><div class="th">▣</div><div class="mt0"><b>Item 2</b><small>1 frasco</small></div><div class="pr">R$ 00,00</div></div>
+          <div class="total"><span style="font-size:12.5px;color:var(--muted)">Total</span><b>R$ 00,00</b></div>
+        </div>
+        <button class="btn primary block mt">Abrir loja da farmácia →</button>
+        <p style="font-size:10.5px;color:var(--muted);margin-top:7px;line-height:1.5">Link gerado para esta receita: <b>vidaplena.exemplo/rx/7KQ92</b> — abre a loja com os itens já no carrinho e a venda atribuída ao atendimento.</p>
+        <span class="mock mt">preços fictícios</span>
+      </div>
+
+      <div class="card">
+        <div class="list">
+          <button class="item" data-go="t6"><div class="av">⌾</div><div class="meta"><b>Retirar no balcão</b><small>Mostre o código RX-7KQ92 na Vida Plena · Centro.</small></div></button>
+          <button class="item"><div class="av">⇩</div><div class="meta"><b>Baixar receita em PDF</b><small>Para usar em outra farmácia, se preferir.</small></div></button>
+        </div>
+        <div class="note info mt">⌾ A receita é do paciente, não da loja. O vínculo com a farmácia é um atalho de compra, nunca uma amarra — isso precisa estar claro na tela para não virar problema no CRF.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ M1 · MODELOS DE REMUNERAÇÃO ═══════ -->
+  <section class="screen" id="m1">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta · Comercial</div>
+      <div class="who"><b>Proposta para a rede</b>Números ilustrativos</div>
+    </div>
+    <div class="body">
+      <p class="kicker">Comercial · proposições</p>
+      <h2 class="title">Como a farmácia paga e o que ela ganha</h2>
+      <p class="lead">Três desenhos possíveis. O que muda entre eles é quem assume o risco do volume: a farmácia, o FarmaConsulta, ou os dois.</p>
+
+      <div class="grid g3 mt2">
+        <div class="model">
+          <span class="badge neutral">Modelo A</span>
+          <h4>Assinatura por loja</h4>
+          <div class="pz">R$ 000<em>/mês por totem</em></div>
+          <ul>
+            <li>Atendimentos ilimitados</li>
+            <li>Previsível para os dois lados</li>
+            <li>Risco: loja de pouco movimento acha caro e cancela</li>
+          </ul>
+        </div>
+        <div class="model">
+          <span class="badge neutral">Modelo B</span>
+          <h4>Por atendimento</h4>
+          <div class="pz">R$ 00<em>/consulta concluída</em></div>
+          <ul>
+            <li>Entrada sem custo fixo, adesão mais fácil</li>
+            <li>Paga só o que usou</li>
+            <li>Risco: receita imprevisível pro FarmaConsulta</li>
+          </ul>
+        </div>
+        <div class="model pick">
+          <span class="badge info">Modelo C · recomendado</span>
+          <h4>Assinatura + comissão na venda</h4>
+          <div class="pz">R$ 000<em>/mês + 0% da venda da receita</em></div>
+          <ul>
+            <li>Fixo baixo cobre o custo do plantão</li>
+            <li>Comissão só sobre a venda atribuída à receita</li>
+            <li>Alinha incentivo: atender bem gera venda</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card mt2">
+        <div class="row between mb"><b style="font-size:13px">Por que o C</b><span class="mock">números ilustrativos</span></div>
+        <p style="font-size:12.5px;color:var(--muted);line-height:1.6">O valor que a farmácia percebe não é a consulta: é o fluxo que ela gera no balcão. Cobrar só assinatura esconde isso, e cobrar só por atendimento faz o FarmaConsulta torcer por volume em vez de resolutividade. O modelo C põe o ganho onde o resultado aparece — a receita que vira venda — e mantém um fixo pequeno para o plantão do farmacêutico não depender de um mês ruim.</p>
+      </div>
+
+      <div class="grid g4">
+        <div class="card metric"><small>Atendimentos / loja / mês</small><b>000</b><p>Base para dimensionar o plantão.</p></div>
+        <div class="card metric"><small>Receita → venda</small><b>00%</b><p>Métrica central do modelo C.</p></div>
+        <div class="card metric"><small>Ticket médio da receita</small><b>R$ 00</b><p>Define o valor da comissão.</p></div>
+        <div class="card metric"><small>Incremento no balcão</small><b>+0%</b><p>Argumento de renovação do contrato.</p></div>
+      </div>
+
+      <div class="card">
+        <b style="font-size:13px;display:block;margin-bottom:11px">Como a venda é atribuída</b>
+        <div class="kv"><span>No balcão</span><b>Código RX lido no PDV</b></div>
+        <div class="kv"><span>Online</span><b>Link único por receita</b></div>
+        <div class="kv"><span>Janela de atribuição</span><b>7 dias após o atendimento</b></div>
+        <div class="kv"><span>Item sem estoque</span><b>Fora do cálculo de comissão</b></div>
+        <div class="note warn mt">⚠ Sem atribuição confiável o modelo C não fecha. É a parte que precisa de integração com o PDV da farmácia — hoje a maior incógnita técnica da proposta.</div>
+      </div>
+
+      <div class="note info mt">⌾ Proposição em aberto: dar ao paciente um desconto na compra vinculada à receita, bancado pela farmácia. Aumenta a conversão e deixa o ganho dele explícito — mas aproxima o atendimento de uma ação de venda, o que exige cuidado ético e precisa ser discutido antes de entrar na proposta.</div>
+    </div>
+  </section>
+
+  </div>
+
+  <p class="foot" style="max-width:1040px;width:100%;margin-top:18px;font-size:11.5px;color:var(--muted);line-height:1.6">Protótipo navegável. Todos os nomes, códigos, preços e receitas são fictícios. Nenhum dado real de paciente foi usado.</p>
+</main>
+</div>
+
+<script>
+(function(){
+  var order = ['a1','t1','t2','t3','t4','t5','t6','c1','c2','c3','c4','c5','m1'];
+  var names = {
+    a1:['0 · Backoffice','Cadastro da farmácia parceira'],
+    t1:['1 · Totem','Tela de atração'],
+    t2:['2 · Totem','Entrar ou se cadastrar'],
+    t3:['3 · Totem','Home · Falar agora'],
+    t4:['4 · Totem','Atendimento'],
+    t5:['5 · Totem','Receita emitida'],
+    t6:['6 · Farmácia','Balcão'],
+    c1:['1 · Celular','Entrar pela farmácia'],
+    c2:['2 · Celular','Home · Agendar'],
+    c3:['3 · Celular','Agendamento'],
+    c4:['4 · Celular','Atendimento na agenda'],
+    c5:['5 · Celular','Receita e compra online'],
+    m1:['Comercial','Modelos de remuneração']
+  };
+  var phoneOnly = {c1:1,c2:1,c3:1,c4:1,c5:1};
+  var nav = document.getElementById('nav');
+  var crumb = document.getElementById('crumb');
+
+  function show(id){
+    if(order.indexOf(id) < 0) id = order[0];
+    document.querySelectorAll('.screen').forEach(function(s){ s.classList.toggle('on', s.id === id); });
+    document.querySelectorAll('.navlink').forEach(function(b){ b.classList.toggle('on', b.dataset.screen === id); });
+    var n = names[id];
+    crumb.innerHTML = n[0] + ' · <b>' + n[1] + '</b>';
+    var i = order.indexOf(id);
+    document.getElementById('prev').disabled = i === 0;
+    document.getElementById('next').disabled = i === order.length - 1;
+    document.getElementById('device').style.maxWidth = phoneOnly[id] ? '430px' : '';
+    try{ history.replaceState(null, '', '#' + id); }catch(e){}
+    window.scrollTo({top:0, behavior:'smooth'});
+    nav.classList.remove('open');
+  }
+  function current(){ var on = document.querySelector('.screen.on'); return on ? on.id : order[0]; }
+
+  document.querySelectorAll('.navlink').forEach(function(b){
+    b.addEventListener('click', function(){ show(b.dataset.screen); });
+  });
+  document.querySelectorAll('[data-go]').forEach(function(b){
+    b.addEventListener('click', function(){ show(b.dataset.go); });
+  });
+  document.getElementById('prev').addEventListener('click', function(){
+    var i = order.indexOf(current()); if(i > 0) show(order[i-1]);
+  });
+  document.getElementById('next').addEventListener('click', function(){
+    var i = order.indexOf(current()); if(i < order.length-1) show(order[i+1]);
+  });
+  document.getElementById('navToggle').addEventListener('click', function(){ nav.classList.toggle('open'); });
+
+  document.querySelectorAll('#segTheme button').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.documentElement.setAttribute('data-theme', b.dataset.theme);
+      try{ localStorage.setItem('proto-theme', b.dataset.theme); }catch(e){}
+      document.querySelectorAll('#segTheme button').forEach(function(x){ x.classList.toggle('on', x === b); });
+    });
+  });
+  document.querySelectorAll('#segDevice button').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.body.setAttribute('data-device', b.dataset.device);
+      document.querySelectorAll('#segDevice button').forEach(function(x){ x.classList.toggle('on', x === b); });
+    });
+  });
+  try{
+    var saved = localStorage.getItem('proto-theme');
+    if(saved){
+      document.documentElement.setAttribute('data-theme', saved);
+      document.querySelectorAll('#segTheme button').forEach(function(x){ x.classList.toggle('on', x.dataset.theme === saved); });
+    }
+  }catch(e){}
+
+  // teclado virtual do totem
+  var cpf = document.getElementById('cpfField');
+  function fmt(d){
+    var o = '';
+    for(var i = 0; i < d.length && i < 11; i++){
+      if(i === 3 || i === 6) o += '.';
+      if(i === 9) o += '-';
+      o += d[i];
+    }
+    return o;
+  }
+  document.querySelectorAll('.kb button').forEach(function(b){
+    b.addEventListener('click', function(){
+      var d = cpf.value.replace(/\D/g, '');
+      var k = b.dataset.k;
+      if(k === 'clear') d = '';
+      else if(k === 'back') d = d.slice(0, -1);
+      else if(d.length < 11) d += k;
+      cpf.value = fmt(d);
+    });
+  });
+
+  // QR ilustrativo: padrão fixo, sem significado
+  var cells = document.getElementById('qrcells');
+  if(cells){
+    var seed = 19, out = '';
+    function rnd(){ seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
+    function finder(x, y){
+      out += '<rect x="' + x + '" y="' + y + '" width="7" height="7"/>';
+      out += '<rect x="' + (x+1) + '" y="' + (y+1) + '" width="5" height="5" fill="var(--canvas)"/>';
+      out += '<rect x="' + (x+2) + '" y="' + (y+2) + '" width="3" height="3"/>';
+    }
+    for(var y = 0; y < 29; y++){
+      for(var x = 0; x < 29; x++){
+        var inFinder = (x < 8 && y < 8) || (x > 20 && y < 8) || (x < 8 && y > 20);
+        if(!inFinder && rnd() > 0.52) out += '<rect x="' + x + '" y="' + y + '" width="1" height="1"/>';
+      }
+    }
+    finder(0,0); finder(22,0); finder(0,22);
+    cells.innerHTML = out;
+  }
+
+  show((window.location.hash || '').slice(1) || 'a1');
+})();
+</script>
+</body>
+</html>
