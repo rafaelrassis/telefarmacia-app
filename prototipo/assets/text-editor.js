@@ -1,12 +1,14 @@
 (function(){
-  var fileHandle = null;
-  var currentName = 'documento.txt';
+  var docKey = window.PROTO_DOC_KEY || null;
+  var doc = (docKey && window.PROTO_DOCS && window.PROTO_DOCS[docKey]) || null;
+  var storageKey = docKey ? 'proto-doc-' + docKey : null;
+  var currentName = (doc && doc.name) || 'documento.txt';
 
   var fab = document.createElement('button');
   fab.id = 'txtEditorFab';
   fab.className = 'txted-fab';
   fab.type = 'button';
-  fab.title = 'Abrir arquivo de texto';
+  fab.title = 'Abrir documento';
   fab.innerHTML = '📄';
   document.body.appendChild(fab);
 
@@ -18,13 +20,28 @@
       '<div class="txted-head">' +
         '<div class="txted-title">' +
           '<span class="txted-ic">📄</span>' +
-          '<div><b id="txtedName">Nenhum arquivo aberto</b><small id="txtedStatus">Abra um .txt para editar</small></div>' +
+          '<div><b id="txtedName">Documento</b><small id="txtedStatus">—</small></div>' +
         '</div>' +
         '<button type="button" class="txted-x" id="txtedClose" aria-label="Fechar">✕</button>' +
       '</div>' +
-      '<textarea id="txtedArea" class="txted-area" placeholder="Abra um arquivo de texto ou comece a digitar aqui…" spellcheck="false"></textarea>' +
+      '<div class="txted-bar">' +
+        '<button type="button" class="txted-tb" data-cmd="bold" title="Negrito"><b>B</b></button>' +
+        '<button type="button" class="txted-tb" data-cmd="italic" title="Itálico"><i>I</i></button>' +
+        '<button type="button" class="txted-tb" data-cmd="underline" title="Sublinhado"><u>S</u></button>' +
+        '<span class="txted-sep"></span>' +
+        '<button type="button" class="txted-tb" data-cmd="formatBlock" data-val="H1" title="Título">T1</button>' +
+        '<button type="button" class="txted-tb" data-cmd="formatBlock" data-val="H2" title="Subtítulo">T2</button>' +
+        '<button type="button" class="txted-tb" data-cmd="formatBlock" data-val="P" title="Parágrafo">¶</button>' +
+        '<span class="txted-sep"></span>' +
+        '<button type="button" class="txted-tb" data-cmd="insertUnorderedList" title="Lista">• —</button>' +
+        '<button type="button" class="txted-tb" data-cmd="insertOrderedList" title="Lista numerada">1. —</button>' +
+        '<span class="txted-sep"></span>' +
+        '<button type="button" class="txted-tb" id="txtedImgBtn" title="Inserir imagem">🖼️</button>' +
+      '</div>' +
+      '<div id="txtedArea" class="txted-area" contenteditable="true"></div>' +
       '<div class="txted-foot">' +
-        '<input type="file" id="txtedInput" accept=".txt,text/plain" hidden>' +
+        '<input type="file" id="txtedInput" accept=".txt,.html,text/plain,text/html" hidden>' +
+        '<input type="file" id="txtedImgInput" accept="image/*" hidden>' +
         '<button type="button" class="btn secondary sm" id="txtedOpen">Abrir arquivo…</button>' +
         '<button type="button" class="btn ghost sm" id="txtedNew">Novo</button>' +
         '<span class="txted-spacer"></span>' +
@@ -37,44 +54,95 @@
   var nameEl = overlay.querySelector('#txtedName');
   var statusEl = overlay.querySelector('#txtedStatus');
   var input = overlay.querySelector('#txtedInput');
+  var imgInput = overlay.querySelector('#txtedImgInput');
+
+  function loadInitial(){
+    var saved = storageKey ? localStorage.getItem(storageKey) : null;
+    if(saved !== null){
+      area.innerHTML = saved;
+      nameEl.textContent = currentName;
+      statusEl.textContent = 'Edições salvas neste navegador';
+    } else if(doc){
+      area.innerHTML = doc.html;
+      nameEl.textContent = currentName;
+      statusEl.textContent = 'Documento do protótipo';
+    } else {
+      nameEl.textContent = 'Nenhum documento';
+      statusEl.textContent = 'Abra um arquivo ou comece a digitar';
+    }
+  }
+  loadInitial();
 
   function open(){ overlay.classList.add('on'); area.focus(); }
   function close(){ overlay.classList.remove('on'); }
+  function persist(){ if(storageKey) localStorage.setItem(storageKey, area.innerHTML); }
 
   fab.addEventListener('click', open);
-  overlay.querySelector('#txtedClose').addEventListener('click', close);
-  overlay.addEventListener('click', function(e){ if(e.target === overlay) close(); });
+  overlay.querySelector('#txtedClose').addEventListener('click', function(){ persist(); close(); });
+  overlay.addEventListener('click', function(e){ if(e.target === overlay){ persist(); close(); } });
+  area.addEventListener('input', persist);
+
+  overlay.querySelectorAll('.txted-tb[data-cmd]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      area.focus();
+      document.execCommand(btn.dataset.cmd, false, btn.dataset.val || null);
+      persist();
+    });
+  });
+
+  overlay.querySelector('#txtedImgBtn').addEventListener('click', function(){ imgInput.click(); });
+  imgInput.addEventListener('change', function(){
+    var file = imgInput.files && imgInput.files[0];
+    if(!file) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      area.focus();
+      document.execCommand('insertImage', false, reader.result);
+      persist();
+    };
+    reader.readAsDataURL(file);
+    imgInput.value = '';
+  });
 
   overlay.querySelector('#txtedOpen').addEventListener('click', function(){ input.click(); });
-
   input.addEventListener('change', function(){
     var file = input.files && input.files[0];
     if(!file) return;
     var reader = new FileReader();
     reader.onload = function(){
-      area.value = reader.result;
+      if(file.name.toLowerCase().endsWith('.html')){
+        area.innerHTML = reader.result;
+      } else {
+        area.textContent = reader.result;
+      }
       currentName = file.name;
       nameEl.textContent = file.name;
       statusEl.textContent = 'Carregado — edite e salve quando terminar';
+      persist();
     };
     reader.readAsText(file);
     input.value = '';
   });
 
   overlay.querySelector('#txtedNew').addEventListener('click', function(){
-    area.value = '';
-    currentName = 'documento.txt';
+    area.innerHTML = '';
+    currentName = 'documento.html';
     nameEl.textContent = 'Novo documento';
     statusEl.textContent = 'Digite e salve quando terminar';
+    persist();
     area.focus();
   });
 
   overlay.querySelector('#txtedSave').addEventListener('click', function(){
-    var blob = new Blob([area.value], {type:'text/plain;charset=utf-8'});
+    var html = '<!DOCTYPE html><meta charset="utf-8"><title>' + currentName + '</title>' +
+      '<style>body{font-family:system-ui,sans-serif;line-height:1.6;max-width:720px;margin:40px auto;padding:0 20px}img{max-width:100%}</style>' +
+      area.innerHTML;
+    var blob = new Blob([html], {type:'text/html;charset=utf-8'});
     var url = URL.createObjectURL(blob);
     var a = document.createElement('a');
+    var baseName = (currentName || 'documento').replace(/\.[^.]+$/, '');
     a.href = url;
-    a.download = currentName || 'documento.txt';
+    a.download = baseName + '.html';
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -83,6 +151,6 @@
   });
 
   document.addEventListener('keydown', function(e){
-    if(e.key === 'Escape' && overlay.classList.contains('on')) close();
+    if(e.key === 'Escape' && overlay.classList.contains('on')){ persist(); close(); }
   });
 })();
