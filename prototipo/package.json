@@ -1,0 +1,8 @@
+{
+  "name": "farmaconsulta-prototipo",
+  "private": true,
+  "description": "API mínima (Vercel Functions) para o editor de documento dos protótipos salvar no Vercel Blob em vez de só no navegador.",
+  "dependencies": {
+    "@vercel/blob": "^2.9.0"
+  }
+}

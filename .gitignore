@@ -26,3 +26,7 @@ Thumbs.db
 
 # Uploads de usuário
 backend/uploads/
+
+# Vercel (API do protótipo)
+prototipo/node_modules
+prototipo/.vercel

@@ -2,7 +2,9 @@
   var docKey = window.PROTO_DOC_KEY || null;
   var doc = (docKey && window.PROTO_DOCS && window.PROTO_DOCS[docKey]) || null;
   var storageKey = docKey ? 'proto-doc-' + docKey : null;
+  var apiUrl = docKey ? ('/api/doc?key=' + encodeURIComponent(docKey)) : null;
   var currentName = (doc && doc.name) || 'documento.txt';
+  var remoteOk = false; // vira true assim que um GET ou POST no servidor funcionar
 
   var fabRight = document.createElement('button');
   fabRight.id = 'txtEditorFab';
@@ -103,12 +105,52 @@
       nameEl.textContent = 'Nenhum documento';
       statusEl.textContent = 'Abra um arquivo ou comece a digitar';
     }
+
+    if(apiUrl){
+      fetch(apiUrl).then(function(r){
+        if(r.status === 404){ remoteOk = true; return null; }
+        if(!r.ok) throw new Error('status ' + r.status);
+        return r.json();
+      }).then(function(data){
+        remoteOk = true;
+        if(data && data.found){
+          area.innerHTML = data.html;
+          nameEl.textContent = currentName;
+          statusEl.textContent = 'Carregado do servidor';
+          if(storageKey) localStorage.setItem(storageKey, area.innerHTML);
+        }
+      }).catch(function(){
+        // sem servidor disponível (ex: aberto como file:// ou fora do Vercel) — segue com o que já carregou localmente
+      });
+    }
   }
   loadInitial();
 
   function open(side){ overlay.dataset.side = side || 'right'; overlay.classList.add('on'); pushBody(); area.focus(); }
   function close(){ overlay.classList.remove('on'); releaseBody(); }
-  function persist(){ if(storageKey) localStorage.setItem(storageKey, area.innerHTML); }
+
+  var saveTimer = null;
+  function persist(){
+    if(storageKey) localStorage.setItem(storageKey, area.innerHTML);
+    if(!apiUrl) return;
+    statusEl.textContent = 'Salvando…';
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(function(){
+      fetch(apiUrl, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({html: area.innerHTML})
+      }).then(function(r){
+        if(!r.ok) throw new Error('status ' + r.status);
+        remoteOk = true;
+        statusEl.textContent = 'Salvo no servidor às ' + new Date().toLocaleTimeString('pt-BR');
+      }).catch(function(){
+        statusEl.textContent = remoteOk
+          ? 'Não foi possível salvar no servidor agora (salvo só neste navegador)'
+          : 'Sem servidor — salvo só neste navegador';
+      });
+    }, 700);
+  }
 
   fabRight.addEventListener('click', function(){ open('right'); });
   fabLeft.addEventListener('click', function(){ open('left'); });
