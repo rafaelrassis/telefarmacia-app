@@ -96,14 +96,14 @@
     if(saved !== null){
       area.innerHTML = saved;
       nameEl.textContent = currentName;
-      statusEl.textContent = 'Edições salvas neste navegador';
+      setStatus('Edições salvas neste navegador', false);
     } else if(doc){
       area.innerHTML = doc.html;
       nameEl.textContent = currentName;
-      statusEl.textContent = 'Documento do protótipo';
+      setStatus('Documento do protótipo', false);
     } else {
       nameEl.textContent = 'Nenhum documento';
-      statusEl.textContent = 'Abra um arquivo ou comece a digitar';
+      setStatus('Abra um arquivo ou comece a digitar', false);
     }
 
     if(apiUrl){
@@ -116,7 +116,7 @@
         if(data && data.found){
           area.innerHTML = data.html;
           nameEl.textContent = currentName;
-          statusEl.textContent = 'Carregado do servidor';
+          setStatus('Carregado do servidor', false);
           if(storageKey) localStorage.setItem(storageKey, area.innerHTML);
         }
       }).catch(function(){
@@ -129,11 +129,16 @@
   function open(side){ overlay.dataset.side = side || 'right'; overlay.classList.add('on'); pushBody(); area.focus(); }
   function close(){ overlay.classList.remove('on'); releaseBody(); }
 
+  function setStatus(text, isError){
+    statusEl.textContent = text;
+    statusEl.classList.toggle('txted-status-error', !!isError);
+  }
+
   var saveTimer = null;
   function persist(){
     if(storageKey) localStorage.setItem(storageKey, area.innerHTML);
     if(!apiUrl) return;
-    statusEl.textContent = 'Salvando…';
+    setStatus('Salvando…', false);
     clearTimeout(saveTimer);
     saveTimer = setTimeout(function(){
       fetch(apiUrl, {
@@ -143,11 +148,13 @@
       }).then(function(r){
         if(!r.ok) throw new Error('status ' + r.status);
         remoteOk = true;
-        statusEl.textContent = 'Salvo no servidor às ' + new Date().toLocaleTimeString('pt-BR');
+        setStatus('Salvo no servidor às ' + new Date().toLocaleTimeString('pt-BR'), false);
       }).catch(function(){
-        statusEl.textContent = remoteOk
-          ? 'Não foi possível salvar no servidor agora (salvo só neste navegador)'
-          : 'Sem servidor — salvo só neste navegador';
+        if(remoteOk){
+          setStatus('Erro ao salvar no servidor — suas alterações ficaram só neste navegador', true);
+        } else {
+          setStatus('Sem servidor — salvo só neste navegador', false);
+        }
       });
     }, 700);
   }
@@ -217,19 +224,19 @@
     function loaded(){
       currentName = file.name;
       nameEl.textContent = file.name;
-      statusEl.textContent = 'Carregado — edite e salve quando terminar';
+      setStatus('Carregado — edite e salve quando terminar', false);
       persist();
     }
 
     if(name.endsWith('.docx')){
-      statusEl.textContent = 'Convertendo documento Word…';
+      setStatus('Convertendo documento Word…', false);
       var reader1 = new FileReader();
       reader1.onload = function(){
         window.mammoth.convertToHtml({arrayBuffer: reader1.result}).then(function(result){
           area.innerHTML = result.value;
           loaded();
         }).catch(function(err){
-          statusEl.textContent = 'Não foi possível ler este .docx (' + err.message + ')';
+          setStatus('Não foi possível ler este .docx (' + err.message + ')', true);
         });
       };
       reader1.readAsArrayBuffer(file);
@@ -249,10 +256,11 @@
   });
 
   overlay.querySelector('#txtedNew').addEventListener('click', function(){
+    if(!confirm('Tem certeza? O conteúdo atual deste documento será apagado.')) return;
     area.innerHTML = '';
     currentName = 'documento.html';
     nameEl.textContent = 'Novo documento';
-    statusEl.textContent = 'Digite e salve quando terminar';
+    setStatus('Digite e salve quando terminar', false);
     persist();
     area.focus();
   });
@@ -271,7 +279,7 @@
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
-    statusEl.textContent = 'Salvo em ' + new Date().toLocaleTimeString('pt-BR');
+    setStatus('Baixado em ' + new Date().toLocaleTimeString('pt-BR'), false);
   });
 
   document.addEventListener('keydown', function(e){
