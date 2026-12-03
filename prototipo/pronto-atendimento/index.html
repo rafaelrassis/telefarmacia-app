@@ -273,36 +273,64 @@
 
   <!-- ═══════ 6 · HOME DO PACIENTE ═══════ -->
   <section class="screen" id="s6">
-    <div class="phone">
-      <div class="appbar">
-        <div class="brand"><div class="mark">F</div>FarmaConsulta</div>
-        <div class="who"><b>Maria A.</b>Pronto-atendimento</div>
+    <div class="navbar">
+      <div class="logo">
+        <div class="mk">F</div>
+        <div class="wd">Farma<em>Consulta</em></div>
       </div>
-      <div class="body">
-        <h2 class="title" style="font-size:19px">Olá, Maria</h2>
-        <p style="font-size:12.5px;color:var(--muted);margin-top:2px">Você está no atendimento da unidade. Fale com um farmacêutico agora.</p>
-
-        <div class="mt2">
-          <button class="card" style="width:100%;text-align:left;border-color:var(--brand);background:var(--brand-wash);display:flex;flex-direction:column;align-items:flex-start;gap:9px;padding:17px">
-            <span style="width:38px;height:38px;border-radius:999px;background:var(--brand-deep);color:#fff;display:grid;place-items:center;font-size:17px">⚡</span>
-            <b style="font-family:var(--font-heading);font-size:15px">Falar com farmacêutico</b>
-            <span style="font-size:12px;color:var(--muted);line-height:1.5">2 farmacêuticos online agora</span>
-          </button>
+      <div class="navr">
+        <span class="hi">Olá, <b>Maria</b></span>
+        <span class="badge info"><span class="dot"></span>Paciente</span>
+        <div class="bell">🔔<em>1</em></div>
+        <a class="navlk" href="#s6">Meu Perfil</a>
+        <a class="navlk" href="#s4">Sair</a>
+      </div>
+    </div>
+    <div class="body">
+      <div class="row between" style="align-items:flex-start;gap:14px">
+        <div class="hello">
+          <h1>Olá, Maria</h1>
+          <p>Bem-vindo(a) de volta</p>
         </div>
+        <span class="badge neutral">Pronto-atendimento · UPA</span>
+      </div>
 
-        <div class="note info mt">⌾ No modo pronto-atendimento não há agendamento, carteira nem cobrança: um botão só.</div>
+      <div class="pchips">
+        <button class="pchip on"><span class="av">M</span>Você</button>
+      </div>
 
-        <div class="card mt2">
-          <div class="row between mb">
-            <h3 style="font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0">Meus atendimentos</h3>
-            <button class="btn sm secondary">Documentos</button>
-          </div>
-          <div class="soft" style="text-align:center;padding:20px 14px">
-            <p style="font-size:12.5px;color:var(--muted);line-height:1.55">Nenhum atendimento anterior.<br>O de hoje aparece aqui quando terminar.</p>
-          </div>
+      <div class="actions">
+        <button class="action hot">
+          <span class="ic">⚡</span>
+          <b>Falar com farmacêutico</b>
+          <span>2 farmacêuticos online agora</span>
+        </button>
+      </div>
+
+      <div class="note info mt">⌾ No modo pronto-atendimento não há agendamento, carteira nem cobrança: fica só o botão de falar agora.</div>
+
+      <div class="panel">
+        <div class="ph">
+          <h3>Minhas consultas</h3>
+          <button class="btn sm secondary">▤ Meus documentos</button>
         </div>
+        <h4>Meus Atendimentos</h4>
+        <div class="filters">
+          <div class="field"><label>De</label><input class="inp" placeholder="dd/mm/aaaa"></div>
+          <div class="field"><label>Até</label><input class="inp" placeholder="dd/mm/aaaa"></div>
+          <div class="field"><label>Status</label>
+            <select class="inp"><option>Todos</option><option>Em andamento</option><option>Concluído</option></select>
+          </div>
+          <p style="font-size:12px;color:var(--muted);padding-bottom:13px">0 resultados</p>
+        </div>
+        <div class="soft mt" style="text-align:center;padding:26px 16px">
+          <p style="font-size:12.5px;color:var(--muted);line-height:1.6">Nenhum atendimento anterior.<br>O de hoje aparece aqui quando terminar.</p>
+        </div>
+      </div>
 
-        <div class="row mt2"><button class="btn primary block" data-go="s7">Falar com farmacêutico</button></div>
+      <div class="row end mt2">
+        <button class="btn ghost" data-go="s5">Voltar</button>
+        <button class="btn primary" data-go="s7">Falar com farmacêutico</button>
       </div>
     </div>
   </section>
@@ -367,7 +395,7 @@
     s6:['6 · Paciente','Home do paciente'],
     s7:['7 · Paciente','Atendimento com farmacêutico']
   };
-  var phoneOnly = {s5:1, s6:1};
+  var phoneOnly = {s5:1};
   var nav = document.getElementById('nav');
   var crumb = document.getElementById('crumb');
 
