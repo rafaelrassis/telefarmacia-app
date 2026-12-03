@@ -50,7 +50,7 @@
       '</div>' +
       '<div id="txtedArea" class="txted-area" contenteditable="true"></div>' +
       '<div class="txted-foot">' +
-        '<input type="file" id="txtedInput" accept=".txt,.html,text/plain,text/html" hidden>' +
+        '<input type="file" id="txtedInput" accept=".txt,.html,.docx,text/plain,text/html,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>' +
         '<input type="file" id="txtedImgInput" accept="image/*" hidden>' +
         '<button type="button" class="btn secondary sm" id="txtedOpen">Abrir arquivo…</button>' +
         '<button type="button" class="btn ghost sm" id="txtedNew">Novo</button>' +
@@ -170,19 +170,39 @@
   input.addEventListener('change', function(){
     var file = input.files && input.files[0];
     if(!file) return;
-    var reader = new FileReader();
-    reader.onload = function(){
-      if(file.name.toLowerCase().endsWith('.html')){
-        area.innerHTML = reader.result;
-      } else {
-        area.textContent = reader.result;
-      }
+    var name = file.name.toLowerCase();
+
+    function loaded(){
       currentName = file.name;
       nameEl.textContent = file.name;
       statusEl.textContent = 'Carregado — edite e salve quando terminar';
       persist();
-    };
-    reader.readAsText(file);
+    }
+
+    if(name.endsWith('.docx')){
+      statusEl.textContent = 'Convertendo documento Word…';
+      var reader1 = new FileReader();
+      reader1.onload = function(){
+        window.mammoth.convertToHtml({arrayBuffer: reader1.result}).then(function(result){
+          area.innerHTML = result.value;
+          loaded();
+        }).catch(function(err){
+          statusEl.textContent = 'Não foi possível ler este .docx (' + err.message + ')';
+        });
+      };
+      reader1.readAsArrayBuffer(file);
+    } else {
+      var reader2 = new FileReader();
+      reader2.onload = function(){
+        if(name.endsWith('.html')){
+          area.innerHTML = reader2.result;
+        } else {
+          area.textContent = reader2.result;
+        }
+        loaded();
+      };
+      reader2.readAsText(file);
+    }
     input.value = '';
   });
 
