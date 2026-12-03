@@ -26,6 +26,7 @@
   overlay.dataset.side = 'right';
   overlay.innerHTML =
     '<div class="txted-panel">' +
+      '<div class="txted-resize" id="txtedResize"></div>' +
       '<div class="txted-head">' +
         '<div class="txted-title">' +
           '<span class="txted-ic">📄</span>' +
@@ -64,6 +65,27 @@
   var statusEl = overlay.querySelector('#txtedStatus');
   var input = overlay.querySelector('#txtedInput');
   var imgInput = overlay.querySelector('#txtedImgInput');
+  var panel = overlay.querySelector('.txted-panel');
+  var resizeHandle = overlay.querySelector('#txtedResize');
+
+  var MIN_W = 300;
+  var width = parseInt(localStorage.getItem('proto-doc-width'), 10) || 420;
+
+  function maxWidth(){ return Math.max(MIN_W, window.innerWidth - 320); }
+  function applyWidth(w){
+    width = Math.min(Math.max(w, MIN_W), maxWidth());
+    panel.style.width = width + 'px';
+    if(overlay.classList.contains('on')) pushBody();
+  }
+  function pushBody(){
+    document.body.style.marginLeft = overlay.dataset.side === 'left' ? width + 'px' : '';
+    document.body.style.marginRight = overlay.dataset.side === 'right' ? width + 'px' : '';
+  }
+  function releaseBody(){
+    document.body.style.marginLeft = '';
+    document.body.style.marginRight = '';
+  }
+  applyWidth(width);
 
   function loadInitial(){
     var saved = storageKey ? localStorage.getItem(storageKey) : null;
@@ -82,15 +104,43 @@
   }
   loadInitial();
 
-  function open(side){ overlay.dataset.side = side || 'right'; overlay.classList.add('on'); area.focus(); }
-  function close(){ overlay.classList.remove('on'); }
+  function open(side){ overlay.dataset.side = side || 'right'; overlay.classList.add('on'); pushBody(); area.focus(); }
+  function close(){ overlay.classList.remove('on'); releaseBody(); }
   function persist(){ if(storageKey) localStorage.setItem(storageKey, area.innerHTML); }
 
   fabRight.addEventListener('click', function(){ open('right'); });
   fabLeft.addEventListener('click', function(){ open('left'); });
   overlay.querySelector('#txtedClose').addEventListener('click', function(){ persist(); close(); });
-  overlay.addEventListener('click', function(e){ if(e.target === overlay){ persist(); close(); } });
   area.addEventListener('input', persist);
+
+  var dragging = false, dragStartX = 0, dragStartW = 0;
+  function dragMove(clientX){
+    var delta = overlay.dataset.side === 'left' ? (clientX - dragStartX) : (dragStartX - clientX);
+    applyWidth(dragStartW + delta);
+  }
+  function dragEnd(){
+    if(!dragging) return;
+    dragging = false;
+    overlay.classList.remove('resizing');
+    document.body.classList.remove('txted-resizing');
+    localStorage.setItem('proto-doc-width', String(width));
+  }
+  resizeHandle.addEventListener('mousedown', function(e){
+    dragging = true; dragStartX = e.clientX; dragStartW = width;
+    overlay.classList.add('resizing');
+    document.body.classList.add('txted-resizing');
+    e.preventDefault();
+  });
+  window.addEventListener('mousemove', function(e){ if(dragging) dragMove(e.clientX); });
+  window.addEventListener('mouseup', dragEnd);
+  resizeHandle.addEventListener('touchstart', function(e){
+    dragging = true; dragStartX = e.touches[0].clientX; dragStartW = width;
+    overlay.classList.add('resizing');
+    document.body.classList.add('txted-resizing');
+  }, {passive:true});
+  window.addEventListener('touchmove', function(e){ if(dragging) dragMove(e.touches[0].clientX); }, {passive:true});
+  window.addEventListener('touchend', dragEnd);
+  window.addEventListener('resize', function(){ applyWidth(width); });
 
   overlay.querySelectorAll('.txted-tb[data-cmd]').forEach(function(btn){
     btn.addEventListener('click', function(){
