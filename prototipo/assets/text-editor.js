@@ -4,17 +4,26 @@
   var storageKey = docKey ? 'proto-doc-' + docKey : null;
   var currentName = (doc && doc.name) || 'documento.txt';
 
-  var fab = document.createElement('button');
-  fab.id = 'txtEditorFab';
-  fab.className = 'txted-fab';
-  fab.type = 'button';
-  fab.title = 'Abrir documento';
-  fab.innerHTML = '📄';
-  document.body.appendChild(fab);
+  var fabRight = document.createElement('button');
+  fabRight.id = 'txtEditorFab';
+  fabRight.className = 'txted-fab right';
+  fabRight.type = 'button';
+  fabRight.title = 'Abrir documento';
+  fabRight.innerHTML = '📄';
+  document.body.appendChild(fabRight);
+
+  var fabLeft = document.createElement('button');
+  fabLeft.id = 'txtEditorFabLeft';
+  fabLeft.className = 'txted-fab left';
+  fabLeft.type = 'button';
+  fabLeft.title = 'Abrir documento';
+  fabLeft.innerHTML = '📄';
+  document.body.appendChild(fabLeft);
 
   var overlay = document.createElement('div');
   overlay.id = 'txtEditorOverlay';
   overlay.className = 'txted-overlay';
+  overlay.dataset.side = 'right';
   overlay.innerHTML =
     '<div class="txted-panel">' +
       '<div class="txted-head">' +
@@ -73,11 +82,12 @@
   }
   loadInitial();
 
-  function open(){ overlay.classList.add('on'); area.focus(); }
+  function open(side){ overlay.dataset.side = side || 'right'; overlay.classList.add('on'); area.focus(); }
   function close(){ overlay.classList.remove('on'); }
   function persist(){ if(storageKey) localStorage.setItem(storageKey, area.innerHTML); }
 
-  fab.addEventListener('click', open);
+  fabRight.addEventListener('click', function(){ open('right'); });
+  fabLeft.addEventListener('click', function(){ open('left'); });
   overlay.querySelector('#txtedClose').addEventListener('click', function(){ persist(); close(); });
   overlay.addEventListener('click', function(e){ if(e.target === overlay){ persist(); close(); } });
   area.addEventListener('input', persist);
