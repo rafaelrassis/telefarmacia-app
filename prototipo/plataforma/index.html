@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Plataforma — Protótipo FarmaConsulta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/proto.css">
+</head>
+<body data-device="desktop">
+<div class="shell">
+
+<aside class="nav" id="nav">
+  <a class="backlink" href="../">← Protótipos</a>
+  <h1 style="margin-top:14px">A Plataforma</h1>
+  <p class="sub">Como os cinco canais se conectam no mesmo sistema</p>
+
+  <div class="navgroup">
+    <span>A tese</span>
+    <button class="navlink" data-screen="p1"><i>1</i>Cinco portas, um núcleo</button>
+    <button class="navlink" data-screen="p2"><i>2</i>O paciente é o mesmo</button>
+    <button class="navlink" data-screen="p3"><i>3</i>A fila é a mesma</button>
+  </div>
+
+  <div class="navgroup">
+    <span>Parametrização</span>
+    <button class="navlink" data-screen="p4"><i>4</i>O que muda por canal</button>
+    <button class="navlink" data-screen="p5"><i>5</i>Uma pessoa, dois canais</button>
+  </div>
+
+  <div class="navgroup">
+    <span>Comercial</span>
+    <button class="navlink" data-screen="p6"><i>$</i>Quem paga em cada canal</button>
+  </div>
+
+  <div class="navgroup">
+    <span>Escala</span>
+    <button class="navlink" data-screen="p7"><i>◧</i>Canal novo é configuração</button>
+  </div>
+
+  <div class="navtools">
+    <div class="tool"><span>Tema</span>
+      <div class="seg" id="segTheme">
+        <button data-theme="light" class="on">Claro</button>
+        <button data-theme="dark">Escuro</button>
+      </div>
+    </div>
+    <p style="font-size:10.5px;color:var(--muted);line-height:1.5;margin-top:4px">Telas mocadas a partir do design system do app. Todos os dados são fictícios; nenhum dado real de paciente foi usado.</p>
+  </div>
+</aside>
+
+<main class="stage">
+  <div class="stagebar">
+    <div style="display:flex;align-items:center;gap:10px">
+      <button class="navtoggle" id="navToggle">☰ Telas</button>
+      <p class="crumb" id="crumb"></p>
+    </div>
+    <div class="steps">
+      <button class="stepbtn" id="prev">← Anterior</button>
+      <button class="stepbtn" id="next">Próxima →</button>
+    </div>
+  </div>
+
+  <div class="device" id="device">
+
+  <!-- ═══════ 1 · CINCO PORTAS, UM NÚCLEO ═══════ -->
+  <section class="screen" id="p1">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta</div>
+      <span class="badge info"><span class="dot"></span>Arquitetura de canais</span>
+    </div>
+    <div class="body">
+      <p class="kicker">A tese</p>
+      <h2 class="title">Cinco portas de entrada, um só núcleo</h2>
+      <p class="lead">Cada canal muda o jeito que o paciente chega e quem paga a conta. O que acontece no meio — a fila, o farmacêutico, o registro do atendimento — é o mesmo código em todos eles. É isso que separa uma plataforma de cinco produtos.</p>
+
+      <div class="plat-flow mt2">
+        <div class="plat-col">
+          <span>Como o paciente chega</span>
+          <div class="plat-node in"><i>1</i><div><b>Plataforma atual · crédito</b><small>Paciente entra pelo app, compra crédito por PIX e fala com o farmacêutico. É o sistema que já está no ar.</small></div></div>
+          <div class="plat-node in"><i>2</i><div><b>Pronto-atendimento · UPA</b><small>Vem da triagem da unidade, antes do médico. Login por CPF, sem pagar nada.</small></div></div>
+          <div class="plat-node in"><i>3</i><div><b>Farmácias parceiras</b><small>Totem na loja ou celular com agendamento. A farmácia paga pelo atendimento.</small></div></div>
+          <div class="plat-node in"><i>4</i><div><b>Remédio em Casa</b><small>Acamado que já recebe medicamento em casa. A farmácia central agenda; o paciente só atende.</small></div></div>
+          <div class="plat-node in"><i>5</i><div><b>Dispensação assistida</b><small>Unidade sem farmacêutico. O auxiliar recebe a receita, o atendimento acontece no totem.</small></div></div>
+        </div>
+
+        <div class="plat-core">
+          <b>Núcleo FarmaConsulta</b>
+          <p>Um backend, um banco, um app. Idêntico nos cinco canais.</p>
+          <ul>
+            <li><em>◉</em>Fila única de atendimento</li>
+            <li><em>◉</em>Agenda do farmacêutico</li>
+            <li><em>◉</em>Sala de atendimento em vídeo</li>
+            <li><em>◉</em>Prontuário por CPF</li>
+            <li><em>◉</em>Registro e conclusão do caso</li>
+          </ul>
+          <p class="plat-same">O ato farmacêutico não muda</p>
+        </div>
+
+        <div class="plat-col">
+          <span>O que sai do atendimento</span>
+          <div class="plat-node out"><i>✓</i><div><b>Orientação registrada</b><small>Conclusão escrita pelo farmacêutico, com PDF gerado e enviado.</small></div></div>
+          <div class="plat-node out"><i>✓</i><div><b>Plano de uso</b><small>Como tomar, em que horário, o que observar. Fica no histórico do paciente.</small></div></div>
+          <div class="plat-node out"><i>✓</i><div><b>Encaminhamento ao médico</b><small>Quando exige ato médico, sai estruturado — é o ganho de tempo que a UPA compra.</small></div></div>
+          <div class="plat-node out"><i>✓</i><div><b>Receita resolvida</b><small>Vira compra no balcão, link na loja online ou liberação item por item.</small></div></div>
+          <div class="plat-node out"><i>✓</i><div><b>Indicadores do contrato</b><small>Volume, tempo de espera e desfecho por unidade — a base da renovação.</small></div></div>
+        </div>
+      </div>
+
+      <div class="note info mt2"><span>▪</span><div>Os quatro canais novos não são produtos separados: são configurações do sistema que já está no ar. A maior parte das telas dos outros protótipos é a mesma tela, com outro rótulo e outro perfil de acesso.</div></div>
+    </div>
+  </section>
+
+  <!-- ═══════ 2 · O PACIENTE É O MESMO ═══════ -->
+  <section class="screen" id="p2">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta</div>
+      <span class="mock">◆ dados fictícios</span>
+    </div>
+    <div class="body">
+      <p class="kicker">A tese</p>
+      <h2 class="title">O paciente é o mesmo em todos os canais</h2>
+      <p class="lead">O CPF é a chave. A mesma pessoa pode ser atendida na farmácia parceira em agosto e no programa domiciliar em novembro — e o farmacêutico do segundo atendimento vê o primeiro. Isso é o que nenhuma prefeitura que só entrega caixa de remédio consegue oferecer.</p>
+
+      <div class="split mt2">
+        <div class="card">
+          <div class="row between mb">
+            <div><p style="font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)">Histórico consolidado</p>
+            <h4 style="font-family:var(--font-heading);font-size:17px;font-weight:700;margin-top:3px">Antônio R. · 78 anos</h4></div>
+            <span class="badge neutral">CPF ***.***.418-00</span>
+          </div>
+          <div class="plat-tl">
+            <div class="ev"><b><span class="plat-ch c2">Farmácia parceira</span> &nbsp;12/08/2026</b><small>Dúvida sobre horário da metformina no totem da loja. Orientação registrada; compra concluída no balcão.</small></div>
+            <div class="ev"><b><span class="plat-ch c1">Plataforma · crédito</span> &nbsp;27/09/2026</b><small>Filha comprou crédito e falou com o farmacêutico sobre tontura ao levantar. Encaminhado ao médico.</small></div>
+            <div class="ev"><b><span class="plat-ch c3">Remédio em Casa</span> &nbsp;10/11/2026</b><small>Entrou no programa municipal. Consulta agendada junto com a entrega mensal; plano de uso revisado.</small></div>
+            <div class="ev"><b><span class="plat-ch c3">Remédio em Casa</span> &nbsp;10/12/2026 · agendada</b><small>Revisão de adesão. O farmacêutico abre o caso já vendo os três atendimentos anteriores.</small></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <p class="kicker" style="font-size:10px">Quem vê o quê</p>
+            <h4 style="font-family:var(--font-heading);font-size:15px;font-weight:700;margin:5px 0 11px">Escopo de dados por papel</h4>
+            <div class="kv"><span>Farmacêutico</span><b>Histórico completo do CPF, com log de acesso</b></div>
+            <div class="kv"><span>Operador da farmácia central</span><b>Só os pacientes da própria unidade</b></div>
+            <div class="kv"><span>Auxiliar da unidade</span><b>Só o caso do dia, sem histórico clínico</b></div>
+            <div class="kv"><span>Gestor do contrato</span><b>Indicadores agregados, sem dado individual</b></div>
+          </div>
+          <div class="note warn mt"><span>▲</span><div><b>Decisão de arquitetura.</b> O paciente é uma entidade única por CPF, dona do histórico. O vínculo com cada canal é um registro separado. Se o paciente fosse duplicado por organização, o mesmo CPF viraria dois prontuários — e o farmacêutico atenderia sem ver o que foi dispensado no outro canal.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ 3 · A FILA É A MESMA ═══════ -->
+  <section class="screen" id="p3">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta</div>
+      <div class="who"><b>Dra. Helena M.</b>CRF-SP 00000 · plantão</div>
+    </div>
+    <div class="body">
+      <p class="kicker">A tese</p>
+      <h2 class="title">Um farmacêutico, uma fila, cinco canais</h2>
+      <p class="lead">O farmacêutico não escolhe em qual canal quer trabalhar: ele abre a fila e atende o próximo, com a etiqueta do canal ao lado para saber o contexto. Fragmentar a fila por contrato derrubaria a ocupação dele — e é justamente a ocupação que torna a plataforma rentável.</p>
+
+      <div class="card mt2">
+        <div class="row between mb">
+          <div class="row" style="gap:7px">
+            <button class="pill on">Todos os canais</button>
+            <button class="pill">UPA</button>
+            <button class="pill">Farmácias</button>
+            <button class="pill">Domiciliar</button>
+            <button class="pill">UBS</button>
+          </div>
+          <span class="mock">◆ fila fictícia</span>
+        </div>
+        <div class="list">
+          <div class="item"><div class="av">MS</div><div class="meta"><b>Maria S. · senha 014</b><small>Triagem verde · dor de garganta há 3 dias</small></div><div class="row" style="gap:7px;align-items:center"><span class="plat-ch c4">UPA</span><span class="badge warn">espera 2 min</span></div></div>
+          <div class="item"><div class="av">JP</div><div class="meta"><b>João P.</b><small>Totem da loja · dúvida sobre interação de dois remédios</small></div><div class="row" style="gap:7px;align-items:center"><span class="plat-ch c2">Farmácia</span><span class="badge warn">espera 1 min</span></div></div>
+          <div class="item"><div class="av">AR</div><div class="meta"><b>Antônio R. · agendado 14h</b><small>Revisão de adesão · 6 medicamentos de uso contínuo</small></div><div class="row" style="gap:7px;align-items:center"><span class="plat-ch c3">Domiciliar</span><span class="badge info">agendado</span></div></div>
+          <div class="item"><div class="av">LC</div><div class="meta"><b>Lucia C. · senha F-032</b><small>Receita com 3 itens aguardando liberação</small></div><div class="row" style="gap:7px;align-items:center"><span class="plat-ch">UBS</span><span class="badge info">na fila</span></div></div>
+          <div class="item"><div class="av">RT</div><div class="meta"><b>Rafael T.</b><small>Crédito ativo · dúvida sobre receita de antibiótico</small></div><div class="row" style="gap:7px;align-items:center"><span class="plat-ch c1">Crédito</span><span class="badge info">na fila</span></div></div>
+        </div>
+      </div>
+
+      <div class="grid g3 mt">
+        <div class="card metric"><small>Telas novas para o farmacêutico</small><b>0</b><p>A tela dele é a que já existe no app. Nenhum canal pediu alteração.</p></div>
+        <div class="card metric"><small>Filas separadas</small><b>1</b><p>Uma só. O canal é uma etiqueta no chamado, não um sistema à parte.</p></div>
+        <div class="card metric"><small>Contratos simultâneos</small><b>n</b><p>Um farmacêutico pode atender todos os contratos no mesmo plantão.</p></div>
+      </div>
+      <div class="note info mt"><span>▪</span><div>Para o investidor, esta é a tela que mostra a margem: o custo marginal de um contrato novo é o tempo do farmacêutico, não um time de desenvolvimento.</div></div>
+    </div>
+  </section>
+
+  <!-- ═══════ 4 · O QUE MUDA POR CANAL ═══════ -->
+  <section class="screen" id="p4">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta</div>
+      <span class="badge info"><span class="dot"></span>Matriz de parametrização</span>
+    </div>
+    <div class="body">
+      <p class="kicker">Parametrização</p>
+      <h2 class="title">A diferença entre os canais cabe em cinco colunas</h2>
+      <p class="lead">Nada abaixo exige código novo: é configuração guardada por organização. Quando um contrato novo chega, o que se preenche é esta linha.</p>
+
+      <div class="card mt2 scrollx">
+        <table class="tb tight">
+          <thead><tr><th>Canal</th><th>Acesso</th><th>Quem agenda</th><th>Dispositivo</th><th>Cobrança</th><th>Liberação item a item</th></tr></thead>
+          <tbody>
+            <tr><td><span class="plat-ch c1">Crédito</span></td><td>E-mail / Google</td><td>O próprio paciente</td><td>Celular e web</td><td>Crédito e assinatura</td><td>Não</td></tr>
+            <tr><td><span class="plat-ch c4">UPA</span></td><td>CPF</td><td>Ninguém · fila direta</td><td>Tablet e celular</td><td>Contrato com a unidade</td><td>Não</td></tr>
+            <tr><td><span class="plat-ch c2">Farmácias</span></td><td>CPF no totem / login no app</td><td>Paciente, quando agenda</td><td>Totem e celular</td><td>Contrato com a rede</td><td>Não</td></tr>
+            <tr><td><span class="plat-ch c3">Domiciliar</span></td><td>CPF do paciente</td><td>A farmácia central</td><td>Celular do cuidador</td><td>Contrato público</td><td>Não</td></tr>
+            <tr><td><span class="plat-ch">UBS</span></td><td>CPF no totem</td><td>Ninguém · fila direta</td><td>Tablet e totem</td><td>Contrato público</td><td><b>Sim</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="split mt2">
+        <div class="card">
+          <p class="kicker" style="font-size:10px">Como fica no sistema</p>
+          <h4 style="font-family:var(--font-heading);font-size:15px;font-weight:700;margin:5px 0 11px">Configuração da organização</h4>
+          <div class="plat-cfg"><span class="c">// Unidade Básica de Saúde — dispensação assistida</span><br>{<br>&nbsp;&nbsp;<span class="k">"acesso"</span>: <span class="v">"cpf_totem"</span>,<br>&nbsp;&nbsp;<span class="k">"agendamento"</span>: <span class="v">"nenhum"</span>,<br>&nbsp;&nbsp;<span class="k">"cobranca"</span>: <span class="v">"contrato"</span>,<br>&nbsp;&nbsp;<span class="k">"dispositivos"</span>: [<span class="v">"tablet"</span>, <span class="v">"totem"</span>],<br>&nbsp;&nbsp;<span class="k">"liberacaoItemPorItem"</span>: <span class="v">true</span>,<br>&nbsp;&nbsp;<span class="k">"carteira"</span>: <span class="v">false</span><br>}</div>
+        </div>
+        <div>
+          <div class="card">
+            <p class="kicker" style="font-size:10px">O que nunca muda</p>
+            <h4 style="font-family:var(--font-heading);font-size:15px;font-weight:700;margin:5px 0 11px">Igual nos cinco canais</h4>
+            <div class="kv"><span>Fila de atendimento</span><b>Mesmo código</b></div>
+            <div class="kv"><span>Sala de vídeo</span><b>Mesmo código</b></div>
+            <div class="kv"><span>Conclusão e PDF</span><b>Mesmo código</b></div>
+            <div class="kv"><span>Prontuário por CPF</span><b>Mesmo código</b></div>
+            <div class="kv"><span>Design system</span><b>Mesmo código</b></div>
+          </div>
+          <div class="note ok mt"><span>✓</span><div>Um repositório, uma base de dados, um deploy. Sem fork por canal — e portanto sem cinco versões da mesma fila para manter em sincronia.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ 5 · UMA PESSOA, DOIS CANAIS ═══════ -->
+  <section class="screen" id="p5">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta</div>
+      <span class="mock">◆ dados fictícios</span>
+    </div>
+    <div class="body">
+      <p class="kicker">Parametrização</p>
+      <h2 class="title">E quando a pessoa tem acesso a dois canais?</h2>
+      <p class="lead">Acontece com frequência: a atendente trabalha na farmácia parceira e também opera o programa domiciliar; o farmacêutico atende cinco contratos. O sistema resolve isso por ordem de prioridade, e na maioria dos casos ninguém precisa escolher nada.</p>
+
+      <div class="grid g3 mt2">
+        <div class="card"><span class="badge info">Regra 1</span><h4 style="font-family:var(--font-heading);font-size:14.5px;font-weight:700;margin:9px 0 6px">A entrada física manda</h4><p style="font-size:12px;color:var(--muted);line-height:1.55">Totem e tablet já sabem onde estão. O canal vem do aparelho, não de uma escolha. O paciente digita o CPF e cai no fluxo daquele lugar — zero ambiguidade.</p></div>
+        <div class="card"><span class="badge info">Regra 2</span><h4 style="font-family:var(--font-heading);font-size:14.5px;font-weight:700;margin:9px 0 6px">Um vínculo só, entra direto</h4><p style="font-size:12px;color:var(--muted);line-height:1.55">A grande maioria dos usuários pertence a uma organização. Para eles nada aparece: o login leva à tela do canal, como hoje.</p></div>
+        <div class="card"><span class="badge info">Regra 3</span><h4 style="font-family:var(--font-heading);font-size:14.5px;font-weight:700;margin:9px 0 6px">Vários vínculos, escolhe uma vez</h4><p style="font-size:12px;color:var(--muted);line-height:1.55">Aparece o seletor abaixo, o sistema lembra a última escolha e deixa trocar pela navbar. Não se pergunta de novo a cada login.</p></div>
+      </div>
+
+      <div class="card mt2">
+        <div style="text-align:center;margin-bottom:15px">
+          <p class="kicker" style="font-size:10px">Primeiro acesso de quem tem dois vínculos</p>
+          <h4 style="font-family:var(--font-heading);font-size:18px;font-weight:700;margin-top:5px">Olá, Juliana. Onde você está hoje?</h4>
+        </div>
+        <div class="plat-ctx">
+          <button class="opt on" data-ctx><div class="mk">RB</div><div><b>Rede Bem-Estar · Unidade Centro</b><small>Atendente · farmácia parceira</small></div></button>
+          <button class="opt" data-ctx><div class="mk">FC</div><div><b>Farmácia Central Municipal</b><small>Operadora · Remédio em Casa</small></div></button>
+        </div>
+        <p style="font-size:11px;color:var(--muted);text-align:center;margin-top:13px;line-height:1.5">A escolha fica guardada no aparelho. Trocar de contexto é um clique na navbar, igual trocar de perfil.</p>
+      </div>
+
+      <div class="split mt2">
+        <div class="note info"><span>▪</span><div><b>Para o farmacêutico, não se pergunta.</b> Ele atende vários contratos ao mesmo tempo, então a fila vem unificada com a etiqueta do canal. Obrigá-lo a escolher "em qual farmácia você está agora?" reduziria a ocupação do plantão sem nenhum ganho.</div></div>
+        <div class="note warn"><span>▲</span><div><b>Risco de segurança a tratar na implementação.</b> O contexto ativo precisa ser validado no servidor contra os vínculos reais do usuário a cada requisição. Aceitar o identificador da organização vindo da tela permitiria a um operador ler dados de outra unidade.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ 6 · QUEM PAGA EM CADA CANAL ═══════ -->
+  <section class="screen" id="p6">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta</div>
+      <span class="badge warn"><span class="dot"></span>Modelos em estudo</span>
+    </div>
+    <div class="body">
+      <p class="kicker">Comercial</p>
+      <h2 class="title">Cinco canais, cinco pagadores diferentes</h2>
+      <p class="lead">O mesmo atendimento é cobrado de cinco formas, de cinco bolsos. Nenhum canal depende do outro para existir, e o risco de concentração cai a cada contrato novo. Os valores são definidos a cada piloto — os modelos abaixo são a estrutura, não uma tabela de preços.</p>
+
+      <div class="grid g2 mt2">
+        <div class="model pick">
+          <span class="plat-ch c1">Canal 1 · no ar</span>
+          <h4>Plataforma atual · crédito</h4>
+          <div class="pz">B2C<em> · paciente paga</em></div>
+          <ul><li>Crédito comprado por PIX, consumido por atendimento</li><li>Assinatura mensal com N consultas, em especificação</li><li>Receita direta, sem intermediário e sem licitação</li><li>Serve de vitrine: é o canal que prova que o produto funciona</li></ul>
+        </div>
+        <div class="model">
+          <span class="plat-ch c4">Canal 2</span>
+          <h4>Pronto-atendimento · UPA</h4>
+          <div class="pz">B2B<em> · a unidade paga</em></div>
+          <ul><li>Contrato com a gestora da unidade ou a secretaria</li><li>O que se vende é tempo de médico liberado</li><li>Renovação sustentada pelo painel de indicadores</li><li>Ciclo de venda longo, contrato grande e recorrente</li></ul>
+        </div>
+        <div class="model">
+          <span class="plat-ch c2">Canal 3</span>
+          <h4>Farmácias parceiras</h4>
+          <div class="pz">B2B<em> · a farmácia paga</em></div>
+          <ul><li>Mensalidade por loja, com teto de atendimentos</li><li>Alternativa por atendimento realizado</li><li>Para a farmácia, é conversão de receita em venda</li><li>Escala por rede: um contrato, muitas lojas</li></ul>
+        </div>
+        <div class="model">
+          <span class="plat-ch c3">Canal 4</span>
+          <h4>Remédio em Casa</h4>
+          <div class="pz">B2G<em> · o município paga</em></div>
+          <ul><li>Contrato com a secretaria de saúde; paciente não paga</li><li>Programas de entrega domiciliar já existem e não têm acompanhamento farmacêutico</li><li>Valor por paciente acompanhado no mês</li><li>Entra como complemento de um programa já aprovado</li></ul>
+        </div>
+        <div class="model">
+          <span class="plat-ch">Canal 5</span>
+          <h4>Dispensação assistida</h4>
+          <div class="pz">B2G<em> · o município paga</em></div>
+          <ul><li>Contrato por unidade atendida</li><li>Resolve a unidade que dispensa sem farmacêutico presente</li><li>Maior mercado potencial e maior risco regulatório</li><li>Depende de consulta formal ao conselho antes de vender</li></ul>
+        </div>
+        <div class="model">
+          <span class="plat-ch">Transversal</span>
+          <h4>O que sustenta todos</h4>
+          <div class="pz">1<em> · time e sistema</em></div>
+          <ul><li>Um time de desenvolvimento, não cinco</li><li>Um plantão de farmacêuticos atendendo todos os contratos</li><li>Canal novo entra sem aumentar custo fixo</li><li>É aqui que a margem aparece</li></ul>
+        </div>
+      </div>
+
+      <div class="note warn mt2"><span>▲</span><div>Nenhum número desta página é resultado medido: o produto é pré-lançamento e não tem usuários reais. Valores e metas se definem contrato por contrato, no piloto.</div></div>
+    </div>
+  </section>
+
+  <!-- ═══════ 7 · CANAL NOVO É CONFIGURAÇÃO ═══════ -->
+  <section class="screen" id="p7">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta</div>
+      <div class="who"><b>Painel administrativo</b>Organizações e canais</div>
+    </div>
+    <div class="body">
+      <p class="kicker">Escala</p>
+      <h2 class="title">Canal novo é configuração, não desenvolvimento</h2>
+      <p class="lead">O objetivo desta arquitetura é que o sexto canal não precise de mim nem do time: uma organização nova é criada no painel, escolhe-se o tipo e ligam-se as funcionalidades. A tela abaixo é o que torna a plataforma vendável em escala.</p>
+
+      <div class="split mt2">
+        <div class="card">
+          <div class="row between mb">
+            <h4 style="font-family:var(--font-heading);font-size:16px;font-weight:700">Nova organização</h4>
+            <span class="mock">◆ tela fictícia</span>
+          </div>
+          <div class="grid g2">
+            <div class="field"><label>Nome</label><input class="inp" value="UBS Jardim Esperança" readonly></div>
+            <div class="field"><label>Identificador</label><input class="inp" value="ubs-jardim-esperanca" readonly></div>
+          </div>
+          <div class="field mt"><label>Tipo de canal</label>
+            <div class="row" style="gap:7px;margin-top:3px">
+              <button class="pill">Crédito</button><button class="pill">UPA</button><button class="pill">Farmácia</button><button class="pill">Domiciliar</button><button class="pill on">Unidade sem RT</button>
+            </div>
+          </div>
+          <div class="sep"></div>
+          <p style="font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px">Funcionalidades do canal</p>
+          <div class="plat-tog"><div><b>Acesso por CPF no totem</b><br><span>Sem e-mail e sem senha</span></div><button class="sw on" data-sw></button></div>
+          <div class="plat-tog"><div><b>Liberação item por item</b><br><span>Farmacêutico decide cada medicamento</span></div><button class="sw on" data-sw></button></div>
+          <div class="plat-tog"><div><b>Agendamento pelo paciente</b><br><span>Fila direta quando desligado</span></div><button class="sw" data-sw></button></div>
+          <div class="plat-tog"><div><b>Carteira e cobrança por crédito</b><br><span>Desligado em contrato público</span></div><button class="sw" data-sw></button></div>
+          <div class="plat-tog"><div><b>Painel de indicadores do contrato</b><br><span>Visível para a gestão da unidade</span></div><button class="sw on" data-sw></button></div>
+          <div class="row end mt"><button class="btn secondary sm">Cancelar</button><button class="btn primary sm">Criar organização</button></div>
+        </div>
+
+        <div>
+          <div class="card">
+            <p class="kicker" style="font-size:10px">O que isso significa</p>
+            <h4 style="font-family:var(--font-heading);font-size:15px;font-weight:700;margin:5px 0 11px">Custo de um canal novo</h4>
+            <div class="kv"><span>Repositórios a manter</span><b>1</b></div>
+            <div class="kv"><span>Bancos de dados</span><b>1</b></div>
+            <div class="kv"><span>Telas novas para o farmacêutico</span><b>0</b></div>
+            <div class="kv"><span>Deploy por canal</span><b>Nenhum</b></div>
+            <div class="kv"><span>Tempo para abrir um contrato</span><b>Preencher um formulário</b></div>
+          </div>
+          <div class="note ok mt"><span>✓</span><div><b>A alternativa descartada.</b> Um repositório por canal daria cinco cópias da mesma fila, cinco deploys e cinco versões do prontuário divergindo entre si. O trabalho de manutenção cresceria junto com as vendas — exatamente o contrário do que se quer mostrar a um investidor.</div></div>
+          <div class="note warn mt"><span>▲</span><div><b>Sequência importa.</b> Esta estrutura precisa existir antes da cobrança real entrar no ar. Se o pagamento nascer preso ao usuário em vez de à organização, refatorar depois significa mexer em cobrança com dinheiro de verdade circulando.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  </div>
+</main>
+</div>
+
+<script>
+(function(){
+  var order = ['p1','p2','p3','p4','p5','p6','p7'];
+  var names = {
+    p1:['1 · A tese','Cinco portas, um núcleo'],
+    p2:['2 · A tese','O paciente é o mesmo'],
+    p3:['3 · A tese','A fila é a mesma'],
+    p4:['4 · Parametrização','O que muda por canal'],
+    p5:['5 · Parametrização','Uma pessoa, dois canais'],
+    p6:['Comercial','Quem paga em cada canal'],
+    p7:['Escala','Canal novo é configuração']
+  };
+  var nav = document.getElementById('nav');
+  var crumb = document.getElementById('crumb');
+
+  function show(id){
+    if(order.indexOf(id) < 0) id = order[0];
+    document.querySelectorAll('.screen').forEach(function(s){ s.classList.toggle('on', s.id === id); });
+    document.querySelectorAll('.navlink').forEach(function(b){ b.classList.toggle('on', b.dataset.screen === id); });
+    var n = names[id];
+    crumb.innerHTML = n[0] + ' · <b>' + n[1] + '</b>';
+    var i = order.indexOf(id);
+    document.getElementById('prev').disabled = i === 0;
+    document.getElementById('next').disabled = i === order.length - 1;
+    try{ history.replaceState(null, '', '#' + id); }catch(e){}
+    window.scrollTo({top:0, behavior:'smooth'});
+    nav.classList.remove('open');
+  }
+  function current(){ var on = document.querySelector('.screen.on'); return on ? on.id : order[0]; }
+
+  document.querySelectorAll('.navlink').forEach(function(b){
+    b.addEventListener('click', function(){ show(b.dataset.screen); });
+  });
+  document.querySelectorAll('[data-go]').forEach(function(b){
+    b.addEventListener('click', function(){ show(b.dataset.go); });
+  });
+  document.getElementById('prev').addEventListener('click', function(){
+    var i = order.indexOf(current()); if(i > 0) show(order[i-1]);
+  });
+  document.getElementById('next').addEventListener('click', function(){
+    var i = order.indexOf(current()); if(i < order.length-1) show(order[i+1]);
+  });
+  document.getElementById('navToggle').addEventListener('click', function(){ nav.classList.toggle('open'); });
+
+  document.querySelectorAll('#segTheme button').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.documentElement.setAttribute('data-theme', b.dataset.theme);
+      try{ localStorage.setItem('proto-theme', b.dataset.theme); }catch(e){}
+      document.querySelectorAll('#segTheme button').forEach(function(x){ x.classList.toggle('on', x === b); });
+    });
+  });
+  try{
+    var saved = localStorage.getItem('proto-theme');
+    if(saved){
+      document.documentElement.setAttribute('data-theme', saved);
+      document.querySelectorAll('#segTheme button').forEach(function(x){ x.classList.toggle('on', x.dataset.theme === saved); });
+    }
+  }catch(e){}
+
+  // seletor de contexto (tela 5) e filtros de canal da fila (tela 3)
+  document.querySelectorAll('[data-ctx]').forEach(function(b){
+    b.addEventListener('click', function(){
+      b.parentNode.querySelectorAll('[data-ctx]').forEach(function(x){ x.classList.toggle('on', x === b); });
+    });
+  });
+  document.querySelectorAll('#p3 .pill, #p7 .pill').forEach(function(b){
+    b.addEventListener('click', function(){
+      b.parentNode.querySelectorAll('.pill').forEach(function(x){ x.classList.toggle('on', x === b); });
+    });
+  });
+  document.querySelectorAll('[data-sw]').forEach(function(b){
+    b.addEventListener('click', function(){ b.classList.toggle('on'); });
+  });
+
+  show((window.location.hash || '').slice(1) || 'p1');
+})();
+</script>
+<script src="../assets/vendor/mammoth.browser.min.js"></script>
+<script src="../assets/proto-docs.js"></script>
+<script>window.PROTO_DOC_KEY = "plataforma";</script>
+<script src="../assets/text-editor.js"></script>
+</body>
+</html>

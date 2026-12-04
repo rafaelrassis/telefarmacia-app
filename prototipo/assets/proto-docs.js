@@ -45,6 +45,19 @@ window.PROTO_DOCS = {
       '<p>Filha, Marta R., presente nos horários de administração.</p>' +
       '<p><i>Documento fictício, apenas para demonstração do protótipo.</i></p>'
   },
+  'plataforma': {
+    name: 'Arquitetura de Canais — nota interna.doc',
+    html:
+      '<h1>Arquitetura de Canais</h1>' +
+      '<p>Nota de decisão: os cinco canais rodam no mesmo front-end e no mesmo back-end, parametrizados por organização. Sem fork por canal.</p>' +
+      '<h2>O que varia por canal</h2>' +
+      '<ul><li>Forma de acesso (e-mail, CPF, CPF no totem)</li><li>Quem agenda a consulta</li><li>Forma de cobrança (crédito, contrato, nenhuma)</li><li>Dispositivo (celular, tablet, totem)</li><li>Liberação item por item</li></ul>' +
+      '<h2>O que nunca varia</h2>' +
+      '<p>Fila de atendimento, sala de vídeo, conclusão com PDF, prontuário por CPF e design system. A tela do farmacêutico é a mesma em todos os canais.</p>' +
+      '<h2>Pendências</h2>' +
+      '<ul><li>Modelar organização e vínculo antes de implementar a cobrança real</li><li>Validar o contexto ativo no servidor a cada requisição</li><li>Paciente único por CPF, nunca duplicado por organização</li></ul>' +
+      '<p><i>Documento fictício, apenas para demonstração do protótipo.</i></p>'
+  },
   'dispensacao-assistida': {
     name: 'Receita e Termo de Liberação.doc',
     html:
