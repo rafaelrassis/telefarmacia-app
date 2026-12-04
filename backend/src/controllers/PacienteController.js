@@ -1,11 +1,7 @@
 import { PrismaClient } from '@prisma/client';
-import { createReadStream, existsSync } from 'fs';
-import { join, dirname } from 'path';
-import { fileURLToPath } from 'url';
+import { pipeObject, keyFromUploadUrl } from '../utils/storage.js';
 
 const prisma      = new PrismaClient();
-const __dirname   = dirname(fileURLToPath(import.meta.url));
-const UPLOAD_DIR  = process.env.UPLOAD_DIR || join(__dirname, '../../../uploads');
 
 const VERSAO_TERMOS = process.env.TERMOS_VERSAO || '1.0';
 
@@ -525,16 +521,11 @@ export const getReceitaPdfPaciente = async (req, res) => {
     const pdfUrl = rows[0]?.pdf_url ?? null;
     if (!pdfUrl) return res.status(404).json({ error: 'PDF não encontrado.' });
 
-    const relativePath = pdfUrl.replace(/^\/uploads\//, '');
-    const filepath     = join(UPLOAD_DIR, relativePath);
-    if (!existsSync(filepath)) return res.status(404).json({ error: 'Arquivo não encontrado.' });
-
     const filename = doc === 'encaminhamento' ? `encaminhamento-${id}.pdf` : `receita-${id}.pdf`;
-    res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
-    res.setHeader('Content-Type', 'application/pdf');
-    createReadStream(filepath).pipe(res);
+    await pipeObject(res, keyFromUploadUrl(pdfUrl), { contentType: 'application/pdf', filename });
   } catch (err) {
     console.error('getReceitaPdfPaciente error:', err);
+    if (res.headersSent) return res.destroy(err);
     return res.status(500).json({ error: 'Erro ao baixar PDF.' });
   }
 };
