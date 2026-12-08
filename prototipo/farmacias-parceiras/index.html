@@ -972,11 +972,11 @@
     <div class="body">
       <p class="kicker">Paciente · totem da loja</p>
       <h2 class="title">Interconsulta médica</h2>
-      <p class="lead">O farmacêutico não sai da chamada: apresenta o caso ao médico e fica como ponte. O paciente não reconta a história.</p>
+      <p class="lead">O médico é do corpo clínico do FarmaConsulta: mesma plataforma, mesma fila, sem transferir o paciente para fora. O farmacêutico não sai da chamada — apresenta o caso e fica como ponte, e o paciente não reconta a história.</p>
 
       <div class="video mt">
-        <div class="live"><span class="dot"></span>Ao vivo · 02:18</div>
-        <div class="peer"><div class="av">RM</div><b style="font-size:14px">Dr. Ricardo Moura</b><p style="font-size:11.5px;color:var(--muted);margin-top:3px">Clínico · CRM 00000</p></div>
+        <div class="live"><span class="dot"></span>Ao vivo · 02:18 · 3 participantes</div>
+        <div class="peer"><div class="av">RM</div><b style="font-size:14px">Dr. Ricardo Moura</b><p style="font-size:11.5px;color:var(--muted);margin-top:3px">Clínico · CRM 00000 · corpo clínico FarmaConsulta</p></div>
         <div class="self">você</div>
       </div>
 
@@ -989,7 +989,16 @@
         <div class="kv"><span>Hipótese do farmacêutico</span><b>Registrada antes do encaminhamento</b></div>
       </div>
 
-      <div class="note warn mt">⚠ Quem é o médico muda o modelo: corpo clínico próprio, parceiro de telemedicina ou o médico da operadora do paciente. Decidir isso antes de vender o canal — é o item que mais pesa no custo.</div>
+      <div class="card">
+        <div class="row between mb"><b style="font-size:13px">Como a chamada é montada</b><span class="mock">fluxo ilustrativo</span></div>
+        <div class="kv"><span>Quem pede</span><b>Farmacêutico, de dentro do atendimento</b></div>
+        <div class="kv"><span>Quem atende</span><b>Médico de plantão do FarmaConsulta</b></div>
+        <div class="kv"><span>Formato</span><b>Os três na mesma sala, sem nova fila</b></div>
+        <div class="kv"><span>Se não houver médico livre</span><b>Agenda consulta médica e o paciente sai com data</b></div>
+        <div class="kv"><span>Registro</span><b>Um prontuário só, com os dois atendimentos</b></div>
+      </div>
+
+      <div class="note warn mt">⚠ Com médico próprio, o FarmaConsulta deixa de ser só telefarmácia e passa a prestar telemedicina: exige inscrição da empresa no CRM da sede, diretor técnico médico, prontuário e prescrição médica em conformidade com a Resolução CFM nº 2.314/2022, e um plantão dimensionado. É o maior salto de custo e de obrigação regulatória do canal — e o que mais aumenta o valor vendido à rede.</div>
 
       <div class="row end mt2"><button class="btn primary" data-go="b11">Encerrar e ver o desfecho</button></div>
     </div>
@@ -1062,20 +1071,41 @@
       </div>
 
       <div class="card">
-        <div class="row between mb"><b style="font-size:13px">Cadastrados</b><span class="mock">dados fictícios</span></div>
+        <div class="row between mb">
+          <b style="font-size:13px">Cadastrados</b>
+          <div class="row" style="gap:8px;align-items:center"><span class="badge neutral">Perfil: atendente</span><span class="mock">dados fictícios</span></div>
+        </div>
         <div class="scrollx">
           <table class="tb tight">
             <tr><th>Paciente</th><th>CPF</th><th>Nascimento</th><th>Celular</th><th>Último atendimento</th><th>Ações</th></tr>
-            <tr><td><b>Paciente Exemplo 1</b></td><td>000.000.000-00</td><td>00/00/0000</td><td>(00) 00000-0000</td><td>há 2 dias</td><td>✎ 🗑</td></tr>
-            <tr><td><b>Paciente Exemplo 2</b></td><td>000.000.000-00</td><td>00/00/0000</td><td>(00) 00000-0000</td><td>há 9 dias</td><td>✎ 🗑</td></tr>
-            <tr><td><b>Paciente Exemplo 3</b></td><td>000.000.000-00</td><td>00/00/0000</td><td>(00) 00000-0000</td><td>há 1 mês</td><td>✎ 🗑</td></tr>
-            <tr><td><b>Paciente Exemplo 4</b></td><td>000.000.000-00</td><td>00/00/0000</td><td>(00) 00000-0000</td><td>—</td><td>✎ 🗑</td></tr>
+            <tr><td><b>Paciente Exemplo 1</b></td><td>•••.•••.000-00</td><td>00/00/0000</td><td>(00) •••••-0000</td><td>há 2 dias</td><td>✎</td></tr>
+            <tr><td><b>Paciente Exemplo 2</b></td><td>•••.•••.000-00</td><td>00/00/0000</td><td>(00) •••••-0000</td><td>há 9 dias</td><td>✎</td></tr>
+            <tr><td><b>Paciente Exemplo 3</b></td><td>•••.•••.000-00</td><td>00/00/0000</td><td>(00) •••••-0000</td><td>há 1 mês</td><td>✎</td></tr>
+            <tr><td><b>Paciente Exemplo 4</b></td><td>•••.•••.000-00</td><td>00/00/0000</td><td>(00) •••••-0000</td><td>—</td><td>✎</td></tr>
           </table>
         </div>
         <div class="row between mt"><span style="font-size:11.5px;color:var(--muted)">Linhas por página: 10</span><span style="font-size:11.5px;color:var(--muted)">Mostrando 1-4 de 00 itens</span></div>
       </div>
 
-      <div class="note warn mt">⚠ Tela com dado pessoal: exige perfil com permissão, registro de quem acessou e mascaramento do CPF para quem não precisa ver. No protótipo está tudo aberto só para demonstrar.</div>
+      <div class="grid g2">
+        <div class="card">
+          <b style="font-size:13px;display:block;margin-bottom:11px">O que cada perfil vê</b>
+          <div class="kv"><span>Atendente</span><b>CPF mascarado, sem exclusão</b></div>
+          <div class="kv"><span>Farmacêutico da loja</span><b>Dados completos do paciente em atendimento</b></div>
+          <div class="kv"><span>Gerente</span><b>Lista completa e exclusão, com justificativa</b></div>
+          <div class="kv"><span>Exibir CPF completo</span><b>Um clique, registrado no log</b></div>
+        </div>
+        <div class="card">
+          <b style="font-size:13px;display:block;margin-bottom:11px">Registro de acesso</b>
+          <div class="list">
+            <div class="item"><div class="av">◉</div><div class="meta"><b>CPF exibido · Paciente Exemplo 1</b><small>Bruno S. · atendente · 00/00 às 00:00</small></div></div>
+            <div class="item"><div class="av">✎</div><div class="meta"><b>Cadastro editado · Paciente Exemplo 3</b><small>Mariana A. · farmacêutica · 00/00 às 00:00</small></div></div>
+          </div>
+          <span class="mock mt">log fictício</span>
+        </div>
+      </div>
+
+      <div class="note warn mt">⚠ Esta tela concentra dado pessoal sensível de toda a base da loja. O mascaramento por padrão, o log de quem exibiu o dado completo e a exclusão restrita ao gerente não são enfeite de protótipo: são o que a LGPD cobra e o que a rede vai auditar antes de assinar.</div>
     </div>
   </section>
 
@@ -1102,25 +1132,47 @@
 
       <div class="grid g4">
         <div class="card metric"><small>Atendimentos concluídos</small><b>00</b><p>No período filtrado.</p></div>
-        <div class="card metric"><small>Faturamento das consultas</small><b>R$ 00</b><p>Só o serviço, sem a venda.</p></div>
         <div class="card metric"><small>Encaminhados ao médico</small><b>00%</b><p>Quanto o farmacêutico resolveu sozinho.</p></div>
         <div class="card metric"><small>Retornos realizados</small><b>00%</b><p>Mede acompanhamento, não volume.</p></div>
+        <div class="card metric"><small>Tempo médio de espera</small><b>00:00</b><p>Da fila até o farmacêutico entrar.</p></div>
+      </div>
+
+      <div class="card">
+        <div class="row between mb"><b style="font-size:13px">Receita por tipo de serviço</b><span class="mock">valores fictícios</span></div>
+        <p style="font-size:11.5px;color:var(--muted);line-height:1.5;margin-bottom:12px">São três origens diferentes e não devem somar no mesmo total: a consulta é receita da plataforma, o serviço farmacêutico é receita da loja e a venda da receita é margem do balcão.</p>
+        <div class="grid g3">
+          <div class="soft"><small style="font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)">Consulta farmacêutica</small><b style="display:block;font-family:var(--font-heading);font-size:23px;font-weight:800;margin:4px 0 2px">R$ 00</b><p style="font-size:11px;color:var(--muted);line-height:1.45">00 atendimentos · PIX, cartão e voucher</p></div>
+          <div class="soft"><small style="font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)">Serviços farmacêuticos</small><b style="display:block;font-family:var(--font-heading);font-size:23px;font-weight:800;margin:4px 0 2px">R$ 00</b><p style="font-size:11px;color:var(--muted);line-height:1.45">Glicemia, sinais vitais, aplicação e inaloterapia</p></div>
+          <div class="soft"><small style="font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)">Interconsulta médica</small><b style="display:block;font-family:var(--font-heading);font-size:23px;font-weight:800;margin:4px 0 2px">R$ 00</b><p style="font-size:11px;color:var(--muted);line-height:1.45">00 casos escalados ao corpo clínico</p></div>
+        </div>
+        <div class="sep"></div>
+        <div class="scrollx">
+          <table class="tb tight">
+            <tr><th>Serviço</th><th>Qtd.</th><th>Valor unitário</th><th>Total</th><th>Quem fatura</th></tr>
+            <tr><td><b>Consulta farmacêutica</b></td><td>00</td><td>R$ 00,00</td><td>R$ 00,00</td><td>FarmaConsulta</td></tr>
+            <tr><td><b>Interconsulta médica</b></td><td>00</td><td>R$ 00,00</td><td>R$ 00,00</td><td>FarmaConsulta</td></tr>
+            <tr><td>Glicemia capilar</td><td>00</td><td>R$ 00,00</td><td>R$ 00,00</td><td>Loja</td></tr>
+            <tr><td>Aferição de sinais vitais</td><td>00</td><td>R$ 00,00</td><td>R$ 00,00</td><td>Loja</td></tr>
+            <tr><td>Aplicação de injetável</td><td>00</td><td>R$ 00,00</td><td>R$ 00,00</td><td>Loja</td></tr>
+            <tr><td>Inaloterapia</td><td>00</td><td>R$ 00,00</td><td>R$ 00,00</td><td>Loja</td></tr>
+          </table>
+        </div>
       </div>
 
       <div class="card">
         <div class="row between mb"><b style="font-size:13px">Atendimentos do período</b><span class="mock">dados fictícios</span></div>
         <div class="scrollx">
           <table class="tb tight">
-            <tr><th>Paciente</th><th>Data</th><th>Duração</th><th>Espera</th><th>Pagamento</th><th>Desfecho</th><th>Valor</th></tr>
-            <tr><td>Paciente Exemplo 1</td><td>00/00/0000</td><td>00:00</td><td>00:00</td><td>PIX</td><td>Resolvido</td><td>R$ 00,00</td></tr>
-            <tr><td>Paciente Exemplo 2</td><td>00/00/0000</td><td>00:00</td><td>00:00</td><td>Voucher</td><td>Resolvido</td><td>—</td></tr>
-            <tr><td>Paciente Exemplo 3</td><td>00/00/0000</td><td>00:00</td><td>00:00</td><td>Cartão</td><td>Médico</td><td>R$ 00,00</td></tr>
-            <tr><td>Paciente Exemplo 4</td><td>00/00/0000</td><td>00:00</td><td>00:00</td><td>PIX</td><td>Resolvido</td><td>R$ 00,00</td></tr>
+            <tr><th>Paciente</th><th>Data</th><th>Duração</th><th>Espera</th><th>Pagamento</th><th>Desfecho</th><th>Consulta</th><th>Serviços</th></tr>
+            <tr><td>Paciente Exemplo 1</td><td>00/00/0000</td><td>00:00</td><td>00:00</td><td>PIX</td><td>Resolvido</td><td>R$ 00,00</td><td>R$ 00,00</td></tr>
+            <tr><td>Paciente Exemplo 2</td><td>00/00/0000</td><td>00:00</td><td>00:00</td><td>Voucher</td><td>Resolvido</td><td>—</td><td>R$ 00,00</td></tr>
+            <tr><td>Paciente Exemplo 3</td><td>00/00/0000</td><td>00:00</td><td>00:00</td><td>Cartão</td><td>Médico</td><td>R$ 00,00</td><td>—</td></tr>
+            <tr><td>Paciente Exemplo 4</td><td>00/00/0000</td><td>00:00</td><td>00:00</td><td>PIX</td><td>Resolvido</td><td>R$ 00,00</td><td>R$ 00,00</td></tr>
           </table>
         </div>
       </div>
 
-      <div class="note info mt">⌾ Proposição: separar neste relatório o que foi consulta paga do que foi serviço farmacêutico cobrado à parte (glicemia, aplicação). São receitas diferentes e hoje a loja soma tudo no mesmo balde.</div>
+      <div class="note info mt">⌾ A coluna <b>quem fatura</b> é o que faz esta tela valer numa reunião com a rede: mostra quanto do atendimento vira receita da loja e não da plataforma. Sem isso a conversa vira só custo de assinatura.</div>
     </div>
   </section>
 
