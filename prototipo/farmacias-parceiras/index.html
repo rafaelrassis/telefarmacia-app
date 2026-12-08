@@ -96,7 +96,8 @@
         <button data-device="mobile">Celular</button>
       </div>
     </div>
-    <p style="font-size:10.5px;color:var(--muted);line-height:1.5;margin-top:4px">O fluxo do farmacêutico não muda: é a tela que já existe no app. Todos os dados aqui são fictícios.</p>
+    <button class="btn secondary sm block" id="reset" style="margin-top:6px">↺ Zerar o fluxo</button>
+    <p style="font-size:10.5px;color:var(--muted);line-height:1.5;margin-top:4px">Protótipo clicável: consentimento, triagem, documentos, pagamento e prescrição atravessam as telas seguintes. Todos os dados aqui são fictícios.</p>
   </div>
 </aside>
 
@@ -599,7 +600,7 @@
       <div class="card">
         <div class="row between mb"><b style="font-size:13px">Selecionar paciente</b><button class="btn secondary sm" data-go="b2">+ Cadastrar</button></div>
         <p style="font-size:11.5px;color:var(--muted);line-height:1.5;margin-bottom:12px">Antes de prosseguir, confira se os dados de contato estão corretos. É para o celular do paciente que vai o termo de consentimento.</p>
-        <div class="field"><label>CPF do paciente</label><input class="inp" value="000.000.000-00 — Carlos Eduardo Lima"></div>
+        <div class="grid g2"><div class="field"><label>CPF do paciente</label><input class="inp" id="fbCpf" value="000.000.000-00"></div><div class="field"><label>Nome</label><input class="inp" id="fbNome" value="Carlos Eduardo Lima"></div></div>
         <div class="grid g2 mt">
           <div class="field"><label>E-mail</label><input class="inp" value="nome@exemplo.com"></div>
           <div class="field"><label>Celular</label><input class="inp" value="(00) 00000-0000"></div>
@@ -669,13 +670,13 @@
         <div class="ic">!</div>
         <h3>Termo de consentimento de telessaúde</h3>
         <p>Para continuar, o paciente precisa aceitar o termo. Envie o link para o celular dele ou colete o aceite aqui mesmo, no tablet do balcão.</p>
-        <button class="btn primary block" data-go="b4">Enviar por WhatsApp</button>
-        <button class="btn secondary block">Enviar por SMS</button>
+        <button class="btn primary block" id="fcWhats" data-go="b4">Enviar por WhatsApp</button>
+        <button class="btn secondary block" id="fcSms">Enviar por SMS</button>
         <button class="btn ghost block" data-go="as">Aceitar aqui no balcão</button>
       </div>
     </div>
     <div class="body">
-      <div class="grid g3">
+      <div id="fcEstado" class="grid g3">
         <div class="card" style="text-align:center">
           <div class="spin"></div>
           <b style="font-size:13px;display:block">Aguardando aceite</b>
@@ -693,7 +694,7 @@
           <p style="font-size:11.5px;color:var(--muted);line-height:1.55">Se o aceite depender só do celular do paciente, quem está sem sinal, sem bateria ou sem smartphone não passa daqui. Por isso existe o aceite presencial no tablet, com a mesma validade de registro.</p>
         </div>
       </div>
-      <div class="row end mt2"><button class="btn primary" data-go="b5">Consentimento aceito · ir para a triagem</button></div>
+      <div class="row end mt2"><button class="btn primary" id="fcGo">Ir para a triagem</button></div>
     </div>
   </section>
 
@@ -742,7 +743,7 @@
               <div class="ph">Assine aqui com o dedo<br>ou com a caneta do tablet</div>
             </div>
             <p style="font-size:11px;color:var(--muted);line-height:1.5;margin-top:9px">Ao confirmar, ficam registrados a imagem da assinatura, data, hora, o dispositivo usado e o atendente que conduziu a coleta — o mesmo peso probatório do aceite feito pelo celular.</p>
-            <button class="btn primary block mt" data-go="b5">Confirmar aceite</button>
+            <button class="btn primary block mt" id="asOk">Confirmar aceite</button>
             <button class="btn ghost block" data-go="b3">Voltar e enviar por WhatsApp</button>
           </div>
 
@@ -787,7 +788,7 @@
         <span class="mock mt">texto ilustrativo · não é o termo jurídico final</span>
       </div>
 
-      <button class="btn primary block mt" data-go="b5">Li e concordo</button>
+      <button class="btn primary block mt" id="b4Ok">Li e concordo</button>
       <p style="font-size:10.5px;color:var(--muted);line-height:1.5;margin-top:9px">Ao tocar, ficam registrados data, hora e dispositivo do aceite.</p>
     </div>
   </section>
@@ -811,7 +812,7 @@
       </div>
 
       <div class="card">
-        <div class="field"><label>Queixa do paciente*</label><textarea class="inp" placeholder="Digite"></textarea></div>
+        <div class="field"><label>Queixa do paciente*</label><textarea class="inp" id="ftQueixa" placeholder="Digite"></textarea></div>
       </div>
 
       <div class="card">
@@ -821,16 +822,16 @@
         <div class="proc on">
           <label class="hd"><input type="checkbox" checked>Glicemia capilar (mg/dL)</label>
           <div class="inner grid g2">
-            <div class="field"><label>Período*</label><select class="inp"><option>Selecione</option><option>Jejum</option><option>Pós-prandial</option><option>Casual</option></select></div>
-            <div class="field"><label>Resultado (mg/dL)*</label><input class="inp" placeholder="Digite"></div>
+            <div class="field"><label>Período*</label><select class="inp" id="ftGlicP"><option>Selecione</option><option>Jejum</option><option>Pós-prandial</option><option>Casual</option></select></div>
+            <div class="field"><label>Resultado (mg/dL)*</label><input class="inp" id="ftGlicV" placeholder="Digite"></div>
           </div>
         </div>
 
         <div class="proc">
           <label class="hd"><input type="checkbox">Sinais vitais</label>
           <div class="inner grid g2">
-            <div class="field"><label>Pressão arterial*</label><input class="inp" placeholder="000/00 mmHg"></div>
-            <div class="field"><label>Temperatura (°C)*</label><input class="inp" placeholder="00,0"></div>
+            <div class="field"><label>Pressão arterial*</label><input class="inp" id="ftPa" placeholder="000/00 mmHg"></div>
+            <div class="field"><label>Temperatura (°C)*</label><input class="inp" id="ftTemp" placeholder="00,0"></div>
           </div>
         </div>
 
@@ -879,17 +880,17 @@
 
       <div class="card">
         <b style="font-size:13px;display:block;margin-bottom:10px">Intervalo de acompanhamento</b>
-        <div class="row" style="gap:7px">
-          <button class="pill">2 dias</button>
-          <button class="pill on">4 dias</button>
-          <button class="pill">6 dias</button>
+        <div class="row" style="gap:7px" id="ftInt">
+          <button class="pill" data-int="2">2 dias</button>
+          <button class="pill on" data-int="4">4 dias</button>
+          <button class="pill" data-int="6">6 dias</button>
         </div>
         <div class="note info mt">⌾ Essa escolha vira o agendamento de retorno na última tela, com lembrete no WhatsApp. É o que transforma atendimento avulso em acompanhamento.</div>
       </div>
 
       <div class="row between mt2">
         <button class="btn ghost" data-go="b3">← Voltar</button>
-        <button class="btn primary" data-go="b6">Continuar</button>
+        <button class="btn primary" id="ftGo">Continuar</button>
       </div>
     </div>
   </section>
@@ -919,7 +920,7 @@
             <div class="field"><label>Categoria*</label><select class="inp"><option>Selecione</option><option>Exame</option><option>Receita</option><option>Foto</option></select></div>
           </div>
           <div class="field mt"><label>Descrição</label><input class="inp" placeholder="Digite"></div>
-          <div class="drop mt">
+          <div class="drop mt" data-own id="fdDrop">
             <div class="ic">⇧</div>
             <b>Arraste ou clique para adicionar</b>
             <small>PDF, JPEG, JPG ou PNG · até 10 MB</small>
@@ -937,7 +938,7 @@
           </div>
           <div class="card">
             <b style="font-size:13px;display:block;margin-bottom:9px">Anexados</b>
-            <div data-attach-list>
+            <div id="fdLista">
             <div class="doc"><div class="ic">▤</div><div><b>Exame · documento 1</b><small>PDF · enviado pelo celular</small></div></div>
             <div class="doc mt"><div class="ic">▣</div><div><b>Receita anterior</b><small>JPG · foto no balcão</small></div></div>
             <span class="mock mt">arquivos fictícios</span>
@@ -975,9 +976,9 @@
         <div class="card">
           <b style="font-size:13px;display:block;margin-bottom:11px">Forma de pagamento</b>
           <div class="list">
-            <button class="item sel"><div class="av">◍</div><div class="meta"><b>Voucher do convênio</b><small>Sem cobrança ao paciente. Faturado para o contratante.</small></div></button>
-            <button class="item"><div class="av">▤</div><div class="meta"><b>Cartão no PDV da loja</b><small>Cobrado no caixa junto com a compra.</small></div></button>
-            <button class="item"><div class="av">◆</div><div class="meta"><b>PIX</b><small>QR na tela, confirmação automática.</small></div></button>
+            <button class="item" data-pag="voucher"><div class="av">◍</div><div class="meta"><b>Voucher do convênio</b><small>Sem cobrança ao paciente. Faturado para o contratante.</small></div></button>
+            <button class="item" data-pag="cartao"><div class="av">▤</div><div class="meta"><b>Cartão no PDV da loja</b><small>Cobrado no caixa junto com a compra.</small></div></button>
+            <button class="item" data-pag="pix"><div class="av">◆</div><div class="meta"><b>PIX</b><small>QR na tela, confirmação automática.</small></div></button>
           </div>
           <div class="note info mt">⌾ Quando a consulta é gratuita para o paciente — rede bancando como serviço da loja — esta etapa some e o fluxo vai direto para a fila.</div>
         </div>
@@ -986,14 +987,14 @@
           <div class="qrbox" style="margin:0 auto"><svg viewBox="0 0 29 29" id="qrcells3"></svg></div>
           <b style="font-size:13.5px;display:block;margin-top:12px">Escaneie para pagar</b>
           <p style="font-size:12.5px;color:var(--muted);margin-top:4px">Valor: <b style="color:var(--ink)">R$ 00,00</b> · expira em 09:59</p>
-          <div class="note ok mt" style="justify-content:center">✓ Pagamento confirmado</div>
+          <div class="note ok mt" style="justify-content:center" id="fpgOk">✓ Pagamento confirmado</div>
           <span class="mock mt">QR e valor fictícios</span>
         </div>
       </div>
 
       <div class="row between mt2">
         <button class="btn ghost" data-go="b6">← Voltar</button>
-        <button class="btn primary" data-go="b8">Confirmar consulta</button>
+        <button class="btn primary" id="fpgGo">Confirmar consulta</button>
       </div>
     </div>
   </section>
@@ -1007,7 +1008,7 @@
     <div class="body">
       <div class="wait">
         <span class="badge info"><span class="dot"></span>Na fila do FarmaConsulta</span>
-        <div class="tm">00:04:12</div>
+        <div class="tm" id="fqTempo">00:00</div>
         <p style="font-size:13.5px;color:var(--muted)">Aguarde, um farmacêutico vai atender você.</p>
         <p style="font-size:12px;color:var(--muted);margin-top:4px">Leve o paciente ao totem 1. A triagem e os documentos já estão com o farmacêutico.</p>
         <div class="row mt2" style="justify-content:center">
@@ -1019,10 +1020,7 @@
 
       <div class="card">
         <div class="row between mb"><b style="font-size:13px">O que o farmacêutico já recebeu</b><span class="mock">dados fictícios</span></div>
-        <div class="kv"><span>Queixa</span><b>Registrada na triagem</b></div>
-        <div class="kv"><span>Glicemia e sinais vitais</span><b>Medidos na loja</b></div>
-        <div class="kv"><span>Documentos</span><b>2 anexos</b></div>
-        <div class="kv"><span>Consentimento</span><b>Aceito, com data e hora</b></div>
+        <div id="fqResumo"></div>
       </div>
     </div>
   </section>
@@ -1075,14 +1073,7 @@
         <div class="scrollx">
           <table class="tb tight">
             <tr><th>Paciente</th><th>Canal de origem</th><th>Motivo</th><th>Espera</th><th>O que já veio</th><th></th></tr>
-            <tr data-tag="loja">
-              <td><b>Paciente Exemplo 3</b></td>
-              <td>Balcão assistido · Vida Plena · Centro</td>
-              <td>Queixa registrada na loja</td>
-              <td>00:00</td>
-              <td><span class="badge ok">Triagem + sinais vitais</span></td>
-              <td><button class="btn primary sm" data-go="pb">Iniciar atendimento</button></td>
-            </tr>
+            <tr data-tag="loja" id="paLinha"></tr>
             <tr data-tag="loja">
               <td><b>Paciente Exemplo 8</b></td>
               <td>Totem · autoatendimento</td>
@@ -1143,11 +1134,7 @@
           <div class="csec fold">
             <h4>Triagem recebida da loja <em>mostrar</em></h4>
             <div class="inner">
-              <div class="kv"><span>Queixa</span><b>Registrada pelo farmacêutico da loja</b></div>
-              <div class="kv"><span>Glicemia capilar</span><b>00 mg/dL · jejum</b></div>
-              <div class="kv"><span>Pressão arterial</span><b>000/00 mmHg</b></div>
-              <div class="kv"><span>Temperatura</span><b>00,0 °C</b></div>
-              <div class="kv"><span>Procedimentos na loja</span><b>Aplicação registrada · lote e validade</b></div>
+              <div id="pbTriagem"></div>
               <div class="note info mt">⌾ É o que o canal de farmácia traz de novo: o farmacêutico remoto começa com medida objetiva, não com relato.</div>
             </div>
           </div>
@@ -1194,15 +1181,13 @@
 
             <div class="csec">
               <h4>Prescrição farmacêutica <span class="badge ok">Estoque da loja ligado</span></h4>
-              <div class="list">
-                <div class="item"><div class="av">✓</div><div class="meta"><b>Princípio ativo A · 00 mg</b><small>Disponível nesta loja · 00 un. · R$ 00,00</small></div></div>
-              </div>
+              <div class="list" id="pbRx"></div>
               <div class="row mt"><button class="btn secondary sm" data-go="px">Buscar no estoque da loja</button></div>
             </div>
 
             <div class="csec">
               <h4>Retorno sugerido</h4>
-              <div class="rgroup"><button>2 dias</button><button class="on">4 dias</button><button>6 dias</button><button>Sem retorno</button></div>
+              <div class="rgroup" id="pbRet"></div>
               <p style="font-size:11px;color:var(--muted);line-height:1.5;margin-top:9px">Já vem preenchido com o intervalo definido na triagem da loja.</p>
             </div>
           </div>
@@ -1764,28 +1749,28 @@
               <td>00 mg · 00 comprimidos</td>
               <td><span class="badge ok"><span class="dot"></span>00 un. nesta loja</span></td>
               <td>R$ 00,00</td>
-              <td><button class="btn primary sm">Prescrever</button></td>
+              <td><button class="btn primary sm" data-rx="Princípio ativo A|genérico|sim">Prescrever</button></td>
             </tr>
             <tr data-tag="aqui">
               <td><b>Princípio ativo A</b><br><small style="font-size:11px;color:var(--muted)">referência</small></td>
               <td>00 mg · 00 comprimidos</td>
               <td><span class="badge ok"><span class="dot"></span>00 un. nesta loja</span></td>
               <td>R$ 00,00</td>
-              <td><button class="btn secondary sm">Prescrever</button></td>
+              <td><button class="btn secondary sm" data-rx="Princípio ativo A|referência|sim">Prescrever</button></td>
             </tr>
             <tr data-tag="aqui">
               <td><b>Princípio ativo B</b><br><small style="font-size:11px;color:var(--muted)">mesma classe</small></td>
               <td>00 mg · 00 comprimidos</td>
               <td><span class="badge warn"><span class="dot"></span>Últimas 00 un.</span></td>
               <td>R$ 00,00</td>
-              <td><button class="btn secondary sm">Prescrever</button></td>
+              <td><button class="btn secondary sm" data-rx="Princípio ativo B|mesma classe|sim">Prescrever</button></td>
             </tr>
             <tr data-tag="sem">
               <td><b>Princípio ativo C</b><br><small style="font-size:11px;color:var(--muted)">o que você buscou</small></td>
               <td>00 mg · 00 comprimidos</td>
               <td><span class="badge bad"><span class="dot"></span>Sem estoque aqui</span></td>
               <td>—</td>
-              <td><button class="btn ghost sm">Prescrever assim mesmo</button></td>
+              <td><button class="btn ghost sm" data-rx="Princípio ativo C|o que você buscou|nao">Prescrever assim mesmo</button></td>
             </tr>
           </table>
         </div>
@@ -1795,13 +1780,10 @@
       <div class="grid g2">
         <div class="card">
           <b style="font-size:13px;display:block;margin-bottom:10px">Prescrição em montagem</b>
-          <div class="list">
-            <div class="item"><div class="av">✓</div><div class="meta"><b>Princípio ativo A · 00 mg</b><small>Disponível nesta loja · R$ 00,00 · 00 un. em estoque</small></div></div>
-            <div class="item"><div class="av">!</div><div class="meta"><b>Princípio ativo C · 00 mg</b><small>Sem estoque aqui · paciente leva a receita para outra farmácia</small></div></div>
-          </div>
-          <div class="kv mt"><span>Itens disponíveis agora</span><b>1 de 2</b></div>
-          <div class="kv"><span>Total do que sai hoje</span><b>R$ 00,00</b></div>
-          <button class="btn primary block mt" data-go="b11">Emitir prescrição</button>
+          <div class="list" id="pxLista"></div>
+          <div class="kv mt"><span>Itens disponíveis agora</span><b id="pxDisp">0 de 0</b></div>
+          <div class="kv"><span>Total do que sai hoje</span><b id="pxTotal">R$ 00,00</b></div>
+          <button class="btn primary block mt" id="pxGo">Emitir prescrição</button>
         </div>
 
         <div class="card">
@@ -1833,10 +1815,7 @@
             <div><b>Prescrição farmacêutica</b><small>Dra. Juliana Prado · CRF 00000<br>00/00/0000 · assinada digitalmente</small></div>
             <span class="mock">receita fictícia</span>
           </header>
-          <div class="items">
-            <div class="it"><b>Item 1 · medicamento isento de prescrição</b><small>1 comprimido a cada 8 horas, se dor. Máximo de 3 ao dia.</small></div>
-            <div class="it"><b>Orientações</b><small>Manter o uso contínuo no mesmo horário. Retornar se os sintomas persistirem.</small></div>
-          </div>
+          <div class="items" id="b11Itens"></div>
           <footer><span>Código <b>RX-00000</b></span><span>Válida por 30 dias</span></footer>
         </div>
 
@@ -1850,7 +1829,7 @@
 
           <div class="card">
             <b style="font-size:13px;display:block;margin-bottom:9px">Retorno agendado</b>
-            <div class="kv"><span>Intervalo definido na triagem</span><b>4 dias</b></div>
+            <div class="kv"><span>Intervalo definido na triagem</span><b id="b11Ret">4 dias</b></div>
             <div class="kv"><span>Lembrete</span><b>WhatsApp, 1 dia antes</b></div>
             <div class="kv"><span>Onde</span><b>Mesma loja ou pelo app</b></div>
             <button class="btn primary block mt">Confirmar retorno</button>
@@ -2239,8 +2218,274 @@
 </main>
 </div>
 
+<script src="../assets/proto-state.js"></script>
 <script>
 (function(){
+
+  var $ = Proto.$;
+
+  /* ── estado do fluxo do balcão assistido ─────────────────────────────── */
+  var E = Proto.store(function(){
+    return {
+      consent: null, consentVia: null, consentHora: null,
+      queixa: '', glicP: '', glicV: '', pa: '', temp: '',
+      procs: {}, intervalo: 4,
+      docs: [{t:'Exame · documento 1', d:'PDF · enviado pelo celular'},
+             {t:'Receita anterior',    d:'JPG · foto no balcão'}],
+      pag: null, pagOk: false, seg: 0, rx: []
+    };
+  });
+  var ST = E.st;
+  function pnome(){ var v = $('fbNome'); return (v && v.value.trim()) || 'Paciente Exemplo'; }
+  function pcpf(){ var v = $('fbCpf'); return (v && v.value.trim()) || '000.000.000-00'; }
+  function mascara(c){ return '•••.•••.' + String(c).slice(-6); }
+  function hora(){ var d = new Date(); return Proto.pad(d.getHours()) + ':' + Proto.pad(d.getMinutes()) + ':' + Proto.pad(d.getSeconds()); }
+  function kv(r, v){ return '<div class="kv"><span>' + r + '</span><b>' + v + '</b></div>'; }
+
+  /* ── b3 · consentimento ──────────────────────────────────────────────── */
+  function enviarLink(via){
+    if(ST.consent === 'ok') return;
+    ST.consent = 'aguardando'; ST.consentVia = via; renderConsent();
+  }
+  function aceitar(via){
+    ST.consent = 'ok'; ST.consentVia = via; ST.consentHora = hora();
+    renderConsent(); show('b5');
+  }
+  function renderConsent(){
+    var box = $('fcEstado'); if(!box) return;
+    var via = {whats:'WhatsApp', sms:'SMS', presencial:'tablet do balcão', remoto:'celular do paciente'}[ST.consentVia] || '—';
+    var cards = '';
+    if(ST.consent === 'ok'){
+      cards =
+        '<div class="card" style="text-align:center">' +
+          '<div style="width:40px;height:40px;border-radius:999px;background:var(--success-wash);color:var(--success);display:grid;place-items:center;margin:0 auto 10px;font-size:17px">✓</div>' +
+          '<b style="font-size:13px;display:block">Consentimento recebido</b>' +
+          '<p style="font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:5px">Aceito pelo ' + via + ' às ' + ST.consentHora + ', com registro de data, hora e dispositivo.</p>' +
+        '</div>';
+    } else if(ST.consent === 'aguardando'){
+      cards =
+        '<div class="card" style="text-align:center">' +
+          '<div class="spin"></div><b style="font-size:13px;display:block">Aguardando aceite</b>' +
+          '<p style="font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:5px">Link enviado por ' + via + '. Reenviar se não chegou.</p>' +
+          '<div class="row mt" style="justify-content:center"><button class="btn secondary sm" data-reenviar>Reenviar link</button>' +
+          '<button class="btn ghost sm" data-cancelar>Cancelar</button></div>' +
+        '</div>';
+    } else {
+      cards =
+        '<div class="card" style="text-align:center">' +
+          '<div style="width:40px;height:40px;border-radius:999px;background:var(--surface);color:var(--muted);display:grid;place-items:center;margin:0 auto 10px;font-size:17px">—</div>' +
+          '<b style="font-size:13px;display:block">Nada enviado ainda</b>' +
+          '<p style="font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:5px">Escolha acima como coletar o aceite deste paciente.</p>' +
+        '</div>';
+    }
+    box.innerHTML = cards +
+      '<div class="card">' +
+        '<b style="font-size:13px;display:block;margin-bottom:9px">Por que isso trava a fila</b>' +
+        '<p style="font-size:11.5px;color:var(--muted);line-height:1.55">Se o aceite depender só do celular do paciente, quem está sem sinal, sem bateria ou sem smartphone não passa daqui. Por isso existe o aceite presencial no tablet, com a mesma validade de registro.</p>' +
+      '</div>' +
+      '<div class="card">' +
+        '<b style="font-size:13px;display:block;margin-bottom:9px">Paciente em atendimento</b>' +
+        kv('Nome', pnome()) + kv('CPF', mascara(pcpf())) +
+        kv('Situação', ST.consent === 'ok' ? 'Liberado para a triagem' : 'Bloqueado até o aceite') +
+      '</div>';
+    var go = $('fcGo');
+    if(go){ go.classList.toggle('off', ST.consent !== 'ok'); go.textContent = ST.consent === 'ok' ? 'Ir para a triagem' : 'Aguardando consentimento'; }
+  }
+
+  /* ── b5 · triagem ────────────────────────────────────────────────────── */
+  function lerTriagem(){
+    ['queixa','glicP','glicV','pa','temp'].forEach(function(k){
+      var el = $('ft' + k.charAt(0).toUpperCase() + k.slice(1));
+      if(el) ST[k] = el.value;
+    });
+    var q = $('ftQueixa'); if(q) ST.queixa = q.value;
+    ST.procs = {};
+    document.querySelectorAll('#b5 .proc').forEach(function(pr){
+      var cb = pr.querySelector('.hd input');
+      if(cb && cb.checked) ST.procs[pr.querySelector('.hd').textContent.trim()] = true;
+    });
+  }
+  function renderTriagemHooks(){
+    var q = $('ftQueixa'); if(q && !q.value) q.value = ST.queixa;
+    var go = $('ftGo'); if(!go) return;
+    lerTriagem();
+    go.classList.toggle('off', !ST.queixa.trim());
+    go.textContent = ST.queixa.trim() ? 'Continuar' : 'Preencha a queixa';
+  }
+
+  /* ── b6 · documentos ─────────────────────────────────────────────────── */
+  function renderDocs(){
+    var box = $('fdLista'); if(!box) return;
+    box.innerHTML = ST.docs.map(function(d, i){
+      return '<div class="doc' + (i ? ' mt' : '') + '"><div class="ic">▤</div><div><b>' + d.t + '</b><small>' + d.d + '</small></div></div>';
+    }).join('') + '<span class="mock mt">arquivos fictícios</span>';
+  }
+
+  /* ── b7 · pagamento ──────────────────────────────────────────────────── */
+  function renderPag(){
+    document.querySelectorAll('#b7 [data-pag]').forEach(function(b){
+      b.classList.toggle('sel', b.dataset.pag === ST.pag);
+    });
+    var pix = $('fpgPix'), ok = $('fpgOk'), go = $('fpgGo');
+    if(ok) ok.style.display = ST.pagOk ? '' : 'none';
+    if(go){
+      go.classList.toggle('off', !ST.pag);
+      go.textContent = ST.pag ? 'Confirmar consulta' : 'Escolha a forma de pagamento';
+    }
+    if(pix) pix.style.opacity = ST.pag === 'pix' ? '1' : '.45';
+  }
+
+  /* ── b8 · fila ───────────────────────────────────────────────────────── */
+  function renderFila(){
+    var t = $('fqTempo'); if(t) t.textContent = Proto.mmss(ST.seg);
+    var r = $('fqResumo'); if(!r) return;
+    var procs = Object.keys(ST.procs);
+    r.innerHTML =
+      kv('Paciente', pnome()) +
+      kv('Queixa', ST.queixa.trim() ? ST.queixa.trim() : '<span style="color:var(--error)">não registrada</span>') +
+      kv('Glicemia', ST.glicV ? ST.glicV + ' mg/dL · ' + (ST.glicP || 'sem período') : '—') +
+      kv('Pressão arterial', ST.pa || '—') +
+      kv('Procedimentos', procs.length ? procs.length + ' registrados' : 'nenhum') +
+      kv('Documentos', ST.docs.length + ' anexos') +
+      kv('Consentimento', ST.consent === 'ok' ? 'Aceito às ' + ST.consentHora : 'pendente');
+  }
+
+  /* ── pa · fila do farmacêutico ───────────────────────────────────────── */
+  function renderEstacao(){
+    var tr = $('paLinha'); if(!tr) return;
+    var trouxe = ST.glicV || ST.pa
+      ? '<span class="badge ok">Triagem + sinais vitais</span>'
+      : (ST.queixa.trim() ? '<span class="badge info">Só a triagem</span>' : '<span class="badge neutral">Só o cadastro</span>');
+    tr.innerHTML =
+      '<td><b>' + pnome() + '</b></td>' +
+      '<td>Balcão assistido · Vida Plena · Centro</td>' +
+      '<td>' + (ST.queixa.trim() || 'Queixa não registrada') + '</td>' +
+      '<td>' + Proto.mmss(ST.seg) + '</td>' +
+      '<td>' + trouxe + '</td>' +
+      '<td><button class="btn primary sm" data-go="pb">Iniciar atendimento</button></td>';
+  }
+
+  /* ── pb · sala do farmacêutico ───────────────────────────────────────── */
+  function renderSala(){
+    var t = $('pbTriagem');
+    if(t){
+      var procs = Object.keys(ST.procs);
+      t.innerHTML =
+        kv('Queixa', ST.queixa.trim() || '—') +
+        kv('Glicemia capilar', ST.glicV ? ST.glicV + ' mg/dL · ' + (ST.glicP || '—') : '—') +
+        kv('Pressão arterial', ST.pa || '—') +
+        kv('Temperatura', ST.temp ? ST.temp + ' °C' : '—') +
+        kv('Procedimentos na loja', procs.length ? procs.join(' · ') : 'nenhum');
+    }
+    var rx = $('pbRx');
+    if(rx){
+      rx.innerHTML = ST.rx.length
+        ? ST.rx.map(function(i){
+            return '<div class="item"><div class="av">' + (i.disp ? '✓' : '!') + '</div><div class="meta"><b>' + i.nome + ' · 00 mg</b>' +
+                   '<small>' + (i.disp ? 'Disponível nesta loja · 00 un. · R$ 00,00' : 'Sem estoque aqui · paciente leva a receita') + '</small></div></div>';
+          }).join('')
+        : '<p style="font-size:11.5px;color:var(--muted);line-height:1.5">Nada prescrito ainda. Busque no estoque da loja.</p>';
+    }
+    var ret = $('pbRet');
+    if(ret){
+      ret.innerHTML = [2,4,6].map(function(d){
+        return '<button data-pbret="' + d + '"' + (ST.intervalo === d ? ' class="on"' : '') + '>' + d + ' dias</button>';
+      }).join('') + '<button data-pbret="0"' + (ST.intervalo === 0 ? ' class="on"' : '') + '>Sem retorno</button>';
+    }
+  }
+
+  /* ── px · prescrição com estoque ─────────────────────────────────────── */
+  function renderRx(){
+    var box = $('pxLista'); if(!box) return;
+    box.innerHTML = ST.rx.length
+      ? ST.rx.map(function(i, n){
+          return '<div class="item"><div class="av">' + (i.disp ? '✓' : '!') + '</div><div class="meta"><b>' + i.nome + ' · 00 mg</b>' +
+                 '<small>' + (i.disp ? 'Disponível nesta loja · R$ 00,00 · 00 un. em estoque' : 'Sem estoque aqui · paciente leva a receita para outra farmácia') +
+                 '</small></div><button class="del" data-rxdel="' + n + '" style="color:var(--error);font-size:13px">🗑</button></div>';
+        }).join('')
+      : '<p style="font-size:11.5px;color:var(--muted);line-height:1.5">Nenhum item na prescrição. Use a busca ou os atalhos acima.</p>';
+    var disp = ST.rx.filter(function(i){ return i.disp; }).length;
+    var d = $('pxDisp'); if(d) d.textContent = disp + ' de ' + ST.rx.length;
+    var tot = $('pxTotal'); if(tot) tot.textContent = disp ? 'R$ 00,00' : '—';
+    var go = $('pxGo');
+    if(go){
+      go.classList.toggle('off', !ST.rx.length);
+      go.textContent = ST.rx.length ? 'Emitir prescrição' : 'Adicione ao menos um item';
+    }
+  }
+
+  /* ── b11 · desfecho ──────────────────────────────────────────────────── */
+  function renderDesfecho(){
+    var box = $('b11Itens');
+    if(box){
+      box.innerHTML = (ST.rx.length ? ST.rx : [{nome:'Nenhum item prescrito', disp:true}]).map(function(i, n){
+        return '<div class="it"><b>Item ' + (n+1) + ' · ' + i.nome + '</b><small>' +
+               (i.disp ? 'Disponível nesta loja · retirar no balcão.' : 'Sem estoque aqui · pode ser comprado em qualquer farmácia.') +
+               '</small></div>';
+      }).join('') + '<div class="it"><b>Orientações</b><small>Registradas no atendimento e enviadas ao paciente.</small></div>';
+    }
+    var r = $('b11Ret');
+    if(r) r.textContent = ST.intervalo ? ST.intervalo + ' dias' : 'sem retorno';
+  }
+
+  /* ── ligações ────────────────────────────────────────────────────────── */
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if(t.closest('#fcWhats')) enviarLink('whats');
+    if(t.closest('#fcSms'))   enviarLink('sms');
+    if(t.closest('[data-cancelar]')){ ST.consent = null; ST.consentVia = null; renderConsent(); }
+    if(t.closest('#asOk')) aceitar('presencial');
+    if(t.closest('#b4Ok')) aceitar('remoto');
+    if(t.closest('#fcGo') && ST.consent === 'ok') show('b5');
+    if(t.closest('#ftGo')){ lerTriagem(); if(ST.queixa.trim()) show('b6'); }
+    if(t.closest('#fdDrop')){
+      ST.docs.push({t:'Documento ' + (ST.docs.length + 1), d:'Anexado agora · arquivo fictício'});
+      renderDocs();
+    }
+    var pag = t.closest('#b7 [data-pag]');
+    if(pag){ ST.pag = pag.dataset.pag; ST.pagOk = true; renderPag(); }
+    if(t.closest('#fpgGo') && ST.pag) show('b8');
+    var int = t.closest('#ftInt [data-int]');
+    if(int){ ST.intervalo = +int.dataset.int; }
+    var pbr = t.closest('[data-pbret]');
+    if(pbr){ ST.intervalo = +pbr.dataset.pbret; renderSala(); }
+    var add = t.closest('[data-rx]');
+    if(add){
+      var p = add.dataset.rx.split('|');
+      ST.rx.push({nome:p[0] + ' (' + p[1] + ')', disp:p[2] === 'sim'});
+      renderRx();
+    }
+    var del = t.closest('[data-rxdel]');
+    if(del){ ST.rx.splice(+del.dataset.rxdel, 1); renderRx(); }
+    if(t.closest('#pxGo') && ST.rx.length) show('b11');
+  });
+  document.addEventListener('input', function(e){
+    if(e.target.closest('#b5')) renderTriagemHooks();
+  });
+  document.addEventListener('change', function(e){
+    if(e.target.closest('#b5')) renderTriagemHooks();
+  });
+
+  Proto.wireReset('reset', function(){
+    ST = E.reset();
+    ['ftQueixa','ftGlicV','ftPa','ftTemp'].forEach(function(id){ var el = $(id); if(el) el.value = ''; });
+    var gp = $('ftGlicP'); if(gp) gp.selectedIndex = 0;
+    document.querySelectorAll('#b5 .proc .hd input').forEach(function(cb, i){ cb.checked = i === 0; cb.dispatchEvent(new Event('change', {bubbles:true})); });
+    show('b1');
+  });
+
+  function renders(id){
+    if(id === 'b3') renderConsent();
+    if(id === 'b5') renderTriagemHooks();
+    if(id === 'b6') renderDocs();
+    if(id === 'b7') renderPag();
+    if(id === 'b8'){ renderFila(); Proto.timers.every(1000, function(){ ST.seg++; renderFila(); }); }
+    if(id === 'pa') renderEstacao();
+    if(id === 'pb') renderSala();
+    if(id === 'px') renderRx();
+    if(id === 'b11') renderDesfecho();
+  }
+
   var order = ['a1','t1','t2','t3','t4','t5','t6','c1','c2','c3','c4','c5',
                'b1','b2','b3','as','b4','b5','b6','b7','b8','fl','b9','du','b10','ra','fm','px','b11','pa','pb','pc','pd','ig','g1','g2','m1','m2'];
   var names = {
@@ -2300,14 +2545,19 @@
     try{ history.replaceState(null, '', '#' + id); }catch(e){}
     window.scrollTo({top:0, behavior:'smooth'});
     nav.classList.remove('open');
+
+    Proto.timers.clear();
+    renders(id);
   }
   function current(){ var on = document.querySelector('.screen.on'); return on ? on.id : order[0]; }
 
   document.querySelectorAll('.navlink').forEach(function(b){
     b.addEventListener('click', function(){ show(b.dataset.screen); });
   });
-  document.querySelectorAll('[data-go]').forEach(function(b){
-    b.addEventListener('click', function(){ show(b.dataset.go); });
+  // delegado: funciona também nos botões que os renders criam depois
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('[data-go]');
+    if(b && !b.classList.contains('off')) show(b.dataset.go);
   });
   document.getElementById('prev').addEventListener('click', function(){
     var i = order.indexOf(current()); if(i > 0) show(order[i-1]);
