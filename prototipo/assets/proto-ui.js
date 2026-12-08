@@ -10,6 +10,7 @@
    - [data-clone]            → clona o bloco anterior do seletor informado
    - .appl .del              → remove o bloco, mantendo ao menos um
    - .drop                   → clicável, anexa um item fictício na lista irmã
+                               (.drop[data-own] = a página cuida do próprio upload)
    - .list .item sem data-go → marca seleção dentro da lista
    - label.check exclusivo   → data-exclusive no input desmarca os irmãos
    - [data-toggle="#id"]     → mostra/esconde o alvo
@@ -139,7 +140,8 @@
     }
 
     var drop = t.closest && t.closest('.drop');
-    if(drop){ dropClick(drop); return; }
+    if(drop && !drop.hasAttribute('data-own')){ dropClick(drop); return; }
+    if(drop) return;   // a página cuida do próprio upload
 
     var item = t.closest && t.closest('.list .item');
     if(item && !item.hasAttribute('data-go') && item.tagName === 'BUTTON'){

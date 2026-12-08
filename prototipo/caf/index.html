@@ -34,16 +34,16 @@
 
   <div class="navgroup">
     <span>Atendimento</span>
-    <button class="navlink" data-screen="f1"><i>8</i>Chamados da central</button>
-    <button class="navlink" data-screen="s8"><i>9</i>Vídeo no totem</button>
-    <button class="navlink" data-screen="f2"><i>10</i>Console do farmacêutico</button>
-    <button class="navlink" data-screen="s9"><i>11</i>Orientação registrada</button>
+    <button class="navlink" data-screen="f1"><i>▦</i>Chamados da central</button>
+    <button class="navlink" data-screen="s8"><i>8</i>Vídeo no totem</button>
+    <button class="navlink" data-screen="f2"><i>◉</i>Sala de atendimento</button>
+    <button class="navlink" data-screen="s9"><i>9</i>Orientação registrada</button>
   </div>
 
   <div class="navgroup">
     <span>Gestão</span>
-    <button class="navlink" data-screen="s10"><i>12</i>Metas do piloto</button>
-    <button class="navlink" data-screen="s11"><i>13</i>Modelo de contratação</button>
+    <button class="navlink" data-screen="s10"><i>◧</i>Metas do piloto</button>
+    <button class="navlink" data-screen="s11"><i>$</i>Modelo de contratação</button>
   </div>
 
   <div class="navtools">
@@ -110,7 +110,7 @@
         </div>
 
         <div class="origem" id="o2">
-          <div class="drop mt" id="drop">
+          <div class="drop mt" id="drop" data-own>
             <div class="ic">▣</div>
             <b>Fotografar ou anexar a receita</b>
             <small>Receita de papel, PDF ou foto da tela. Toque para simular.</small>
@@ -375,7 +375,7 @@
 
       <div class="row end mt2">
         <button class="btn ghost" data-go="s7">Voltar</button>
-        <button class="btn primary" data-go="f2">Ver o lado do farmacêutico →</button>
+        <button class="btn primary" data-go="f2">Ver a sala de atendimento →</button>
       </div>
     </div>
   </section>
@@ -467,7 +467,7 @@
     </div>
     <div class="body">
       <p class="kicker">Em atendimento</p>
-      <h2 class="title">Console do farmacêutico</h2>
+      <h2 class="title">Sala de atendimento</h2>
       <p class="lead">A mesma chamada da tela anterior, vista do outro lado. É aqui que o atendimento vira registro: orientação item por item, anotação e desfecho.</p>
 
       <div class="split mt2">
@@ -682,12 +682,12 @@
     s5:['5 · Balcão','Senha emitida'],
     s6:['6 · Totem','Paciente pede sozinho'],
     s7:['7 · Totem','Espera na fila'],
-    f1:['8 · Farmacêutico','Chamados da central'],
-    s8:['9 · Totem','Vídeo no totem'],
-    f2:['10 · Farmacêutico','Console do atendimento'],
-    s9:['11 · Totem','Orientação registrada'],
-    s10:['12 · Gestão','Metas do piloto'],
-    s11:['13 · Comercial','Modelo de contratação']
+    f1:['Farmacêutico','Chamados da central'],
+    s8:['8 · Totem','Vídeo no totem'],
+    f2:['Farmacêutico','Sala de atendimento'],
+    s9:['9 · Totem','Orientação registrada'],
+    s10:['Gestão','Metas do piloto'],
+    s11:['Comercial','Modelo de contratação']
   };
   var nav = document.getElementById('nav');
   var crumb = document.getElementById('crumb');
@@ -1251,6 +1251,7 @@
 </script>
 <script src="../assets/vendor/mammoth.browser.min.js"></script>
 <script src="../assets/demo-mode.js"></script>
+<script src="../assets/proto-ui.js"></script>
 <script src="../assets/proto-docs.js"></script>
 <script>window.PROTO_DOC_KEY = "caf";</script>
 <script src="../assets/text-editor.js"></script>
