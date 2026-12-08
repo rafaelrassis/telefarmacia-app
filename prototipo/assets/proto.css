@@ -469,6 +469,36 @@ body.demo-on.demo-idle .demo-bar{transform:translateX(-50%) translateY(140%)}
 .demo-bar .out{color:var(--error)}
 @media(max-width:640px){.demo-bar .vbar{display:none}}
 
+/* ── Atendimento do profissional: espelha PharmacistDashboard e ConsultaModal ── */
+.wstabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);margin-bottom:17px;padding-bottom:1px}
+.wstabs button{flex:0 0 auto;display:flex;align-items:center;gap:6px;height:38px;padding:0 13px;font-size:12.5px;font-weight:600;color:var(--muted);border-bottom:2px solid transparent;white-space:nowrap}
+.wstabs button:hover{color:var(--ink)}
+.wstabs button.on{color:var(--brand-deep);border-bottom-color:var(--brand)}
+.wstog{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:12px;padding:8px 13px;background:var(--canvas)}
+.wstog p{font-size:12px;font-weight:500;color:var(--ink)}
+.wstog .sw{flex:0 0 auto}
+.live-strip{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--success-wash);border:1px solid color-mix(in srgb,var(--success) 30%,transparent);border-radius:12px;padding:10px 14px}
+.live-strip p{font-size:12px;font-weight:700;color:var(--success);display:flex;align-items:center;gap:7px}
+.live-strip .dot{background:var(--success)}
+.cmodal{border:1px solid var(--line);border-radius:16px;background:var(--canvas);overflow:hidden}
+.cmodal>.hd{display:flex;align-items:flex-start;justify-content:space-between;gap:13px;padding:15px 17px;border-bottom:1px solid var(--line);background:var(--surface)}
+.cmodal>.hd h3{font-family:var(--font-heading);font-size:16px;font-weight:800}
+.cmodal>.bd{padding:16px 17px;display:grid;gap:13px}
+.cmodal>.ft{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:13px 17px;border-top:1px solid var(--line);background:var(--surface)}
+.csec{border:1px solid var(--line);border-radius:13px;background:var(--canvas);padding:13px 15px}
+.csec>h4{font-family:var(--font-heading);font-size:13px;font-weight:800;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:9px}
+.csec.fold>h4{margin-bottom:0;cursor:pointer}
+.csec.fold>h4 em{font-size:11px;font-style:normal;font-weight:600;color:var(--brand-deep)}
+.csec.fold>.inner{display:none;margin-top:11px;padding-top:11px;border-top:1px dashed var(--line)}
+.csec.fold.on>.inner{display:block}
+.rgroup{display:flex;gap:7px;flex-wrap:wrap}
+.rgroup button{height:32px;padding:0 13px;border:1px solid var(--line);border-radius:999px;background:var(--canvas);font-size:12px;font-weight:600;color:var(--muted)}
+.rgroup button.on{border-color:var(--brand);background:var(--brand-wash);color:var(--brand-deep)}
+.qrow{display:grid;gap:7px}
+.qrow+.qrow{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.qrow>span{font-size:12px;font-weight:600;color:var(--ink)}
+.qrow>span i{color:var(--error);font-style:normal}
+
 /* ── Camada de interação (proto-ui.js) ─────────────────────────────────── */
 .ui-tip{position:fixed;left:50%;bottom:76px;transform:translateX(-50%) translateY(140%);z-index:420;max-width:min(88vw,420px);background:var(--ink);color:#fff;border-radius:999px;padding:9px 17px;font-size:12px;font-weight:600;text-align:center;box-shadow:0 10px 30px rgba(13,26,37,.26);opacity:0;transition:transform .2s ease,opacity .2s ease;pointer-events:none}
 .ui-tip.on{transform:translateX(-50%) translateY(0);opacity:1}

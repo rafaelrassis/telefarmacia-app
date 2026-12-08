@@ -63,6 +63,14 @@
   </div>
 
   <div class="navgroup">
+    <span>Atendimento · profissional</span>
+    <button class="navlink" data-screen="pa"><i>▦</i>Estação do farmacêutico</button>
+    <button class="navlink" data-screen="pb"><i>◉</i>Sala do farmacêutico</button>
+    <button class="navlink" data-screen="pc"><i>⌥</i>Sala do médico</button>
+    <button class="navlink" data-screen="pd"><i>▭</i>Atendimento no celular</button>
+  </div>
+
+  <div class="navgroup">
     <span>Gestão da loja</span>
     <button class="navlink" data-screen="ig"><i>⇄</i>Conectar API de estoque</button>
     <button class="navlink" data-screen="g1"><i>▤</i>Pacientes</button>
@@ -1019,6 +1027,306 @@
     </div>
   </section>
 
+  <!-- ═══════ PA · ESTAÇÃO DE TRABALHO DO FARMACÊUTICO ═══════ -->
+  <section class="screen" id="pa">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta</div>
+      <div class="who"><b>Dra. Juliana Prado</b>Farmacêutica clínica · CRF 00000</div>
+    </div>
+    <div class="body">
+      <div class="row between mb" style="align-items:flex-start">
+        <div>
+          <h2 class="title" style="margin:0">Olá, Juliana</h2>
+          <span class="badge ok mt"><span class="dot"></span>Disponível para atendimento</span>
+        </div>
+        <div class="grid g2" style="gap:8px;min-width:320px">
+          <div class="wstog"><p>Aceitar fila imediata</p><button class="sw on" data-sw></button></div>
+          <div class="wstog"><p>Aceitar interconsulta</p><button class="sw on" data-sw></button></div>
+        </div>
+      </div>
+
+      <div class="wstabs">
+        <button data-filter="all">Calendário</button>
+        <button class="on" data-filter="all">Minha agenda</button>
+        <button data-filter="all">Templates</button>
+        <button data-filter="all">Consultas</button>
+        <button data-filter="all">Ganhos</button>
+        <button data-filter="all">Avaliações</button>
+        <button data-filter="all">Métricas</button>
+      </div>
+
+      <div class="live-strip mb">
+        <p><span class="dot"></span>Atendimento em andamento</p>
+        <button class="btn primary sm" data-go="pb">Voltar ao atendimento</button>
+      </div>
+
+      <div class="grid g4">
+        <div class="card metric"><small>Na fila agora</small><b>00</b><p>De todos os canais.</p></div>
+        <div class="card metric"><small>Espera do primeiro</small><b>00:00</b><p>Quem está há mais tempo.</p></div>
+        <div class="card metric"><small>Atendidos hoje</small><b>00</b><p>Concluídos por você.</p></div>
+        <div class="card metric"><small>Interconsultas abertas</small><b>00</b><p>Aguardando o médico.</p></div>
+      </div>
+
+      <div class="card">
+        <div class="row between mb">
+          <b style="font-size:13px">Fila de atendimento</b>
+          <div class="row" style="gap:7px"><button class="pill on" data-filter="all">Todos os canais</button><button class="pill" data-filter="loja">Farmácia</button><button class="pill" data-filter="agenda">Agendados</button></div>
+        </div>
+        <div class="scrollx">
+          <table class="tb tight">
+            <tr><th>Paciente</th><th>Canal de origem</th><th>Motivo</th><th>Espera</th><th>O que já veio</th><th></th></tr>
+            <tr data-tag="loja">
+              <td><b>Paciente Exemplo 3</b></td>
+              <td>Balcão assistido · Vida Plena · Centro</td>
+              <td>Queixa registrada na loja</td>
+              <td>00:00</td>
+              <td><span class="badge ok">Triagem + sinais vitais</span></td>
+              <td><button class="btn primary sm" data-go="pb">Iniciar atendimento</button></td>
+            </tr>
+            <tr data-tag="loja">
+              <td><b>Paciente Exemplo 8</b></td>
+              <td>Totem · autoatendimento</td>
+              <td>Dúvida sobre medicamento</td>
+              <td>00:00</td>
+              <td><span class="badge neutral">Só o cadastro</span></td>
+              <td><button class="btn secondary sm" data-go="pb">Iniciar</button></td>
+            </tr>
+            <tr data-tag="agenda">
+              <td><b>Paciente Exemplo 9</b></td>
+              <td>Celular · consulta agendada</td>
+              <td>Retorno de acompanhamento</td>
+              <td>00:00 · agendado</td>
+              <td><span class="badge info">Histórico de 2 consultas</span></td>
+              <td><button class="btn secondary sm" data-go="pb">Abrir</button></td>
+            </tr>
+          </table>
+        </div>
+        <span class="mock mt">fila fictícia</span>
+      </div>
+
+      <div class="note info mt">⌾ Esta é a tela que já existe no app, com uma coluna nova: <b>canal de origem e o que veio com o paciente</b>. Atender alguém que chegou com triagem e sinais vitais medidos é diferente de atender quem clicou no totem — e o farmacêutico precisa saber disso antes de entrar.</div>
+    </div>
+  </section>
+
+  <!-- ═══════ PB · SALA DO FARMACÊUTICO ═══════ -->
+  <section class="screen" id="pb">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta · Atendimento</div>
+      <span class="badge bad"><span class="dot"></span>Ao vivo · 06:40</span>
+    </div>
+    <div class="body">
+      <p class="kicker">Farmacêutico · sala de atendimento</p>
+      <h2 class="title">Atendimento</h2>
+
+      <div class="grid g2 mt2" style="align-items:start">
+        <div>
+          <div class="video">
+            <div class="live"><span class="dot"></span>Ao vivo · 06:40</div>
+            <div class="peer"><div class="av">CL</div><b style="font-size:14px">Paciente Exemplo 3</b><p style="font-size:11.5px;color:var(--muted);margin-top:3px">No totem da Vida Plena · Centro</p></div>
+            <div class="self">você</div>
+          </div>
+          <div class="row mt" style="justify-content:center">
+            <button class="btn secondary">Microfone</button>
+            <button class="btn secondary">Câmera</button>
+            <button class="btn secondary">Compartilhar tela</button>
+          </div>
+
+          <div class="csec mt">
+            <h4>Dados do atendimento</h4>
+            <div class="kv"><span>Canal de origem</span><b>Balcão assistido · Vida Plena · Centro</b></div>
+            <div class="kv"><span>Farmacêutico da loja</span><b>Dra. Mariana Alves · CRF 00000</b></div>
+            <div class="kv"><span>Consentimento</span><b>Aceito presencialmente · 00/00 00:00</b></div>
+            <div class="kv"><span>Pagamento</span><b>Confirmado</b></div>
+            <span class="mock mt">dados fictícios</span>
+          </div>
+
+          <div class="csec fold">
+            <h4>Triagem recebida da loja <em>mostrar</em></h4>
+            <div class="inner">
+              <div class="kv"><span>Queixa</span><b>Registrada pelo farmacêutico da loja</b></div>
+              <div class="kv"><span>Glicemia capilar</span><b>00 mg/dL · jejum</b></div>
+              <div class="kv"><span>Pressão arterial</span><b>000/00 mmHg</b></div>
+              <div class="kv"><span>Temperatura</span><b>00,0 °C</b></div>
+              <div class="kv"><span>Procedimentos na loja</span><b>Aplicação registrada · lote e validade</b></div>
+              <div class="note info mt">⌾ É o que o canal de farmácia traz de novo: o farmacêutico remoto começa com medida objetiva, não com relato.</div>
+            </div>
+          </div>
+
+          <div class="csec fold">
+            <h4>Histórico do paciente <em>mostrar</em></h4>
+            <div class="inner">
+              <div class="list">
+                <div class="item"><div class="av">▤</div><div class="meta"><b>Consulta anterior · 00/00</b><small>Orientação registrada e receita emitida.</small></div></div>
+                <div class="item"><div class="av">▤</div><div class="meta"><b>Dispensação na rede · 00/00</b><small>Histórico de medicamentos retirados nas lojas.</small></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cmodal">
+          <div class="hd">
+            <div><h3>Registro clínico</h3><p style="font-size:11.5px;color:var(--muted);margin-top:3px">Paciente Exemplo 3 · CPF •••.•••.000-00</p></div>
+            <span class="badge warn"><span class="dot"></span>Rascunho</span>
+          </div>
+          <div class="bd">
+            <div class="field"><label>Motivo da consulta*</label><textarea class="inp" placeholder="Descreva o motivo da consulta ou queixa do paciente..."></textarea></div>
+            <div class="field"><label>Observações clínicas</label><textarea class="inp" placeholder="Orientações, recomendações ou observações clínicas..."></textarea></div>
+
+            <div class="csec">
+              <h4>Finalização da consulta</h4>
+              <div class="qrow">
+                <span>O problema é autolimitado?<i>*</i></span>
+                <div class="rgroup"><button class="on">Sim</button><button>Não</button><button>Indeterminado</button></div>
+              </div>
+              <div class="qrow">
+                <span>O paciente compreendeu as orientações?<i>*</i></span>
+                <div class="rgroup"><button class="on">Sim</button><button>Parcialmente</button><button>Não</button></div>
+              </div>
+              <div class="qrow">
+                <span>Existe contraindicação ao medicamento?<i>*</i></span>
+                <div class="rgroup"><button>Sim</button><button class="on">Não</button><button>Não se aplica</button></div>
+              </div>
+              <div class="qrow">
+                <span>Necessita encaminhamento médico?<i>*</i></span>
+                <div class="rgroup"><button>Sim</button><button class="on">Não</button></div>
+              </div>
+            </div>
+
+            <div class="csec">
+              <h4>Prescrição farmacêutica <span class="badge ok">Estoque da loja ligado</span></h4>
+              <div class="list">
+                <div class="item"><div class="av">✓</div><div class="meta"><b>Princípio ativo A · 00 mg</b><small>Disponível nesta loja · 00 un. · R$ 00,00</small></div></div>
+              </div>
+              <div class="row mt"><button class="btn secondary sm" data-go="px">Buscar no estoque da loja</button></div>
+            </div>
+
+            <div class="csec">
+              <h4>Retorno sugerido</h4>
+              <div class="rgroup"><button>2 dias</button><button class="on">4 dias</button><button>6 dias</button><button>Sem retorno</button></div>
+              <p style="font-size:11px;color:var(--muted);line-height:1.5;margin-top:9px">Já vem preenchido com o intervalo definido na triagem da loja.</p>
+            </div>
+          </div>
+          <div class="ft">
+            <button class="btn ghost" data-go="du">Consultar um médico</button>
+            <div class="row"><button class="btn secondary">Salvar rascunho</button><button class="btn primary" data-go="b11">Concluir atendimento</button></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="note warn mt2">⚠ As quatro perguntas de finalização são as que o app já exige. Mantê-las obrigatórias no canal de farmácia é o que impede o atendimento de alto volume de virar registro vazio — e é esse registro que sustenta a cobrança do serviço.</div>
+    </div>
+  </section>
+
+  <!-- ═══════ PC · SALA DO MÉDICO ═══════ -->
+  <section class="screen" id="pc">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta · Plantão médico</div>
+      <div class="who"><b>Dr. Ricardo Moura</b>Clínico · CRM 00000</div>
+    </div>
+    <div class="body">
+      <p class="kicker">Médico · sala de interconsulta</p>
+      <h2 class="title">Interconsulta com o farmacêutico</h2>
+      <p class="lead">O médico atende o farmacêutico, não o paciente. A tela foi desenhada para isso: o caso já montado de um lado, a resposta do outro, e nenhum campo de prescrição ao paciente.</p>
+
+      <div class="grid g2 mt2" style="align-items:start">
+        <div>
+          <div class="video">
+            <div class="live"><span class="dot"></span>Ao vivo · 02:18 · sem o paciente</div>
+            <div class="peer"><div class="av">JP</div><b style="font-size:14px">Dra. Juliana Prado</b><p style="font-size:11.5px;color:var(--muted);margin-top:3px">Farmacêutica clínica · CRF 00000</p></div>
+            <div class="self">você</div>
+          </div>
+
+          <div class="csec mt">
+            <h4>A dúvida</h4>
+            <div class="kv"><span>Categoria</span><b>Ajuste de dose</b></div>
+            <div class="kv"><span>Pergunta</span><b>Escrita antes de abrir a sala</b></div>
+            <div class="kv"><span>Conduta pretendida</span><b>Registrada pela farmacêutica</b></div>
+            <span class="mock mt">conteúdo fictício</span>
+          </div>
+
+          <div class="csec fold on">
+            <h4>O caso <em>esconder</em></h4>
+            <div class="inner">
+              <div class="kv"><span>Queixa e evolução</span><b>Da ficha de triagem</b></div>
+              <div class="kv"><span>Glicemia capilar</span><b>00 mg/dL · jejum</b></div>
+              <div class="kv"><span>Pressão arterial</span><b>000/00 mmHg</b></div>
+              <div class="kv"><span>Medicamentos em uso</span><b>Histórico de dispensação da rede</b></div>
+              <div class="kv"><span>Documentos</span><b>2 anexos enviados pelo paciente</b></div>
+              <div class="kv"><span>Estoque da loja</span><b>Visível · evita orientar o indisponível</b></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cmodal">
+          <div class="hd">
+            <div><h3>Resposta ao farmacêutico</h3><p style="font-size:11.5px;color:var(--muted);margin-top:3px">Caso: Paciente Exemplo 3 · Vida Plena · Centro</p></div>
+            <span class="badge neutral">Interconsulta</span>
+          </div>
+          <div class="bd">
+            <div class="csec">
+              <h4>Sua avaliação</h4>
+              <div class="qrow">
+                <span>A conduta pretendida está adequada?<i>*</i></span>
+                <div class="rgroup"><button class="on">Sim</button><button>Com ajuste</button><button>Não</button></div>
+              </div>
+              <div class="qrow">
+                <span>O caso exige consulta médica?<i>*</i></span>
+                <div class="rgroup"><button>Sim, agendar</button><button class="on">Não</button><button>Sim, presencial agora</button></div>
+              </div>
+            </div>
+            <div class="field"><label>Orientação ao farmacêutico*</label><textarea class="inp" placeholder="O que confirmar, o que ajustar, o que observar no retorno..."></textarea></div>
+            <div class="note warn">⚠ Esta orientação é dirigida ao farmacêutico e <b>não é prescrição</b>. Para prescrever, seria necessário atender o paciente — por isso não existe campo de receita nesta tela.</div>
+            <div class="csec">
+              <h4>Reaproveitar na base</h4>
+              <label class="check"><input type="checkbox" checked><span>Publicar como protocolo para dúvidas da mesma categoria</span></label>
+              <p style="font-size:11px;color:var(--muted);line-height:1.5;margin-top:7px">É assim que a próxima dúvida igual se resolve sem abrir sala.</p>
+            </div>
+          </div>
+          <div class="ft">
+            <button class="btn ghost">Devolver sem resposta</button>
+            <div class="row"><button class="btn secondary">Salvar rascunho</button><button class="btn primary" data-go="ra">Enviar resposta</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ PD · ATENDIMENTO NO CELULAR DO PACIENTE ═══════ -->
+  <section class="screen" id="pd">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta</div>
+      <span class="badge bad"><span class="dot"></span>Ao vivo</span>
+    </div>
+    <div class="body">
+      <h2 class="title">Sua consulta</h2>
+      <div class="video mt">
+        <div class="live"><span class="dot"></span>Ao vivo · 06:40</div>
+        <div class="peer"><div class="av">JP</div><b style="font-size:14px">Dra. Juliana Prado</b><p style="font-size:11.5px;color:var(--muted);margin-top:3px">Farmacêutica clínica · CRF 00000</p></div>
+        <div class="self">você</div>
+      </div>
+
+      <div class="row mt" style="justify-content:center">
+        <button class="btn secondary">Microfone</button>
+        <button class="btn secondary">Câmera</button>
+        <button class="btn danger" data-go="b11">Encerrar</button>
+      </div>
+
+      <div class="card mt2">
+        <b style="font-size:13px;display:block;margin-bottom:9px">Durante a consulta</b>
+        <div class="list">
+          <button class="item"><div class="av">▣</div><div class="meta"><b>Enviar foto de exame ou receita</b><small>Vai direto para a tela da farmacêutica.</small></div></button>
+          <button class="item"><div class="av">▤</div><div class="meta"><b>Ver minhas orientações anteriores</b><small>Consultas e receitas já emitidas.</small></div></button>
+        </div>
+      </div>
+
+      <div class="card">
+        <b style="font-size:13px;display:block;margin-bottom:9px">Mesmo atendimento, outro dispositivo</b>
+        <p style="font-size:11.5px;color:var(--muted);line-height:1.6">O paciente que começou na loja pode continuar no próprio celular — no retorno em 4 dias, por exemplo, sem voltar à farmácia. Para a farmacêutica, é a mesma sala e o mesmo prontuário; muda só a origem na fila.</p>
+        <div class="row mt"><button class="btn secondary sm" data-go="pa">Ver como aparece na fila →</button></div>
+      </div>
+    </div>
+  </section>
+
   <!-- ═══════ FL · FILA DA LOJA ═══════ -->
   <section class="screen" id="fl">
     <div class="appbar">
@@ -1934,7 +2242,7 @@
 <script>
 (function(){
   var order = ['a1','t1','t2','t3','t4','t5','t6','c1','c2','c3','c4','c5',
-               'b1','b2','b3','as','b4','b5','b6','b7','b8','fl','b9','du','b10','ra','fm','px','b11','ig','g1','g2','m1','m2'];
+               'b1','b2','b3','as','b4','b5','b6','b7','b8','fl','b9','du','b10','ra','fm','px','b11','pa','pb','pc','pd','ig','g1','g2','m1','m2'];
   var names = {
     a1:['0 · Backoffice','Cadastro da farmácia parceira'],
     t1:['1 · Totem','Tela de atração'],
@@ -1965,13 +2273,17 @@
     b10:['10 · Interconsulta','Ao vivo · duas salas'],
     ra:['Interconsulta','Resposta assíncrona e retorno'],
     px:['Interconsulta','Prescrever com estoque da loja'],
+    pa:['Farmacêutico','Estação de trabalho e fila'],
+    pb:['Farmacêutico','Sala de atendimento'],
+    pc:['Médico','Sala de interconsulta'],
+    pd:['Celular','Atendimento pelo celular'],
     ig:['Admin','Conectar a API de estoque'],
     b11:['11 · Desfecho','Receita, declaração e retorno'],
     g1:['Gestão','Pacientes da loja'],
     g2:['Gestão','Relatório de faturamento'],
     m1:['Comercial','Modelos de remuneração']
   };
-  var phoneOnly = {c1:1,c2:1,c3:1,c4:1,c5:1,b4:1};
+  var phoneOnly = {c1:1,c2:1,c3:1,c4:1,c5:1,b4:1,pd:1};
   var nav = document.getElementById('nav');
   var crumb = document.getElementById('crumb');
 

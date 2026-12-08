@@ -81,6 +81,29 @@
       return;
     }
 
+    var seco = t.closest && t.closest('.csec.fold > h4');
+    if(seco){
+      var sec = seco.parentNode;
+      sec.classList.toggle('on');
+      var hint = seco.querySelector('em');
+      if(hint) hint.textContent = sec.classList.contains('on') ? 'esconder' : 'mostrar';
+      return;
+    }
+
+    var rb = t.closest && t.closest('.rgroup button, .wstabs button');
+    if(rb){
+      [].forEach.call(rb.parentNode.children, function(c){ if(c.tagName === 'BUTTON') c.classList.remove('on'); });
+      rb.classList.add('on');
+      if(rb.hasAttribute('data-filter')) applyFilter(rb);
+      return;
+    }
+
+    var sw = t.closest && t.closest('[data-sw]');
+    if(sw && !sw.hasAttribute('data-sw-own')){
+      sw.classList.toggle('on');
+      return;
+    }
+
     var del = t.closest && t.closest('.appl .del');
     if(del){
       var block = del.closest('.appl');
