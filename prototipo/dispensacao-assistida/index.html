@@ -35,13 +35,14 @@
   <div class="navgroup">
     <span>Farmacêutico</span>
     <button class="navlink" data-screen="d1"><i>8</i>Chamados de dispensação</button>
-    <button class="navlink" data-screen="d2"><i>9</i>Avaliação e liberação</button>
+    <button class="navlink" data-screen="d3"><i>9</i>Console do atendimento</button>
+    <button class="navlink" data-screen="d2"><i>10</i>Avaliação e liberação</button>
   </div>
 
   <div class="navgroup">
     <span>Entrega</span>
-    <button class="navlink" data-screen="e1"><i>10</i>Liberação no balcão</button>
-    <button class="navlink" data-screen="e2"><i>11</i>Entrega registrada</button>
+    <button class="navlink" data-screen="e1"><i>11</i>Liberação no balcão</button>
+    <button class="navlink" data-screen="e2"><i>12</i>Entrega registrada</button>
   </div>
 
   <div class="navgroup">
@@ -57,6 +58,7 @@
         <button data-theme="dark">Escuro</button>
       </div>
     </div>
+    <button class="btn secondary sm block" id="reset" style="margin-top:6px">↺ Zerar o fluxo</button>
     <p style="font-size:10.5px;color:var(--muted);line-height:1.5;margin-top:4px">Telas mocadas a partir do design system do app. Todos os dados são fictícios; nenhum dado real de paciente foi usado.</p>
   </div>
 </aside>
@@ -137,13 +139,9 @@
         <div>
           <div class="card">
             <div class="row between mb"><b style="font-size:13px">Anexos do atendimento</b><span class="mock">arquivos fictícios</span></div>
-            <div class="list">
-              <div class="doc"><div class="ic">℞</div><div style="flex:1"><b>Receita.jpg</b><small>Receita de controle especial · 2 vias · 02/12</small></div><span class="badge ok"><span class="dot"></span>Anexada</span></div>
-              <div class="doc"><div class="ic">ID</div><div style="flex:1"><b>Documento-foto.jpg</b><small>RG com foto legível</small></div><span class="badge ok"><span class="dot"></span>Anexado</span></div>
-              <div class="doc"><div class="ic">SUS</div><div style="flex:1"><b>Cartao-sus.jpg</b><small>Cartão Nacional de Saúde</small></div><span class="badge ok"><span class="dot"></span>Anexado</span></div>
-              <div class="doc"><div class="ic">+</div><div style="flex:1"><b>Exame ou laudo</b><small>Opcional — anexe se houver</small></div><span class="badge neutral">Opcional</span></div>
-            </div>
-            <div class="row mt"><button class="btn secondary sm">📷 Tirar foto</button><button class="btn ghost sm">Anexar arquivo</button></div>
+            <div class="list" id="anexos"></div>
+            <div class="row mt"><button class="btn secondary sm" id="btnFoto">📷 Tirar foto</button><button class="btn ghost sm" id="btnAnexo">Anexar arquivo</button></div>
+            <p style="font-size:11px;color:var(--muted);margin-top:9px">Toque em cada anexo para marcar ou desmarcar.</p>
           </div>
 
           <div class="card">
@@ -157,18 +155,14 @@
               <div><b>Receita recebida</b><small>Prescritor: médico da unidade · CRM 000000<br>Emitida em 01/12 · validade 30 dias</small></div>
               <span class="badge info"><span class="dot"></span>Em conferência</span>
             </header>
-            <div class="items">
-              <div class="it"><b>Losartana 50 mg — 60 comprimidos</b><small>1 comprimido de 12 em 12 horas · uso contínuo</small></div>
-              <div class="it"><b>Metformina 850 mg — 60 comprimidos</b><small>1 comprimido após o almoço e o jantar</small></div>
-              <div class="it"><b>Dipirona 500 mg — 20 comprimidos</b><small>Se dor ou febre, até 6 em 6 horas</small></div>
-              <div class="it"><b>Clonazepam 2 mg — 30 comprimidos</b><small>1 comprimido à noite · receita de controle especial</small></div>
-            </div>
+            <div class="items" id="rxItems"></div>
             <footer><span>Os itens são conferidos pelo farmacêutico no atendimento.</span><span class="mock">receita fictícia</span></footer>
           </div>
 
           <div class="note warn mt"><span>!</span><span>Itens sujeitos a controle especial seguem a retenção de receita prevista na unidade. O farmacêutico registra a decisão item por item.</span></div>
 
-          <button class="btn primary block mt" data-go="a3">Enviar para a fila de farmacêuticos</button>
+          <button class="btn primary block mt" id="btnFila">Enviar para a fila de farmacêuticos</button>
+          <div class="note warn mt" id="avisoAnexo" style="display:none">⚠ Anexe ao menos a receita e um documento com foto antes de enviar.</div>
         </div>
       </div>
     </div>
@@ -394,7 +388,7 @@
           <span class="mock">fila fictícia</span>
         </div>
         <div class="list">
-          <button class="item" data-go="d2">
+          <button class="item" data-go="d3">
             <div class="av">BS</div>
             <div class="meta"><b>D-042 · Benedita A. S.</b><small>Unidade Básica de Saúde · 4 itens · 1 item de controle especial</small></div>
             <span class="badge warn"><span class="dot"></span>espera 8 min</span>
@@ -416,7 +410,72 @@
           </button>
         </div>
         <div class="note info mt"><span>i</span><span>O farmacêutico atende a partir de onde estiver: uma mesma escala cobre várias unidades, o que torna viável manter atendimento farmacêutico em lugares onde não há profissional fixo.</span></div>
-        <div class="row end mt"><button class="btn primary" data-go="d2">Atender o próximo · D-042</button></div>
+        <div class="row end mt"><button class="btn primary" data-go="d3">Atender o próximo · D-042</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ 9 · FARMACÊUTICO · CONSOLE DO ATENDIMENTO ═══════ -->
+  <section class="screen" id="d3">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta · Farmacêutico</div>
+      <div class="who">Atendendo D-042<b>Dra. Juliana R. · CRF 00000</b></div>
+    </div>
+    <div class="body">
+      <p class="kicker">Em atendimento</p>
+      <h2 class="title">Console do atendimento</h2>
+      <p class="lead">O mesmo atendimento da tela do totem, visto do lado do farmacêutico. Aqui ele conversa com o paciente e levanta o que precisa saber antes de decidir item por item.</p>
+
+      <div class="split mt2">
+        <div>
+          <div class="video">
+            <div class="live"><span class="dot"></span>ao vivo</div>
+            <div class="peer">
+              <div class="av">BS</div>
+              <b style="font-size:14px;display:block">Benedita A. S. · 78 anos</b>
+              <small style="font-size:11.5px;color:var(--muted)">Totem 1 · Unidade Básica de Saúde · com o auxiliar ao lado</small>
+            </div>
+            <div class="self">você</div>
+          </div>
+          <div class="row mt" style="justify-content:center;gap:9px">
+            <button class="tgl on" id="dMic">Microfone</button>
+            <button class="tgl on" id="dCam">Câmera</button>
+            <button class="btn danger sm" id="dEncerrar">Encerrar</button>
+          </div>
+
+          <div class="card mt">
+            <div class="row between mb"><b style="font-size:13px">Anamnese farmacêutica</b><span class="badge neutral" id="anamResumo">0 de 5</span></div>
+            <div id="anamnese"></div>
+            <p style="font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:10px">O roteiro é o mesmo em toda unidade — é o que garante que a orientação não dependa de quem está de plantão.</p>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <div class="row between mb"><b style="font-size:13px">Caso na tela</b><span class="mock">dados fictícios</span></div>
+            <div class="kv"><span>Paciente</span><b>Benedita A. S. · 78 anos</b></div>
+            <div class="kv"><span>CPF</span><b>000.000.000-01</b></div>
+            <div class="kv"><span>Unidade</span><b>Unidade Básica de Saúde · sem farmacêutico presente</b></div>
+            <div class="kv"><span>Receita</span><b id="dKvItens">4 itens · 01/12</b></div>
+            <div class="kv"><span>Anexos</span><b id="dKvAnexos">—</b></div>
+            <div class="kv"><span>Último atendimento</span><b>há 62 dias</b></div>
+          </div>
+
+          <div class="card">
+            <div class="field"><label>Anotação do atendimento</label>
+              <textarea class="inp" id="dAnotacao" style="height:auto;min-height:92px;padding:10px 14px;line-height:1.5">Paciente mora sozinha, filha busca a medicação às vezes. Refere tontura pela manhã. Confirma que terminou a caixa anterior de losartana há 3 dias. Receita do clonazepam está vencida.</textarea>
+            </div>
+            <div class="row mt" style="gap:7px">
+              <button class="tgl" data-dtag="Mora sozinha">Mora sozinha</button>
+              <button class="tgl" data-dtag="Risco de queda">Risco de queda</button>
+              <button class="tgl" data-dtag="Interrupção de uso contínuo">Interrupção de uso contínuo</button>
+            </div>
+          </div>
+
+          <div class="note info mt">⌾ O auxiliar continua ao lado do paciente durante toda a chamada: ajusta o som, repete a orientação e aciona o suporte se a conexão cair.</div>
+
+          <button class="btn primary block mt" id="dAvaliar">Avaliar a receita item por item →</button>
+        </div>
       </div>
     </div>
   </section>
@@ -434,43 +493,11 @@
 
       <div class="split mt2">
         <div>
-          <div class="lib">
-            <div class="ln yes">
-              <div class="qt">60</div>
-              <div class="tx">
-                <b>Losartana 50 mg</b>
-                <small>1 comprimido de 12 em 12 horas · uso contínuo</small>
-                <div class="decide"><button class="ok">✓ Liberar</button><button>Parcial</button><button>Não liberar</button></div>
-              </div>
-            </div>
-            <div class="ln yes">
-              <div class="qt">60</div>
-              <div class="tx">
-                <b>Metformina 850 mg</b>
-                <small>1 comprimido após o almoço e o jantar</small>
-                <div class="decide"><button class="ok">✓ Liberar</button><button>Parcial</button><button>Não liberar</button></div>
-              </div>
-            </div>
-            <div class="ln yes">
-              <div class="qt">10</div>
-              <div class="tx">
-                <b>Dipirona 500 mg</b>
-                <small>Liberação parcial: 10 de 20 comprimidos · estoque da unidade</small>
-                <div class="decide"><button>Liberar</button><button class="ok">✓ Parcial</button><button>Não liberar</button></div>
-              </div>
-            </div>
-            <div class="ln no">
-              <div class="qt">—</div>
-              <div class="tx">
-                <b>Clonazepam 2 mg</b>
-                <small>Não liberado: receita de controle especial fora do prazo de validade. Paciente orientada a procurar o prescritor para nova receita.</small>
-                <div class="decide"><button>Liberar</button><button>Parcial</button><button class="bad">✕ Não liberar</button></div>
-              </div>
-            </div>
-          </div>
+          <div class="lib" id="libItems"></div>
 
           <div class="card">
-            <div class="field"><label>Orientação ao paciente (vai impressa com a medicação)</label><textarea class="inp" style="height:94px">Tomar a losartana sempre nos mesmos horários, manhã e noite. Metformina sempre após a refeição, para não embaralhar o estômago. Dipirona só se sentir dor. Levar a receita do clonazepam ao médico antes da próxima semana.</textarea></div>
+            <div class="field"><label>Orientação ao paciente (vai impressa com a medicação)</label><textarea class="inp" id="orientTxt" style="height:94px"></textarea></div>
+            <div class="row mt"><button class="btn ghost sm" id="orientAuto">Montar a partir das decisões</button><span class="badge neutral" id="libResumo">—</span></div>
           </div>
         </div>
 
@@ -490,11 +517,12 @@
               <div class="doc"><div class="ic">ID</div><div style="flex:1"><b>Documento-foto.jpg</b><small>Identidade confirmada</small></div><button class="btn ghost sm">Abrir</button></div>
             </div>
             <div class="sep"></div>
-            <div class="kv"><span>Encaminhar ao prescritor</span><b>Sim · 1 item</b></div>
+            <div class="kv"><span>Encaminhar ao prescritor</span><b id="kvEnc">—</b></div>
             <div class="kv"><span>Registro do atendimento</span><b>Automático no sistema</b></div>
           </div>
 
-          <button class="btn primary block mt" data-go="e1">Liberar para o balcão da unidade</button>
+          <button class="btn primary block mt" id="btnLiberar">Liberar para o balcão da unidade</button>
+          <div class="note warn mt" id="avisoLib" style="display:none">⚠ Decida todos os itens antes de liberar para o balcão.</div>
           <span class="mock" style="display:block;text-align:center;margin-top:10px">decisões fictícias</span>
         </div>
       </div>
@@ -522,19 +550,14 @@
 
       <div class="split mt2">
         <div>
-          <div class="lib">
-            <div class="ln yes"><div class="qt">60</div><div class="tx"><b>Losartana 50 mg</b><small>60 comprimidos · 1 caixa</small></div><span class="badge ok"><span class="dot"></span>Separar</span></div>
-            <div class="ln yes"><div class="qt">60</div><div class="tx"><b>Metformina 850 mg</b><small>60 comprimidos · 2 caixas de 30</small></div><span class="badge ok"><span class="dot"></span>Separar</span></div>
-            <div class="ln yes"><div class="qt">10</div><div class="tx"><b>Dipirona 500 mg</b><small>10 comprimidos · liberação parcial</small></div><span class="badge warn"><span class="dot"></span>Parcial</span></div>
-            <div class="ln no"><div class="qt">✕</div><div class="tx"><b>Clonazepam 2 mg</b><small>Não entregar. Receita fora da validade — paciente orientada a procurar o prescritor.</small></div><span class="badge bad"><span class="dot"></span>Não liberado</span></div>
-          </div>
+          <div class="lib" id="sepItems"></div>
 
           <div class="card mt">
             <b style="font-size:13px;display:block;margin-bottom:9px">Conferência antes da entrega</b>
             <div class="list">
-              <label class="check"><input type="checkbox" checked>Itens separados conforme a lista liberada</label>
-              <label class="check"><input type="checkbox" checked>Orientação do farmacêutico impressa e anexada</label>
-              <label class="check"><input type="checkbox">Paciente ou responsável conferiu e assinou a retirada</label>
+              <label class="check"><input type="checkbox" id="cf1">Itens separados conforme a lista liberada</label>
+              <label class="check"><input type="checkbox" id="cf2">Orientação do farmacêutico impressa e anexada</label>
+              <label class="check"><input type="checkbox" id="cf3">Paciente ou responsável conferiu e assinou a retirada</label>
             </div>
           </div>
         </div>
@@ -547,15 +570,16 @@
             <div class="kv"><span>CPF</span><b>000.000.000-01</b></div>
             <div class="kv"><span>Farmacêutico</span><b>Dra. Juliana R. · CRF 00000</b></div>
             <div class="kv"><span>Atendimento</span><b>09:20 – 09:29</b></div>
-            <div class="kv"><span>Itens liberados</span><b>3 de 4</b></div>
+            <div class="kv"><span>Itens liberados</span><b id="kvLib">—</b></div>
           </div>
 
           <div class="stamp mt">
             <b>Orientação impressa com a medicação</b>
-            <p style="margin-top:7px;color:var(--muted)">Tomar a losartana sempre nos mesmos horários, manhã e noite. Metformina sempre após a refeição. Dipirona só se sentir dor. Levar a receita do clonazepam ao médico antes da próxima semana.</p>
+            <p style="margin-top:7px;color:var(--muted)" id="orientImpressa"></p>
           </div>
 
-          <button class="btn primary block mt" data-go="e2">Confirmar entrega ao paciente</button>
+          <button class="btn primary block mt" id="btnEntregar">Confirmar entrega ao paciente</button>
+          <div class="note warn mt" id="avisoEnt" style="display:none">⚠ Marque os três itens da conferência antes de confirmar a entrega.</div>
         </div>
       </div>
     </div>
@@ -579,13 +603,13 @@
         <div class="kv"><span>Paciente</span><b>Benedita A. S. · 000.000.000-01</b></div>
         <div class="kv"><span>Unidade</span><b>Unidade Básica de Saúde</b></div>
         <div class="kv"><span>Farmacêutico responsável</span><b>Dra. Juliana R. · CRF 00000</b></div>
-        <div class="kv"><span>Itens entregues</span><b>Losartana 50 mg · Metformina 850 mg · Dipirona 500 mg</b></div>
-        <div class="kv"><span>Item não liberado</span><b>Clonazepam 2 mg · receita fora da validade</b></div>
-        <div class="kv"><span>Encaminhamento</span><b>Retorno ao prescritor</b></div>
+        <div class="kv"><span>Itens entregues</span><b id="cpEntregues">—</b></div>
+        <div class="kv"><span>Item não liberado</span><b id="cpNegados">—</b></div>
+        <div class="kv"><span>Encaminhamento</span><b id="cpEnc">—</b></div>
         <div class="kv"><span>Entregue por</span><b>Auxiliar Marcos T.</b></div>
         <div class="note ok mt"><span>✓</span><span>Dispensação registrada com farmacêutico identificado, orientação entregue e rastro do que foi e do que não foi liberado.</span></div>
         <div class="row mt">
-          <button class="btn secondary">Imprimir comprovante</button>
+          <button class="btn secondary" id="btnImprimir">Imprimir comprovante</button><span class="badge ok" id="cpImpresso" style="display:none"><span class="dot"></span>impresso</span>
           <button class="btn ghost" data-go="a4">Voltar à fila da unidade</button>
           <button class="btn primary" data-go="a1">Novo atendimento</button>
         </div>
@@ -689,7 +713,7 @@
 
 <script>
 (function(){
-  var order = ['a1','a2','a3','a4','a5','t1','t2','d1','d2','e1','e2','g1','m1'];
+  var order = ['a1','a2','a3','a4','a5','t1','t2','d1','d3','d2','e1','e2','g1','m1'];
   var names = {
     a1:['1 · Auxiliar','Recepção do paciente'],
     a2:['2 · Auxiliar','Receita e documentos'],
@@ -699,14 +723,220 @@
     t1:['6 · Totem','Confirmação do CPF'],
     t2:['7 · Totem','Atendimento'],
     d1:['8 · Farmacêutico','Chamados de dispensação'],
-    d2:['9 · Farmacêutico','Avaliação e liberação'],
-    e1:['10 · Auxiliar','Liberação no balcão'],
-    e2:['11 · Auxiliar','Entrega registrada'],
+    d3:['9 · Farmacêutico','Console do atendimento'],
+    d2:['10 · Farmacêutico','Avaliação e liberação'],
+    e1:['11 · Auxiliar','Liberação no balcão'],
+    e2:['12 · Auxiliar','Entrega registrada'],
     g1:['Gestão','Metas do piloto'],
     m1:['Comercial','Modelos de contratação']
   };
   var nav = document.getElementById('nav');
   var crumb = document.getElementById('crumb');
+
+  // ── estado do atendimento, compartilhado entre as telas ───────────────
+  var $ = function(id){ return document.getElementById(id); };
+  var BASE_ITENS = [
+    {nome:'Losartana 50 mg', pos:'1 comprimido de 12 em 12 horas · uso contínuo', presc:60, disp:60, dec:'ok', caixas:'1 caixa', orient:'Losartana sempre nos mesmos horários, manhã e noite.'},
+    {nome:'Metformina 850 mg', pos:'1 comprimido após o almoço e o jantar', presc:60, disp:60, dec:'ok', caixas:'2 caixas de 30', orient:'Metformina sempre após a refeição, para não pesar no estômago.'},
+    {nome:'Dipirona 500 mg', pos:'Se dor ou febre, até 6 em 6 horas', presc:20, disp:10, dec:'parcial', caixas:'10 comprimidos', orient:'Dipirona só se sentir dor.'},
+    {nome:'Clonazepam 2 mg', pos:'1 comprimido à noite · receita de controle especial', presc:30, disp:0, dec:'nao', caixas:'—', motivo:'receita de controle especial fora do prazo de validade', orient:'Levar a receita do clonazepam ao médico antes da próxima semana.'}
+  ];
+  var BASE_ANEXOS = [
+    {ic:'℞', nome:'Receita.jpg', sub:'Receita de controle especial · 2 vias · 02/12', on:true, req:true},
+    {ic:'ID', nome:'Documento-foto.jpg', sub:'RG com foto legível', on:true, req:true},
+    {ic:'SUS', nome:'Cartao-sus.jpg', sub:'Cartão Nacional de Saúde', on:true, req:false},
+    {ic:'+', nome:'Exame ou laudo', sub:'Opcional — anexe se houver', on:false, req:false}
+  ];
+  var ANAM = ['Confere identidade e receita','Pergunta o que já usa hoje','Pergunta alergias e reações','Checa interações da receita','Orienta horários e cuidados'];
+  var ST;
+  function zerar(){
+    ST = {
+      itens: BASE_ITENS.map(function(i){ var c={}; for(var k in i) c[k]=i[k]; return c; }),
+      anexos: BASE_ANEXOS.map(function(a){ var c={}; for(var k in a) c[k]=a[k]; return c; }),
+      anam: ANAM.map(function(){ return false; }),
+      tags: [], orient:'', entregue:false
+    };
+  }
+  zerar();
+  function orientAuto(){
+    return ST.itens.filter(function(i){ return i.dec !== 'nao' || i.motivo; })
+      .map(function(i){ return i.orient; }).filter(Boolean).join(' ');
+  }
+  function qtd(it){ return it.dec === 'nao' ? 0 : (it.dec === 'parcial' ? it.disp : it.presc); }
+
+  // ── a2: anexos e receita ──────────────────────────────────────────────
+  function renderAnexos(){
+    var box = $('anexos'); if(!box) return;
+    box.innerHTML = '';
+    ST.anexos.forEach(function(a, i){
+      var el = document.createElement('div');
+      el.className = 'doc';
+      el.style.cursor = 'pointer';
+      el.innerHTML = '<div class="ic">' + a.ic + '</div><div style="flex:1"><b>' + a.nome + '</b><small>' + a.sub + '</small></div>' +
+        (a.on ? '<span class="badge ok"><span class="dot"></span>Anexado</span>'
+              : '<span class="badge ' + (a.req ? 'warn' : 'neutral') + '">' + (a.req ? 'Pendente' : 'Opcional') + '</span>');
+      el.addEventListener('click', function(){ a.on = !a.on; renderAnexos(); renderConsole(); });
+      box.appendChild(el);
+    });
+    var falta = ST.anexos.some(function(a){ return a.req && !a.on; });
+    if($('avisoAnexo') && !falta) $('avisoAnexo').style.display = 'none';
+  }
+  function renderRx(){
+    var box = $('rxItems'); if(!box) return;
+    box.innerHTML = '';
+    ST.itens.forEach(function(it){
+      var el = document.createElement('div');
+      el.className = 'it';
+      el.innerHTML = '<b>' + it.nome + ' — ' + it.presc + ' comprimidos</b><small>' + it.pos + '</small>';
+      box.appendChild(el);
+    });
+  }
+  if($('btnFoto')) $('btnFoto').addEventListener('click', function(){
+    var op = ST.anexos[ST.anexos.length-1];
+    if(op && !op.on){ op.on = true; op.nome = 'Exame-glicemia.jpg'; op.sub = 'Anexado pelo auxiliar agora'; }
+    renderAnexos();
+  });
+  if($('btnAnexo')) $('btnAnexo').addEventListener('click', function(){ $('btnFoto').click(); });
+  if($('btnFila')) $('btnFila').addEventListener('click', function(){
+    if(ST.anexos.some(function(a){ return a.req && !a.on; })){ $('avisoAnexo').style.display = 'flex'; return; }
+    show('a3');
+  });
+
+  // ── d3: console do farmacêutico ───────────────────────────────────────
+  function renderConsole(){
+    var box = $('anamnese'); if(!box) return;
+    box.innerHTML = '';
+    ANAM.forEach(function(t, i){
+      var lab = document.createElement('label');
+      lab.className = 'check';
+      if(i) lab.style.marginTop = '7px';
+      lab.innerHTML = '<input type="checkbox"' + (ST.anam[i] ? ' checked' : '') + '><span>' + t + '</span>';
+      lab.querySelector('input').addEventListener('change', function(){ ST.anam[i] = this.checked; renderConsole(); });
+      box.appendChild(lab);
+    });
+    var n = ST.anam.filter(Boolean).length;
+    var tag = $('anamResumo');
+    tag.className = 'badge ' + (n === ANAM.length ? 'ok' : (n ? 'warn' : 'neutral'));
+    tag.textContent = n + ' de ' + ANAM.length;
+    $('dKvItens').textContent = ST.itens.length + ' itens · 01/12';
+    $('dKvAnexos').textContent = ST.anexos.filter(function(a){ return a.on; }).length + ' anexados';
+  }
+  document.querySelectorAll('[data-dtag]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var on = b.classList.toggle('on'), t = b.dataset.dtag, i = ST.tags.indexOf(t);
+      if(on && i < 0) ST.tags.push(t);
+      if(!on && i >= 0) ST.tags.splice(i,1);
+    });
+  });
+  [['dMic','Microfone'],['dCam','Câmera']].forEach(function(p){
+    if(!$(p[0])) return;
+    $(p[0]).addEventListener('click', function(){
+      var on = this.classList.toggle('on');
+      this.classList.toggle('off', !on);
+      this.textContent = p[1] + (on ? '' : ' desligado');
+    });
+  });
+  if($('dAvaliar')) $('dAvaliar').addEventListener('click', function(){ show('d2'); });
+  if($('dEncerrar')) $('dEncerrar').addEventListener('click', function(){ show('d2'); });
+
+  // ── d2: liberação item por item ───────────────────────────────────────
+  function renderLib(){
+    var box = $('libItems'); if(!box) return;
+    box.innerHTML = '';
+    ST.itens.forEach(function(it){
+      var el = document.createElement('div');
+      el.className = 'ln' + (it.dec === 'nao' ? ' no' : (it.dec ? ' yes' : ''));
+      var sub = it.dec === 'nao' ? ('Não liberado: ' + (it.motivo || 'motivo a registrar') + '.')
+              : (it.dec === 'parcial' ? ('Liberação parcial: ' + it.disp + ' de ' + it.presc + ' comprimidos · estoque da unidade') : it.pos);
+      el.innerHTML = '<div class="qt">' + (it.dec === 'nao' ? '—' : qtd(it)) + '</div>' +
+        '<div class="tx"><b>' + it.nome + '</b><small>' + sub + '</small>' +
+        '<div class="decide">' +
+          '<button data-d="ok" class="' + (it.dec==='ok'?'ok':'') + '">' + (it.dec==='ok'?'✓ ':'') + 'Liberar</button>' +
+          '<button data-d="parcial" class="' + (it.dec==='parcial'?'ok':'') + '">' + (it.dec==='parcial'?'✓ ':'') + 'Parcial</button>' +
+          '<button data-d="nao" class="' + (it.dec==='nao'?'bad':'') + '">' + (it.dec==='nao'?'✕ ':'') + 'Não liberar</button>' +
+        '</div></div>';
+      el.querySelectorAll('[data-d]').forEach(function(b){
+        b.addEventListener('click', function(){
+          it.dec = (it.dec === b.dataset.d) ? null : b.dataset.d;
+          renderLib();
+        });
+      });
+      box.appendChild(el);
+    });
+    var dec = ST.itens.filter(function(i){ return i.dec; }).length;
+    var lib = ST.itens.filter(function(i){ return i.dec && i.dec !== 'nao'; }).length;
+    var neg = ST.itens.filter(function(i){ return i.dec === 'nao'; }).length;
+    var tag = $('libResumo');
+    if(tag){
+      tag.className = 'badge ' + (dec === ST.itens.length ? 'ok' : (dec ? 'warn' : 'neutral'));
+      tag.textContent = dec === ST.itens.length ? (lib + (lib===1?' liberado':' liberados') + ' · ' + neg + (neg===1?' negado':' negados')) : (dec + ' de ' + ST.itens.length + ' decididos');
+    }
+    if($('kvEnc')) $('kvEnc').textContent = neg ? ('Sim · ' + neg + (neg > 1 ? ' itens' : ' item')) : 'Não';
+    if($('orientTxt') && !$('orientTxt').value) $('orientTxt').value = orientAuto();
+    if(dec === ST.itens.length && $('avisoLib')) $('avisoLib').style.display = 'none';
+  }
+  if($('orientAuto')) $('orientAuto').addEventListener('click', function(){ $('orientTxt').value = orientAuto(); ST.orient = ''; });
+  if($('orientTxt')) $('orientTxt').addEventListener('input', function(){ ST.orient = this.value; });
+  if($('btnLiberar')) $('btnLiberar').addEventListener('click', function(){
+    if(ST.itens.some(function(i){ return !i.dec; })){ $('avisoLib').style.display = 'flex'; return; }
+    ST.orient = $('orientTxt').value;
+    show('e1');
+  });
+
+  // ── e1: separação no balcão ───────────────────────────────────────────
+  function renderSep(){
+    var box = $('sepItems'); if(!box) return;
+    box.innerHTML = '';
+    ST.itens.forEach(function(it){
+      var el = document.createElement('div');
+      el.className = 'ln ' + (it.dec === 'nao' ? 'no' : 'yes');
+      var badge = it.dec === 'nao' ? '<span class="badge bad"><span class="dot"></span>Não liberado</span>'
+                : (it.dec === 'parcial' ? '<span class="badge warn"><span class="dot"></span>Parcial</span>'
+                : '<span class="badge ok"><span class="dot"></span>Separar</span>');
+      var sub = it.dec === 'nao' ? ('Não entregar. ' + (it.motivo ? it.motivo.charAt(0).toUpperCase() + it.motivo.slice(1) : 'Sem motivo registrado') + '.')
+              : (qtd(it) + ' comprimidos · ' + it.caixas);
+      el.innerHTML = '<div class="qt">' + (it.dec === 'nao' ? '✕' : qtd(it)) + '</div>' +
+        '<div class="tx"><b>' + it.nome + '</b><small>' + sub + '</small></div>' + badge;
+      box.appendChild(el);
+    });
+    var lib = ST.itens.filter(function(i){ return i.dec && i.dec !== 'nao'; }).length;
+    if($('kvLib')) $('kvLib').textContent = lib + ' de ' + ST.itens.length;
+    if($('orientImpressa')) $('orientImpressa').textContent = ST.orient || orientAuto();
+  }
+  if($('btnEntregar')) $('btnEntregar').addEventListener('click', function(){
+    if(!($('cf1').checked && $('cf2').checked && $('cf3').checked)){ $('avisoEnt').style.display = 'flex'; return; }
+    $('avisoEnt').style.display = 'none';
+    show('e2');
+  });
+  ['cf1','cf2','cf3'].forEach(function(id){
+    if($(id)) $(id).addEventListener('change', function(){
+      if($('cf1').checked && $('cf2').checked && $('cf3').checked) $('avisoEnt').style.display = 'none';
+    });
+  });
+
+  // ── e2: comprovante ───────────────────────────────────────────────────
+  function renderComprovante(){
+    var ent = ST.itens.filter(function(i){ return i.dec && i.dec !== 'nao'; }).map(function(i){ return i.nome; });
+    var neg = ST.itens.filter(function(i){ return i.dec === 'nao'; });
+    if($('cpEntregues')) $('cpEntregues').textContent = ent.length ? ent.join(' · ') : 'nenhum item entregue';
+    if($('cpNegados')) $('cpNegados').textContent = neg.length ? neg.map(function(i){ return i.nome + ' · ' + (i.motivo || 'motivo registrado'); }).join(' · ') : 'nenhum';
+    if($('cpEnc')) $('cpEnc').textContent = neg.length ? 'Retorno ao prescritor' : 'Não há';
+    if($('btnImprimir')){ $('btnImprimir').disabled = false; $('cpImpresso').style.display = 'none'; }
+  }
+  if($('btnImprimir')) $('btnImprimir').addEventListener('click', function(){
+    this.disabled = true; $('cpImpresso').style.display = 'inline-flex';
+  });
+
+  function recomecar(){
+    zerar();
+    ['cf1','cf2','cf3'].forEach(function(id){ if($(id)) $(id).checked = false; });
+    if($('orientTxt')) $('orientTxt').value = '';
+    ['avisoAnexo','avisoLib','avisoEnt'].forEach(function(id){ if($(id)) $(id).style.display = 'none'; });
+    document.querySelectorAll('[data-dtag]').forEach(function(x){ x.classList.remove('on'); });
+    renderAnexos(); renderRx(); renderConsole(); renderLib(); renderSep(); renderComprovante();
+    show('a1');
+  }
+  if($('reset')) $('reset').addEventListener('click', recomecar);
 
   function show(id){
     if(order.indexOf(id) < 0) id = order[0];
@@ -720,6 +950,12 @@
     try{ history.replaceState(null, '', '#' + id); }catch(e){}
     window.scrollTo({top:0, behavior:'smooth'});
     nav.classList.remove('open');
+
+    if(id === 'a2'){ renderAnexos(); renderRx(); }
+    if(id === 'd3'){ renderConsole(); }
+    if(id === 'd2'){ renderLib(); }
+    if(id === 'e1'){ renderSep(); }
+    if(id === 'e2'){ renderComprovante(); }
   }
   function current(){ var on = document.querySelector('.screen.on'); return on ? on.id : order[0]; }
 
@@ -774,22 +1010,7 @@
     });
   });
 
-  // decisão item por item na tela do farmacêutico
-  document.querySelectorAll('.decide').forEach(function(g){
-    g.querySelectorAll('button').forEach(function(b){
-      b.addEventListener('click', function(){
-        var line = g.closest('.ln');
-        var txt = b.textContent.replace(/[^A-Za-zÀ-ú ]/g, '').trim();
-        g.querySelectorAll('button').forEach(function(x){
-          x.classList.remove('ok','bad');
-          x.textContent = x.textContent.replace(/^[✓✕]\s*/, '');
-        });
-        if(txt.indexOf('Não') === 0){ b.classList.add('bad'); b.textContent = '✕ ' + b.textContent; }
-        else { b.classList.add('ok'); b.textContent = '✓ ' + b.textContent; }
-        if(line){ line.classList.toggle('no', txt.indexOf('Não') === 0); line.classList.toggle('yes', txt.indexOf('Não') !== 0); }
-      });
-    });
-  });
+  renderAnexos(); renderRx(); renderConsole(); renderLib(); renderSep(); renderComprovante();
 
   show((window.location.hash || '').slice(1) || 'a1');
 })();
