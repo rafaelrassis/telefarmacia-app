@@ -1112,9 +1112,9 @@
         <div class="row between mb"><b style="font-size:13px">Desfecho que o farmacêutico escolhe</b><span class="mock">lado do farmacêutico</span></div>
         <div class="list">
           <button class="item" data-go="b11"><div class="av">✓</div><div class="meta"><b>Resolver aqui</b><small>Orientação, prescrição farmacêutica de MIP e declaração de serviço.</small></div></button>
-          <button class="item" data-go="b10"><div class="av">→</div><div class="meta"><b>Encaminhar ao médico</b><small>Entra na interconsulta já com triagem, exames e o que o farmacêutico apurou.</small></div></button>
+          <button class="item" data-go="b10"><div class="av">⌥</div><div class="meta"><b>Consultar um médico</b><small>Abre sala paralela com o plantão, sem o paciente. Ele fica em espera na chamada.</small></div></button>
         </div>
-        <div class="note info mt">⌾ O farmacêutico é o primeiro contato e resolve o que é resolvível. Só o que exige ato médico sobe — e sobe estruturado, não do zero.</div>
+        <div class="note info mt">⌾ O farmacêutico conduz o atendimento inteiro. Quando tem dúvida, busca retaguarda médica e volta com a conduta — o paciente não é transferido nem reconta a história.</div>
       </div>
     </div>
   </section>
@@ -1123,40 +1123,69 @@
   <section class="screen" id="b10">
     <div class="appbar">
       <div class="brand"><div class="mark">F</div>FarmaConsulta · Interconsulta</div>
-      <span class="badge warn"><span class="dot"></span>Encaminhado ao médico</span>
+      <span class="badge warn"><span class="dot"></span>Farmacêutico consultando o médico</span>
     </div>
     <div class="body">
-      <p class="kicker">Paciente · totem da loja</p>
-      <h2 class="title">Interconsulta médica</h2>
-      <p class="lead">O médico é do corpo clínico do FarmaConsulta: mesma plataforma, mesma fila, sem transferir o paciente para fora. O farmacêutico não sai da chamada — apresenta o caso e fica como ponte, e o paciente não reconta a história.</p>
+      <p class="kicker">Duas salas ao mesmo tempo</p>
+      <h2 class="title">Interconsulta farmacêutico–médico</h2>
+      <p class="lead">O paciente fala só com o farmacêutico, do começo ao fim. Quando surge dúvida, o farmacêutico abre uma segunda sala com o médico, sem o paciente, e volta para transmitir a conduta. Médico e paciente nunca se falam.</p>
 
-      <div class="video mt">
-        <div class="live"><span class="dot"></span>Ao vivo · 02:18 · 3 participantes</div>
-        <div class="peer"><div class="av">RM</div><b style="font-size:14px">Dr. Ricardo Moura</b><p style="font-size:11.5px;color:var(--muted);margin-top:3px">Clínico · CRM 00000 · corpo clínico FarmaConsulta</p></div>
-        <div class="self">você</div>
+      <div class="grid g2 mt2" style="align-items:start">
+        <div>
+          <span class="badge neutral mb">Totem · o que o paciente vê</span>
+          <div class="video">
+            <div class="live"><span class="dot"></span>Chamada em espera · 00:42</div>
+            <div class="peer">
+              <div class="av">JP</div>
+              <b style="font-size:14px">Dra. Juliana Prado</b>
+              <p style="font-size:11.5px;color:var(--muted);margin-top:3px">Está consultando um médico sobre o seu caso.<br>Aguarde, já volto.</p>
+            </div>
+            <div class="self">você</div>
+          </div>
+          <div class="card">
+            <b style="font-size:13px;display:block;margin-bottom:9px">Por que o paciente fica numa sala só</b>
+            <p style="font-size:11.5px;color:var(--muted);line-height:1.6">O farmacêutico é o profissional de referência do atendimento. Trazer o médico para a chamada criaria uma consulta médica à distância, com outras obrigações e outro preço. Aqui o médico apoia a decisão do farmacêutico — quem conversa com o paciente, orienta e assume a conduta continua sendo o farmacêutico.</p>
+          </div>
+        </div>
+
+        <div>
+          <span class="badge info mb">Sala paralela · farmacêutico e médico</span>
+          <div class="video">
+            <div class="live"><span class="dot"></span>Ao vivo · 02:18 · sem o paciente</div>
+            <div class="peer">
+              <div class="av">RM</div>
+              <b style="font-size:14px">Dr. Ricardo Moura</b>
+              <p style="font-size:11.5px;color:var(--muted);margin-top:3px">Clínico · CRM 00000 · corpo clínico FarmaConsulta</p>
+            </div>
+            <div class="self">Dra. Juliana</div>
+          </div>
+          <div class="card">
+            <div class="row between mb"><b style="font-size:13px">Resumo que o médico recebe</b><span class="mock">conteúdo fictício</span></div>
+            <div class="kv"><span>Queixa e evolução</span><b>Da ficha de triagem</b></div>
+            <div class="kv"><span>Glicemia capilar</span><b>00 mg/dL · jejum</b></div>
+            <div class="kv"><span>Pressão arterial</span><b>000/00 mmHg</b></div>
+            <div class="kv"><span>Medicamentos em uso</span><b>Histórico de dispensação da rede</b></div>
+            <div class="kv"><span>Dúvida do farmacêutico</span><b>Escrita antes de abrir a sala</b></div>
+          </div>
+        </div>
       </div>
 
       <div class="card mt2">
-        <div class="row between mb"><b style="font-size:13px">Resumo entregue ao médico</b><span class="mock">conteúdo fictício</span></div>
-        <div class="kv"><span>Queixa e evolução</span><b>Da ficha de triagem</b></div>
-        <div class="kv"><span>Glicemia capilar</span><b>00 mg/dL · jejum</b></div>
-        <div class="kv"><span>Pressão arterial</span><b>000/00 mmHg</b></div>
-        <div class="kv"><span>Medicamentos em uso</span><b>Histórico de dispensação da rede</b></div>
-        <div class="kv"><span>Hipótese do farmacêutico</span><b>Registrada antes do encaminhamento</b></div>
-      </div>
-
-      <div class="card">
-        <div class="row between mb"><b style="font-size:13px">Como a chamada é montada</b><span class="mock">fluxo ilustrativo</span></div>
+        <div class="row between mb"><b style="font-size:13px">Como a interconsulta funciona</b><span class="mock">fluxo ilustrativo</span></div>
         <div class="kv"><span>Quem pede</span><b>Farmacêutico, de dentro do atendimento</b></div>
         <div class="kv"><span>Quem atende</span><b>Médico de plantão do FarmaConsulta</b></div>
-        <div class="kv"><span>Formato</span><b>Os três na mesma sala, sem nova fila</b></div>
-        <div class="kv"><span>Se não houver médico livre</span><b>Agenda consulta médica e o paciente sai com data</b></div>
-        <div class="kv"><span>Registro</span><b>Um prontuário só, com os dois atendimentos</b></div>
+        <div class="kv"><span>Formato</span><b>Sala paralela, só entre profissionais</b></div>
+        <div class="kv"><span>O paciente</span><b>Fica na chamada com aviso de espera</b></div>
+        <div class="kv"><span>Quem devolve a conduta</span><b>O farmacêutico, de volta na sala do paciente</b></div>
+        <div class="kv"><span>Se não houver médico livre</span><b>Resposta assíncrona ou encaminhamento registrado</b></div>
+        <div class="kv"><span>Registro</span><b>Prontuário único, com a dúvida e a resposta do médico</b></div>
       </div>
 
-      <div class="note warn mt">⚠ Com médico próprio, o FarmaConsulta deixa de ser só telefarmácia e passa a prestar telemedicina: exige inscrição da empresa no CRM da sede, diretor técnico médico, prontuário e prescrição médica em conformidade com a Resolução CFM nº 2.314/2022, e um plantão dimensionado. É o maior salto de custo e de obrigação regulatória do canal — e o que mais aumenta o valor vendido à rede.</div>
+      <div class="note info mt">⌾ Essa é a diferença que vende o canal: a rede não compra telemedicina, compra um farmacêutico com retaguarda médica. Mais barato de operar e sem prometer consulta médica na loja.</div>
 
-      <div class="row end mt2"><button class="btn primary" data-go="b11">Encerrar e ver o desfecho</button></div>
+      <div class="note warn mt">⚠ O limite a respeitar: o médico orienta o farmacêutico, não trata o paciente — portanto <b>não emite receita</b> para quem ele não atendeu. Se o caso precisar de prescrição médica, o desfecho é encaminhamento a consulta médica, não receita saída da sala paralela. Confirmar o enquadramento como teleinterconsulta (CFM nº 2.314/2022) antes de pôr no material de venda, porque é o ponto que um conselho vai olhar primeiro.</div>
+
+      <div class="row end mt2"><button class="btn primary" data-go="b11">Voltar ao paciente e encerrar</button></div>
     </div>
   </section>
 
@@ -1169,7 +1198,7 @@
     <div class="body">
       <p class="kicker">FarmaConsulta · lado do médico</p>
       <h2 class="title">Chamados de interconsulta</h2>
-      <p class="lead">Aqui chega o que os farmacêuticos escalaram, de todas as lojas da rede. O médico não atende fila de paciente: atende fila de farmacêutico, com o caso já montado.</p>
+      <p class="lead">Aqui chegam as dúvidas que os farmacêuticos levantaram, de todas as lojas da rede. O médico não atende paciente: atende farmacêutico, numa sala só entre profissionais, com o caso já montado.</p>
 
       <div class="grid g4 mt2">
         <div class="card metric"><small>Na fila agora</small><b>00</b><p>Farmacêuticos aguardando.</p></div>
@@ -1184,24 +1213,24 @@
           <div class="ln">
             <div class="qt">1</div>
             <div class="tx">
-              <b>Paciente Exemplo 3 · Vida Plena · Centro</b>
-              <small>Pedido por Dra. Juliana Prado · CRF 00000 · aguardando 00:00<br>Hipótese registrada, glicemia e PA medidas na loja, 2 documentos anexados.</small>
-              <div class="decide"><button class="ok">Entrar na sala</button><button>Ver o caso</button><button>Responder por texto</button></div>
+              <b>Dra. Juliana Prado · CRF 00000 · Vida Plena · Centro</b>
+              <small>Caso: Paciente Exemplo 3 · aguardando 00:00<br>Dúvida escrita, glicemia e PA medidas na loja, 2 documentos anexados.</small>
+              <div class="decide"><button class="ok">Entrar na sala com o farmacêutico</button><button>Ver o caso</button><button>Responder por texto</button></div>
             </div>
           </div>
           <div class="ln">
             <div class="qt">2</div>
             <div class="tx">
-              <b>Paciente Exemplo 6 · outra loja da rede</b>
-              <small>Pedido por farmacêutico da rede · aguardando 00:00<br>Caso de ajuste de dose em uso contínuo, com histórico de dispensação anexado.</small>
-              <div class="decide"><button>Entrar na sala</button><button>Ver o caso</button><button class="bad">Devolver ao farmacêutico</button></div>
+              <b>Farmacêutico da rede · outra loja</b>
+              <small>Caso: Paciente Exemplo 6 · aguardando 00:00<br>Dúvida de ajuste de dose em uso contínuo, com histórico de dispensação anexado.</small>
+              <div class="decide"><button>Entrar na sala com o farmacêutico</button><button>Ver o caso</button><button class="bad">Responder depois</button></div>
             </div>
           </div>
           <div class="ln yes">
             <div class="qt">✓</div>
             <div class="tx">
-              <b>Paciente Exemplo 7 · concluído</b>
-              <small>Prescrição médica emitida e devolvida ao atendimento do farmacêutico. Prontuário único, com os dois registros.</small>
+              <b>Caso: Paciente Exemplo 7 · respondido</b>
+              <small>Orientação registrada no prontuário e devolvida ao farmacêutico, que transmitiu a conduta ao paciente. Sem receita médica: o médico não atendeu o paciente.</small>
             </div>
           </div>
         </div>
@@ -1210,10 +1239,11 @@
       <div class="grid g2">
         <div class="card">
           <b style="font-size:13px;display:block;margin-bottom:9px">Quando não há médico livre</b>
-          <div class="kv"><span>Até 00:00 de espera</span><b>Farmacêutico segura o paciente na sala</b></div>
-          <div class="kv"><span>Acima disso</span><b>Agenda consulta médica e o paciente sai com data</b></div>
+          <div class="kv"><span>Até 00:00 de espera</span><b>Farmacêutico segura o paciente na chamada</b></div>
+          <div class="kv"><span>Acima disso</span><b>Encerra, médico responde por escrito e o farmacêutico retorna o contato</b></div>
           <div class="kv"><span>Caso de urgência</span><b>Encaminhamento ao serviço presencial, registrado</b></div>
-          <div class="note warn mt">⚠ Esta regra é o que impede a promessa de "médico na hora" de virar reclamação na loja. Precisa estar no contrato, não só na tela.</div>
+          <div class="kv"><span>Precisa de receita médica</span><b>Encaminhamento a consulta médica, não resolve aqui</b></div>
+          <div class="note warn mt">⚠ Esta regra é o que impede o canal de ser vendido como "médico na hora" e virar reclamação na loja. Precisa estar no contrato, não só na tela.</div>
         </div>
         <div class="card">
           <b style="font-size:13px;display:block;margin-bottom:9px">Como o plantão é dimensionado</b>
@@ -1352,7 +1382,7 @@
 
       <div class="grid g4">
         <div class="card metric"><small>Atendimentos concluídos</small><b>00</b><p>No período filtrado.</p></div>
-        <div class="card metric"><small>Encaminhados ao médico</small><b>00%</b><p>Quanto o farmacêutico resolveu sozinho.</p></div>
+        <div class="card metric"><small>Com retaguarda médica</small><b>00%</b><p>Quando o farmacêutico precisou consultar.</p></div>
         <div class="card metric"><small>Retornos realizados</small><b>00%</b><p>Mede acompanhamento, não volume.</p></div>
         <div class="card metric"><small>Tempo médio de espera</small><b>00:00</b><p>Da fila até o farmacêutico entrar.</p></div>
       </div>
@@ -1363,14 +1393,14 @@
         <div class="grid g3">
           <div class="soft"><small style="font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)">Consulta farmacêutica</small><b style="display:block;font-family:var(--font-heading);font-size:23px;font-weight:800;margin:4px 0 2px">R$ 00</b><p style="font-size:11px;color:var(--muted);line-height:1.45">00 atendimentos · PIX, cartão e voucher</p></div>
           <div class="soft"><small style="font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)">Serviços farmacêuticos</small><b style="display:block;font-family:var(--font-heading);font-size:23px;font-weight:800;margin:4px 0 2px">R$ 00</b><p style="font-size:11px;color:var(--muted);line-height:1.45">Glicemia, sinais vitais, aplicação e inaloterapia</p></div>
-          <div class="soft"><small style="font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)">Interconsulta médica</small><b style="display:block;font-family:var(--font-heading);font-size:23px;font-weight:800;margin:4px 0 2px">R$ 00</b><p style="font-size:11px;color:var(--muted);line-height:1.45">00 casos escalados ao corpo clínico</p></div>
+          <div class="soft"><small style="font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)">Retaguarda médica</small><b style="display:block;font-family:var(--font-heading);font-size:23px;font-weight:800;margin:4px 0 2px">R$ 00</b><p style="font-size:11px;color:var(--muted);line-height:1.45">00 interconsultas entre profissionais</p></div>
         </div>
         <div class="sep"></div>
         <div class="scrollx">
           <table class="tb tight">
             <tr><th>Serviço</th><th>Qtd.</th><th>Valor unitário</th><th>Total</th><th>Quem fatura</th></tr>
             <tr><td><b>Consulta farmacêutica</b></td><td>00</td><td>R$ 00,00</td><td>R$ 00,00</td><td>FarmaConsulta</td></tr>
-            <tr><td><b>Interconsulta médica</b></td><td>00</td><td>R$ 00,00</td><td>R$ 00,00</td><td>FarmaConsulta</td></tr>
+            <tr><td><b>Interconsulta farmacêutico–médico</b></td><td>00</td><td>R$ 00,00</td><td>R$ 00,00</td><td>FarmaConsulta</td></tr>
             <tr><td>Glicemia capilar</td><td>00</td><td>R$ 00,00</td><td>R$ 00,00</td><td>Loja</td></tr>
             <tr><td>Aferição de sinais vitais</td><td>00</td><td>R$ 00,00</td><td>R$ 00,00</td><td>Loja</td></tr>
             <tr><td>Aplicação de injetável</td><td>00</td><td>R$ 00,00</td><td>R$ 00,00</td><td>Loja</td></tr>
@@ -1482,17 +1512,17 @@
         <div class="model">
           <span class="badge neutral">Cenário A</span>
           <h4>Escalonamento baixo</h4>
-          <div class="pz">00%<em>dos atendimentos vão ao médico</em></div>
+          <div class="pz">00%<em>dos atendimentos pedem retaguarda médica</em></div>
           <ul>
             <li>Um médico cobre várias lojas</li>
             <li>Custo por atendimento menor</li>
-            <li>Risco: pode significar que o canal está recusando caso que deveria subir</li>
+            <li>Risco: farmacêutico pode estar deixando de consultar quando deveria</li>
           </ul>
         </div>
         <div class="model pick">
           <span class="badge info">Cenário B · meta</span>
           <h4>Faixa saudável</h4>
-          <div class="pz">00%<em>dos atendimentos vão ao médico</em></div>
+          <div class="pz">00%<em>dos atendimentos pedem retaguarda médica</em></div>
           <ul>
             <li>Farmacêutico resolve a maior parte</li>
             <li>Plantão médico dimensionado e previsível</li>
@@ -1502,7 +1532,7 @@
         <div class="model">
           <span class="badge neutral">Cenário C</span>
           <h4>Escalonamento alto</h4>
-          <div class="pz">00%<em>dos atendimentos vão ao médico</em></div>
+          <div class="pz">00%<em>dos atendimentos pedem retaguarda médica</em></div>
           <ul>
             <li>Plantão médico maior, custo sobe rápido</li>
             <li>Sinal de triagem mal feita ou público errado</li>
@@ -1572,10 +1602,10 @@
     b7:['7 · Balcão assistido','Pagamento'],
     b8:['8 · Totem','Fila de espera'],
     fl:['Balcão assistido','Fila da loja · pacientes de hoje'],
-    fm:['FarmaConsulta','Fila do médico · chamados de interconsulta'],
+    fm:['FarmaConsulta','Fila do médico · dúvidas dos farmacêuticos'],
     m2:['Comercial','Escalonamento e metas do piloto'],
     b9:['9 · Totem','Atendimento com o farmacêutico'],
-    b10:['10 · Totem','Interconsulta médica'],
+    b10:['10 · Interconsulta','Farmacêutico consulta o médico'],
     b11:['11 · Desfecho','Receita, declaração e retorno'],
     g1:['Gestão','Pacientes da loja'],
     g2:['Gestão','Relatório de faturamento'],
