@@ -469,6 +469,19 @@ body.demo-on.demo-idle .demo-bar{transform:translateX(-50%) translateY(140%)}
 .demo-bar .out{color:var(--error)}
 @media(max-width:640px){.demo-bar .vbar{display:none}}
 
+/* ── Camada de interação (proto-ui.js) ─────────────────────────────────── */
+.ui-tip{position:fixed;left:50%;bottom:76px;transform:translateX(-50%) translateY(140%);z-index:420;max-width:min(88vw,420px);background:var(--ink);color:#fff;border-radius:999px;padding:9px 17px;font-size:12px;font-weight:600;text-align:center;box-shadow:0 10px 30px rgba(13,26,37,.26);opacity:0;transition:transform .2s ease,opacity .2s ease;pointer-events:none}
+.ui-tip.on{transform:translateX(-50%) translateY(0);opacity:1}
+:root[data-theme="dark"] .ui-tip{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.proc .inner{display:none}
+.proc.on .inner{display:block}
+.proc.on>.hd{color:var(--brand-deep)}
+.list .item.sel{border-color:var(--brand);background:var(--brand-wash)}
+.list .item.sel .av{background:var(--brand);color:#fff}
+.off{opacity:.42;filter:grayscale(1)}
+.drop{cursor:pointer}
+.drop:hover{border-color:var(--brand)}
+
 /* ── CAF: origem da receita no balcão ──────────────────────────────────── */
 .origem{display:none}
 .origem.on{display:block}

@@ -818,16 +818,16 @@
           </div>
         </div>
 
-        <div class="proc on">
-          <label class="hd"><input type="checkbox" checked>Sinais vitais</label>
+        <div class="proc">
+          <label class="hd"><input type="checkbox">Sinais vitais</label>
           <div class="inner grid g2">
             <div class="field"><label>Pressão arterial*</label><input class="inp" placeholder="000/00 mmHg"></div>
             <div class="field"><label>Temperatura (°C)*</label><input class="inp" placeholder="00,0"></div>
           </div>
         </div>
 
-        <div class="proc on">
-          <label class="hd"><input type="checkbox" checked>Aplicação de medicamento injetável</label>
+        <div class="proc">
+          <label class="hd"><input type="checkbox">Aplicação de medicamento injetável</label>
           <div class="inner">
             <div class="appl">
               <div class="ah"><span>1. Aplicação</span><button class="del">🗑</button></div>
@@ -842,16 +842,30 @@
                 <div class="field"><label>CRF*</label><input class="inp" value="CRF-00 00000"></div>
               </div>
             </div>
-            <button class="btn secondary sm mt">+ Nova aplicação</button>
+            <button class="btn secondary sm mt" data-clone=".appl">+ Nova aplicação</button>
           </div>
         </div>
 
         <div class="proc">
           <label class="hd"><input type="checkbox">Inaloterapia</label>
+          <div class="inner grid g2">
+            <div class="field"><label>Medicação / concentração*</label><input class="inp" placeholder="Digite"></div>
+            <div class="field"><label>Posologia*</label><input class="inp" placeholder="Digite"></div>
+            <div class="field"><label>Lote e validade*</label><input class="inp" placeholder="Lote · 00/0000"></div>
+            <div class="field"><label>Responsável*</label><input class="inp" value="Dra. Mariana Alves" data-keep></div>
+          </div>
         </div>
 
         <div class="proc">
           <label class="hd"><input type="checkbox">Indicação farmacêutica para transtornos menores</label>
+          <div class="inner">
+            <div class="grid g2">
+              <div class="field"><label>Medicação*</label><input class="inp" placeholder="Digite"></div>
+              <div class="field"><label>Posologia*</label><input class="inp" placeholder="Digite"></div>
+              <div class="field"><label>Lote e validade*</label><input class="inp" placeholder="Lote · 00/0000"></div>
+              <div class="field"><label>Sinais e sintomas*</label><input class="inp" placeholder="Digite"></div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -915,9 +929,11 @@
           </div>
           <div class="card">
             <b style="font-size:13px;display:block;margin-bottom:9px">Anexados</b>
+            <div data-attach-list>
             <div class="doc"><div class="ic">▤</div><div><b>Exame · documento 1</b><small>PDF · enviado pelo celular</small></div></div>
             <div class="doc mt"><div class="ic">▣</div><div><b>Receita anterior</b><small>JPG · foto no balcão</small></div></div>
             <span class="mock mt">arquivos fictícios</span>
+            </div>
           </div>
         </div>
       </div>
@@ -951,7 +967,7 @@
         <div class="card">
           <b style="font-size:13px;display:block;margin-bottom:11px">Forma de pagamento</b>
           <div class="list">
-            <button class="item"><div class="av">◍</div><div class="meta"><b>Voucher do convênio</b><small>Sem cobrança ao paciente. Faturado para o contratante.</small></div></button>
+            <button class="item sel"><div class="av">◍</div><div class="meta"><b>Voucher do convênio</b><small>Sem cobrança ao paciente. Faturado para o contratante.</small></div></button>
             <button class="item"><div class="av">▤</div><div class="meta"><b>Cartão no PDV da loja</b><small>Cobrado no caixa junto com a compra.</small></div></button>
             <button class="item"><div class="av">◆</div><div class="meta"><b>PIX</b><small>QR na tela, confirmação automática.</small></div></button>
           </div>
@@ -1026,40 +1042,40 @@
       <div class="card">
         <div class="row between mb">
           <b style="font-size:13px">Atendimentos abertos</b>
-          <div class="row" style="gap:7px"><button class="pill on">Todos</button><button class="pill">Pendentes</button><button class="pill">Na fila</button><button class="pill">Concluídos</button></div>
+          <div class="row" style="gap:7px"><button class="pill on" data-filter="all">Todos</button><button class="pill" data-filter="pend">Pendentes</button><button class="pill" data-filter="fila">Na fila</button><button class="pill" data-filter="fim">Concluídos</button></div>
         </div>
         <div class="scrollx">
           <table class="tb tight">
             <tr><th>Paciente</th><th>Etapa</th><th>Situação</th><th>Espera</th><th>Totem</th><th>Ação do balcão</th></tr>
-            <tr>
+            <tr data-tag="pend">
               <td><b>Paciente Exemplo 1</b><br><small style="font-size:11px;color:var(--muted)">Aberto às 00:00</small></td>
               <td>Consentimento</td>
               <td><span class="badge warn"><span class="dot"></span>Aguardando aceite</span></td>
               <td>00:00</td><td>—</td>
               <td><button class="btn secondary sm" data-go="b3">Reenviar link</button></td>
             </tr>
-            <tr>
+            <tr data-tag="pend">
               <td><b>Paciente Exemplo 2</b><br><small style="font-size:11px;color:var(--muted)">Aberto às 00:00</small></td>
               <td>Triagem</td>
               <td><span class="badge info"><span class="dot"></span>Com a farmacêutica</span></td>
               <td>00:00</td><td>—</td>
               <td><button class="btn ghost sm" data-go="b5">Abrir ficha</button></td>
             </tr>
-            <tr>
+            <tr data-tag="fila">
               <td><b>Paciente Exemplo 3</b><br><small style="font-size:11px;color:var(--muted)">Aberto às 00:00</small></td>
               <td>Fila</td>
               <td><span class="badge info"><span class="dot"></span>Aguardando farmacêutico</span></td>
               <td>00:00</td><td>TOTEM-01</td>
               <td><button class="btn primary sm" data-go="b9">Chamar</button></td>
             </tr>
-            <tr>
+            <tr data-tag="fila">
               <td><b>Paciente Exemplo 4</b><br><small style="font-size:11px;color:var(--muted)">Aberto às 00:00</small></td>
               <td>Atendimento</td>
               <td><span class="badge bad"><span class="dot"></span>Ao vivo</span></td>
               <td>—</td><td>TOTEM-02</td>
               <td><button class="btn ghost sm" data-go="b9">Acompanhar</button></td>
             </tr>
-            <tr>
+            <tr data-tag="fim">
               <td><b>Paciente Exemplo 5</b><br><small style="font-size:11px;color:var(--muted)">Aberto às 00:00</small></td>
               <td>Desfecho</td>
               <td><span class="badge ok"><span class="dot"></span>Receita emitida</span></td>
@@ -1149,12 +1165,14 @@
         <div class="card">
           <div class="row between mb"><b style="font-size:13px">Triagem de urgência</b><span class="badge bad">Obrigatória</span></div>
           <p style="font-size:11.5px;color:var(--muted);line-height:1.55;margin-bottom:11px">Marque se o paciente apresenta algum destes agora. Qualquer marcação desabilita a resposta por escrito.</p>
+          <div data-exclusive-group>
           <label class="check"><input type="checkbox"><span>Dor no peito, falta de ar ou desmaio</span></label>
           <label class="check"><input type="checkbox"><span>Déficit neurológico súbito (fala, força, face)</span></label>
           <label class="check"><input type="checkbox"><span>Sangramento ativo ou vômito com sangue</span></label>
           <label class="check"><input type="checkbox"><span>Sinal vital fora da faixa crítica medido na loja</span></label>
           <label class="check"><input type="checkbox"><span>Confusão mental, febre alta persistente ou desidratação</span></label>
-          <label class="check"><input type="checkbox" checked><span>Nenhum dos anteriores</span></label>
+          <label class="check"><input type="checkbox" checked data-exclusive><span>Nenhum dos anteriores</span></label>
+          </div>
           <div class="note warn mt">⚠ Com urgência marcada, o fluxo não oferece assíncrono: vai direto para sala ao vivo ou encaminhamento ao serviço presencial. Isso precisa <b>bloquear</b> no app, não apenas sugerir — caso agudo numa fila de horas deixa de ser problema de custo e passa a ser dano ao paciente.</div>
         </div>
 
@@ -1163,7 +1181,7 @@
             <b style="font-size:13px;display:block;margin-bottom:10px">Como quer a resposta</b>
             <div class="list">
               <button class="item" data-go="b10"><div class="av">◉</div><div class="meta"><b>Ao vivo, agora</b><small>Paciente fica em espera na chamada. Para o que impede concluir o atendimento.</small></div></button>
-              <button class="item" data-go="ra"><div class="av">✉</div><div class="meta"><b>Por escrito, assíncrono</b><small>Conclui o atendimento, o médico responde depois e você retorna o contato.</small></div></button>
+              <button class="item" data-go="ra" data-async><div class="av">✉</div><div class="meta"><b>Por escrito, assíncrono</b><small>Conclui o atendimento, o médico responde depois e você retorna o contato.</small></div></button>
             </div>
             <div class="note info mt">⌾ Assíncrono é o padrão sugerido: tira pressão do plantão e derruba o custo do canal mais do que qualquer outra medida. Ao vivo só quando a resposta muda o que o paciente leva hoje.</div>
           </div>
@@ -1352,10 +1370,10 @@
       <div class="card">
         <div class="row between mb">
           <b style="font-size:13px">Chamados abertos</b>
-          <div class="row" style="gap:7px"><button class="pill on">Ao vivo</button><button class="pill">Por escrito</button><button class="pill">Respondidos</button></div>
+          <div class="row" style="gap:7px"><button class="pill on" data-filter="all">Todos</button><button class="pill" data-filter="vivo">Ao vivo</button><button class="pill" data-filter="esc">Por escrito</button><button class="pill" data-filter="ok">Respondidos</button></div>
         </div>
         <div class="lib">
-          <div class="ln">
+          <div class="ln" data-tag="vivo">
             <div class="qt">1</div>
             <div class="tx">
               <b>Dra. Juliana Prado · CRF 00000 · Vida Plena · Centro</b>
@@ -1363,7 +1381,7 @@
               <div class="decide"><button class="ok">Entrar na sala com o farmacêutico</button><button>Ver o caso</button><button>Responder por texto</button></div>
             </div>
           </div>
-          <div class="ln">
+          <div class="ln" data-tag="esc">
             <div class="qt">2</div>
             <div class="tx">
               <b>Farmacêutico da rede · outra loja</b>
@@ -1371,7 +1389,7 @@
               <div class="decide"><button>Entrar na sala com o farmacêutico</button><button>Ver o caso</button><button class="bad">Responder depois</button></div>
             </div>
           </div>
-          <div class="ln yes">
+          <div class="ln yes" data-tag="ok">
             <div class="qt">✓</div>
             <div class="tx">
               <b>Caso: Paciente Exemplo 7 · respondido</b>
@@ -1413,7 +1431,7 @@
       <div class="card mt2">
         <div class="row between" style="align-items:flex-end">
           <div class="field" style="flex:1;min-width:230px"><label>Buscar princípio ativo ou produto</label><input class="inp" placeholder="Digite 3 letras — a lista filtra na hora"></div>
-          <div class="row" style="gap:7px"><button class="pill on">Nesta loja</button><button class="pill">Outras lojas próximas</button><button class="pill">Todo o catálogo</button></div>
+          <div class="row" style="gap:7px"><button class="pill on" data-filter="aqui">Nesta loja</button><button class="pill" data-filter="all">Todo o catálogo</button></div>
         </div>
         <div class="sep"></div>
         <b style="font-size:12px;display:block;margin-bottom:9px">Atalhos · um toque prescreve</b>
@@ -1433,28 +1451,28 @@
         <div class="scrollx">
           <table class="tb tight">
             <tr><th>Item</th><th>Apresentação</th><th>Disponibilidade</th><th>Preço</th><th>Ação</th></tr>
-            <tr>
+            <tr data-tag="aqui">
               <td><b>Princípio ativo A</b><br><small style="font-size:11px;color:var(--muted)">genérico</small></td>
               <td>00 mg · 00 comprimidos</td>
               <td><span class="badge ok"><span class="dot"></span>00 un. nesta loja</span></td>
               <td>R$ 00,00</td>
               <td><button class="btn primary sm">Prescrever</button></td>
             </tr>
-            <tr>
+            <tr data-tag="aqui">
               <td><b>Princípio ativo A</b><br><small style="font-size:11px;color:var(--muted)">referência</small></td>
               <td>00 mg · 00 comprimidos</td>
               <td><span class="badge ok"><span class="dot"></span>00 un. nesta loja</span></td>
               <td>R$ 00,00</td>
               <td><button class="btn secondary sm">Prescrever</button></td>
             </tr>
-            <tr>
+            <tr data-tag="aqui">
               <td><b>Princípio ativo B</b><br><small style="font-size:11px;color:var(--muted)">mesma classe</small></td>
               <td>00 mg · 00 comprimidos</td>
               <td><span class="badge warn"><span class="dot"></span>Últimas 00 un.</span></td>
               <td>R$ 00,00</td>
               <td><button class="btn secondary sm">Prescrever</button></td>
             </tr>
-            <tr>
+            <tr data-tag="sem">
               <td><b>Princípio ativo C</b><br><small style="font-size:11px;color:var(--muted)">o que você buscou</small></td>
               <td>00 mg · 00 comprimidos</td>
               <td><span class="badge bad"><span class="dot"></span>Sem estoque aqui</span></td>
@@ -2093,6 +2111,7 @@
 <script src="../assets/vendor/mammoth.browser.min.js"></script>
 <script src="../assets/demo-mode.js"></script>
 <script src="../assets/proto-docs.js"></script>
+<script src="../assets/proto-ui.js"></script>
 <script>window.PROTO_DOC_KEY = "farmacias-parceiras";</script>
 <script src="../assets/text-editor.js"></script>
 </body>
