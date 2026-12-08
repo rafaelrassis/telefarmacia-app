@@ -47,7 +47,8 @@
         <button data-theme="dark">Escuro</button>
       </div>
     </div>
-    <p style="font-size:10.5px;color:var(--muted);line-height:1.5;margin-top:4px">O paciente não precisa de celular nem de app: tudo acontece no tablet do balcão e no totem da CAF. A tela do farmacêutico é a que já existe no sistema.</p>
+    <button class="btn secondary sm block" id="reset" style="margin-top:6px">↺ Zerar o fluxo</button>
+    <p style="font-size:10.5px;color:var(--muted);line-height:1.5;margin-top:4px">Protótipo clicável: o que você edita, confere e decide no balcão atravessa as telas seguintes. O paciente não precisa de celular nem de app — tudo acontece no tablet do balcão e no totem.</p>
   </div>
 </aside>
 
@@ -78,8 +79,8 @@
 
       <div class="card mt2">
         <div class="grid g2">
-          <div class="field"><label>CPF do paciente</label><input class="inp" value="000.000.000-00"></div>
-          <div class="field"><label>Nome</label><input class="inp" value="Maria Aparecida Souza"></div>
+          <div class="field"><label>CPF do paciente</label><input class="inp" id="cpfBalcao" value="000.000.000-00"></div>
+          <div class="field"><label>Nome</label><input class="inp" id="nomePaciente" value="Maria Aparecida Souza"></div>
         </div>
         <div class="row mt" style="align-items:center;gap:9px">
           <span class="badge ok"><span class="dot"></span>Cadastro encontrado</span>
@@ -103,27 +104,26 @@
         </div>
 
         <div class="origem" id="o2">
-          <div class="drop mt">
+          <div class="drop mt" id="drop">
             <div class="ic">▣</div>
             <b>Fotografar ou anexar a receita</b>
-            <small>Receita de papel, PDF ou foto da tela. JPG, PNG ou PDF.</small>
-            <button class="btn secondary sm" style="margin-top:12px">Abrir câmera</button>
+            <small>Receita de papel, PDF ou foto da tela. Toque para simular.</small>
+            <button class="btn secondary sm" style="margin-top:12px" id="btnCam">Abrir câmera</button>
           </div>
-          <div class="row mt" style="gap:8px;align-items:center">
-            <span class="badge info"><span class="dot"></span>receita-maria.jpg</span>
-            <span style="font-size:11.5px;color:var(--muted)">itens lidos automaticamente e confirmados pelo balconista na tela seguinte</span>
+          <div id="uploadFeito" style="display:none">
+            <div class="row mt" style="gap:8px;align-items:center">
+              <span class="badge info"><span class="dot"></span>receita-maria.jpg</span>
+              <span class="badge ok"><span class="dot"></span>3 itens lidos</span>
+              <button class="btn ghost sm" id="refazerUpload">Trocar foto</button>
+            </div>
+            <div class="note info mt">⌾ Itens lidos automaticamente — o balconista confirma na tela seguinte.</div>
           </div>
         </div>
 
         <div class="origem" id="o3">
           <div class="note warn mt">⚠ Via manual: usada quando não há prescrição eletrônica nem como anexar. O balconista digita o que está na receita de papel, que fica guardada na unidade.</div>
-          <div class="grid g2 mt">
-            <div class="field"><label>Medicamento</label><input class="inp" value="Losartana 50 mg"></div>
-            <div class="field"><label>Posologia</label><input class="inp" value="1 cp 1x ao dia"></div>
-            <div class="field"><label>Quantidade</label><input class="inp" value="60"></div>
-            <div class="field"><label>Prescritor</label><input class="inp" value="Dr. Hélio Maciel · CRM 000.000"></div>
-          </div>
-          <div class="row mt"><button class="btn secondary sm">+ Adicionar item</button></div>
+          <div id="itensManuais" class="mt"></div>
+          <div class="row mt"><button class="btn secondary sm" id="addItem">+ Adicionar item</button></div>
         </div>
       </div>
 
@@ -139,29 +139,25 @@
   <section class="screen" id="s2">
     <div class="appbar">
       <div class="brand"><div class="mark">F</div>FarmaConsulta · Balcão</div>
-      <div class="who"><b>Maria Aparecida Souza</b>CPF 000.000.000-00</div>
+      <div class="who"><b id="whoNome2">Maria Aparecida Souza</b><span id="whoCpf2">CPF 000.000.000-00</span></div>
     </div>
     <div class="body">
       <p class="kicker">Balcão · tablet da CAF</p>
       <h2 class="title">Conferência dos itens</h2>
-      <p class="lead">A receita reconhecida, item por item, contra o estoque da central. O balconista confere e separa — não decide nada sobre a medicação.</p>
+      <p class="lead">A receita reconhecida, item por item, contra o estoque da central. Toque em cada linha para conferir — o balconista confere e separa, não decide nada sobre a medicação.</p>
 
       <div class="rx mt2">
         <header>
           <div>
             <b>Receita · consulta de hoje</b>
-            <small>Dr. Hélio Maciel · CRM 000.000 · validade 30 dias</small>
+            <small id="origemLabel">Dr. Hélio Maciel · CRM 000.000 · prescrição eletrônica</small>
           </div>
           <span class="mock">dados fictícios</span>
         </header>
-        <div class="items">
-          <div class="it"><b>Losartana 50 mg · 60 comprimidos</b><small>1 comprimido, 1x ao dia · uso contínuo · em estoque</small></div>
-          <div class="it"><b>Hidroclorotiazida 25 mg · 30 comprimidos</b><small>1 comprimido pela manhã · uso contínuo · em estoque</small></div>
-          <div class="it"><b>Metformina 850 mg · 90 comprimidos</b><small>1 comprimido após as refeições · uso contínuo · <span style="color:var(--alert)">estoque parcial: 60 disponíveis</span></small></div>
-        </div>
+        <div class="items" id="rxItems"></div>
         <footer>
-          <span>Três itens prescritos · dois com quantidade integral</span>
-          <span class="badge warn">1 item parcial</span>
+          <span id="rxResumo"></span>
+          <button class="btn ghost sm" id="conferirTudo">Conferir todos</button>
         </footer>
       </div>
 
@@ -169,7 +165,7 @@
 
       <div class="row end mt2">
         <button class="btn ghost" data-go="s1">Voltar</button>
-        <button class="btn primary" data-go="s3">Separar e entregar</button>
+        <button class="btn primary" id="irEntrega" data-go="s3">Separar e entregar</button>
       </div>
     </div>
   </section>
@@ -178,48 +174,26 @@
   <section class="screen" id="s3">
     <div class="appbar">
       <div class="brand"><div class="mark">F</div>FarmaConsulta · Balcão</div>
-      <div class="who"><b>Maria Aparecida Souza</b>Separação · Guichê 2</div>
+      <div class="who"><b id="whoNome3">Maria Aparecida Souza</b>Separação · Guichê 2</div>
     </div>
     <div class="body">
       <p class="kicker">Balcão · tablet da CAF</p>
       <h2 class="title">Entrega do medicamento</h2>
       <p class="lead">O balconista marca o que sai do estoque. Cada linha registra quantidade entregue e, se for o caso, o motivo de não sair integral.</p>
 
-      <div class="lib mt2">
-        <div class="ln">
-          <div class="qt">60</div>
-          <div class="tx">
-            <b>Losartana 50 mg</b>
-            <small>1 cp 1x ao dia · lote fictício L-0001 · validade 08/2028</small>
-            <div class="decide"><button>Entregue</button><button>Parcial</button><button>Não entregue</button></div>
-          </div>
-        </div>
-        <div class="ln">
-          <div class="qt">30</div>
-          <div class="tx">
-            <b>Hidroclorotiazida 25 mg</b>
-            <small>1 cp pela manhã · lote fictício L-0002 · validade 03/2028</small>
-            <div class="decide"><button>Entregue</button><button>Parcial</button><button>Não entregue</button></div>
-          </div>
-        </div>
-        <div class="ln">
-          <div class="qt">60</div>
-          <div class="tx">
-            <b>Metformina 850 mg</b>
-            <small>prescritos 90 · disponíveis 60 · retorno em 30 dias para o restante</small>
-            <div class="decide"><button>Entregue</button><button class="bad">✕ Parcial por estoque</button><button>Não entregue</button></div>
-          </div>
-        </div>
-      </div>
+      <div class="lib mt2" id="libItems"></div>
 
       <div class="card mt">
-        <label class="check"><input type="checkbox" checked><span>Paciente conferiu os itens no balcão e recebeu as caixas.</span></label>
-        <label class="check" style="margin-top:9px"><input type="checkbox" checked><span>Registrar a dispensação no prontuário do paciente (CPF).</span></label>
+        <div class="row between mb"><b style="font-size:12.5px">Resumo da dispensação</b><span id="libResumo" class="badge neutral">nada decidido</span></div>
+        <label class="check"><input type="checkbox" id="ck1"><span>Paciente conferiu os itens no balcão e recebeu as caixas.</span></label>
+        <label class="check" style="margin-top:9px"><input type="checkbox" id="ck2" checked><span>Registrar a dispensação no prontuário do paciente (CPF).</span></label>
       </div>
+
+      <div class="note warn mt" id="avisoEntrega" style="display:none">⚠ Decida todos os itens e confirme a conferência do paciente para registrar a entrega.</div>
 
       <div class="row end mt2">
         <button class="btn ghost" data-go="s2">Voltar</button>
-        <button class="btn primary" data-go="s4">Registrar entrega</button>
+        <button class="btn primary" id="btnRegistrar">Registrar entrega</button>
       </div>
     </div>
   </section>
@@ -228,7 +202,7 @@
   <section class="screen" id="s4">
     <div class="appbar">
       <div class="brand"><div class="mark">F</div>FarmaConsulta · Balcão</div>
-      <div class="who"><b>Entrega registrada</b>08/12/2026 · 09:42</div>
+      <div class="who"><b>Entrega registrada</b><span id="horaEntrega">08/12/2026 · 09:42</span></div>
     </div>
     <div class="body">
       <p class="kicker">Balcão · tablet da CAF</p>
@@ -237,28 +211,23 @@
 
       <div class="split mt2">
         <div>
-          <div class="stamp">
-            <b>Comprovante de retirada</b><br>
-            Maria A. S. · CPF 000.000.000-00<br>
-            Central de Abastecimento Farmacêutico · Guichê 2<br>
-            08/12/2026 · 09:42 · atendimento nº 0000-18<br><br>
-            Losartana 50 mg — 60 cp · entregue<br>
-            Hidroclorotiazida 25 mg — 30 cp · entregue<br>
-            Metformina 850 mg — 60 de 90 cp · parcial por estoque<br><br>
-            <span class="mock">comprovante fictício</span>
+          <div class="stamp" id="comprovante"></div>
+          <div class="row mt" style="gap:8px">
+            <button class="btn secondary sm" id="btnImprimir">Imprimir comprovante</button>
+            <span class="badge ok" id="impresso" style="display:none"><span class="dot"></span>impresso</span>
           </div>
         </div>
         <div>
           <div class="card">
             <b style="font-size:13.5px;display:block;margin-bottom:5px">O paciente tem dúvida sobre o uso?</b>
             <p style="font-size:12.5px;color:var(--muted);line-height:1.55;margin-bottom:13px">A orientação é oferecida, não imposta. Quem aceita entra na fila do farmacêutico online sem sair da unidade.</p>
-            <button class="btn primary block" data-go="s5">Sim · gerar senha para o farmacêutico</button>
-            <button class="btn secondary block" style="margin-top:8px" data-go="s6">Não agora · o paciente pode pedir no totem</button>
+            <button class="btn primary block" id="simDuvida">Sim · gerar senha para o farmacêutico</button>
+            <button class="btn secondary block" style="margin-top:8px" id="naoDuvida">Não agora · o paciente pode pedir no totem</button>
           </div>
           <div class="note info mt">⌾ São dois caminhos para a mesma fila: o balcão encaminha, ou o próprio paciente pede no totem. O farmacêutico não vê diferença.</div>
           <div class="card">
-            <b style="font-size:12.5px;display:block;margin-bottom:7px">Quando o balcão deve oferecer</b>
-            <p style="font-size:12px;color:var(--muted);line-height:1.6">Medicamento novo na receita · item entregue parcial · mais de quatro medicamentos de uso contínuo · paciente que pergunta qualquer coisa sobre horário, dose ou efeito.</p>
+            <div class="row between mb"><b style="font-size:12.5px">Gatilhos nesta retirada</b><span class="mock">automático</span></div>
+            <div id="gatilhos"></div>
           </div>
         </div>
       </div>
@@ -276,8 +245,8 @@
       <div class="who"><b>Senha emitida</b>Balcão · Guichê 2</div>
     </div>
     <div class="call">
-      <p class="kicker">Encaminhado pelo balcão</p>
-      <div class="sen">CAF-18</div>
+      <p class="kicker" id="origemSenha">Encaminhado pelo balcão</p>
+      <div class="sen" id="senhaGrande">CAF-18</div>
       <h2>Leve esta senha ao totem 1</h2>
       <p>O farmacêutico chama pela senha. São duas pessoas na frente, cerca de 6 minutos de espera.</p>
       <div class="row" style="gap:9px;justify-content:center;margin-top:6px">
@@ -302,7 +271,7 @@
       <p class="lead" style="margin:0 auto">Fale com um farmacêutico agora, de graça, aqui mesmo. Digite seu CPF para entrar na fila.</p>
 
       <div style="max-width:330px;margin:20px auto 0">
-        <input class="inp big" id="cpfField" value="000.000.0" readonly>
+        <input class="inp big" id="cpfField" value="" placeholder="000.000.000-00" readonly>
       </div>
 
       <div class="kb mt">
@@ -313,9 +282,10 @@
       </div>
 
       <div style="max-width:330px;margin:16px auto 0">
-        <button class="btn primary lg block" data-go="s7">Entrar na fila</button>
+        <button class="btn primary lg block" id="btnEntrarFila" disabled>Entrar na fila</button>
+        <p style="font-size:11px;color:var(--muted);margin-top:9px" id="cpfHint">Faltam 11 dígitos</p>
       </div>
-      <p style="font-size:11px;color:var(--muted);margin-top:13px">O totem reconhece a retirada de hoje pelo CPF e já leva a receita ao farmacêutico. Nenhum dado fica na tela depois do atendimento.</p>
+      <p style="font-size:11px;color:var(--muted);margin-top:4px">O totem reconhece a retirada de hoje pelo CPF e já leva a receita ao farmacêutico. Nenhum dado fica na tela depois do atendimento.</p>
     </div>
   </section>
 
@@ -323,16 +293,19 @@
   <section class="screen" id="s7">
     <div class="appbar">
       <div class="brand"><div class="mark">F</div>FarmaConsulta</div>
-      <div class="who"><b>CAF-18</b>Totem 1 · na fila</div>
+      <div class="who"><b id="senhaBar">CAF-18</b>Totem 1 · na fila</div>
     </div>
     <div class="body">
       <div class="queue">
-        <p class="kicker">Você está na fila</p>
-        <div class="num">2</div>
-        <p style="font-size:13px;color:var(--muted);margin-top:4px">pessoas à sua frente</p>
+        <p class="kicker" id="filaKicker">Você está na fila</p>
+        <div class="num" id="filaNum">2</div>
+        <p style="font-size:13px;color:var(--muted);margin-top:4px" id="filaTxt">pessoas à sua frente</p>
         <div style="max-width:330px;margin:16px auto 0">
-          <div class="bar"><i style="width:62%"></i></div>
-          <p style="font-size:12px;color:var(--muted);margin-top:8px">Tempo estimado: <b style="color:var(--ink)">6 minutos</b></p>
+          <div class="bar"><i id="filaBar" style="width:30%"></i></div>
+          <p style="font-size:12px;color:var(--muted);margin-top:8px">Tempo estimado: <b style="color:var(--ink)" id="filaMin">6 minutos</b></p>
+        </div>
+        <div class="row" style="justify-content:center;gap:8px;margin-top:12px">
+          <button class="btn ghost sm" id="acelerarFila">Adiantar a fila (demo)</button>
         </div>
       </div>
 
@@ -340,7 +313,7 @@
         <div class="card">
           <div class="row between" style="align-items:center">
             <div><b style="font-size:12.5px;display:block">Sua senha</b><small style="font-size:11px;color:var(--muted)">acompanhe no painel do saguão</small></div>
-            <div style="font-family:var(--font-heading);font-size:26px;font-weight:800;color:var(--brand)">CAF-18</div>
+            <div style="font-family:var(--font-heading);font-size:26px;font-weight:800;color:var(--brand)" id="senhaCard">CAF-18</div>
           </div>
           <div class="sep"></div>
           <b style="font-size:12.5px;display:block;margin-bottom:7px">Enquanto você espera</b>
@@ -348,17 +321,14 @@
         </div>
         <div class="card">
           <div class="row between mb"><b style="font-size:12.5px">O farmacêutico já recebeu</b><span class="mock">da retirada de hoje</span></div>
-          <div class="kv"><span>Receita</span><b>3 itens · consulta de hoje</b></div>
-          <div class="kv"><span>Entregue</span><b>2 integrais · 1 parcial</b></div>
-          <div class="kv"><span>Uso contínuo</span><b>hipertensão e diabetes</b></div>
-          <div class="kv"><span>Origem da receita</span><b>prescrição eletrônica</b></div>
+          <div id="fichaFarm"></div>
         </div>
       </div>
 
       <div class="note info mt">⌾ A fila é a mesma dos outros canais: o paciente da CAF entra por ordem de chegada, sem agendamento e sem pagar nada.</div>
 
       <div class="row end mt2">
-        <button class="btn primary" data-go="s8">Chegou a minha vez</button>
+        <button class="btn primary" id="btnMinhaVez" data-go="s8">Chegou a minha vez</button>
       </div>
     </div>
   </section>
@@ -367,7 +337,7 @@
   <section class="screen" id="s8">
     <div class="appbar">
       <div class="brand"><div class="mark">F</div>FarmaConsulta</div>
-      <div class="who"><b>Em atendimento</b>CAF-18 · 04:12</div>
+      <div class="who"><b>Em atendimento</b><span id="callBar">CAF-18 · 00:00</span></div>
     </div>
     <div class="body">
       <div class="video">
@@ -381,17 +351,18 @@
       </div>
 
       <div class="row mt" style="justify-content:center;gap:9px">
-        <button class="btn secondary sm">Microfone</button>
-        <button class="btn secondary sm">Câmera</button>
-        <button class="btn danger sm">Encerrar</button>
+        <button class="tgl on" id="tglMic">Microfone</button>
+        <button class="tgl on" id="tglCam">Câmera</button>
+        <button class="btn danger sm" id="btnEncerrar">Encerrar</button>
       </div>
 
       <div class="card mt2">
         <div class="row between mb"><b style="font-size:12.5px">O que está na tela do farmacêutico</b><span class="mock">dados fictícios</span></div>
-        <div class="kv"><span>Receita</span><b>Losartana 50 · Hidroclorotiazida 25 · Metformina 850</b></div>
-        <div class="kv"><span>Retirada de hoje</span><b>Metformina parcial: 60 de 90 cp</b></div>
-        <div class="kv"><span>Dúvida declarada</span><b>horário dos remédios de pressão</b></div>
-        <div class="kv"><span>Retiradas anteriores</span><b>3 nos últimos 6 meses · intervalo irregular</b></div>
+        <div id="telaFarm"></div>
+        <div class="sep"></div>
+        <div class="field"><label>Dúvida que o paciente trouxe</label>
+          <textarea class="inp" id="duvidaTxt" style="height:auto;min-height:62px;padding:10px 14px;line-height:1.5">Horário dos remédios de pressão: posso tomar os dois juntos de manhã?</textarea>
+        </div>
       </div>
 
       <div class="note info mt">⌾ O histórico de retiradas é o dado que só a central tem: é ele que mostra adesão sem precisar perguntar.</div>
@@ -407,7 +378,7 @@
   <section class="screen" id="s9">
     <div class="appbar">
       <div class="brand"><div class="mark">F</div>FarmaConsulta</div>
-      <div class="who"><b>Atendimento concluído</b>CAF-18 · 11 min</div>
+      <div class="who"><b>Atendimento concluído</b><span id="duracaoFinal">CAF-18 · 11 min</span></div>
     </div>
     <div class="body">
       <p class="kicker">Totem 1 · fim do atendimento</p>
@@ -416,23 +387,26 @@
 
       <div class="split mt2">
         <div class="card">
-          <div class="row between mb"><b style="font-size:13px">Plano de uso</b><span class="badge ok"><span class="dot"></span>impresso no totem</span></div>
-          <div class="lib">
-            <div class="ln yes"><div class="qt">1</div><div class="tx"><b>Losartana 50 mg</b><small>manhã, ao acordar, antes do café</small></div></div>
-            <div class="ln yes"><div class="qt">1</div><div class="tx"><b>Hidroclorotiazida 25 mg</b><small>manhã, junto da losartana · evitar à noite</small></div></div>
-            <div class="ln yes"><div class="qt">1</div><div class="tx"><b>Metformina 850 mg</b><small>após almoço e jantar · retornar em 30 dias para os 30 cp restantes</small></div></div>
+          <div class="row between mb"><b style="font-size:13px">Plano de uso</b><span class="badge ok"><span class="dot"></span>pronto para impressão</span></div>
+          <div class="lib" id="planoItems"></div>
+          <div class="row mt" style="gap:8px">
+            <button class="btn secondary sm" id="btnPlano">Imprimir plano de uso</button>
+            <span class="badge ok" id="planoImpresso" style="display:none"><span class="dot"></span>impresso no totem</span>
           </div>
         </div>
         <div>
           <div class="card">
             <b style="font-size:12.5px;display:block;margin-bottom:9px">Desfecho do atendimento</b>
-            <div class="kv"><span>Resolvido pelo farmacêutico</span><b>sim</b></div>
-            <div class="kv"><span>Encaminhado ao médico</span><b>não</b></div>
-            <div class="kv"><span>Ajuste de horário orientado</span><b>sim</b></div>
-            <div class="kv"><span>Retorno agendado</span><b>em 30 dias, junto da retirada</b></div>
+            <div class="row" style="gap:7px;margin-bottom:11px">
+              <button class="tgl on" data-desf="res">Resolvido pelo farmacêutico</button>
+              <button class="tgl" data-desf="enc">Encaminhado ao médico</button>
+            </div>
+            <div id="desfecho"></div>
           </div>
           <div class="card">
-            <b style="font-size:12.5px;display:block;margin-bottom:7px">Também chega por WhatsApp</b>
+            <div class="row between mb"><b style="font-size:12.5px">Também chega por WhatsApp</b>
+              <button class="tgl" id="tglZap">enviar</button>
+            </div>
             <p style="font-size:12px;color:var(--muted);line-height:1.6">Se o paciente tiver celular, o plano de uso vai por mensagem. Não é condição para o atendimento: quem não tem sai com o papel do totem.</p>
           </div>
           <div class="note ok mt">✓ Registro no prontuário do CPF — a próxima retirada já abre com esta orientação à vista do balcão.</div>
@@ -440,7 +414,7 @@
       </div>
 
       <div class="row end mt2">
-        <button class="btn ghost" data-go="s1">Recomeçar o fluxo</button>
+        <button class="btn ghost" id="btnRecomecar">Recomeçar o fluxo</button>
         <a class="btn secondary" href="../">Voltar aos protótipos</a>
       </div>
     </div>
@@ -458,17 +432,23 @@
         <span class="mock">números fictícios · metas, não resultados</span>
       </div>
       <div class="note warn">⚠ O canal é pré-lançamento. Tudo nesta tela é meta contratada para o piloto — nenhum número aqui foi medido em operação.</div>
-      <p class="lead mt">É este painel que sustenta a renovação: quanta orientação foi feita sobre a retirada e quanto da dúvida parou no farmacêutico, em vez de voltar à fila médica.</p>
 
-      <div class="grid g4 mt2">
-        <div class="card metric"><small>Cobertura</small><b>25%</b><p>das retiradas com orientação</p></div>
+      <div class="row mt" style="gap:8px;align-items:center">
+        <span style="font-size:11.5px;color:var(--muted)">Cenário de cobertura:</span>
+        <button class="pill" data-cob="10">10%</button>
+        <button class="pill on" data-cob="25">25%</button>
+        <button class="pill" data-cob="40">40%</button>
+      </div>
+
+      <div class="grid g4 mt">
+        <div class="card metric"><small>Cobertura</small><b id="mCob">25%</b><p>das retiradas com orientação</p></div>
+        <div class="card metric"><small>Orientações/mês</small><b id="mOri">750</b><p>em 3.000 retiradas</p></div>
         <div class="card metric"><small>Resolutividade</small><b style="color:var(--success)">80%</b><p>encerrados sem médico</p></div>
-        <div class="card metric"><small>Espera no totem</small><b>8 min</b><p>da senha ao vídeo</p></div>
-        <div class="card metric"><small>Retirada seguinte</small><b style="color:var(--success)">+15 p.p.</b><p>adesão no prazo</p></div>
+        <div class="card metric"><small>Farmacêutico/hora</small><b id="mFarm">4,7</b><p>necessários no pico</p></div>
       </div>
 
       <div class="card mt">
-        <div class="row between mb"><b style="font-size:13px">Retiradas e orientações por dia</b><span class="badge info">meta de 2 semanas</span></div>
+        <div class="row between mb"><b style="font-size:13px">Retiradas e orientações por dia</b><span class="badge info" id="cobBadge">cobertura 25%</span></div>
         <svg viewBox="0 0 620 150" style="width:100%;height:auto" role="img" aria-label="Retiradas por dia e quantas geraram orientação farmacêutica">
           <g id="cafBars"></g>
           <line x1="0" y1="130" x2="620" y2="130" stroke="var(--line)"/>
@@ -508,7 +488,7 @@
       </div>
 
       <div class="row end mt2">
-        <button class="btn ghost" data-go="s1">Recomeçar o fluxo</button>
+        <button class="btn ghost" id="btnRecomecar2">Recomeçar o fluxo</button>
         <a class="btn secondary" href="../">Voltar aos protótipos</a>
       </div>
     </div>
@@ -523,11 +503,11 @@
     <div class="body">
       <p class="kicker">Comercial</p>
       <h2 class="title">Modelo de contratação</h2>
-      <p class="lead">A central é pública: o contratante é a secretaria de saúde e o paciente não paga nada. O que se vende é orientação farmacêutica sobre um ato de dispensação que já acontece todos os dias.</p>
+      <p class="lead">A central é pública: o contratante é a secretaria de saúde e o paciente não paga nada. O que se vende é orientação farmacêutica sobre um ato de dispensação que já acontece todos os dias. Toque num modelo para compará-los.</p>
 
       <div class="grid g2 mt2">
-        <div class="model pick">
-          <span class="badge info">Preferido</span>
+        <div class="model pick" data-modelo="a">
+          <span class="badge info" id="tagA">Selecionado</span>
           <h4>Por paciente orientado</h4>
           <div class="pz">B2G<em> · a secretaria paga</em></div>
           <ul>
@@ -537,7 +517,8 @@
             <li>Cresce com a cobertura: começa nos gatilhos, depois abre</li>
           </ul>
         </div>
-        <div class="model">
+        <div class="model" data-modelo="b">
+          <span class="badge neutral" id="tagB">Alternativa</span>
           <h4>Por central, mensal</h4>
           <div class="pz">B2G<em> · a secretaria paga</em></div>
           <ul>
@@ -549,7 +530,9 @@
         </div>
       </div>
 
-      <div class="card mt">
+      <div class="card mt" id="cmpModelo"></div>
+
+      <div class="card">
         <b style="font-size:13px;display:block;margin-bottom:9px">O que a central já tem e economiza implantação</b>
         <p style="font-size:12.5px;color:var(--muted);line-height:1.65">Balcão com computador e internet, cadastro por CPF, estoque informatizado e fluxo diário de retirada. Entra um totem e um perfil novo no sistema — não entra obra nem equipe nova.</p>
       </div>
@@ -568,7 +551,7 @@
       </div>
 
       <div class="row end mt2">
-        <button class="btn ghost" data-go="s1">Recomeçar o fluxo</button>
+        <button class="btn ghost" id="btnRecomecar3">Recomeçar o fluxo</button>
         <a class="btn secondary" href="../">Voltar aos protótipos</a>
       </div>
     </div>
@@ -596,7 +579,381 @@
   };
   var nav = document.getElementById('nav');
   var crumb = document.getElementById('crumb');
+  var $ = function(id){ return document.getElementById(id); };
 
+  // ── estado do fluxo, compartilhado entre as telas ──────────────────────
+  var BASE = [
+    {nome:'Losartana 50 mg', pos:'1 cp 1x ao dia', presc:60, dado:60, lote:'L-0001', val:'08/2028', plano:'manhã, ao acordar, antes do café', novo:false},
+    {nome:'Hidroclorotiazida 25 mg', pos:'1 cp pela manhã', presc:30, dado:30, lote:'L-0002', val:'03/2028', plano:'manhã, junto da losartana · evitar à noite', novo:false},
+    {nome:'Metformina 850 mg', pos:'1 cp após as refeições', presc:90, dado:60, lote:'L-0003', val:'11/2027', plano:'após almoço e jantar', novo:true}
+  ];
+  var ST;
+  function zerar(){
+    ST = {
+      itens: BASE.map(function(i){ var c={}; for(var k in i) c[k]=i[k]; c.dec=null; c.conf=false; return c; }),
+      origem:'o1', upload:false, senha:null, caminho:null, hora:null,
+      fila:2, seg:0, desfecho:'res', zap:false, modelo:'a', cob:25
+    };
+  }
+  zerar();
+
+  var ORIGENS = {
+    o1:'Dr. Hélio Maciel · CRM 000.000 · prescrição eletrônica',
+    o2:'Dr. Hélio Maciel · CRM 000.000 · receita fotografada no balcão',
+    o3:'Dr. Hélio Maciel · CRM 000.000 · digitada pelo balconista'
+  };
+  function nome(){ return ($('nomePaciente').value || 'Paciente').trim(); }
+  function cpf(){ return ($('cpfBalcao').value || '000.000.000-00').trim(); }
+  function iniciais(){
+    return nome().split(/\s+/).map(function(p){ return p[0]||''; }).join('').slice(0,3).toUpperCase();
+  }
+  function h2(n){ return (n<10?'0':'') + n; }
+
+  // ── tela 1: itens manuais ──────────────────────────────────────────────
+  function renderManuais(){
+    var box = $('itensManuais'); box.innerHTML = '';
+    ST.itens.forEach(function(it, i){
+      var row = document.createElement('div');
+      row.className = 'itrow';
+      row.innerHTML =
+        '<div class="field"><label>Medicamento</label><input class="inp" data-f="nome" value="'+it.nome+'"></div>' +
+        '<div class="field"><label>Posologia</label><input class="inp" data-f="pos" value="'+it.pos+'"></div>' +
+        '<div class="field"><label>Qtd.</label><input class="inp" data-f="presc" value="'+it.presc+'"></div>' +
+        '<button class="del" title="Remover item">✕</button>';
+      row.querySelectorAll('input').forEach(function(inp){
+        inp.addEventListener('input', function(){
+          var f = inp.dataset.f;
+          ST.itens[i][f] = f === 'presc' ? (parseInt(inp.value,10) || 0) : inp.value;
+          if(f === 'presc' && ST.itens[i].dado > ST.itens[i].presc) ST.itens[i].dado = ST.itens[i].presc;
+          renderRx(); renderLib();
+        });
+      });
+      row.querySelector('.del').addEventListener('click', function(){
+        if(ST.itens.length <= 1) return;
+        ST.itens.splice(i,1); renderManuais(); renderRx(); renderLib();
+      });
+      box.appendChild(row);
+    });
+  }
+  $('addItem').addEventListener('click', function(){
+    ST.itens.push({nome:'', pos:'', presc:30, dado:30, lote:'L-000'+(ST.itens.length+1), val:'12/2028', plano:'', novo:true, dec:null, conf:false});
+    renderManuais(); renderRx(); renderLib();
+  });
+
+  document.querySelectorAll('[data-origem]').forEach(function(b){
+    b.addEventListener('click', function(){
+      ST.origem = b.dataset.origem;
+      document.querySelectorAll('[data-origem]').forEach(function(x){ x.classList.toggle('on', x === b); });
+      document.querySelectorAll('.origem').forEach(function(p){ p.classList.toggle('on', p.id === ST.origem); });
+      renderRx();
+    });
+  });
+  function fazUpload(){
+    if(ST.upload) return;
+    var d = $('drop');
+    d.innerHTML = '<div class="spin"></div><b>Lendo a receita…</b><small>reconhecimento dos itens</small>';
+    setTimeout(function(){
+      ST.upload = true;
+      d.innerHTML = '<div class="ic">✓</div><b>Receita anexada</b><small>receita-maria.jpg · 3 itens reconhecidos</small>';
+      $('uploadFeito').style.display = 'block';
+    }, 900);
+  }
+  $('drop').addEventListener('click', fazUpload);
+  $('btnCam').addEventListener('click', function(e){ e.stopPropagation(); fazUpload(); });
+  $('refazerUpload').addEventListener('click', function(){
+    ST.upload = false;
+    $('uploadFeito').style.display = 'none';
+    $('drop').innerHTML = '<div class="ic">▣</div><b>Fotografar ou anexar a receita</b><small>Receita de papel, PDF ou foto da tela. Toque para simular.</small><button class="btn secondary sm" style="margin-top:12px">Abrir câmera</button>';
+  });
+
+  // ── tela 2: conferência ────────────────────────────────────────────────
+  function renderRx(){
+    $('origemLabel').textContent = ORIGENS[ST.origem];
+    $('whoNome2').textContent = nome();
+    $('whoCpf2').textContent = 'CPF ' + cpf();
+    $('whoNome3').textContent = nome();
+    var box = $('rxItems'); box.innerHTML = '';
+    ST.itens.forEach(function(it, i){
+      var parcial = it.dado < it.presc;
+      var el = document.createElement('div');
+      el.className = 'it' + (it.conf ? ' on' : '');
+      el.innerHTML = '<span class="ck">' + (it.conf ? '✓' : '') + '</span>' +
+        '<b>' + (it.nome || 'Item sem nome') + ' · ' + it.presc + ' comprimidos</b>' +
+        '<small>' + (it.pos || 'posologia não informada') + ' · uso contínuo · ' +
+        (parcial ? '<span style="color:var(--alert)">estoque parcial: ' + it.dado + ' disponíveis</span>' : 'em estoque') +
+        (it.novo ? ' · <span style="color:var(--brand-deep)">novo na receita</span>' : '') + '</small>';
+      el.addEventListener('click', function(){ it.conf = !it.conf; renderRx(); });
+      box.appendChild(el);
+    });
+    var conf = ST.itens.filter(function(i){ return i.conf; }).length;
+    var parc = ST.itens.filter(function(i){ return i.dado < i.presc; }).length;
+    $('rxResumo').innerHTML = ST.itens.length + ' itens prescritos · <b>' + conf + ' conferidos</b>' +
+      (parc ? ' · <span style="color:var(--alert)">' + parc + ' com estoque parcial</span>' : '');
+    $('conferirTudo').textContent = conf === ST.itens.length ? 'Desmarcar todos' : 'Conferir todos';
+  }
+  $('conferirTudo').addEventListener('click', function(){
+    var todos = ST.itens.every(function(i){ return i.conf; });
+    ST.itens.forEach(function(i){ i.conf = !todos; });
+    renderRx();
+  });
+
+  // ── tela 3: entrega item por item ──────────────────────────────────────
+  function renderLib(){
+    var box = $('libItems'); box.innerHTML = '';
+    ST.itens.forEach(function(it, i){
+      var el = document.createElement('div');
+      el.className = 'ln' + (it.dec === 'nao' || it.dec === 'parcial' ? ' no' : (it.dec === 'ok' ? ' yes' : ''));
+      var qtd = it.dec === 'nao' ? 0 : (it.dec === 'parcial' ? it.dado : it.presc);
+      el.innerHTML =
+        '<div class="qt">' + qtd + '</div>' +
+        '<div class="tx"><b>' + (it.nome || 'Item sem nome') + '</b>' +
+        '<small>' + (it.pos || '—') + ' · lote fictício ' + it.lote + ' · validade ' + it.val +
+        (it.dado < it.presc ? ' · prescritos ' + it.presc + ', disponíveis ' + it.dado : '') + '</small>' +
+        '<div class="decide">' +
+          '<button data-d="ok" class="' + (it.dec==='ok'?'ok':'') + '">' + (it.dec==='ok'?'✓ ':'') + 'Entregue</button>' +
+          '<button data-d="parcial" class="' + (it.dec==='parcial'?'bad':'') + '">' + (it.dec==='parcial'?'✕ ':'') + 'Parcial</button>' +
+          '<button data-d="nao" class="' + (it.dec==='nao'?'bad':'') + '">' + (it.dec==='nao'?'✕ ':'') + 'Não entregue</button>' +
+        '</div></div>';
+      el.querySelectorAll('[data-d]').forEach(function(b){
+        b.addEventListener('click', function(){
+          it.dec = (it.dec === b.dataset.d) ? null : b.dataset.d;
+          renderLib();
+        });
+      });
+      box.appendChild(el);
+    });
+    var dec = ST.itens.filter(function(i){ return i.dec; }).length;
+    var tag = $('libResumo');
+    if(!dec){ tag.className = 'badge neutral'; tag.textContent = 'nada decidido'; }
+    else if(dec < ST.itens.length){ tag.className = 'badge warn'; tag.textContent = dec + ' de ' + ST.itens.length + ' itens decididos'; }
+    else {
+      var entregues = ST.itens.filter(function(i){ return i.dec === 'ok'; }).length;
+      tag.className = 'badge ok'; tag.textContent = entregues + ' integrais · ' + (ST.itens.length - entregues) + ' parciais ou negados';
+    }
+  }
+  $('btnRegistrar').addEventListener('click', function(){
+    var faltam = ST.itens.some(function(i){ return !i.dec; });
+    if(faltam || !$('ck1').checked){
+      $('avisoEntrega').style.display = 'flex';
+      ST.itens.forEach(function(i){ if(!i.dec) i.dec = null; });
+      return;
+    }
+    $('avisoEntrega').style.display = 'none';
+    var d = new Date();
+    ST.hora = h2(d.getHours()) + ':' + h2(d.getMinutes());
+    renderComprovante();
+    show('s4');
+  });
+  $('ck1').addEventListener('change', function(){ if(this.checked) $('avisoEntrega').style.display='none'; });
+
+  // ── tela 4: comprovante e gatilhos ─────────────────────────────────────
+  function renderComprovante(){
+    $('horaEntrega').textContent = '08/12/2026 · ' + (ST.hora || '09:42');
+    var linhas = ST.itens.map(function(it){
+      var q = it.dec === 'nao' ? 0 : (it.dec === 'parcial' ? it.dado : it.presc);
+      var st = it.dec === 'nao' ? 'não entregue' : (it.dec === 'parcial' ? 'parcial por estoque' : 'entregue');
+      return (it.nome || 'Item') + ' — ' + q + ' de ' + it.presc + ' cp · ' + st;
+    }).join('<br>');
+    $('comprovante').innerHTML =
+      '<b>Comprovante de retirada</b><br>' +
+      nome() + ' · CPF ' + cpf() + '<br>' +
+      'Central de Abastecimento Farmacêutico · Guichê 2<br>' +
+      '08/12/2026 · ' + (ST.hora || '09:42') + ' · atendimento nº 0000-18<br><br>' +
+      linhas + '<br><br><span class="mock">comprovante fictício</span>';
+
+    var g = [], parc = ST.itens.some(function(i){ return i.dec === 'parcial' || i.dec === 'nao'; });
+    if(ST.itens.some(function(i){ return i.novo; })) g.push('Medicamento novo na receita');
+    if(parc) g.push('Item entregue parcial ou negado');
+    if(ST.itens.length >= 4) g.push(ST.itens.length + ' medicamentos de uso contínuo');
+    $('gatilhos').innerHTML = g.length
+      ? g.map(function(t){ return '<div class="kv"><span>' + t + '</span><b style="color:var(--brand-deep)">oferecer</b></div>'; }).join('')
+      : '<p style="font-size:12px;color:var(--muted);line-height:1.6">Nenhum gatilho nesta retirada. O balcão oferece se o paciente perguntar — ou ele procura o totem.</p>';
+    $('btnImprimir').disabled = false;
+    $('impresso').style.display = 'none';
+  }
+  $('btnImprimir').addEventListener('click', function(){
+    this.disabled = true; $('impresso').style.display = 'inline-flex';
+  });
+  function emitirSenha(caminho){
+    ST.caminho = caminho;
+    ST.senha = 'CAF-' + (10 + Math.floor(Math.random()*80));
+    ST.fila = caminho === 'balcao' ? 2 : 3;
+    $('senhaGrande').textContent = ST.senha;
+    $('senhaBar').textContent = ST.senha;
+    $('senhaCard').textContent = ST.senha;
+    $('origemSenha').textContent = caminho === 'balcao' ? 'Encaminhado pelo balcão' : 'Pedido pelo próprio paciente no totem';
+    renderFila(); renderFicha();
+  }
+  $('simDuvida').addEventListener('click', function(){ emitirSenha('balcao'); show('s5'); });
+  $('naoDuvida').addEventListener('click', function(){ show('s6'); });
+
+  // ── tela 6: teclado do totem ───────────────────────────────────────────
+  var campo = $('cpfField');
+  function fmt(d){
+    var o = '';
+    for(var i = 0; i < d.length && i < 11; i++){
+      if(i === 3 || i === 6) o += '.';
+      if(i === 9) o += '-';
+      o += d[i];
+    }
+    return o;
+  }
+  function checaCpf(){
+    var n = campo.value.replace(/\D/g,'').length;
+    $('btnEntrarFila').disabled = n !== 11;
+    $('cpfHint').textContent = n === 11 ? 'CPF completo · a retirada de hoje foi encontrada' : 'Faltam ' + (11-n) + ' dígito' + (11-n===1?'':'s');
+  }
+  document.querySelectorAll('.kb button').forEach(function(b){
+    b.addEventListener('click', function(){
+      var d = campo.value.replace(/\D/g, '');
+      var k = b.dataset.k;
+      if(k === 'clear') d = '';
+      else if(k === 'back') d = d.slice(0, -1);
+      else if(d.length < 11) d += k;
+      campo.value = fmt(d);
+      checaCpf();
+    });
+  });
+  $('btnEntrarFila').addEventListener('click', function(){ emitirSenha('totem'); show('s7'); });
+
+  // ── tela 7: fila ───────────────────────────────────────────────────────
+  var tFila = null;
+  function renderFila(){
+    $('filaNum').textContent = ST.fila > 0 ? ST.fila : '✓';
+    $('filaTxt').textContent = ST.fila > 0 ? (ST.fila === 1 ? 'pessoa à sua frente' : 'pessoas à sua frente') : 'o farmacêutico está chamando você';
+    $('filaKicker').textContent = ST.fila > 0 ? 'Você está na fila' : 'É a sua vez';
+    $('filaMin').textContent = ST.fila > 0 ? (ST.fila * 3) + ' minutos' : 'agora';
+    $('filaBar').style.width = Math.max(8, 100 - ST.fila * 28) + '%';
+    $('btnMinhaVez').textContent = ST.fila > 0 ? 'Chegou a minha vez' : 'Entrar no atendimento';
+  }
+  function renderFicha(){
+    var integrais = ST.itens.filter(function(i){ return i.dec === 'ok'; }).length;
+    var outros = ST.itens.filter(function(i){ return i.dec && i.dec !== 'ok'; }).length;
+    var ficha =
+      '<div class="kv"><span>Paciente</span><b>' + nome() + '</b></div>' +
+      '<div class="kv"><span>Receita</span><b>' + ST.itens.length + ' itens · consulta de hoje</b></div>' +
+      '<div class="kv"><span>Entregue</span><b>' + integrais + ' integrais · ' + outros + ' parciais ou negados</b></div>' +
+      '<div class="kv"><span>Origem da receita</span><b>' + (ST.origem==='o1'?'prescrição eletrônica':(ST.origem==='o2'?'foto no balcão':'digitada no balcão')) + '</b></div>' +
+      '<div class="kv"><span>Caminho até a fila</span><b>' + (ST.caminho==='totem'?'pedido no totem':'encaminhado pelo balcão') + '</b></div>';
+    $('fichaFarm').innerHTML = ficha;
+    $('telaFarm').innerHTML = ficha +
+      '<div class="kv"><span>Retiradas anteriores</span><b>3 nos últimos 6 meses · intervalo irregular</b></div>';
+  }
+  function tickFila(){
+    if(ST.fila > 0){ ST.fila--; renderFila(); }
+  }
+  $('acelerarFila').addEventListener('click', tickFila);
+
+  // ── tela 8: cronômetro e controles ─────────────────────────────────────
+  var tCall = null;
+  function renderCall(){
+    $('callBar').textContent = (ST.senha || 'CAF-18') + ' · ' + h2(Math.floor(ST.seg/60)) + ':' + h2(ST.seg%60);
+  }
+  [['tglMic','Microfone'],['tglCam','Câmera']].forEach(function(p){
+    $(p[0]).addEventListener('click', function(){
+      var on = this.classList.toggle('on');
+      this.classList.toggle('off', !on);
+      this.textContent = p[1] + (on ? '' : ' desligado');
+    });
+  });
+  $('btnEncerrar').addEventListener('click', function(){ renderPlano(); show('s9'); });
+
+  // ── tela 9: plano de uso e desfecho ────────────────────────────────────
+  function renderPlano(){
+    $('duracaoFinal').textContent = (ST.senha || 'CAF-18') + ' · ' + Math.max(1, Math.round(ST.seg/60)) + ' min';
+    var box = $('planoItems'); box.innerHTML = '';
+    ST.itens.filter(function(i){ return i.dec !== 'nao'; }).forEach(function(it){
+      var el = document.createElement('div');
+      el.className = 'ln yes';
+      var extra = it.dec === 'parcial' ? ' · retornar em 30 dias para os ' + (it.presc - it.dado) + ' cp restantes' : '';
+      el.innerHTML = '<div class="qt">1</div><div class="tx"><b>' + (it.nome||'Item') + '</b><small>' + (it.plano || it.pos || 'conforme orientado') + extra + '</small></div>';
+      box.appendChild(el);
+    });
+    if(!box.children.length) box.innerHTML = '<div class="ln"><div class="tx"><b>Nenhum item entregue</b><small>nada a orientar nesta retirada</small></div></div>';
+    renderDesfecho();
+  }
+  function renderDesfecho(){
+    var parc = ST.itens.filter(function(i){ return i.dec === 'parcial'; }).length;
+    $('desfecho').innerHTML =
+      '<div class="kv"><span>Resolvido pelo farmacêutico</span><b>' + (ST.desfecho==='res'?'sim':'não') + '</b></div>' +
+      '<div class="kv"><span>Encaminhado ao médico</span><b>' + (ST.desfecho==='enc'?'sim · com o registro da orientação':'não') + '</b></div>' +
+      '<div class="kv"><span>Plano de uso impresso</span><b>' + ($('planoImpresso').style.display==='none'?'pendente':'sim') + '</b></div>' +
+      '<div class="kv"><span>Enviado por WhatsApp</span><b>' + (ST.zap?'sim':'não · paciente sai com o papel') + '</b></div>' +
+      '<div class="kv"><span>Retorno</span><b>' + (parc?'em 30 dias, junto da retirada do restante':'na próxima retirada') + '</b></div>';
+  }
+  document.querySelectorAll('[data-desf]').forEach(function(b){
+    b.addEventListener('click', function(){
+      ST.desfecho = b.dataset.desf;
+      document.querySelectorAll('[data-desf]').forEach(function(x){ x.classList.toggle('on', x === b); });
+      renderDesfecho();
+    });
+  });
+  $('btnPlano').addEventListener('click', function(){
+    this.disabled = true; $('planoImpresso').style.display = 'inline-flex'; renderDesfecho();
+  });
+  $('tglZap').addEventListener('click', function(){
+    ST.zap = this.classList.toggle('on');
+    this.textContent = ST.zap ? 'enviado' : 'enviar';
+    renderDesfecho();
+  });
+
+  // ── tela 10: cenário de cobertura ──────────────────────────────────────
+  var dias = [26,31,24,33,29,14,9,32,36,27,34,30,19,11];
+  function renderMetas(){
+    var c = ST.cob / 100;
+    $('mCob').textContent = ST.cob + '%';
+    $('mOri').textContent = Math.round(3000 * c);
+    $('mFarm').textContent = (3000 * c / 22 / 8 * 0.83).toFixed(1).replace('.', ',');
+    $('cobBadge').textContent = 'cobertura ' + ST.cob + '%';
+    var max = Math.max.apply(null, dias);
+    var w = 620 / dias.length, bw = w - 12, out = '';
+    dias.forEach(function(tot, i){
+      var ori = tot * c;
+      var x = i * w + 6, ho = (ori / max) * 112, hs = ((tot - ori) / max) * 112;
+      out += '<rect x="' + x + '" y="' + (130 - ho - hs) + '" width="' + bw + '" height="' + hs + '" rx="3" fill="var(--line)"/>' +
+             '<rect x="' + x + '" y="' + (130 - ho) + '" width="' + bw + '" height="' + ho + '" rx="3" fill="var(--brand)"/>';
+    });
+    $('cafBars').innerHTML = out;
+  }
+  document.querySelectorAll('[data-cob]').forEach(function(b){
+    b.addEventListener('click', function(){
+      ST.cob = parseInt(b.dataset.cob, 10);
+      document.querySelectorAll('[data-cob]').forEach(function(x){ x.classList.toggle('on', x === b); });
+      renderMetas();
+    });
+  });
+
+  // ── tela 11: comparação de modelos ─────────────────────────────────────
+  var CMP = {
+    a:'<b style="font-size:13px;display:block;margin-bottom:9px">Por paciente orientado · o que isso implica</b>' +
+      '<div class="kv"><span>Receita com 25% de cobertura</span><b>750 atendimentos/mês</b></div>' +
+      '<div class="kv"><span>Risco de demanda</span><b>da secretaria</b></div>' +
+      '<div class="kv"><span>Previsibilidade pra gente</span><b>baixa no início</b></div>' +
+      '<div class="kv"><span>Conversa de licitação</span><b>mais difícil: preço variável</b></div>' +
+      '<p style="font-size:12px;color:var(--muted);line-height:1.6;margin-top:10px">Melhor para entrar: a secretaria só paga o que foi entregue, e o piloto se justifica sozinho.</p>',
+    b:'<b style="font-size:13px;display:block;margin-bottom:9px">Por central, mensal · o que isso implica</b>' +
+      '<div class="kv"><span>Receita</span><b>fixa por central</b></div>' +
+      '<div class="kv"><span>Risco de demanda</span><b>nosso</b></div>' +
+      '<div class="kv"><span>Previsibilidade pra gente</span><b>alta</b></div>' +
+      '<div class="kv"><span>Conversa de licitação</span><b>mais fácil: valor único</b></div>' +
+      '<p style="font-size:12px;color:var(--muted);line-height:1.6;margin-top:10px">Melhor para escalar depois do piloto, quando o volume de orientação já é conhecido.</p>'
+  };
+  function renderModelo(){
+    $('cmpModelo').innerHTML = CMP[ST.modelo];
+    document.querySelectorAll('[data-modelo]').forEach(function(c){
+      var on = c.dataset.modelo === ST.modelo;
+      c.classList.toggle('pick', on);
+      var tag = c.querySelector('.badge');
+      tag.className = 'badge ' + (on ? 'info' : 'neutral');
+      tag.textContent = on ? 'Selecionado' : 'Alternativa';
+    });
+  }
+  document.querySelectorAll('[data-modelo]').forEach(function(c){
+    c.style.cursor = 'pointer';
+    c.addEventListener('click', function(){ ST.modelo = c.dataset.modelo; renderModelo(); });
+  });
+
+  // ── navegação ──────────────────────────────────────────────────────────
   function show(id){
     if(order.indexOf(id) < 0) id = order[0];
     document.querySelectorAll('.screen').forEach(function(s){ s.classList.toggle('on', s.id === id); });
@@ -604,11 +961,33 @@
     var n = names[id];
     crumb.innerHTML = n[0] + ' · <b>' + n[1] + '</b>';
     var i = order.indexOf(id);
-    document.getElementById('prev').disabled = i === 0;
-    document.getElementById('next').disabled = i === order.length - 1;
+    $('prev').disabled = i === 0;
+    $('next').disabled = i === order.length - 1;
     try{ history.replaceState(null, '', '#' + id); }catch(e){}
     window.scrollTo({top:0, behavior:'smooth'});
     nav.classList.remove('open');
+
+    if(tFila){ clearInterval(tFila); tFila = null; }
+    if(tCall){ clearInterval(tCall); tCall = null; }
+    if(id === 's2' || id === 's1'){ renderRx(); }
+    if(id === 's3'){ renderLib(); }
+    if(id === 's4'){ renderComprovante(); }
+    if(id === 's5' && !ST.senha){ emitirSenha('balcao'); }
+    if(id === 's7'){
+      if(!ST.senha) emitirSenha('balcao');
+      renderFila(); renderFicha();
+      tFila = setInterval(tickFila, 6000);
+    }
+    if(id === 's8'){
+      if(!ST.senha) emitirSenha('balcao');
+      renderFicha();
+      if(!ST.seg) ST.seg = 0;
+      renderCall();
+      tCall = setInterval(function(){ ST.seg++; renderCall(); }, 1000);
+    }
+    if(id === 's9'){ renderPlano(); }
+    if(id === 's10'){ renderMetas(); }
+    if(id === 's11'){ renderModelo(); }
   }
   function current(){ var on = document.querySelector('.screen.on'); return on ? on.id : order[0]; }
 
@@ -618,13 +997,35 @@
   document.querySelectorAll('[data-go]').forEach(function(b){
     b.addEventListener('click', function(){ show(b.dataset.go); });
   });
-  document.getElementById('prev').addEventListener('click', function(){
+  $('prev').addEventListener('click', function(){
     var i = order.indexOf(current()); if(i > 0) show(order[i-1]);
   });
-  document.getElementById('next').addEventListener('click', function(){
+  $('next').addEventListener('click', function(){
     var i = order.indexOf(current()); if(i < order.length-1) show(order[i+1]);
   });
-  document.getElementById('navToggle').addEventListener('click', function(){ nav.classList.toggle('open'); });
+  $('navToggle').addEventListener('click', function(){ nav.classList.toggle('open'); });
+
+  function recomecar(){
+    zerar();
+    $('uploadFeito').style.display = 'none';
+    $('impresso').style.display = 'none';
+    $('planoImpresso').style.display = 'none';
+    $('btnImprimir').disabled = false;
+    $('btnPlano').disabled = false;
+    $('ck1').checked = false;
+    campo.value = '';
+    $('tglZap').textContent = 'enviar'; $('tglZap').classList.remove('on');
+    $('avisoEntrega').style.display = 'none';
+    document.querySelectorAll('[data-origem]').forEach(function(x){ x.classList.toggle('on', x.dataset.origem === 'o1'); });
+    document.querySelectorAll('.origem').forEach(function(p){ p.classList.toggle('on', p.id === 'o1'); });
+    document.querySelectorAll('[data-desf]').forEach(function(x){ x.classList.toggle('on', x.dataset.desf === 'res'); });
+    $('refazerUpload') && $('refazerUpload').click();
+    checaCpf(); renderManuais(); renderRx(); renderLib(); renderMetas(); renderModelo();
+    show('s1');
+  }
+  ['reset','btnRecomecar','btnRecomecar2','btnRecomecar3'].forEach(function(id){
+    var el = $(id); if(el) el.addEventListener('click', recomecar);
+  });
 
   document.querySelectorAll('#segTheme button').forEach(function(b){
     b.addEventListener('click', function(){
@@ -641,76 +1042,17 @@
     }
   }catch(e){}
 
-  // origem da receita: API, upload ou digitada
-  document.querySelectorAll('[data-origem]').forEach(function(b){
-    b.addEventListener('click', function(){
-      document.querySelectorAll('[data-origem]').forEach(function(x){ x.classList.toggle('on', x === b); });
-      document.querySelectorAll('.origem').forEach(function(p){ p.classList.toggle('on', p.id === b.dataset.origem); });
-    });
+  ['cpfBalcao','nomePaciente'].forEach(function(id){
+    $(id).addEventListener('input', function(){ renderRx(); renderFicha(); });
   });
 
-  // decisão item por item na entrega
-  document.querySelectorAll('.decide').forEach(function(g){
-    g.querySelectorAll('button').forEach(function(b){
-      b.addEventListener('click', function(){
-        var line = g.closest('.ln');
-        var txt = b.textContent.replace(/[^A-Za-zÀ-ú ]/g, '').trim();
-        g.querySelectorAll('button').forEach(function(x){
-          x.classList.remove('ok','bad');
-          x.textContent = x.textContent.replace(/^[✓✕]\s*/, '');
-        });
-        var ruim = txt.indexOf('Não') === 0 || txt.indexOf('Parcial') === 0;
-        if(ruim){ b.classList.add('bad'); b.textContent = '✕ ' + b.textContent; }
-        else { b.classList.add('ok'); b.textContent = '✓ ' + b.textContent; }
-        if(line){ line.classList.toggle('no', ruim); line.classList.toggle('yes', !ruim); }
-      });
-    });
-  });
-
-  // metas do piloto: retiradas por dia e quantas geram orientação
-  var dias = [[9,26],[12,31],[8,24],[14,33],[11,29],[5,14],[3,9],[13,32],[15,36],[10,27],[14,34],[12,30],[7,19],[4,11]];
-  var maxDia = 0;
-  dias.forEach(function(d){ if(d[1] > maxDia) maxDia = d[1]; });
-  var bars = document.getElementById('cafBars');
-  if(bars){
-    var w = 620 / dias.length, bw = w - 12, out = '';
-    dias.forEach(function(d, i){
-      var x = i * w + 6, ho = (d[0] / maxDia) * 112, hs = ((d[1] - d[0]) / maxDia) * 112;
-      out += '<rect x="' + x + '" y="' + (130 - ho - hs) + '" width="' + bw + '" height="' + hs + '" rx="3" fill="var(--line)"/>' +
-             '<rect x="' + x + '" y="' + (130 - ho) + '" width="' + bw + '" height="' + ho + '" rx="3" fill="var(--brand)"/>';
-    });
-    bars.innerHTML = out;
-  }
-
-  // teclado virtual do totem
-  var cpf = document.getElementById('cpfField');
-  function fmt(d){
-    var o = '';
-    for(var i = 0; i < d.length && i < 11; i++){
-      if(i === 3 || i === 6) o += '.';
-      if(i === 9) o += '-';
-      o += d[i];
-    }
-    return o;
-  }
-  document.querySelectorAll('.kb button').forEach(function(b){
-    b.addEventListener('click', function(){
-      var d = cpf.value.replace(/\D/g, '');
-      var k = b.dataset.k;
-      if(k === 'clear') d = '';
-      else if(k === 'back') d = d.slice(0, -1);
-      else if(d.length < 11) d += k;
-      cpf.value = fmt(d);
-    });
-  });
-
+  renderManuais(); renderRx(); renderLib(); renderMetas(); renderModelo(); checaCpf();
   show((window.location.hash || '').slice(1) || 's1');
 })();
 </script>
 <script src="../assets/vendor/mammoth.browser.min.js"></script>
 <script src="../assets/demo-mode.js"></script>
 <script src="../assets/proto-docs.js"></script>
-<script src="../assets/proto-ui.js"></script>
 <script>window.PROTO_DOC_KEY = "caf";</script>
 <script src="../assets/text-editor.js"></script>
 </body>
