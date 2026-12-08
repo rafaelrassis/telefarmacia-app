@@ -54,7 +54,9 @@
     <button class="navlink" data-screen="b8"><i>8</i>Fila de espera</button>
     <button class="navlink" data-screen="fl"><i>▦</i>Fila da loja</button>
     <button class="navlink" data-screen="b9"><i>9</i>Atendimento no totem</button>
-    <button class="navlink" data-screen="b10"><i>10</i>Interconsulta médica</button>
+    <button class="navlink" data-screen="du"><i>?</i>Abrir a dúvida</button>
+    <button class="navlink" data-screen="b10"><i>10</i>Interconsulta ao vivo</button>
+    <button class="navlink" data-screen="ra"><i>✉</i>Resposta assíncrona</button>
     <button class="navlink" data-screen="fm"><i>▦</i>Fila do médico</button>
     <button class="navlink" data-screen="b11"><i>11</i>Desfecho e retorno</button>
   </div>
@@ -1112,9 +1114,63 @@
         <div class="row between mb"><b style="font-size:13px">Desfecho que o farmacêutico escolhe</b><span class="mock">lado do farmacêutico</span></div>
         <div class="list">
           <button class="item" data-go="b11"><div class="av">✓</div><div class="meta"><b>Resolver aqui</b><small>Orientação, prescrição farmacêutica de MIP e declaração de serviço.</small></div></button>
-          <button class="item" data-go="b10"><div class="av">⌥</div><div class="meta"><b>Consultar um médico</b><small>Abre sala paralela com o plantão, sem o paciente. Ele fica em espera na chamada.</small></div></button>
+          <button class="item" data-go="du"><div class="av">⌥</div><div class="meta"><b>Consultar um médico</b><small>Escreve a dúvida e escolhe: sala ao vivo, com o paciente em espera, ou resposta por escrito.</small></div></button>
         </div>
         <div class="note info mt">⌾ O farmacêutico conduz o atendimento inteiro. Quando tem dúvida, busca retaguarda médica e volta com a conduta — o paciente não é transferido nem reconta a história.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ DU · ABRIR A DÚVIDA ═══════ -->
+  <section class="screen" id="du">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta · Interconsulta</div>
+      <div class="who"><b>Dra. Juliana Prado</b>Farmacêutica · CRF 00000</div>
+    </div>
+    <div class="body">
+      <p class="kicker">FarmaConsulta · lado do farmacêutico</p>
+      <h2 class="title">Abrir interconsulta</h2>
+      <p class="lead">Antes de chamar o médico, o farmacêutico escreve a dúvida. Obrigatório: pergunta formulada encurta a interconsulta, e o conjunto delas vira a base que depois reduz a necessidade de consultar.</p>
+
+      <div class="grid g2 mt2" style="align-items:start">
+        <div class="card">
+          <div class="row between mb"><b style="font-size:13px">Sua dúvida</b><span class="mock">campos fictícios</span></div>
+          <div class="field"><label>Pergunta ao médico*</label><textarea class="inp" placeholder="Em uma frase: o que você precisa decidir e não consegue decidir sozinho."></textarea></div>
+          <div class="grid g2 mt">
+            <div class="field"><label>Categoria*</label><select class="inp"><option>Selecione</option><option>Ajuste de dose</option><option>Interação medicamentosa</option><option>Sintoma fora do escopo farmacêutico</option><option>Necessidade de exame</option><option>Suspeita de reação adversa</option><option>Dúvida sobre encaminhamento</option></select></div>
+            <div class="field"><label>Conduta que você pretende*</label><input class="inp" placeholder="O que você faria se não houvesse médico"></div>
+          </div>
+          <div class="note warn mt">⚠ O campo "conduta que você pretende" é o que torna a interconsulta rápida: o médico confirma ou corrige, em vez de reconstruir o raciocínio do zero.</div>
+        </div>
+
+        <div>
+          <div class="card">
+            <b style="font-size:13px;display:block;margin-bottom:10px">Como quer a resposta</b>
+            <div class="list">
+              <button class="item" data-go="b10"><div class="av">◉</div><div class="meta"><b>Ao vivo, agora</b><small>Paciente fica em espera na chamada. Para o que impede concluir o atendimento.</small></div></button>
+              <button class="item" data-go="ra"><div class="av">✉</div><div class="meta"><b>Por escrito, assíncrono</b><small>Conclui o atendimento, o médico responde depois e você retorna o contato.</small></div></button>
+            </div>
+            <div class="note info mt">⌾ Assíncrono é o padrão sugerido: tira pressão do plantão e derruba o custo do canal mais do que qualquer outra medida. Ao vivo só quando a resposta muda o que o paciente leva hoje.</div>
+          </div>
+
+          <div class="card">
+            <b style="font-size:13px;display:block;margin-bottom:10px">O que vai anexado automaticamente</b>
+            <label class="check"><input type="checkbox" checked><span>Ficha de triagem, com queixa e procedimentos</span></label>
+            <label class="check"><input type="checkbox" checked><span>Glicemia e sinais vitais medidos na loja</span></label>
+            <label class="check"><input type="checkbox" checked><span>Histórico de dispensação da rede</span></label>
+            <label class="check"><input type="checkbox" checked><span>Documentos enviados pelo paciente</span></label>
+          </div>
+
+          <div class="card">
+            <div class="row between mb"><b style="font-size:13px">Dúvidas recorrentes da base</b><span class="mock">conteúdo fictício</span></div>
+            <p style="font-size:11.5px;color:var(--muted);line-height:1.55;margin-bottom:10px">Antes de abrir a sala, a plataforma mostra respostas que o corpo clínico já deu para dúvidas da mesma categoria. Metade das interconsultas tende a ser repetição.</p>
+            <div class="list">
+              <button class="item"><div class="av">▤</div><div class="meta"><b>Protocolo · categoria selecionada</b><small>Resposta validada pelo corpo clínico · atualizada em 00/00</small></div></button>
+              <button class="item"><div class="av">▤</div><div class="meta"><b>Caso semelhante respondido</b><small>Outra loja da rede · 00/00</small></div></button>
+            </div>
+            <div class="note ok mt">✓ Resolveu sem médico? Registrar isso também: é o indicador que mostra a base funcionando.</div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -1189,6 +1245,71 @@
     </div>
   </section>
 
+  <!-- ═══════ RA · RESPOSTA ASSÍNCRONA ═══════ -->
+  <section class="screen" id="ra">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta · Interconsulta assíncrona</div>
+      <span class="badge info"><span class="dot"></span>Respondida · aguardando retorno ao paciente</span>
+    </div>
+    <div class="body">
+      <p class="kicker">FarmaConsulta · lado do farmacêutico</p>
+      <h2 class="title">Resposta do médico, por escrito</h2>
+      <p class="lead">O atendimento foi concluído sem o paciente esperar. O médico respondeu depois e agora o farmacêutico retorna o contato — é ele quem fala com o paciente, como no fluxo ao vivo.</p>
+
+      <div class="grid g2 mt2" style="align-items:start">
+        <div>
+          <div class="card">
+            <div class="row between mb"><b style="font-size:13px">A dúvida enviada</b><span class="mock">conteúdo fictício</span></div>
+            <div class="kv"><span>Caso</span><b>Paciente Exemplo 3 · Vida Plena · Centro</b></div>
+            <div class="kv"><span>Categoria</span><b>Ajuste de dose</b></div>
+            <div class="kv"><span>Conduta pretendida</span><b>Registrada pelo farmacêutico</b></div>
+            <div class="kv"><span>Enviada em</span><b>00/00 às 00:00</b></div>
+            <div class="kv"><span>Respondida em</span><b>00/00 às 00:00 · 00 h depois</b></div>
+          </div>
+
+          <div class="card">
+            <div class="row between mb"><b style="font-size:13px">Resposta do médico</b><span class="badge neutral">Dr. Ricardo Moura · CRM 00000</span></div>
+            <div class="term">
+              <b>Orientação ao farmacêutico</b><br>
+              Texto ilustrativo da resposta clínica, com a confirmação ou correção da conduta pretendida, o que observar no retorno e em que situação encaminhar a consulta médica.
+              <h5>Limite registrado</h5>
+              Orientação dirigida ao farmacêutico. Não constitui prescrição médica nem atendimento ao paciente.
+              <span class="mock mt">texto ilustrativo</span>
+            </div>
+            <div class="note ok mt">✓ Resposta anexada ao prontuário do atendimento, junto com a dúvida original.</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <b style="font-size:13px;display:block;margin-bottom:10px">Retornar ao paciente</b>
+            <p style="font-size:11.5px;color:var(--muted);line-height:1.55;margin-bottom:11px">O retorno é do farmacêutico, não da plataforma: mensagem automática sem profissional por trás é o que transforma acompanhamento em spam.</p>
+            <div class="list">
+              <button class="item"><div class="av">◉</div><div class="meta"><b>Ligar ou chamar em vídeo</b><small>Para mudança de conduta ou algo que o paciente precise entender.</small></div></button>
+              <button class="item"><div class="av">✉</div><div class="meta"><b>Mensagem no WhatsApp</b><small>Para confirmação simples do que já foi orientado na loja.</small></div></button>
+              <button class="item" data-go="b11"><div class="av">▤</div><div class="meta"><b>Atualizar a orientação por escrito</b><small>Gera nova versão do documento que o paciente recebeu.</small></div></button>
+            </div>
+          </div>
+
+          <div class="card">
+            <b style="font-size:13px;display:block;margin-bottom:10px">Prazos do assíncrono</b>
+            <div class="kv"><span>Meta de resposta</span><b>00 h · meta do piloto</b></div>
+            <div class="kv"><span>Sem resposta no prazo</span><b>Sobe para o plantão ao vivo</b></div>
+            <div class="kv"><span>Retorno ao paciente</span><b>Até 00 h após a resposta</b></div>
+            <div class="kv"><span>Se o paciente não responder</span><b>Duas tentativas e registro no prontuário</b></div>
+            <div class="note warn mt">⚠ Assíncrono só é seguro com triagem de urgência na abertura da dúvida. Caso agudo não pode entrar nesta fila — a tela de abertura precisa bloquear isso, não apenas sugerir.</div>
+          </div>
+
+          <div class="card">
+            <b style="font-size:13px;display:block;margin-bottom:10px">Por que isso derruba o custo</b>
+            <p style="font-size:11.5px;color:var(--muted);line-height:1.6">Plantão ao vivo precisa de médico disponível no pico das lojas. Assíncrono distribui o trabalho ao longo do dia e permite ao mesmo médico atender muito mais casos — sem fila e sem paciente esperando no totem.</p>
+            <div class="row mt"><button class="btn secondary sm" data-go="m2">Ver efeito nas metas →</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ═══════ FM · FILA DO MÉDICO ═══════ -->
   <section class="screen" id="fm">
     <div class="appbar">
@@ -1208,7 +1329,10 @@
       </div>
 
       <div class="card">
-        <div class="row between mb"><b style="font-size:13px">Chamados abertos</b><span class="mock">fila fictícia</span></div>
+        <div class="row between mb">
+          <b style="font-size:13px">Chamados abertos</b>
+          <div class="row" style="gap:7px"><button class="pill on">Ao vivo</button><button class="pill">Por escrito</button><button class="pill">Respondidos</button></div>
+        </div>
         <div class="lib">
           <div class="ln">
             <div class="qt">1</div>
@@ -1565,6 +1689,25 @@
         </div>
       </div>
 
+      <div class="grid g2">
+        <div class="card">
+          <b style="font-size:13px;display:block;margin-bottom:10px">Duas alavancas para baixar a taxa</b>
+          <div class="kv"><span>Base de dúvidas</span><b>Protocolo validado antes de abrir a sala</b></div>
+          <div class="kv"><span>Mix assíncrono</span><b>Meta de 00% das interconsultas por escrito</b></div>
+          <div class="kv"><span>Treinamento</span><b>Categorias mais frequentes viram capacitação</b></div>
+          <div class="kv"><span>Efeito esperado</span><b>Menos plantão ao vivo para o mesmo volume</b></div>
+          <p style="font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:10px">A pergunta obrigatória na abertura da dúvida é o que alimenta essa base. Sem ela, a interconsulta é conversa solta e não deixa aprendizado na rede.</p>
+        </div>
+        <div class="card">
+          <b style="font-size:13px;display:block;margin-bottom:10px">Metas do assíncrono</b>
+          <div class="kv"><span>Interconsultas por escrito</span><b>00%</b></div>
+          <div class="kv"><span>Tempo de resposta do médico</span><b>00 h</b></div>
+          <div class="kv"><span>Retorno ao paciente</span><b>00 h</b></div>
+          <div class="kv"><span>Resolvidas pela base, sem médico</span><b>00%</b></div>
+          <div class="note warn mt">⚠ Metas do piloto. Não há medição; os campos ficam zerados até existir operação real.</div>
+        </div>
+      </div>
+
       <div class="note info mt">⌾ Proposição: medir também quantos casos escalados ao médico terminam em encaminhamento presencial. Se for alto, o canal está recebendo gente que deveria ir direto ao pronto-atendimento, e isso é problema de posicionamento, não de plantão.</div>
     </div>
   </section>
@@ -1578,7 +1721,7 @@
 <script>
 (function(){
   var order = ['a1','t1','t2','t3','t4','t5','t6','c1','c2','c3','c4','c5',
-               'b1','b2','b3','as','b4','b5','b6','b7','b8','fl','b9','b10','fm','b11','g1','g2','m1','m2'];
+               'b1','b2','b3','as','b4','b5','b6','b7','b8','fl','b9','du','b10','ra','fm','b11','g1','g2','m1','m2'];
   var names = {
     a1:['0 · Backoffice','Cadastro da farmácia parceira'],
     t1:['1 · Totem','Tela de atração'],
@@ -1605,7 +1748,9 @@
     fm:['FarmaConsulta','Fila do médico · dúvidas dos farmacêuticos'],
     m2:['Comercial','Escalonamento e metas do piloto'],
     b9:['9 · Totem','Atendimento com o farmacêutico'],
-    b10:['10 · Interconsulta','Farmacêutico consulta o médico'],
+    du:['Interconsulta','Abrir a dúvida ao médico'],
+    b10:['10 · Interconsulta','Ao vivo · duas salas'],
+    ra:['Interconsulta','Resposta assíncrona e retorno'],
     b11:['11 · Desfecho','Receita, declaração e retorno'],
     g1:['Gestão','Pacientes da loja'],
     g2:['Gestão','Relatório de faturamento'],
