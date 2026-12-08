@@ -711,6 +711,7 @@
 </main>
 </div>
 
+<script src="../assets/proto-state.js"></script>
 <script>
 (function(){
   var order = ['a1','a2','a3','a4','a5','t1','t2','d1','d3','d2','e1','e2','g1','m1'];
@@ -734,7 +735,7 @@
   var crumb = document.getElementById('crumb');
 
   // ── estado do atendimento, compartilhado entre as telas ───────────────
-  var $ = function(id){ return document.getElementById(id); };
+  var $ = Proto.$;
   var BASE_ITENS = [
     {nome:'Losartana 50 mg', pos:'1 comprimido de 12 em 12 horas · uso contínuo', presc:60, disp:60, dec:'ok', caixas:'1 caixa', orient:'Losartana sempre nos mesmos horários, manhã e noite.'},
     {nome:'Metformina 850 mg', pos:'1 comprimido após o almoço e o jantar', presc:60, disp:60, dec:'ok', caixas:'2 caixas de 30', orient:'Metformina sempre após a refeição, para não pesar no estômago.'},
@@ -751,8 +752,8 @@
   var ST;
   function zerar(){
     ST = {
-      itens: BASE_ITENS.map(function(i){ var c={}; for(var k in i) c[k]=i[k]; return c; }),
-      anexos: BASE_ANEXOS.map(function(a){ var c={}; for(var k in a) c[k]=a[k]; return c; }),
+      itens: Proto.clone(BASE_ITENS),
+      anexos: Proto.clone(BASE_ANEXOS),
       anam: ANAM.map(function(){ return false; }),
       tags: [], orient:'', entregue:false
     };
@@ -821,13 +822,11 @@
     $('dKvItens').textContent = ST.itens.length + ' itens · 01/12';
     $('dKvAnexos').textContent = ST.anexos.filter(function(a){ return a.on; }).length + ' anexados';
   }
-  document.querySelectorAll('[data-dtag]').forEach(function(b){
-    b.addEventListener('click', function(){
-      var on = b.classList.toggle('on'), t = b.dataset.dtag, i = ST.tags.indexOf(t);
-      if(on && i < 0) ST.tags.push(t);
-      if(!on && i >= 0) ST.tags.splice(i,1);
-    });
-  });
+  Proto.group('[data-dtag]', 'data-dtag', function(t, on){
+    var i = ST.tags.indexOf(t);
+    if(on && i < 0) ST.tags.push(t);
+    if(!on && i >= 0) ST.tags.splice(i,1);
+  }, {multi:true});
   [['dMic','Microfone'],['dCam','Câmera']].forEach(function(p){
     if(!$(p[0])) return;
     $(p[0]).addEventListener('click', function(){
@@ -845,22 +844,13 @@
     box.innerHTML = '';
     ST.itens.forEach(function(it){
       var el = document.createElement('div');
-      el.className = 'ln' + (it.dec === 'nao' ? ' no' : (it.dec ? ' yes' : ''));
+      el.className = 'ln' + Proto.triCls(it.dec, {parcialOk:true});
       var sub = it.dec === 'nao' ? ('Não liberado: ' + (it.motivo || 'motivo a registrar') + '.')
               : (it.dec === 'parcial' ? ('Liberação parcial: ' + it.disp + ' de ' + it.presc + ' comprimidos · estoque da unidade') : it.pos);
       el.innerHTML = '<div class="qt">' + (it.dec === 'nao' ? '—' : qtd(it)) + '</div>' +
         '<div class="tx"><b>' + it.nome + '</b><small>' + sub + '</small>' +
-        '<div class="decide">' +
-          '<button data-d="ok" class="' + (it.dec==='ok'?'ok':'') + '">' + (it.dec==='ok'?'✓ ':'') + 'Liberar</button>' +
-          '<button data-d="parcial" class="' + (it.dec==='parcial'?'ok':'') + '">' + (it.dec==='parcial'?'✓ ':'') + 'Parcial</button>' +
-          '<button data-d="nao" class="' + (it.dec==='nao'?'bad':'') + '">' + (it.dec==='nao'?'✕ ':'') + 'Não liberar</button>' +
-        '</div></div>';
-      el.querySelectorAll('[data-d]').forEach(function(b){
-        b.addEventListener('click', function(){
-          it.dec = (it.dec === b.dataset.d) ? null : b.dataset.d;
-          renderLib();
-        });
-      });
+        Proto.triHtml(it.dec, ['Liberar','Parcial','Não liberar'], {parcialOk:true}) + '</div>';
+      Proto.triBind(el, function(d){ it.dec = (it.dec === d) ? null : d; renderLib(); });
       box.appendChild(el);
     });
     var dec = ST.itens.filter(function(i){ return i.dec; }).length;
@@ -936,7 +926,7 @@
     renderAnexos(); renderRx(); renderConsole(); renderLib(); renderSep(); renderComprovante();
     show('a1');
   }
-  if($('reset')) $('reset').addEventListener('click', recomecar);
+  Proto.wireReset('reset', recomecar);
 
   function show(id){
     if(order.indexOf(id) < 0) id = order[0];

@@ -670,6 +670,7 @@
 </main>
 </div>
 
+<script src="../assets/proto-state.js"></script>
 <script>
 (function(){
   var order = ['s1','s2','s3','s4','s5','s6','s7','f1','s8','f2','s9','s10','s11'];
@@ -690,7 +691,7 @@
   };
   var nav = document.getElementById('nav');
   var crumb = document.getElementById('crumb');
-  var $ = function(id){ return document.getElementById(id); };
+  var $ = Proto.$;
 
   // ── estado do fluxo, compartilhado entre as telas ──────────────────────
   var BASE = [
@@ -701,7 +702,7 @@
   var ST;
   function zerar(){
     ST = {
-      itens: BASE.map(function(i){ var c={}; for(var k in i) c[k]=i[k]; c.dec=null; c.conf=false; c.orient=true; return c; }),
+      itens: Proto.clone(BASE).map(function(c){ c.dec=null; c.conf=false; c.orient=true; return c; }),
       origem:'o1', upload:false, senha:null, caminho:null, hora:null,
       fila:2, seg:0, desfecho:'res', zap:false, modelo:'a', cob:25, tags:[]
     };
@@ -715,10 +716,8 @@
   };
   function nome(){ return ($('nomePaciente').value || 'Paciente').trim(); }
   function cpf(){ return ($('cpfBalcao').value || '000.000.000-00').trim(); }
-  function iniciais(){
-    return nome().split(/\s+/).map(function(p){ return p[0]||''; }).join('').slice(0,3).toUpperCase();
-  }
-  function h2(n){ return (n<10?'0':'') + n; }
+  function iniciais(){ return Proto.iniciais(nome(), 3); }
+  var h2 = Proto.pad;
 
   // ── tela 1: itens manuais ──────────────────────────────────────────────
   function renderManuais(){
@@ -813,24 +812,15 @@
     var box = $('libItems'); box.innerHTML = '';
     ST.itens.forEach(function(it, i){
       var el = document.createElement('div');
-      el.className = 'ln' + (it.dec === 'nao' || it.dec === 'parcial' ? ' no' : (it.dec === 'ok' ? ' yes' : ''));
+      el.className = 'ln' + Proto.triCls(it.dec);
       var qtd = it.dec === 'nao' ? 0 : (it.dec === 'parcial' ? it.dado : it.presc);
       el.innerHTML =
         '<div class="qt">' + qtd + '</div>' +
         '<div class="tx"><b>' + (it.nome || 'Item sem nome') + '</b>' +
         '<small>' + (it.pos || '—') + ' · lote fictício ' + it.lote + ' · validade ' + it.val +
         (it.dado < it.presc ? ' · prescritos ' + it.presc + ', disponíveis ' + it.dado : '') + '</small>' +
-        '<div class="decide">' +
-          '<button data-d="ok" class="' + (it.dec==='ok'?'ok':'') + '">' + (it.dec==='ok'?'✓ ':'') + 'Entregue</button>' +
-          '<button data-d="parcial" class="' + (it.dec==='parcial'?'bad':'') + '">' + (it.dec==='parcial'?'✕ ':'') + 'Parcial</button>' +
-          '<button data-d="nao" class="' + (it.dec==='nao'?'bad':'') + '">' + (it.dec==='nao'?'✕ ':'') + 'Não entregue</button>' +
-        '</div></div>';
-      el.querySelectorAll('[data-d]').forEach(function(b){
-        b.addEventListener('click', function(){
-          it.dec = (it.dec === b.dataset.d) ? null : b.dataset.d;
-          renderLib();
-        });
-      });
+        Proto.triHtml(it.dec) + '</div>';
+      Proto.triBind(el, function(d){ it.dec = (it.dec === d) ? null : d; renderLib(); });
       box.appendChild(el);
     });
     var dec = ST.itens.filter(function(i){ return i.dec; }).length;
@@ -928,7 +918,6 @@
   $('btnEntrarFila').addEventListener('click', function(){ emitirSenha('totem'); show('s7'); });
 
   // ── tela 7: fila ───────────────────────────────────────────────────────
-  var tFila = null;
   function renderFila(){
     $('filaNum').textContent = ST.fila > 0 ? ST.fila : '✓';
     $('filaTxt').textContent = ST.fila > 0 ? (ST.fila === 1 ? 'pessoa à sua frente' : 'pessoas à sua frente') : 'o farmacêutico está chamando você';
@@ -956,9 +945,8 @@
   $('acelerarFila').addEventListener('click', tickFila);
 
   // ── tela 8: cronômetro e controles ─────────────────────────────────────
-  var tCall = null;
   function renderCall(){
-    $('callBar').textContent = (ST.senha || 'CAF-18') + ' · ' + h2(Math.floor(ST.seg/60)) + ':' + h2(ST.seg%60);
+    $('callBar').textContent = (ST.senha || 'CAF-18') + ' · ' + Proto.mmss(ST.seg);
   }
   [['tglMic','Microfone'],['tglCam','Câmera']].forEach(function(p){
     $(p[0]).addEventListener('click', function(){
@@ -1125,7 +1113,7 @@
     tag.className = 'badge ' + (m === elegiveis.length && m ? 'ok' : (m ? 'warn' : 'neutral'));
     tag.textContent = m + ' de ' + elegiveis.length;
     $('encAviso').style.display = ST.desfecho === 'enc' ? 'flex' : 'none';
-    $('consoleBar').textContent = (ST.senha || 'CAF-18') + ' · ' + h2(Math.floor(ST.seg/60)) + ':' + h2(ST.seg%60);
+    $('consoleBar').textContent = (ST.senha || 'CAF-18') + ' · ' + Proto.mmss(ST.seg);
   }
   [['fTglMic','Microfone'],['fTglCam','Câmera']].forEach(function(p){
     $(p[0]).addEventListener('click', function(){
@@ -1168,8 +1156,7 @@
     window.scrollTo({top:0, behavior:'smooth'});
     nav.classList.remove('open');
 
-    if(tFila){ clearInterval(tFila); tFila = null; }
-    if(tCall){ clearInterval(tCall); tCall = null; }
+    Proto.timers.clear();
     if(id === 's2' || id === 's1'){ renderRx(); }
     if(id === 's3'){ renderLib(); }
     if(id === 's4'){ renderComprovante(); }
@@ -1177,14 +1164,14 @@
     if(id === 's7'){
       if(!ST.senha) emitirSenha('balcao');
       renderFila(); renderFicha();
-      tFila = setInterval(tickFila, 6000);
+      Proto.timers.every(6000, tickFila);
     }
     if(id === 's8'){
       if(!ST.senha) emitirSenha('balcao');
       renderFicha();
       if(!ST.seg) ST.seg = 0;
       renderCall();
-      tCall = setInterval(function(){ ST.seg++; renderCall(); }, 1000);
+      Proto.timers.every(1000, function(){ ST.seg++; renderCall(); });
     }
     if(id === 'f1'){
       if(!ST.senha) emitirSenha('balcao');
@@ -1193,7 +1180,7 @@
     if(id === 'f2'){
       if(!ST.senha) emitirSenha('balcao');
       renderConsole();
-      tCall = setInterval(function(){ ST.seg++; renderConsole(); }, 1000);
+      Proto.timers.every(1000, function(){ ST.seg++; renderConsole(); });
     }
     if(id === 's9'){ renderPlano(); }
     if(id === 's10'){ renderMetas(); }

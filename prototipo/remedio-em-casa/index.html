@@ -598,6 +598,7 @@
 </main>
 </div>
 
+<script src="../assets/proto-state.js"></script>
 <script>
 (function(){
   var order = ['f1','f2','p1','p2','p3','p4','p5','ds','p6','g1','m1'];
@@ -619,7 +620,7 @@
   var crumb = document.getElementById('crumb');
 
   // ── estado do programa, compartilhado entre as telas ──────────────────
-  var $ = function(id){ return document.getElementById(id); };
+  var $ = Proto.$;
   var HOR = ['Jejum · 6h','Manhã · 7h','Almoço · 12h','Noite · 19h','Dormir · 22h'];
   function med(nome, qt, obs, hs){ return {nome:nome, qt:qt, obs:obs, hs:hs.slice(), sel:true}; }
   var PACIENTES = [
@@ -659,15 +660,15 @@
   function zerar(){
     var base = PACIENTES[0];
     ST = {
-      pac: JSON.parse(JSON.stringify(base)),
+      pac: Proto.clone(base),
       data:'11/12/2026', hora:'14:00', farm:'Dra. Juliana Prado · CRF 00000', canal:'WhatsApp',
       quem:['Paciente','Cuidadora'], tags:[], enc:'nao', seg:0, esp:134, avisado:false, motivoEditado:false
     };
   }
   zerar();
   function selItens(){ return ST.pac.itens.filter(function(i){ return i.sel; }); }
-  function h2(n){ return (n<10?'0':'') + n; }
-  function iniciais(n){ return n.split(/\s+/).map(function(x){ return x[0]||''; }).join('').slice(0,2).toUpperCase(); }
+  var h2 = Proto.pad;
+  var iniciais = Proto.iniciais;
 
   // ── f1: base de pacientes ─────────────────────────────────────────────
   function renderPacientes(){
@@ -689,7 +690,7 @@
         (pa.sit === 'A agendar' ? 'Agendar' : (pa.pronto ? 'Reagendar' : 'Agendar')) + '</button></td>';
       var bt = tr.querySelector('button');
       if(pa.pronto) bt.addEventListener('click', function(){
-        ST.pac = JSON.parse(JSON.stringify(pa));
+        ST.pac = Proto.clone(pa);
         renderAgendar(); show('f2');
       });
       tb.appendChild(tr);
@@ -810,7 +811,6 @@
   }
 
   // ── p4: sala de espera ────────────────────────────────────────────────
-  var tEsp = null;
   function renderEspera(){
     if(!$('espNum')) return;
     $('espNum').textContent = ST.esp > 0 ? (h2(Math.floor(ST.esp/60)) + ':' + h2(ST.esp%60)) : 'agora';
@@ -823,10 +823,9 @@
   });
 
   // ── p5: atendimento ───────────────────────────────────────────────────
-  var tCall = null;
   function renderCall(){
-    if($('p5Timer')) $('p5Timer').textContent = h2(Math.floor(ST.seg/60)) + ':' + h2(ST.seg%60);
-    if($('ffBar')) $('ffBar').textContent = ST.farm.split(' · ')[1] + ' · ' + h2(Math.floor(ST.seg/60)) + ':' + h2(ST.seg%60);
+    if($('p5Timer')) $('p5Timer').textContent = Proto.mmss(ST.seg);
+    if($('ffBar')) $('ffBar').textContent = Proto.mmss(ST.seg);
     if($('p5Farm')) $('p5Farm').textContent = ST.farm.split(' · ')[0];
     if($('p5Av')) $('p5Av').textContent = iniciais(ST.farm);
     if($('ffFarm')) $('ffFarm').textContent = ST.farm.split(' · ')[0];
@@ -839,14 +838,12 @@
       this.textContent = pp[1] + (on ? '' : ' desligado');
     });
   });
-  document.querySelectorAll('[data-quem]').forEach(function(b){
-    b.addEventListener('click', function(){
-      var on = b.classList.toggle('on'), t = b.dataset.quem, i = ST.quem.indexOf(t);
-      if(on && i < 0) ST.quem.push(t);
-      if(!on && i >= 0) ST.quem.splice(i,1);
-      renderFicha();
-    });
-  });
+  Proto.group('[data-quem]', 'data-quem', function(t, on){
+    var i = ST.quem.indexOf(t);
+    if(on && i < 0) ST.quem.push(t);
+    if(!on && i >= 0) ST.quem.splice(i,1);
+    renderFicha();
+  }, {multi:true});
   if($('p5Queixa')) $('p5Queixa').addEventListener('input', renderFicha);
   if($('p5Encerrar')) $('p5Encerrar').addEventListener('click', function(){ show('ds'); });
 
@@ -916,13 +913,11 @@
     tag.textContent = semH ? (semH + ' sem horário') : (itens.length + ' medicamento' + (itens.length>1?'s':'') + ' no plano');
     if(!semH && $('ffAviso')) $('ffAviso').style.display = 'none';
   }
-  document.querySelectorAll('[data-rtag]').forEach(function(b){
-    b.addEventListener('click', function(){
-      var on = b.classList.toggle('on'), t = b.dataset.rtag, i = ST.tags.indexOf(t);
-      if(on && i < 0) ST.tags.push(t);
-      if(!on && i >= 0) ST.tags.splice(i,1);
-    });
-  });
+  Proto.group('[data-rtag]', 'data-rtag', function(t, on){
+    var i = ST.tags.indexOf(t);
+    if(on && i < 0) ST.tags.push(t);
+    if(!on && i >= 0) ST.tags.splice(i,1);
+  }, {multi:true});
   document.querySelectorAll('[data-enc]').forEach(function(b){
     b.addEventListener('click', function(){
       ST.enc = b.dataset.enc;
@@ -984,7 +979,7 @@
     if($('fCpf')) $('fCpf').value = '';
     checaCpf(); renderTudo(); show('f1');
   }
-  if($('reset')) $('reset').addEventListener('click', recomecar);
+  Proto.wireReset('reset', recomecar);
 
   function renderTudo(){
     renderPacientes(); renderAgendar(); renderMensagem(); renderHome();
@@ -1005,8 +1000,7 @@
     window.scrollTo({top:0, behavior:'smooth'});
     nav.classList.remove('open');
 
-    if(tEsp){ clearInterval(tEsp); tEsp = null; }
-    if(tCall){ clearInterval(tCall); tCall = null; }
+    Proto.timers.clear();
     if(id === 'f1'){ renderPacientes(); }
     if(id === 'f2'){ renderAgendar(); }
     if(id === 'p1'){ renderMensagem(); }
@@ -1014,11 +1008,11 @@
     if(id === 'p3'){ renderHome(); }
     if(id === 'p4'){
       renderEspera();
-      tEsp = setInterval(function(){ if(ST.esp > 0){ ST.esp -= 2; if(ST.esp < 0) ST.esp = 0; renderEspera(); } }, 1000);
+      Proto.timers.every(1000, function(){ if(ST.esp > 0){ ST.esp -= 2; if(ST.esp < 0) ST.esp = 0; renderEspera(); } });
     }
     if(id === 'p5' || id === 'ds'){
       renderCall(); renderFicha(); renderAgenda(); renderRevisao();
-      tCall = setInterval(function(){ ST.seg++; renderCall(); }, 1000);
+      Proto.timers.every(1000, function(){ ST.seg++; renderCall(); });
     }
     if(id === 'p6'){ renderPlano(); }
   }
