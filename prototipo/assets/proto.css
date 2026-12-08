@@ -468,3 +468,7 @@ body.demo-on.demo-idle .demo-bar{transform:translateX(-50%) translateY(140%)}
 .demo-bar .sep{width:1px;height:20px;background:var(--line);margin:0 2px}
 .demo-bar .out{color:var(--error)}
 @media(max-width:640px){.demo-bar .vbar{display:none}}
+
+/* ── CAF: origem da receita no balcão ──────────────────────────────────── */
+.origem{display:none}
+.origem.on{display:block}

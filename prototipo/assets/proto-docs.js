@@ -7,17 +7,19 @@ window.PROTO_DOCS = {
       '<h1>Tópicos gerais</h1>' +
       '<p>Anotações soltas sobre os protótipos, que não pertencem a um fluxo específico.</p>'
   },
-  'pronto-atendimento': {
-    name: 'Ficha de Triagem — UPA.doc',
+  'caf': {
+    name: 'Receita — Central de Abastecimento.doc',
     html:
-      '<h1>Ficha de Triagem e Atendimento</h1>' +
-      '<p><b>Unidade:</b> UPA Vila Nova &nbsp; <b>Data:</b> 03/12/2026 &nbsp; <b>Senha:</b> 014</p>' +
-      '<h2>Classificação de risco</h2>' +
-      '<p><b>Cor:</b> Verde — pouco urgente<br><b>Sinais vitais:</b> PA 122/78 mmHg · FC 82 bpm · Temp 36,8°C · SatO₂ 98%</p>' +
-      '<h2>Queixa principal</h2>' +
-      '<p>Paciente relata dor de garganta e tosse seca há 3 dias, sem febre. Nega outras comorbidades.</p>' +
-      '<h2>Conduta</h2>' +
-      '<ul><li>Encaminhado para atendimento farmacêutico via FarmaConsulta</li><li>Orientação de hidratação e repouso</li><li>Retorno à UPA se houver febre ou piora em 48h</li></ul>' +
+      '<h1>Receita e Retirada</h1>' +
+      '<p><b>Unidade:</b> Central de Abastecimento Farmacêutico &nbsp; <b>Data:</b> 08/12/2026 &nbsp; <b>Senha:</b> CAF-18</p>' +
+      '<h2>Itens prescritos</h2>' +
+      '<ul><li>Losartana 50mg — 1 cp 1x ao dia, 60 comprimidos</li><li>Hidroclorotiazida 25mg — 1 cp pela manhã, 30 comprimidos</li><li>Metformina 850mg — 1 cp após as refeições, 90 comprimidos</li></ul>' +
+      '<h2>Retirada</h2>' +
+      '<p>Dois itens entregues integralmente. Metformina entregue parcial (60 de 90 comprimidos) por estoque; retorno em 30 dias para o restante.</p>' +
+      '<h2>Dúvida do paciente</h2>' +
+      '<p>Horário dos medicamentos de pressão. Encaminhado pelo balcão ao farmacêutico online, no totem da unidade.</p>' +
+      '<h2>Orientação registrada</h2>' +
+      '<ul><li>Losartana e hidroclorotiazida juntas, pela manhã</li><li>Metformina após almoço e jantar</li><li>Resolvido sem encaminhamento médico</li></ul>' +
       '<p><i>Documento fictício, apenas para demonstração do protótipo.</i></p>'
   },
   'farmacias-parceiras': {
