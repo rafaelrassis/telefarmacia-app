@@ -46,6 +46,7 @@
     <button class="navlink" data-screen="b1"><i>1</i>Recepção · CPF</button>
     <button class="navlink" data-screen="b2"><i>2</i>Cadastrar paciente</button>
     <button class="navlink" data-screen="b3"><i>3</i>Consentimento</button>
+    <button class="navlink" data-screen="as"><i>✎</i>Assinatura no balcão</button>
     <button class="navlink" data-screen="b4"><i>4</i>Termo no celular</button>
     <button class="navlink" data-screen="b5"><i>5</i>Ficha de triagem</button>
     <button class="navlink" data-screen="b6"><i>6</i>Documentos</button>
@@ -658,7 +659,7 @@
         <p>Para continuar, o paciente precisa aceitar o termo. Envie o link para o celular dele ou colete o aceite aqui mesmo, no tablet do balcão.</p>
         <button class="btn primary block" data-go="b4">Enviar por WhatsApp</button>
         <button class="btn secondary block">Enviar por SMS</button>
-        <button class="btn ghost block">Aceitar aqui no balcão</button>
+        <button class="btn ghost block" data-go="as">Aceitar aqui no balcão</button>
       </div>
     </div>
     <div class="body">
@@ -681,6 +682,71 @@
         </div>
       </div>
       <div class="row end mt2"><button class="btn primary" data-go="b5">Consentimento aceito · ir para a triagem</button></div>
+    </div>
+  </section>
+
+  <!-- ═══════ AS · ASSINATURA NO BALCÃO ═══════ -->
+  <section class="screen" id="as">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta · Aceite presencial</div>
+      <div class="who"><b>Vida Plena · Centro</b>Tablet do balcão · TOTEM-01</div>
+    </div>
+    <div class="body">
+      <p class="kicker">Paciente · tablet do balcão ou totem</p>
+      <h2 class="title">Assinar o termo de consentimento</h2>
+      <p class="lead">Para quem está sem celular, sem sinal ou prefere resolver ali. O paciente lê o termo na tela e assina com o dedo ou com a caneta do tablet.</p>
+
+      <div class="grid g2 mt2" style="align-items:start">
+        <div>
+          <div class="card">
+            <div class="row between mb"><b style="font-size:13px">Confirme seus dados</b><span class="mock">dados fictícios</span></div>
+            <div class="kv"><span>Paciente</span><b>Carlos Eduardo Lima</b></div>
+            <div class="kv"><span>CPF</span><b>•••.•••.000-00</b></div>
+            <div class="kv"><span>Farmacêutico responsável</span><b>Dra. Juliana Prado · CRF 00000</b></div>
+            <div class="kv"><span>Estabelecimento</span><b>Vida Plena · Centro</b></div>
+          </div>
+
+          <div class="card">
+            <b style="font-size:13px;display:block;margin-bottom:10px">Termo de consentimento de telessaúde</b>
+            <div class="term">
+              <b>TERMO DE CONSENTIMENTO LIVRE E ESCLARECIDO PARA TELESSAÚDE</b><br>
+              Versão 0.0 — atualizado em 00/00/0000
+              <h5>Do que você está aceitando</h5>
+              Atendimento por vídeo com farmacêutico clínico, registro no prontuário e tratamento dos seus dados de saúde para a finalidade do atendimento, nos termos da LGPD.
+              <h5>Dos seus direitos</h5>
+              Você pode interromper o atendimento a qualquer momento, pedir atendimento presencial e solicitar acesso ou exclusão dos seus dados.
+              <span class="mock mt">texto ilustrativo · não é o termo jurídico final</span>
+            </div>
+            <label class="check mt"><input type="checkbox" id="asRead"><span>Li o termo acima e concordo com o atendimento por telessaúde.</span></label>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <div class="row between mb"><b style="font-size:13px">Assinatura do paciente</b><button class="btn ghost sm" id="asClear">Limpar</button></div>
+            <div class="sign" id="asBox">
+              <canvas id="asCanvas"></canvas>
+              <div class="ln"></div>
+              <div class="ph">Assine aqui com o dedo<br>ou com a caneta do tablet</div>
+            </div>
+            <p style="font-size:11px;color:var(--muted);line-height:1.5;margin-top:9px">Ao confirmar, ficam registrados a imagem da assinatura, data, hora, o dispositivo usado e o atendente que conduziu a coleta — o mesmo peso probatório do aceite feito pelo celular.</p>
+            <button class="btn primary block mt" data-go="b5">Confirmar aceite</button>
+            <button class="btn ghost block" data-go="b3">Voltar e enviar por WhatsApp</button>
+          </div>
+
+          <div class="card">
+            <b style="font-size:13px;display:block;margin-bottom:9px">O que fica registrado</b>
+            <div class="kv"><span>Forma do aceite</span><b>Presencial, no tablet da loja</b></div>
+            <div class="kv"><span>Assinatura</span><b>Imagem anexada ao atendimento</b></div>
+            <div class="kv"><span>Data e hora</span><b>00/00/0000 · 00:00:00</b></div>
+            <div class="kv"><span>Dispositivo</span><b>TOTEM-01 · Vida Plena · Centro</b></div>
+            <div class="kv"><span>Atendente</span><b>Bruno S.</b></div>
+            <div class="kv"><span>Versão do termo</span><b>0.0</b></div>
+          </div>
+
+          <div class="note warn mt">⚠ A versão do termo precisa ficar gravada junto com a assinatura. Se o texto mudar depois, o que vale é o que o paciente viu naquele dia — sem isso o registro não se sustenta numa auditoria.</div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1482,7 +1548,7 @@
 <script>
 (function(){
   var order = ['a1','t1','t2','t3','t4','t5','t6','c1','c2','c3','c4','c5',
-               'b1','b2','b3','b4','b5','b6','b7','b8','fl','b9','b10','fm','b11','g1','g2','m1','m2'];
+               'b1','b2','b3','as','b4','b5','b6','b7','b8','fl','b9','b10','fm','b11','g1','g2','m1','m2'];
   var names = {
     a1:['0 · Backoffice','Cadastro da farmácia parceira'],
     t1:['1 · Totem','Tela de atração'],
@@ -1499,6 +1565,7 @@
     b1:['1 · Balcão assistido','Recepção · CPF do paciente'],
     b2:['2 · Balcão assistido','Cadastrar paciente'],
     b3:['3 · Balcão assistido','Consentimento de telessaúde'],
+    as:['3 · Balcão assistido','Assinatura presencial do termo'],
     b4:['4 · Celular','Termo de consentimento'],
     b5:['5 · Balcão assistido','Ficha de triagem · RDC 44/2009'],
     b6:['6 · Balcão assistido','Documentos do paciente'],
@@ -1590,6 +1657,41 @@
       cpf.value = fmt(d);
     });
   });
+
+  // assinatura no tablet: traço livre, só ilustrativo
+  var sbox = document.getElementById('asBox'), scv = document.getElementById('asCanvas');
+  if(sbox && scv){
+    var sctx = scv.getContext('2d'), drawing = false, sized = false;
+    function size(){
+      var r = scv.getBoundingClientRect();
+      if(!r.width) return;
+      var dpr = window.devicePixelRatio || 1;
+      var data = sized ? scv.toDataURL() : null;
+      scv.width = r.width * dpr; scv.height = r.height * dpr;
+      sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      sctx.lineWidth = 2.2; sctx.lineCap = 'round'; sctx.lineJoin = 'round';
+      sctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--ink').trim() || '#1C2B3A';
+      sized = true;
+      if(data){ var im = new Image(); im.onload = function(){ sctx.drawImage(im, 0, 0, r.width, r.height); }; im.src = data; }
+    }
+    function pos(e){
+      var r = scv.getBoundingClientRect();
+      var p = e.touches ? e.touches[0] : e;
+      return {x: p.clientX - r.left, y: p.clientY - r.top};
+    }
+    function start(e){ e.preventDefault(); size(); drawing = true; sbox.classList.add('inked');
+      var p = pos(e); sctx.beginPath(); sctx.moveTo(p.x, p.y); }
+    function move(e){ if(!drawing) return; e.preventDefault();
+      var p = pos(e); sctx.lineTo(p.x, p.y); sctx.stroke(); }
+    function end(){ drawing = false; }
+    scv.addEventListener('mousedown', start); scv.addEventListener('touchstart', start, {passive:false});
+    window.addEventListener('mousemove', move); scv.addEventListener('touchmove', move, {passive:false});
+    window.addEventListener('mouseup', end); scv.addEventListener('touchend', end);
+    document.getElementById('asClear').addEventListener('click', function(){
+      sctx.clearRect(0, 0, scv.width, scv.height); sbox.classList.remove('inked');
+    });
+    window.addEventListener('resize', function(){ if(sized) size(); });
+  }
 
   // QR ilustrativo: padrão fixo, sem significado
   ['qrcells','qrcells2','qrcells3'].forEach(function(qid, qi){
