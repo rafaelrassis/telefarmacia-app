@@ -34,6 +34,11 @@
   </div>
 
   <div class="navgroup">
+    <span>Farmacêutico</span>
+    <button class="navlink" data-screen="ds"><i>◉</i>Sala de atendimento</button>
+  </div>
+
+  <div class="navgroup">
     <span>Gestão</span>
     <button class="navlink" data-screen="g1"><i>◧</i>Indicadores do programa</button>
     <button class="navlink" data-screen="m1"><i>$</i>Modelo de contratação</button>
@@ -386,6 +391,119 @@
   </section>
 
   <!-- ═══════ 8 · PLANO DE USO ═══════ -->
+  <!-- ═══════ DS · SALA DO FARMACÊUTICO ═══════ -->
+  <section class="screen" id="ds">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta · Atendimento</div>
+      <div class="who"><b>Dra. Juliana Prado</b>Farmacêutica clínica · CRF 00000</div>
+    </div>
+    <div class="body">
+      <p class="kicker">Farmacêutico · consulta agendada</p>
+      <h2 class="title">Atendimento</h2>
+      <p class="lead">A mesma sala dos outros canais. O que muda é o que chega com o paciente: aqui vem a entrega feita pela farmácia central e quem segura o celular normalmente é o cuidador.</p>
+
+      <div class="split mt2">
+        <div>
+          <div class="video">
+            <div class="live"><span class="dot"></span>Ao vivo · 08:10</div>
+            <div class="peer"><div class="av">PE</div><b style="font-size:14px">Paciente Exemplo 1</b><p style="font-size:11.5px;color:var(--muted);margin-top:3px">Em casa · celular da cuidadora</p></div>
+            <div class="self">você</div>
+          </div>
+          <div class="row mt" style="justify-content:center">
+            <button class="btn secondary">Microfone</button>
+            <button class="btn secondary">Câmera</button>
+            <button class="btn secondary">Ampliar fonte</button>
+          </div>
+
+          <div class="csec mt">
+            <h4>Dados do atendimento</h4>
+            <div class="kv"><span>Canal de origem</span><b>Remédio em casa · farmácia central</b></div>
+            <div class="kv"><span>Quem agendou</span><b>Operador da central, na dispensação</b></div>
+            <div class="kv"><span>Quem opera o celular</span><b>Cuidadora · acesso pelo CPF do paciente</b></div>
+            <div class="kv"><span>Contratante</span><b>Secretaria de saúde · paciente não paga</b></div>
+            <span class="mock mt">dados fictícios</span>
+          </div>
+
+          <div class="csec fold on">
+            <h4>Medicamentos entregues <em>esconder</em></h4>
+            <div class="inner">
+              <div class="kv"><span>Entrega</span><b>Realizada em 00/00</b></div>
+              <div class="kv"><span>Itens do uso contínuo</span><b>00 medicamentos</b></div>
+              <div class="kv"><span>Próxima entrega</span><b>Em 00 dias</b></div>
+              <div class="note info mt">⌾ Ter a lista do que foi entregue na tela é o que permite perguntar o essencial: está tomando, como está tomando e sobrou do ciclo anterior.</div>
+            </div>
+          </div>
+
+          <div class="csec fold">
+            <h4>Histórico do paciente <em>mostrar</em></h4>
+            <div class="inner">
+              <div class="list">
+                <div class="item"><div class="av">▤</div><div class="meta"><b>Consulta anterior · 00/00</b><small>Plano de uso emitido e enviado no WhatsApp.</small></div></div>
+                <div class="item"><div class="av">▤</div><div class="meta"><b>Entregas do programa</b><small>Histórico das retiradas na farmácia central.</small></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cmodal">
+          <div class="hd">
+            <div><h3>Registro clínico</h3><p style="font-size:11.5px;color:var(--muted);margin-top:3px">Paciente Exemplo 1 · CPF •••.•••.000-00</p></div>
+            <span class="badge warn"><span class="dot"></span>Rascunho</span>
+          </div>
+          <div class="bd">
+            <div class="field"><label>Motivo da consulta*</label><textarea class="inp" placeholder="Descreva o motivo da consulta ou queixa do paciente..."></textarea></div>
+            <div class="field"><label>Observações clínicas</label><textarea class="inp" placeholder="Orientações, recomendações ou observações clínicas..."></textarea></div>
+
+            <div class="csec">
+              <h4>Adesão ao tratamento</h4>
+              <div class="qrow">
+                <span>Está tomando como orientado?<i>*</i></span>
+                <div class="rgroup"><button class="on">Sim</button><button>Parcialmente</button><button>Não</button></div>
+              </div>
+              <div class="qrow">
+                <span>Sobrou medicamento do ciclo anterior?<i>*</i></span>
+                <div class="rgroup"><button>Sim</button><button class="on">Não</button><button>Não sabe informar</button></div>
+              </div>
+              <div class="qrow">
+                <span>Houve efeito indesejado?<i>*</i></span>
+                <div class="rgroup"><button>Sim</button><button class="on">Não</button></div>
+              </div>
+            </div>
+
+            <div class="csec">
+              <h4>Finalização da consulta</h4>
+              <div class="qrow">
+                <span>O paciente ou cuidador compreendeu as orientações?<i>*</i></span>
+                <div class="rgroup"><button class="on">Sim</button><button>Parcialmente</button><button>Não</button></div>
+              </div>
+              <div class="qrow">
+                <span>Necessita encaminhamento médico?<i>*</i></span>
+                <div class="rgroup"><button>Sim</button><button class="on">Não</button></div>
+              </div>
+            </div>
+
+            <div class="csec">
+              <h4>Plano de uso</h4>
+              <p style="font-size:11.5px;color:var(--muted);line-height:1.55">Gerado a partir dos itens entregues, com horários em letra grande para imprimir e colar na parede.</p>
+              <div class="row mt"><button class="btn secondary sm" data-go="p6">Ver o documento gerado</button></div>
+            </div>
+
+            <div class="csec">
+              <h4>Retorno sugerido</h4>
+              <div class="rgroup"><button>Na próxima entrega</button><button class="on">Em 30 dias</button><button>Em 15 dias</button><button>Sem retorno</button></div>
+            </div>
+          </div>
+          <div class="ft">
+            <button class="btn ghost">Consultar um médico</button>
+            <div class="row"><button class="btn secondary">Salvar rascunho</button><button class="btn primary" data-go="p6">Concluir atendimento</button></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="note info mt2">⌾ Nenhum dos programas municipais de entrega domiciliar levantados tem acompanhamento farmacêutico. Esta tela é a brecha do canal: a entrega já existe, o que falta é alguém perguntar se o remédio está sendo usado.</div>
+    </div>
+  </section>
+
   <section class="screen" id="p6">
     <div class="appbar">
       <div class="brand"><div class="mark">F</div>FarmaConsulta</div>
@@ -518,7 +636,7 @@
 
 <script>
 (function(){
-  var order = ['f1','f2','p1','p2','p3','p4','p5','p6','g1','m1'];
+  var order = ['f1','f2','p1','p2','p3','p4','p5','ds','p6','g1','m1'];
   var names = {
     f1:['1 · Farmácia central','Pacientes e entregas do mês'],
     f2:['2 · Farmácia central','Agendar a consulta'],
@@ -527,6 +645,7 @@
     p3:['5 · Celular','Home · Remédio em Casa'],
     p4:['6 · Celular','Sala de espera'],
     p5:['7 · Celular','Atendimento'],
+    ds:['Farmacêutico','Sala de atendimento'],
     p6:['8 · Celular','Plano de uso'],
     g1:['Gestão','Indicadores do programa'],
     m1:['Comercial','Modelo de contratação']

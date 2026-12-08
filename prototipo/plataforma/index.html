@@ -37,6 +37,7 @@
 
   <div class="navgroup">
     <span>Escala</span>
+    <button class="navlink" data-screen="p8"><i>8</i>Um atendimento, várias origens</button>
     <button class="navlink" data-screen="p7"><i>◧</i>Canal novo é configuração</button>
   </div>
 
@@ -330,6 +331,59 @@
     </div>
   </section>
 
+  <!-- ═══════ 8 · UM ATENDIMENTO, VÁRIAS ORIGENS ═══════ -->
+  <section class="screen" id="p8">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta</div>
+      <span class="mock">◆ dados fictícios</span>
+    </div>
+    <div class="body">
+      <p class="kicker">A tese, na tela do farmacêutico</p>
+      <h2 class="title">Um atendimento, várias origens</h2>
+      <p class="lead">O canal muda o que acontece antes e depois da consulta. A consulta em si é a mesma sala, o mesmo prontuário e o mesmo farmacêutico — é isso que permite um plantão único atender quatro contratos sem quatro sistemas.</p>
+
+      <div class="card mt2">
+        <div class="row between mb">
+          <b style="font-size:13px">Fila unificada do plantão</b>
+          <div class="row" style="gap:7px"><button class="pill on" data-filter="all">Todos os canais</button><button class="pill" data-filter="caf">CAF</button><button class="pill" data-filter="loja">Farmácia</button><button class="pill" data-filter="casa">Domiciliar</button><button class="pill" data-filter="unid">Unidade</button></div>
+        </div>
+        <div class="scrollx">
+          <table class="tb tight">
+            <tr><th>Paciente</th><th>Origem</th><th>Onde ele está</th><th>O que vem junto</th><th>Quem paga</th><th>Espera</th></tr>
+            <tr data-tag="caf"><td><b>Paciente Exemplo 1</b></td><td><span class="badge neutral">CAF</span></td><td>Totem da central</td><td>Receita e histórico de dispensação</td><td>Secretaria de saúde</td><td>00:00</td></tr>
+            <tr data-tag="loja"><td><b>Paciente Exemplo 2</b></td><td><span class="badge neutral">Farmácia</span></td><td>Totem da loja</td><td>Triagem e sinais vitais medidos</td><td>Paciente ou rede</td><td>00:00</td></tr>
+            <tr data-tag="casa"><td><b>Paciente Exemplo 3</b></td><td><span class="badge neutral">Domiciliar</span></td><td>Celular, em casa</td><td>Entrega agendada e plano de uso</td><td>Secretaria de saúde</td><td>agendado</td></tr>
+            <tr data-tag="unid"><td><b>Paciente Exemplo 4</b></td><td><span class="badge neutral">Unidade</span></td><td>Totem da UBS</td><td>Receita e documentos do auxiliar</td><td>Município</td><td>00:00</td></tr>
+          </table>
+        </div>
+        <span class="mock mt">fila fictícia</span>
+      </div>
+
+      <div class="grid g3 mt2">
+        <div class="card">
+          <span class="badge info">Igual nos quatro</span>
+          <h4 style="font-family:var(--font-heading);font-size:14.5px;font-weight:700;margin:9px 0 6px">A sala de atendimento</h4>
+          <p style="font-size:12px;color:var(--muted);line-height:1.55">Vídeo, prontuário, as quatro perguntas de finalização, prescrição farmacêutica, retorno sugerido e a interconsulta com o médico. Um código, uma manutenção, um treinamento.</p>
+        </div>
+        <div class="card">
+          <span class="badge warn">Muda por canal</span>
+          <h4 style="font-family:var(--font-heading);font-size:14.5px;font-weight:700;margin:9px 0 6px">O que chega com o paciente</h4>
+          <p style="font-size:12px;color:var(--muted);line-height:1.55">Triagem e sinais vitais na farmácia; receita e documentos na unidade; entrega e plano de uso no domiciliar. A sala exibe o que existe e não cobra o que aquele canal não produz.</p>
+        </div>
+        <div class="card">
+          <span class="badge warn">Muda por canal</span>
+          <h4 style="font-family:var(--font-heading);font-size:14.5px;font-weight:700;margin:9px 0 6px">O desfecho</h4>
+          <p style="font-size:12px;color:var(--muted);line-height:1.55">Receita para o balcão da loja, liberação item por item na unidade, plano de uso em casa. Mesmo registro clínico, saídas diferentes — e faturamento diferente.</p>
+        </div>
+      </div>
+
+      <div class="split mt2">
+        <div class="note info"><span>▪</span><div><b>É aqui que a conta fecha.</b> Plantão único sobre fila unificada é o que torna cada canal novo barato de operar: o custo marginal de um contrato não é um sistema, é configuração e volume de plantão.</div></div>
+        <div class="note warn"><span>▲</span><div><b>O limite a respeitar.</b> Fila unificada não significa dado unificado: o farmacêutico vê o paciente do contrato em que está atendendo, e cada contratante só enxerga os seus. Misturar base entre contratos seria problema de LGPD e de contrato, não detalhe técnico.</div></div>
+      </div>
+    </div>
+  </section>
+
   <!-- ═══════ 7 · CANAL NOVO É CONFIGURAÇÃO ═══════ -->
   <section class="screen" id="p7">
     <div class="appbar">
@@ -389,7 +443,7 @@
 
 <script>
 (function(){
-  var order = ['p1','p2','p3','p4','p5','p6','p7'];
+  var order = ['p1','p2','p3','p4','p5','p6','p8','p7'];
   var names = {
     p1:['1 · A tese','Cinco portas, um núcleo'],
     p2:['2 · A tese','O paciente é o mesmo'],
@@ -397,6 +451,7 @@
     p4:['4 · Parametrização','O que muda por canal'],
     p5:['5 · Parametrização','Uma pessoa, dois canais'],
     p6:['Comercial','Quem paga em cada canal'],
+    p8:['A tese','Um atendimento, várias origens'],
     p7:['Escala','Canal novo é configuração']
   };
   var nav = document.getElementById('nav');
