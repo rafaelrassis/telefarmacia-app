@@ -58,11 +58,13 @@
     <button class="navlink" data-screen="b10"><i>10</i>Interconsulta ao vivo</button>
     <button class="navlink" data-screen="ra"><i>✉</i>Resposta assíncrona</button>
     <button class="navlink" data-screen="fm"><i>▦</i>Fila do médico</button>
+    <button class="navlink" data-screen="px"><i>℞</i>Prescrever com estoque</button>
     <button class="navlink" data-screen="b11"><i>11</i>Desfecho e retorno</button>
   </div>
 
   <div class="navgroup">
     <span>Gestão da loja</span>
+    <button class="navlink" data-screen="ig"><i>⇄</i>Integração do estoque</button>
     <button class="navlink" data-screen="g1"><i>▤</i>Pacientes</button>
     <button class="navlink" data-screen="g2"><i>$</i>Relatório de faturamento</button>
   </div>
@@ -1113,7 +1115,7 @@
       <div class="card mt2">
         <div class="row between mb"><b style="font-size:13px">Desfecho que o farmacêutico escolhe</b><span class="mock">lado do farmacêutico</span></div>
         <div class="list">
-          <button class="item" data-go="b11"><div class="av">✓</div><div class="meta"><b>Resolver aqui</b><small>Orientação, prescrição farmacêutica de MIP e declaração de serviço.</small></div></button>
+          <button class="item" data-go="px"><div class="av">✓</div><div class="meta"><b>Resolver aqui</b><small>Orientação, prescrição farmacêutica de MIP com estoque da loja na tela e declaração de serviço.</small></div></button>
           <button class="item" data-go="du"><div class="av">⌥</div><div class="meta"><b>Consultar um médico</b><small>Escreve a dúvida e escolhe: sala ao vivo, com o paciente em espera, ou resposta por escrito.</small></div></button>
         </div>
         <div class="note info mt">⌾ O farmacêutico conduz o atendimento inteiro. Quando tem dúvida, busca retaguarda médica e volta com a conduta — o paciente não é transferido nem reconta a história.</div>
@@ -1137,10 +1139,23 @@
           <div class="row between mb"><b style="font-size:13px">Sua dúvida</b><span class="mock">campos fictícios</span></div>
           <div class="field"><label>Pergunta ao médico*</label><textarea class="inp" placeholder="Em uma frase: o que você precisa decidir e não consegue decidir sozinho."></textarea></div>
           <div class="grid g2 mt">
-            <div class="field"><label>Categoria*</label><select class="inp"><option>Selecione</option><option>Ajuste de dose</option><option>Interação medicamentosa</option><option>Sintoma fora do escopo farmacêutico</option><option>Necessidade de exame</option><option>Suspeita de reação adversa</option><option>Dúvida sobre encaminhamento</option></select></div>
+            <div class="field"><label>Categoria*</label><select class="inp"><option>Selecione</option><option>Ajuste de dose</option><option>Interação medicamentosa</option><option>Sintoma fora do escopo farmacêutico</option><option>Necessidade de exame</option><option>Suspeita de reação adversa</option><option>Dúvida sobre encaminhamento</option><option>Dúvida sobre substituição por item disponível</option></select></div>
             <div class="field"><label>Conduta que você pretende*</label><input class="inp" placeholder="O que você faria se não houvesse médico"></div>
           </div>
+          <div class="note info mt">⌾ Categoria é lista fechada, não texto livre. Se nascer livre no piloto, em seis meses não existe base de dúvidas, não existe treinamento e a taxa de escalonamento não cai.</div>
           <div class="note warn mt">⚠ O campo "conduta que você pretende" é o que torna a interconsulta rápida: o médico confirma ou corrige, em vez de reconstruir o raciocínio do zero.</div>
+        </div>
+
+        <div class="card">
+          <div class="row between mb"><b style="font-size:13px">Triagem de urgência</b><span class="badge bad">Obrigatória</span></div>
+          <p style="font-size:11.5px;color:var(--muted);line-height:1.55;margin-bottom:11px">Marque se o paciente apresenta algum destes agora. Qualquer marcação desabilita a resposta por escrito.</p>
+          <label class="check"><input type="checkbox"><span>Dor no peito, falta de ar ou desmaio</span></label>
+          <label class="check"><input type="checkbox"><span>Déficit neurológico súbito (fala, força, face)</span></label>
+          <label class="check"><input type="checkbox"><span>Sangramento ativo ou vômito com sangue</span></label>
+          <label class="check"><input type="checkbox"><span>Sinal vital fora da faixa crítica medido na loja</span></label>
+          <label class="check"><input type="checkbox"><span>Confusão mental, febre alta persistente ou desidratação</span></label>
+          <label class="check"><input type="checkbox" checked><span>Nenhum dos anteriores</span></label>
+          <div class="note warn mt">⚠ Com urgência marcada, o fluxo não oferece assíncrono: vai direto para sala ao vivo ou encaminhamento ao serviço presencial. Isso precisa <b>bloquear</b> no app, não apenas sugerir — caso agudo numa fila de horas deixa de ser problema de custo e passa a ser dano ao paciente.</div>
         </div>
 
         <div>
@@ -1222,6 +1237,12 @@
             <div class="kv"><span>Pressão arterial</span><b>000/00 mmHg</b></div>
             <div class="kv"><span>Medicamentos em uso</span><b>Histórico de dispensação da rede</b></div>
             <div class="kv"><span>Dúvida do farmacêutico</span><b>Escrita antes de abrir a sala</b></div>
+            <div class="kv"><span>Estoque da loja</span><b>Visível ao médico na mesma tela</b></div>
+          </div>
+          <div class="card">
+            <b style="font-size:13px;display:block;margin-bottom:9px">O médico vê o que a loja tem</b>
+            <p style="font-size:11.5px;color:var(--muted);line-height:1.6">Orientar uma conduta que o paciente não consegue executar ali é orientação perdida. Com o estoque na tela, o médico sugere o que o farmacêutico pode entregar hoje — e, quando não houver, diz isso explicitamente para o paciente ser encaminhado.</p>
+            <div class="row mt"><button class="btn secondary sm" data-go="px">Ver a tela de prescrição →</button></div>
           </div>
         </div>
       </div>
@@ -1378,6 +1399,87 @@
     </div>
   </section>
 
+  <!-- ═══════ PX · PRESCREVER COM ESTOQUE DA LOJA ═══════ -->
+  <section class="screen" id="px">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta · Prescrição</div>
+      <div class="who"><b>Estoque ao vivo</b>Vida Plena · Centro · sincronizado 00:00</div>
+    </div>
+    <div class="body">
+      <p class="kicker">Farmacêutico e médico · mesma tela</p>
+      <h2 class="title">Prescrever com o estoque da loja</h2>
+      <p class="lead">A plataforma lê o estoque da farmácia e mostra, na hora de prescrever, o que o paciente consegue levar hoje ali mesmo. Vale para a prescrição farmacêutica e para a orientação do médico na sala paralela.</p>
+
+      <div class="card mt2">
+        <div class="row between" style="align-items:flex-end">
+          <div class="field" style="flex:1;min-width:230px"><label>Buscar princípio ativo ou produto</label><input class="inp" placeholder="Digite o princípio ativo"></div>
+          <div class="row" style="gap:7px"><button class="pill on">Nesta loja</button><button class="pill">Outras lojas próximas</button><button class="pill">Todo o catálogo</button></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row between mb"><b style="font-size:13px">Resultado da busca</b><span class="mock">estoque e preços fictícios</span></div>
+        <div class="scrollx">
+          <table class="tb tight">
+            <tr><th>Item</th><th>Apresentação</th><th>Disponibilidade</th><th>Preço</th><th>Ação</th></tr>
+            <tr>
+              <td><b>Princípio ativo A</b><br><small style="font-size:11px;color:var(--muted)">genérico</small></td>
+              <td>00 mg · 00 comprimidos</td>
+              <td><span class="badge ok"><span class="dot"></span>00 un. nesta loja</span></td>
+              <td>R$ 00,00</td>
+              <td><button class="btn primary sm">Prescrever</button></td>
+            </tr>
+            <tr>
+              <td><b>Princípio ativo A</b><br><small style="font-size:11px;color:var(--muted)">referência</small></td>
+              <td>00 mg · 00 comprimidos</td>
+              <td><span class="badge ok"><span class="dot"></span>00 un. nesta loja</span></td>
+              <td>R$ 00,00</td>
+              <td><button class="btn secondary sm">Prescrever</button></td>
+            </tr>
+            <tr>
+              <td><b>Princípio ativo B</b><br><small style="font-size:11px;color:var(--muted)">mesma classe</small></td>
+              <td>00 mg · 00 comprimidos</td>
+              <td><span class="badge warn"><span class="dot"></span>Últimas 00 un.</span></td>
+              <td>R$ 00,00</td>
+              <td><button class="btn secondary sm">Prescrever</button></td>
+            </tr>
+            <tr>
+              <td><b>Princípio ativo C</b><br><small style="font-size:11px;color:var(--muted)">o que você buscou</small></td>
+              <td>00 mg · 00 comprimidos</td>
+              <td><span class="badge bad"><span class="dot"></span>Sem estoque aqui</span></td>
+              <td>—</td>
+              <td><button class="btn ghost sm">Prescrever assim mesmo</button></td>
+            </tr>
+          </table>
+        </div>
+        <div class="note warn mt">⚠ O botão "prescrever assim mesmo" não é detalhe: <b>a decisão clínica não pode ser limitada pelo estoque</b>. Se o que o paciente precisa não está na loja, prescreve-se igual e ele compra onde quiser. A tela mostra disponibilidade para informar, nunca para restringir — e a receita sai por denominação genérica, sem vínculo com o estabelecimento.</div>
+      </div>
+
+      <div class="grid g2">
+        <div class="card">
+          <b style="font-size:13px;display:block;margin-bottom:10px">Prescrição em montagem</b>
+          <div class="list">
+            <div class="item"><div class="av">✓</div><div class="meta"><b>Princípio ativo A · 00 mg</b><small>Disponível nesta loja · R$ 00,00 · 00 un. em estoque</small></div></div>
+            <div class="item"><div class="av">!</div><div class="meta"><b>Princípio ativo C · 00 mg</b><small>Sem estoque aqui · paciente leva a receita para outra farmácia</small></div></div>
+          </div>
+          <div class="kv mt"><span>Itens disponíveis agora</span><b>1 de 2</b></div>
+          <div class="kv"><span>Total do que sai hoje</span><b>R$ 00,00</b></div>
+          <button class="btn primary block mt" data-go="b11">Emitir prescrição</button>
+        </div>
+
+        <div class="card">
+          <b style="font-size:13px;display:block;margin-bottom:10px">Quando o item falta</b>
+          <div class="list">
+            <button class="item"><div class="av">◍</div><div class="meta"><b>Reservar na loja próxima</b><small>Mostra em qual unidade da rede tem e reserva no nome do paciente.</small></div></button>
+            <button class="item"><div class="av">⇥</div><div class="meta"><b>Pedir para a loja encomendar</b><small>Com prazo informado ao paciente antes de ele sair.</small></div></button>
+            <button class="item"><div class="av">⌂</div><div class="meta"><b>Entrega em casa</b><small>Quando a loja trabalha com entrega.</small></div></button>
+          </div>
+          <div class="note info mt">⌾ É aqui que a rede ganha dinheiro com o canal: hoje a receita emitida fora da loja vira venda em outro lugar. Com estoque na tela, o que é possível atender ali é atendido ali — sem forçar substituição.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ═══════ B11 · DESFECHO E RETORNO ═══════ -->
   <section class="screen" id="b11">
     <div class="appbar">
@@ -1480,6 +1582,98 @@
       </div>
 
       <div class="note warn mt">⚠ Esta tela concentra dado pessoal sensível de toda a base da loja. O mascaramento por padrão, o log de quem exibiu o dado completo e a exclusão restrita ao gerente não são enfeite de protótipo: são o que a LGPD cobra e o que a rede vai auditar antes de assinar.</div>
+    </div>
+  </section>
+
+  <!-- ═══════ IG · INTEGRAÇÃO COM O SISTEMA DA FARMÁCIA ═══════ -->
+  <section class="screen" id="ig">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta · Integração</div>
+      <span class="badge ok"><span class="dot"></span>Conectado · última leitura 00:00</span>
+    </div>
+    <div class="body">
+      <p class="kicker">TI da rede · configuração</p>
+      <h2 class="title">Conexão com o sistema da farmácia</h2>
+      <p class="lead">É o que faz o estoque aparecer na tela de prescrição. Três formas de conectar, da melhor para a que sempre funciona — a rede escolhe conforme o que o ERP dela permite.</p>
+
+      <div class="grid g3 mt2">
+        <div class="model pick">
+          <span class="badge info">Recomendado</span>
+          <h4>API do ERP</h4>
+          <div class="pz">Tempo real<em>consulta na hora da prescrição</em></div>
+          <ul>
+            <li>Estoque e preço exatos no momento da consulta</li>
+            <li>Reserva do item no nome do paciente</li>
+            <li>Depende de o ERP expor endpoint de consulta</li>
+          </ul>
+        </div>
+        <div class="model">
+          <span class="badge neutral">Alternativa</span>
+          <h4>Arquivo periódico</h4>
+          <div class="pz">A cada 00 min<em>CSV ou JSON enviado pela rede</em></div>
+          <ul>
+            <li>Funciona com praticamente qualquer sistema</li>
+            <li>Pode mostrar item que acabou de sair</li>
+            <li>Exige aviso de defasagem na tela</li>
+          </ul>
+        </div>
+        <div class="model">
+          <span class="badge neutral">Piloto</span>
+          <h4>Catálogo manual</h4>
+          <div class="pz">Lista fixa<em>itens que a loja garante ter</em></div>
+          <ul>
+            <li>Sobe em um dia, sem TI da rede</li>
+            <li>Só os mais usados nas consultas</li>
+            <li>Suficiente para provar o valor antes de integrar</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card mt2">
+        <div class="row between mb"><b style="font-size:13px">Dados da conexão</b><span class="mock">configuração fictícia</span></div>
+        <div class="grid g2">
+          <div class="field"><label>Forma de conexão</label><select class="inp"><option>API do ERP</option><option>Arquivo periódico</option><option>Catálogo manual</option></select></div>
+          <div class="field"><label>Sistema da rede</label><input class="inp" placeholder="Nome do ERP"></div>
+          <div class="field"><label>Endpoint de consulta</label><input class="inp" placeholder="https://"></div>
+          <div class="field"><label>Chave de acesso</label><input class="inp" value="••••••••••••" type="password"></div>
+          <div class="field"><label>Lojas vinculadas</label><input class="inp" value="00 lojas"></div>
+          <div class="field"><label>Intervalo de leitura</label><input class="inp" value="00 min"></div>
+        </div>
+        <div class="row end mt"><button class="btn secondary">Testar conexão</button><button class="btn primary">Salvar</button></div>
+      </div>
+
+      <div class="grid g2">
+        <div class="card">
+          <b style="font-size:13px;display:block;margin-bottom:10px">O que a plataforma lê e o que não lê</b>
+          <div class="kv"><span>Lê</span><b>Código, princípio ativo, apresentação</b></div>
+          <div class="kv"><span>Lê</span><b>Quantidade disponível por loja</b></div>
+          <div class="kv"><span>Lê</span><b>Preço de venda praticado</b></div>
+          <div class="kv"><span>Não lê</span><b>Vendas, clientes ou financeiro da loja</b></div>
+          <div class="kv"><span>Não grava</span><b>Nada no ERP, exceto a reserva, quando habilitada</b></div>
+          <div class="note info mt">⌾ Escopo mínimo de leitura é argumento de venda, não concessão: rede grande não libera API sem saber exatamente o que sai de lá.</div>
+        </div>
+        <div class="card">
+          <b style="font-size:13px;display:block;margin-bottom:10px">Quando a integração cai</b>
+          <div class="kv"><span>Comportamento</span><b>Prescrição continua, sem badge de estoque</b></div>
+          <div class="kv"><span>Aviso na tela</span><b>"Estoque indisponível · verificar no balcão"</b></div>
+          <div class="kv"><span>Dado antigo</span><b>Mostra a hora da última leitura, sempre</b></div>
+          <div class="kv"><span>Reserva</span><b>Desabilitada até voltar</b></div>
+          <div class="note warn mt">⚠ A regra que não pode faltar: <b>falha de integração nunca bloqueia atendimento nem prescrição</b>. Melhor prescrever sem saber o estoque do que travar o paciente no totem por um ERP fora do ar.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row between mb"><b style="font-size:13px">Status por loja</b><span class="mock">dados fictícios</span></div>
+        <div class="scrollx">
+          <table class="tb tight">
+            <tr><th>Loja</th><th>Forma</th><th>Última leitura</th><th>Itens no catálogo</th><th>Status</th></tr>
+            <tr><td>Vida Plena · Centro</td><td>API do ERP</td><td>00:00</td><td>00</td><td><span class="badge ok"><span class="dot"></span>Conectado</span></td></tr>
+            <tr><td>Loja exemplo 2</td><td>Arquivo periódico</td><td>00:00</td><td>00</td><td><span class="badge warn"><span class="dot"></span>Defasado 00 min</span></td></tr>
+            <tr><td>Loja exemplo 3</td><td>Catálogo manual</td><td>—</td><td>00</td><td><span class="badge neutral"><span class="dot"></span>Sem integração</span></td></tr>
+          </table>
+        </div>
+        <div class="row end mt"><button class="btn secondary sm" data-go="px">Ver como aparece na prescrição →</button></div>
+      </div>
     </div>
   </section>
 
@@ -1721,7 +1915,7 @@
 <script>
 (function(){
   var order = ['a1','t1','t2','t3','t4','t5','t6','c1','c2','c3','c4','c5',
-               'b1','b2','b3','as','b4','b5','b6','b7','b8','fl','b9','du','b10','ra','fm','b11','g1','g2','m1','m2'];
+               'b1','b2','b3','as','b4','b5','b6','b7','b8','fl','b9','du','b10','ra','fm','px','b11','ig','g1','g2','m1','m2'];
   var names = {
     a1:['0 · Backoffice','Cadastro da farmácia parceira'],
     t1:['1 · Totem','Tela de atração'],
@@ -1751,6 +1945,8 @@
     du:['Interconsulta','Abrir a dúvida ao médico'],
     b10:['10 · Interconsulta','Ao vivo · duas salas'],
     ra:['Interconsulta','Resposta assíncrona e retorno'],
+    px:['Interconsulta','Prescrever com estoque da loja'],
+    ig:['Gestão','Integração do estoque da farmácia'],
     b11:['11 · Desfecho','Receita, declaração e retorno'],
     g1:['Gestão','Pacientes da loja'],
     g2:['Gestão','Relatório de faturamento'],
