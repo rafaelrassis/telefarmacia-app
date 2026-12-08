@@ -51,8 +51,10 @@
     <button class="navlink" data-screen="b6"><i>6</i>Documentos</button>
     <button class="navlink" data-screen="b7"><i>7</i>Pagamento</button>
     <button class="navlink" data-screen="b8"><i>8</i>Fila de espera</button>
+    <button class="navlink" data-screen="fl"><i>▦</i>Fila da loja</button>
     <button class="navlink" data-screen="b9"><i>9</i>Atendimento no totem</button>
     <button class="navlink" data-screen="b10"><i>10</i>Interconsulta médica</button>
+    <button class="navlink" data-screen="fm"><i>▦</i>Fila do médico</button>
     <button class="navlink" data-screen="b11"><i>11</i>Desfecho e retorno</button>
   </div>
 
@@ -65,6 +67,7 @@
   <div class="navgroup">
     <span>Comercial</span>
     <button class="navlink" data-screen="m1"><i>$</i>Modelos de remuneração</button>
+    <button class="navlink" data-screen="m2"><i>↗</i>Escalonamento e metas</button>
   </div>
 
   <div class="navtools">
@@ -930,6 +933,93 @@
     </div>
   </section>
 
+  <!-- ═══════ FL · FILA DA LOJA ═══════ -->
+  <section class="screen" id="fl">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta · Fila da loja</div>
+      <div class="who"><b>Vida Plena · Centro</b>Atendente: Bruno S.</div>
+    </div>
+    <div class="body">
+      <div class="row between mb">
+        <div><p class="kicker">Farmácia · tela do atendente</p><h2 class="title">Pacientes de hoje</h2></div>
+        <button class="btn primary sm" data-go="b1">+ Novo atendimento</button>
+      </div>
+      <p class="lead">Loja movimentada tem três ou quatro atendimentos abertos ao mesmo tempo, em estágios diferentes. Esta é a tela em que o atendente passa o dia — não a do fluxo de um paciente só.</p>
+
+      <div class="grid g4 mt2">
+        <div class="card metric"><small>Na fila</small><b>00</b><p>Aguardando farmacêutico.</p></div>
+        <div class="card metric"><small>Em atendimento</small><b>00</b><p>Totens ocupados agora.</p></div>
+        <div class="card metric"><small>Pendentes de ação</small><b>00</b><p>Esperando algo do balcão.</p></div>
+        <div class="card metric"><small>Concluídos hoje</small><b>00</b><p>Com receita ou declaração.</p></div>
+      </div>
+
+      <div class="card">
+        <div class="row between mb">
+          <b style="font-size:13px">Atendimentos abertos</b>
+          <div class="row" style="gap:7px"><button class="pill on">Todos</button><button class="pill">Pendentes</button><button class="pill">Na fila</button><button class="pill">Concluídos</button></div>
+        </div>
+        <div class="scrollx">
+          <table class="tb tight">
+            <tr><th>Paciente</th><th>Etapa</th><th>Situação</th><th>Espera</th><th>Totem</th><th>Ação do balcão</th></tr>
+            <tr>
+              <td><b>Paciente Exemplo 1</b><br><small style="font-size:11px;color:var(--muted)">Aberto às 00:00</small></td>
+              <td>Consentimento</td>
+              <td><span class="badge warn"><span class="dot"></span>Aguardando aceite</span></td>
+              <td>00:00</td><td>—</td>
+              <td><button class="btn secondary sm" data-go="b3">Reenviar link</button></td>
+            </tr>
+            <tr>
+              <td><b>Paciente Exemplo 2</b><br><small style="font-size:11px;color:var(--muted)">Aberto às 00:00</small></td>
+              <td>Triagem</td>
+              <td><span class="badge info"><span class="dot"></span>Com a farmacêutica</span></td>
+              <td>00:00</td><td>—</td>
+              <td><button class="btn ghost sm" data-go="b5">Abrir ficha</button></td>
+            </tr>
+            <tr>
+              <td><b>Paciente Exemplo 3</b><br><small style="font-size:11px;color:var(--muted)">Aberto às 00:00</small></td>
+              <td>Fila</td>
+              <td><span class="badge info"><span class="dot"></span>Aguardando farmacêutico</span></td>
+              <td>00:00</td><td>TOTEM-01</td>
+              <td><button class="btn primary sm" data-go="b9">Chamar</button></td>
+            </tr>
+            <tr>
+              <td><b>Paciente Exemplo 4</b><br><small style="font-size:11px;color:var(--muted)">Aberto às 00:00</small></td>
+              <td>Atendimento</td>
+              <td><span class="badge bad"><span class="dot"></span>Ao vivo</span></td>
+              <td>—</td><td>TOTEM-02</td>
+              <td><button class="btn ghost sm" data-go="b9">Acompanhar</button></td>
+            </tr>
+            <tr>
+              <td><b>Paciente Exemplo 5</b><br><small style="font-size:11px;color:var(--muted)">Aberto às 00:00</small></td>
+              <td>Desfecho</td>
+              <td><span class="badge ok"><span class="dot"></span>Receita emitida</span></td>
+              <td>—</td><td>—</td>
+              <td><button class="btn secondary sm" data-go="t6">Separar no balcão</button></td>
+            </tr>
+          </table>
+        </div>
+        <span class="mock mt">fila fictícia</span>
+      </div>
+
+      <div class="grid g2">
+        <div class="card">
+          <b style="font-size:13px;display:block;margin-bottom:9px">O que pede ação agora</b>
+          <div class="list">
+            <button class="item" data-go="b3"><div class="av">!</div><div class="meta"><b>Consentimento parado há mais de 5 min</b><small>Oferecer o aceite presencial no tablet.</small></div></button>
+            <button class="item" data-go="b6"><div class="av">⇧</div><div class="meta"><b>QR de upload expirado</b><small>Gerar novo link sem perder o que já foi preenchido.</small></div></button>
+            <button class="item" data-go="t6"><div class="av">▣</div><div class="meta"><b>Receita aguardando separação</b><small>Itens prontos para o caixa.</small></div></button>
+          </div>
+        </div>
+        <div class="card">
+          <b style="font-size:13px;display:block;margin-bottom:9px">Totens da loja</b>
+          <div class="kv"><span>TOTEM-01</span><b><span class="badge ok"><span class="dot"></span>Livre</span></b></div>
+          <div class="kv"><span>TOTEM-02</span><b><span class="badge bad"><span class="dot"></span>Em atendimento</span></b></div>
+          <div class="note info mt">⌾ Com dois totens e cinco atendimentos abertos, o gargalo deixa de ser o farmacêutico e passa a ser o espaço físico. É o número que define quantos totens a loja precisa.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ═══════ B9 · ATENDIMENTO NO TOTEM ═══════ -->
   <section class="screen" id="b9">
     <div class="appbar">
@@ -1001,6 +1091,70 @@
       <div class="note warn mt">⚠ Com médico próprio, o FarmaConsulta deixa de ser só telefarmácia e passa a prestar telemedicina: exige inscrição da empresa no CRM da sede, diretor técnico médico, prontuário e prescrição médica em conformidade com a Resolução CFM nº 2.314/2022, e um plantão dimensionado. É o maior salto de custo e de obrigação regulatória do canal — e o que mais aumenta o valor vendido à rede.</div>
 
       <div class="row end mt2"><button class="btn primary" data-go="b11">Encerrar e ver o desfecho</button></div>
+    </div>
+  </section>
+
+  <!-- ═══════ FM · FILA DO MÉDICO ═══════ -->
+  <section class="screen" id="fm">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta · Plantão médico</div>
+      <div class="who"><b>Dr. Ricardo Moura</b>Clínico · CRM 00000</div>
+    </div>
+    <div class="body">
+      <p class="kicker">FarmaConsulta · lado do médico</p>
+      <h2 class="title">Chamados de interconsulta</h2>
+      <p class="lead">Aqui chega o que os farmacêuticos escalaram, de todas as lojas da rede. O médico não atende fila de paciente: atende fila de farmacêutico, com o caso já montado.</p>
+
+      <div class="grid g4 mt2">
+        <div class="card metric"><small>Na fila agora</small><b>00</b><p>Farmacêuticos aguardando.</p></div>
+        <div class="card metric"><small>Espera média</small><b>00:00</b><p>Do pedido até entrar na sala.</p></div>
+        <div class="card metric"><small>Farmacêuticos ativos</small><b>00</b><p>Podem escalar a qualquer momento.</p></div>
+        <div class="card metric"><small>Médicos de plantão</small><b>00</b><p>Dimensionado pela taxa de escalonamento.</p></div>
+      </div>
+
+      <div class="card">
+        <div class="row between mb"><b style="font-size:13px">Chamados abertos</b><span class="mock">fila fictícia</span></div>
+        <div class="lib">
+          <div class="ln">
+            <div class="qt">1</div>
+            <div class="tx">
+              <b>Paciente Exemplo 3 · Vida Plena · Centro</b>
+              <small>Pedido por Dra. Juliana Prado · CRF 00000 · aguardando 00:00<br>Hipótese registrada, glicemia e PA medidas na loja, 2 documentos anexados.</small>
+              <div class="decide"><button class="ok">Entrar na sala</button><button>Ver o caso</button><button>Responder por texto</button></div>
+            </div>
+          </div>
+          <div class="ln">
+            <div class="qt">2</div>
+            <div class="tx">
+              <b>Paciente Exemplo 6 · outra loja da rede</b>
+              <small>Pedido por farmacêutico da rede · aguardando 00:00<br>Caso de ajuste de dose em uso contínuo, com histórico de dispensação anexado.</small>
+              <div class="decide"><button>Entrar na sala</button><button>Ver o caso</button><button class="bad">Devolver ao farmacêutico</button></div>
+            </div>
+          </div>
+          <div class="ln yes">
+            <div class="qt">✓</div>
+            <div class="tx">
+              <b>Paciente Exemplo 7 · concluído</b>
+              <small>Prescrição médica emitida e devolvida ao atendimento do farmacêutico. Prontuário único, com os dois registros.</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid g2">
+        <div class="card">
+          <b style="font-size:13px;display:block;margin-bottom:9px">Quando não há médico livre</b>
+          <div class="kv"><span>Até 00:00 de espera</span><b>Farmacêutico segura o paciente na sala</b></div>
+          <div class="kv"><span>Acima disso</span><b>Agenda consulta médica e o paciente sai com data</b></div>
+          <div class="kv"><span>Caso de urgência</span><b>Encaminhamento ao serviço presencial, registrado</b></div>
+          <div class="note warn mt">⚠ Esta regra é o que impede a promessa de "médico na hora" de virar reclamação na loja. Precisa estar no contrato, não só na tela.</div>
+        </div>
+        <div class="card">
+          <b style="font-size:13px;display:block;margin-bottom:9px">Como o plantão é dimensionado</b>
+          <p style="font-size:11.5px;color:var(--muted);line-height:1.6">Médicos de plantão = atendimentos por hora × taxa de escalonamento × duração média da interconsulta, dividido por 60. Com escalonamento baixo, um médico cobre várias lojas; com escalonamento alto, o custo do canal dispara.</p>
+          <div class="row mt"><button class="btn secondary sm" data-go="m2">Ver metas de escalonamento →</button></div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1245,6 +1399,80 @@
     </div>
   </section>
 
+  <!-- ═══════ M2 · ESCALONAMENTO E METAS ═══════ -->
+  <section class="screen" id="m2">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta · Comercial</div>
+      <div class="who"><b>Metas do piloto</b>Nada aqui foi medido ainda</div>
+    </div>
+    <div class="body">
+      <p class="kicker">Comercial · metas</p>
+      <h2 class="title">Taxa de escalonamento</h2>
+      <p class="lead">Quantos atendimentos o farmacêutico resolve sozinho, sem chamar o médico. É o único indicador que mexe no custo do canal e na proposta de valor ao mesmo tempo.</p>
+
+      <div class="note warn mt2">⚠ O produto é pré-lançamento. Tudo nesta tela é <b>meta do piloto</b>, não resultado medido. Os campos ficam zerados até existir operação real.</div>
+
+      <div class="grid g3 mt2">
+        <div class="model">
+          <span class="badge neutral">Cenário A</span>
+          <h4>Escalonamento baixo</h4>
+          <div class="pz">00%<em>dos atendimentos vão ao médico</em></div>
+          <ul>
+            <li>Um médico cobre várias lojas</li>
+            <li>Custo por atendimento menor</li>
+            <li>Risco: pode significar que o canal está recusando caso que deveria subir</li>
+          </ul>
+        </div>
+        <div class="model pick">
+          <span class="badge info">Cenário B · meta</span>
+          <h4>Faixa saudável</h4>
+          <div class="pz">00%<em>dos atendimentos vão ao médico</em></div>
+          <ul>
+            <li>Farmacêutico resolve a maior parte</li>
+            <li>Plantão médico dimensionado e previsível</li>
+            <li>É a faixa que a proposta comercial assume</li>
+          </ul>
+        </div>
+        <div class="model">
+          <span class="badge neutral">Cenário C</span>
+          <h4>Escalonamento alto</h4>
+          <div class="pz">00%<em>dos atendimentos vão ao médico</em></div>
+          <ul>
+            <li>Plantão médico maior, custo sobe rápido</li>
+            <li>Sinal de triagem mal feita ou público errado</li>
+            <li>Nesta faixa o modelo comercial precisa ser revisto</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card mt2">
+        <div class="row between mb"><b style="font-size:13px">Como a taxa entra no contrato</b><span class="mock">valores fictícios</span></div>
+        <div class="scrollx">
+          <table class="tb tight">
+            <tr><th>Faixa no mês</th><th>O que acontece</th><th>Quem absorve</th><th>Efeito no preço</th></tr>
+            <tr><td><b>Até a meta</b></td><td>Plantão segue o dimensionado</td><td>FarmaConsulta</td><td>Sem alteração</td></tr>
+            <tr><td><b>Acima da meta</b></td><td>Plantão reforçado no mês seguinte</td><td>Dividido</td><td>+R$ 00 por interconsulta excedente</td></tr>
+            <tr><td><b>Muito acima</b></td><td>Revisão conjunta da triagem e do público</td><td>Cláusula de revisão</td><td>Renegociação em 00 dias</td></tr>
+            <tr><td><b>Muito abaixo</b></td><td>Auditoria de casos não escalados</td><td>FarmaConsulta</td><td>Sem alteração</td></tr>
+          </table>
+        </div>
+        <div class="note info mt">⌾ Colocar a taxa no contrato protege os dois lados: a rede não paga plantão ocioso e o FarmaConsulta não absorve sozinho uma loja que escala tudo. A auditoria do "muito abaixo" existe para a meta não virar incentivo a segurar caso que deveria ir ao médico.</div>
+      </div>
+
+      <div class="card">
+        <b style="font-size:13px;display:block;margin-bottom:11px">Metas do piloto</b>
+        <div class="grid g4">
+          <div class="soft"><small style="font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)">Resolutividade do farmacêutico</small><b style="display:block;font-family:var(--font-heading);font-size:23px;font-weight:800;margin:4px 0 2px">00%</b><p style="font-size:11px;color:var(--muted);line-height:1.45">Meta, não medição.</p></div>
+          <div class="soft"><small style="font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)">Espera até o farmacêutico</small><b style="display:block;font-family:var(--font-heading);font-size:23px;font-weight:800;margin:4px 0 2px">00:00</b><p style="font-size:11px;color:var(--muted);line-height:1.45">Meta, não medição.</p></div>
+          <div class="soft"><small style="font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)">Espera até o médico</small><b style="display:block;font-family:var(--font-heading);font-size:23px;font-weight:800;margin:4px 0 2px">00:00</b><p style="font-size:11px;color:var(--muted);line-height:1.45">Meta, não medição.</p></div>
+          <div class="soft"><small style="font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)">Retornos cumpridos</small><b style="display:block;font-family:var(--font-heading);font-size:23px;font-weight:800;margin:4px 0 2px">00%</b><p style="font-size:11px;color:var(--muted);line-height:1.45">Meta, não medição.</p></div>
+        </div>
+      </div>
+
+      <div class="note info mt">⌾ Proposição: medir também quantos casos escalados ao médico terminam em encaminhamento presencial. Se for alto, o canal está recebendo gente que deveria ir direto ao pronto-atendimento, e isso é problema de posicionamento, não de plantão.</div>
+    </div>
+  </section>
+
   </div>
 
   <p class="foot" style="max-width:1040px;width:100%;margin-top:18px;font-size:11.5px;color:var(--muted);line-height:1.6">Protótipo navegável. Todos os nomes, códigos, preços e receitas são fictícios. Nenhum dado real de paciente foi usado.</p>
@@ -1254,7 +1482,7 @@
 <script>
 (function(){
   var order = ['a1','t1','t2','t3','t4','t5','t6','c1','c2','c3','c4','c5',
-               'b1','b2','b3','b4','b5','b6','b7','b8','b9','b10','b11','g1','g2','m1'];
+               'b1','b2','b3','b4','b5','b6','b7','b8','fl','b9','b10','fm','b11','g1','g2','m1','m2'];
   var names = {
     a1:['0 · Backoffice','Cadastro da farmácia parceira'],
     t1:['1 · Totem','Tela de atração'],
@@ -1276,6 +1504,9 @@
     b6:['6 · Balcão assistido','Documentos do paciente'],
     b7:['7 · Balcão assistido','Pagamento'],
     b8:['8 · Totem','Fila de espera'],
+    fl:['Balcão assistido','Fila da loja · pacientes de hoje'],
+    fm:['FarmaConsulta','Fila do médico · chamados de interconsulta'],
+    m2:['Comercial','Escalonamento e metas do piloto'],
     b9:['9 · Totem','Atendimento com o farmacêutico'],
     b10:['10 · Totem','Interconsulta médica'],
     b11:['11 · Desfecho','Receita, declaração e retorno'],
