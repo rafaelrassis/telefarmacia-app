@@ -30,14 +30,20 @@
     <span>Totem</span>
     <button class="navlink" data-screen="s6"><i>6</i>Paciente pede sozinho</button>
     <button class="navlink" data-screen="s7"><i>7</i>Espera na fila</button>
-    <button class="navlink" data-screen="s8"><i>8</i>Atendimento</button>
-    <button class="navlink" data-screen="s9"><i>9</i>Orientação registrada</button>
+  </div>
+
+  <div class="navgroup">
+    <span>Atendimento</span>
+    <button class="navlink" data-screen="f1"><i>8</i>Chamados da central</button>
+    <button class="navlink" data-screen="s8"><i>9</i>Vídeo no totem</button>
+    <button class="navlink" data-screen="f2"><i>10</i>Console do farmacêutico</button>
+    <button class="navlink" data-screen="s9"><i>11</i>Orientação registrada</button>
   </div>
 
   <div class="navgroup">
     <span>Gestão</span>
-    <button class="navlink" data-screen="s10"><i>10</i>Metas do piloto</button>
-    <button class="navlink" data-screen="s11"><i>11</i>Modelo de contratação</button>
+    <button class="navlink" data-screen="s10"><i>12</i>Metas do piloto</button>
+    <button class="navlink" data-screen="s11"><i>13</i>Modelo de contratação</button>
   </div>
 
   <div class="navtools">
@@ -328,7 +334,7 @@
       <div class="note info mt">⌾ A fila é a mesma dos outros canais: o paciente da CAF entra por ordem de chegada, sem agendamento e sem pagar nada.</div>
 
       <div class="row end mt2">
-        <button class="btn primary" id="btnMinhaVez" data-go="s8">Chegou a minha vez</button>
+        <button class="btn primary" id="btnMinhaVez" data-go="f1">Chegou a minha vez</button>
       </div>
     </div>
   </section>
@@ -369,7 +375,7 @@
 
       <div class="row end mt2">
         <button class="btn ghost" data-go="s7">Voltar</button>
-        <button class="btn primary" data-go="s9">Encerrar e registrar</button>
+        <button class="btn primary" data-go="f2">Ver o lado do farmacêutico →</button>
       </div>
     </div>
   </section>
@@ -416,6 +422,109 @@
       <div class="row end mt2">
         <button class="btn ghost" id="btnRecomecar">Recomeçar o fluxo</button>
         <a class="btn secondary" href="../">Voltar aos protótipos</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ 8 · CHAMADOS DA CENTRAL (FARMACÊUTICO) ═══════ -->
+  <section class="screen" id="f1">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta · Farmacêutico</div>
+      <div class="who"><b>Dr. Rogério Camargo</b>CRF 00.000 · online</div>
+    </div>
+    <div class="body">
+      <p class="kicker">Fila do farmacêutico</p>
+      <h2 class="title">Chamados da central</h2>
+      <p class="lead">A mesma fila dos outros canais. Os chamados da CAF chegam com a retirada do dia já anexada — o farmacêutico não precisa perguntar o que o paciente levou.</p>
+
+      <div class="grid g3 mt2">
+        <div class="card metric"><small>Na fila agora</small><b id="fNaFila">3</b><p>chamados aguardando</p></div>
+        <div class="card metric"><small>Centrais conectadas</small><b>4</b><p>com totem ativo</p></div>
+        <div class="card metric"><small>Atendidos hoje</small><b>17</b><p>por este farmacêutico</p></div>
+      </div>
+
+      <div class="panel">
+        <div class="ph">
+          <h3>Próximos chamados</h3>
+          <span class="mock">fila fictícia</span>
+        </div>
+        <div class="list" id="chamados"></div>
+      </div>
+
+      <div class="note info mt">⌾ A ordem é de chegada, independente do canal e de quem encaminhou. O farmacêutico vê a origem, não a prioridade.</div>
+
+      <div class="row end mt2">
+        <button class="btn ghost" data-go="s7">Voltar</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ 10 · CONSOLE DO FARMACÊUTICO ═══════ -->
+  <section class="screen" id="f2">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta · Farmacêutico</div>
+      <div class="who"><b>Dr. Rogério Camargo</b><span id="consoleBar">CAF-18 · 00:00</span></div>
+    </div>
+    <div class="body">
+      <p class="kicker">Em atendimento</p>
+      <h2 class="title">Console do farmacêutico</h2>
+      <p class="lead">A mesma chamada da tela anterior, vista do outro lado. É aqui que o atendimento vira registro: orientação item por item, anotação e desfecho.</p>
+
+      <div class="split mt2">
+        <div>
+          <div class="video">
+            <div class="live"><span class="dot"></span>AO VIVO</div>
+            <div class="peer">
+              <div class="av" id="avPaciente">MA</div>
+              <b style="font-size:14px;display:block" id="nomeNaChamada">Maria Aparecida Souza</b>
+              <small style="font-size:11.5px;color:var(--muted)">Totem 1 · Central de Abastecimento Farmacêutico</small>
+            </div>
+            <div class="self">você</div>
+          </div>
+          <div class="row mt" style="justify-content:center;gap:9px">
+            <button class="tgl on" id="fTglMic">Microfone</button>
+            <button class="tgl on" id="fTglCam">Câmera</button>
+            <button class="btn danger sm" id="fEncerrar">Encerrar</button>
+          </div>
+
+          <div class="card mt">
+            <div class="row between mb"><b style="font-size:12.5px">Ficha do paciente</b><span class="mock">dados fictícios</span></div>
+            <div id="consoleFicha"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <div class="row between mb"><b style="font-size:12.5px">Orientação item por item</b><span class="badge neutral" id="orientResumo">0 de 0</span></div>
+            <div id="orientItens"></div>
+            <p style="font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:10px">Marcar aqui é o que monta o plano de uso impresso no totem. O que ficar sem marcar sai do plano.</p>
+          </div>
+
+          <div class="card">
+            <div class="field"><label>Anotação clínica</label>
+              <textarea class="inp" id="anotacao" style="height:auto;min-height:88px;padding:10px 14px;line-height:1.5">Paciente usa losartana e hidroclorotiazida desde setembro. Tomava os dois em horários separados por conta própria. Orientado a manter ambos pela manhã. Metformina entregue parcial; reforçado o retorno em 30 dias.</textarea>
+            </div>
+            <div class="row mt" style="gap:7px">
+              <button class="tgl" data-tag="Adesão irregular">Adesão irregular</button>
+              <button class="tgl" data-tag="Interação verificada">Interação verificada</button>
+              <button class="tgl" data-tag="Reforço de horário">Reforço de horário</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <b style="font-size:12.5px;display:block;margin-bottom:9px">Desfecho</b>
+            <div class="row" style="gap:7px">
+              <button class="tgl on" data-fdesf="res">Resolvido aqui</button>
+              <button class="tgl" data-fdesf="enc">Encaminhar ao médico</button>
+            </div>
+            <div class="note warn mt" id="encAviso" style="display:none">⚠ O encaminhamento sai com a receita, a retirada do dia e esta anotação anexadas. O paciente não é devolvido à estaca zero.</div>
+            <button class="btn primary block mt" id="fFinalizar">Gerar plano de uso e encerrar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="row end mt2">
+        <button class="btn ghost" data-go="s8">Ver o lado do paciente</button>
       </div>
     </div>
   </section>
@@ -563,7 +672,7 @@
 
 <script>
 (function(){
-  var order = ['s1','s2','s3','s4','s5','s6','s7','s8','s9','s10','s11'];
+  var order = ['s1','s2','s3','s4','s5','s6','s7','f1','s8','f2','s9','s10','s11'];
   var names = {
     s1:['1 · Balcão','Identificação e receita'],
     s2:['2 · Balcão','Conferência dos itens'],
@@ -572,10 +681,12 @@
     s5:['5 · Balcão','Senha emitida'],
     s6:['6 · Totem','Paciente pede sozinho'],
     s7:['7 · Totem','Espera na fila'],
-    s8:['8 · Totem','Atendimento com farmacêutico'],
-    s9:['9 · Totem','Orientação registrada'],
-    s10:['10 · Gestão','Metas do piloto'],
-    s11:['11 · Comercial','Modelo de contratação']
+    f1:['8 · Farmacêutico','Chamados da central'],
+    s8:['9 · Totem','Vídeo no totem'],
+    f2:['10 · Farmacêutico','Console do atendimento'],
+    s9:['11 · Totem','Orientação registrada'],
+    s10:['12 · Gestão','Metas do piloto'],
+    s11:['13 · Comercial','Modelo de contratação']
   };
   var nav = document.getElementById('nav');
   var crumb = document.getElementById('crumb');
@@ -590,9 +701,9 @@
   var ST;
   function zerar(){
     ST = {
-      itens: BASE.map(function(i){ var c={}; for(var k in i) c[k]=i[k]; c.dec=null; c.conf=false; return c; }),
+      itens: BASE.map(function(i){ var c={}; for(var k in i) c[k]=i[k]; c.dec=null; c.conf=false; c.orient=true; return c; }),
       origem:'o1', upload:false, senha:null, caminho:null, hora:null,
-      fila:2, seg:0, desfecho:'res', zap:false, modelo:'a', cob:25
+      fila:2, seg:0, desfecho:'res', zap:false, modelo:'a', cob:25, tags:[]
     };
   }
   zerar();
@@ -636,7 +747,7 @@
     });
   }
   $('addItem').addEventListener('click', function(){
-    ST.itens.push({nome:'', pos:'', presc:30, dado:30, lote:'L-000'+(ST.itens.length+1), val:'12/2028', plano:'', novo:true, dec:null, conf:false});
+    ST.itens.push({nome:'', pos:'', presc:30, dado:30, lote:'L-000'+(ST.itens.length+1), val:'12/2028', plano:'', novo:true, dec:null, conf:false, orient:true});
     renderManuais(); renderRx(); renderLib();
   });
 
@@ -862,14 +973,14 @@
   function renderPlano(){
     $('duracaoFinal').textContent = (ST.senha || 'CAF-18') + ' · ' + Math.max(1, Math.round(ST.seg/60)) + ' min';
     var box = $('planoItems'); box.innerHTML = '';
-    ST.itens.filter(function(i){ return i.dec !== 'nao'; }).forEach(function(it){
+    ST.itens.filter(function(i){ return i.dec !== 'nao' && i.orient; }).forEach(function(it){
       var el = document.createElement('div');
       el.className = 'ln yes';
       var extra = it.dec === 'parcial' ? ' · retornar em 30 dias para os ' + (it.presc - it.dado) + ' cp restantes' : '';
       el.innerHTML = '<div class="qt">1</div><div class="tx"><b>' + (it.nome||'Item') + '</b><small>' + (it.plano || it.pos || 'conforme orientado') + extra + '</small></div>';
       box.appendChild(el);
     });
-    if(!box.children.length) box.innerHTML = '<div class="ln"><div class="tx"><b>Nenhum item entregue</b><small>nada a orientar nesta retirada</small></div></div>';
+    if(!box.children.length) box.innerHTML = '<div class="ln"><div class="tx"><b>Nenhum item no plano</b><small>nada foi entregue, ou nada foi marcado como orientado no console</small></div></div>';
     renderDesfecho();
   }
   function renderDesfecho(){
@@ -879,12 +990,14 @@
       '<div class="kv"><span>Encaminhado ao médico</span><b>' + (ST.desfecho==='enc'?'sim · com o registro da orientação':'não') + '</b></div>' +
       '<div class="kv"><span>Plano de uso impresso</span><b>' + ($('planoImpresso').style.display==='none'?'pendente':'sim') + '</b></div>' +
       '<div class="kv"><span>Enviado por WhatsApp</span><b>' + (ST.zap?'sim':'não · paciente sai com o papel') + '</b></div>' +
-      '<div class="kv"><span>Retorno</span><b>' + (parc?'em 30 dias, junto da retirada do restante':'na próxima retirada') + '</b></div>';
+      '<div class="kv"><span>Retorno</span><b>' + (parc?'em 30 dias, junto da retirada do restante':'na próxima retirada') + '</b></div>' +
+      (ST.tags.length ? '<div class="kv"><span>Marcadores</span><b>' + ST.tags.join(' · ') + '</b></div>' : '');
   }
   document.querySelectorAll('[data-desf]').forEach(function(b){
     b.addEventListener('click', function(){
       ST.desfecho = b.dataset.desf;
       document.querySelectorAll('[data-desf]').forEach(function(x){ x.classList.toggle('on', x === b); });
+      document.querySelectorAll('[data-fdesf]').forEach(function(x){ x.classList.toggle('on', x.dataset.fdesf === ST.desfecho); });
       renderDesfecho();
     });
   });
@@ -953,6 +1066,94 @@
     c.addEventListener('click', function(){ ST.modelo = c.dataset.modelo; renderModelo(); });
   });
 
+  // ── telas f1/f2: lado do farmacêutico ──────────────────────────────────
+  var OUTROS = [
+    ['AL','CAF-21 · Antônio L.','Central Zona Norte · 2 itens · encaminhado pelo balcão'],
+    ['JP','D-044 · Joana P.','Unidade Básica de Saúde · dispensação assistida · 4 itens'],
+    ['RS','CRE-07 · Rubens S.','Plataforma por crédito · dúvida sobre MIP']
+  ];
+  function renderChamados(){
+    var box = $('chamados'); box.innerHTML = '';
+    var nosso = document.createElement('button');
+    nosso.className = 'item';
+    nosso.innerHTML = '<div class="av">' + iniciais() + '</div>' +
+      '<div class="meta"><b>' + (ST.senha || 'CAF-18') + ' · ' + nome() + '</b>' +
+      '<small>Central de Abastecimento Farmacêutico · ' + ST.itens.length + ' itens · ' +
+      (ST.caminho === 'totem' ? 'pediu no totem' : 'encaminhado pelo balcão') + '</small></div>' +
+      '<div class="row" style="gap:7px;align-items:center"><span class="badge warn">aguardando</span>' +
+      '<span class="btn primary sm">Atender</span></div>';
+    nosso.addEventListener('click', function(){ show('s8'); });
+    box.appendChild(nosso);
+    OUTROS.forEach(function(o){
+      var el = document.createElement('div');
+      el.className = 'item';
+      el.style.opacity = '.72';
+      el.innerHTML = '<div class="av">' + o[0] + '</div><div class="meta"><b>' + o[1] + '</b><small>' + o[2] + '</small></div>' +
+        '<span class="badge neutral">na fila</span>';
+      box.appendChild(el);
+    });
+    $('fNaFila').textContent = OUTROS.length + 1;
+  }
+
+  function renderConsole(){
+    $('nomeNaChamada').textContent = nome();
+    $('avPaciente').textContent = iniciais();
+    var integrais = ST.itens.filter(function(i){ return i.dec === 'ok'; }).length;
+    $('consoleFicha').innerHTML =
+      '<div class="kv"><span>Paciente</span><b>' + nome() + ' · 46 anos</b></div>' +
+      '<div class="kv"><span>CPF</span><b>' + cpf() + '</b></div>' +
+      '<div class="kv"><span>Retirada de hoje</span><b>' + integrais + ' integrais · ' + (ST.itens.length - integrais) + ' parciais ou negados</b></div>' +
+      '<div class="kv"><span>Origem da receita</span><b>' + (ST.origem==='o1'?'prescrição eletrônica':(ST.origem==='o2'?'foto no balcão':'digitada no balcão')) + '</b></div>' +
+      '<div class="kv"><span>Caminho até a fila</span><b>' + (ST.caminho==='totem'?'pedido no totem':'encaminhado pelo balcão') + '</b></div>' +
+      '<div class="kv"><span>Retiradas anteriores</span><b>3 nos últimos 6 meses · intervalo irregular</b></div>';
+
+    var box = $('orientItens'); box.innerHTML = '';
+    var elegiveis = ST.itens.filter(function(i){ return i.dec !== 'nao'; });
+    elegiveis.forEach(function(it){
+      var lab = document.createElement('label');
+      lab.className = 'check';
+      lab.style.marginTop = '7px';
+      lab.innerHTML = '<input type="checkbox"' + (it.orient ? ' checked' : '') + '><span><b>' + (it.nome || 'Item') + '</b><br>' +
+        '<small style="color:var(--muted)">' + (it.plano || it.pos || 'orientação a registrar') +
+        (it.dec === 'parcial' ? ' · parcial: retorno em 30 dias' : '') + '</small></span>';
+      lab.querySelector('input').addEventListener('change', function(){ it.orient = this.checked; renderConsole(); });
+      box.appendChild(lab);
+    });
+    if(!elegiveis.length) box.innerHTML = '<p style="font-size:12px;color:var(--muted);line-height:1.6">Nenhum item entregue nesta retirada.</p>';
+    var m = elegiveis.filter(function(i){ return i.orient; }).length;
+    var tag = $('orientResumo');
+    tag.className = 'badge ' + (m === elegiveis.length && m ? 'ok' : (m ? 'warn' : 'neutral'));
+    tag.textContent = m + ' de ' + elegiveis.length;
+    $('encAviso').style.display = ST.desfecho === 'enc' ? 'flex' : 'none';
+    $('consoleBar').textContent = (ST.senha || 'CAF-18') + ' · ' + h2(Math.floor(ST.seg/60)) + ':' + h2(ST.seg%60);
+  }
+  [['fTglMic','Microfone'],['fTglCam','Câmera']].forEach(function(p){
+    $(p[0]).addEventListener('click', function(){
+      var on = this.classList.toggle('on');
+      this.classList.toggle('off', !on);
+      this.textContent = p[1] + (on ? '' : ' desligado');
+    });
+  });
+  document.querySelectorAll('[data-tag]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var on = b.classList.toggle('on');
+      var t = b.dataset.tag;
+      var i = ST.tags.indexOf(t);
+      if(on && i < 0) ST.tags.push(t);
+      if(!on && i >= 0) ST.tags.splice(i,1);
+    });
+  });
+  document.querySelectorAll('[data-fdesf]').forEach(function(b){
+    b.addEventListener('click', function(){
+      ST.desfecho = b.dataset.fdesf;
+      document.querySelectorAll('[data-fdesf]').forEach(function(x){ x.classList.toggle('on', x === b); });
+      document.querySelectorAll('[data-desf]').forEach(function(x){ x.classList.toggle('on', x.dataset.desf === ST.desfecho); });
+      renderConsole();
+    });
+  });
+  $('fFinalizar').addEventListener('click', function(){ show('s9'); });
+  $('fEncerrar').addEventListener('click', function(){ show('s9'); });
+
   // ── navegação ──────────────────────────────────────────────────────────
   function show(id){
     if(order.indexOf(id) < 0) id = order[0];
@@ -984,6 +1185,15 @@
       if(!ST.seg) ST.seg = 0;
       renderCall();
       tCall = setInterval(function(){ ST.seg++; renderCall(); }, 1000);
+    }
+    if(id === 'f1'){
+      if(!ST.senha) emitirSenha('balcao');
+      renderChamados();
+    }
+    if(id === 'f2'){
+      if(!ST.senha) emitirSenha('balcao');
+      renderConsole();
+      tCall = setInterval(function(){ ST.seg++; renderConsole(); }, 1000);
     }
     if(id === 's9'){ renderPlano(); }
     if(id === 's10'){ renderMetas(); }
@@ -1019,6 +1229,8 @@
     document.querySelectorAll('[data-origem]').forEach(function(x){ x.classList.toggle('on', x.dataset.origem === 'o1'); });
     document.querySelectorAll('.origem').forEach(function(p){ p.classList.toggle('on', p.id === 'o1'); });
     document.querySelectorAll('[data-desf]').forEach(function(x){ x.classList.toggle('on', x.dataset.desf === 'res'); });
+    document.querySelectorAll('[data-fdesf]').forEach(function(x){ x.classList.toggle('on', x.dataset.fdesf === 'res'); });
+    document.querySelectorAll('[data-tag]').forEach(function(x){ x.classList.remove('on'); });
     $('refazerUpload') && $('refazerUpload').click();
     checaCpf(); renderManuais(); renderRx(); renderLib(); renderMetas(); renderModelo();
     show('s1');
