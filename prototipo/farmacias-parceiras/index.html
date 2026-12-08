@@ -64,7 +64,7 @@
 
   <div class="navgroup">
     <span>Gestão da loja</span>
-    <button class="navlink" data-screen="ig"><i>⇄</i>Integração do estoque</button>
+    <button class="navlink" data-screen="ig"><i>⇄</i>Conectar API de estoque</button>
     <button class="navlink" data-screen="g1"><i>▤</i>Pacientes</button>
     <button class="navlink" data-screen="g2"><i>$</i>Relatório de faturamento</button>
   </div>
@@ -1408,13 +1408,24 @@
     <div class="body">
       <p class="kicker">Farmacêutico e médico · mesma tela</p>
       <h2 class="title">Prescrever com o estoque da loja</h2>
-      <p class="lead">A plataforma lê o estoque da farmácia e mostra, na hora de prescrever, o que o paciente consegue levar hoje ali mesmo. Vale para a prescrição farmacêutica e para a orientação do médico na sala paralela.</p>
+      <p class="lead">A plataforma consulta a API da farmácia e mostra, na hora de prescrever, o que o paciente consegue levar hoje ali mesmo. Busca instantânea, atalhos para os itens mais usados e saldo ao lado de cada opção. Vale para a prescrição farmacêutica e para a orientação do médico na sala paralela.</p>
 
       <div class="card mt2">
         <div class="row between" style="align-items:flex-end">
-          <div class="field" style="flex:1;min-width:230px"><label>Buscar princípio ativo ou produto</label><input class="inp" placeholder="Digite o princípio ativo"></div>
+          <div class="field" style="flex:1;min-width:230px"><label>Buscar princípio ativo ou produto</label><input class="inp" placeholder="Digite 3 letras — a lista filtra na hora"></div>
           <div class="row" style="gap:7px"><button class="pill on">Nesta loja</button><button class="pill">Outras lojas próximas</button><button class="pill">Todo o catálogo</button></div>
         </div>
+        <div class="sep"></div>
+        <b style="font-size:12px;display:block;margin-bottom:9px">Atalhos · um toque prescreve</b>
+        <div class="row" style="gap:7px;flex-wrap:wrap">
+          <button class="pill">Analgésico · 00 un.</button>
+          <button class="pill">Antitérmico · 00 un.</button>
+          <button class="pill">Anti-inflamatório · 00 un.</button>
+          <button class="pill">Antialérgico · 00 un.</button>
+          <button class="pill">Protetor gástrico · 00 un.</button>
+          <button class="pill">Soro e hidratação · 00 un.</button>
+        </div>
+        <p style="font-size:11px;color:var(--muted);line-height:1.5;margin-top:9px">Os atalhos são os itens mais prescritos nesta loja, já com o saldo atual. Em consulta de 6 minutos, procurar no catálogo inteiro custa tempo que o farmacêutico não tem.</p>
       </div>
 
       <div class="card">
@@ -1592,54 +1603,44 @@
       <span class="badge ok"><span class="dot"></span>Conectado · última leitura 00:00</span>
     </div>
     <div class="body">
-      <p class="kicker">TI da rede · configuração</p>
-      <h2 class="title">Conexão com o sistema da farmácia</h2>
-      <p class="lead">É o que faz o estoque aparecer na tela de prescrição. Três formas de conectar, da melhor para a que sempre funciona — a rede escolhe conforme o que o ERP dela permite.</p>
-
-      <div class="grid g3 mt2">
-        <div class="model pick">
-          <span class="badge info">Recomendado</span>
-          <h4>API do ERP</h4>
-          <div class="pz">Tempo real<em>consulta na hora da prescrição</em></div>
-          <ul>
-            <li>Estoque e preço exatos no momento da consulta</li>
-            <li>Reserva do item no nome do paciente</li>
-            <li>Depende de o ERP expor endpoint de consulta</li>
-          </ul>
-        </div>
-        <div class="model">
-          <span class="badge neutral">Alternativa</span>
-          <h4>Arquivo periódico</h4>
-          <div class="pz">A cada 00 min<em>CSV ou JSON enviado pela rede</em></div>
-          <ul>
-            <li>Funciona com praticamente qualquer sistema</li>
-            <li>Pode mostrar item que acabou de sair</li>
-            <li>Exige aviso de defasagem na tela</li>
-          </ul>
-        </div>
-        <div class="model">
-          <span class="badge neutral">Piloto</span>
-          <h4>Catálogo manual</h4>
-          <div class="pz">Lista fixa<em>itens que a loja garante ter</em></div>
-          <ul>
-            <li>Sobe em um dia, sem TI da rede</li>
-            <li>Só os mais usados nas consultas</li>
-            <li>Suficiente para provar o valor antes de integrar</li>
-          </ul>
-        </div>
-      </div>
+      <p class="kicker">Administrador da rede · uma tela</p>
+      <h2 class="title">Conectar a API de estoque</h2>
+      <p class="lead">Tudo o que a rede precisa fazer para o estoque aparecer na prescrição: colar a URL, colar a chave, apontar quais campos são quais e testar. Sem projeto de TI e sem instalar nada na loja.</p>
 
       <div class="card mt2">
-        <div class="row between mb"><b style="font-size:13px">Dados da conexão</b><span class="mock">configuração fictícia</span></div>
+        <div class="row between mb"><b style="font-size:13px">1 · Credenciais</b><span class="mock">configuração fictícia</span></div>
         <div class="grid g2">
-          <div class="field"><label>Forma de conexão</label><select class="inp"><option>API do ERP</option><option>Arquivo periódico</option><option>Catálogo manual</option></select></div>
-          <div class="field"><label>Sistema da rede</label><input class="inp" placeholder="Nome do ERP"></div>
-          <div class="field"><label>Endpoint de consulta</label><input class="inp" placeholder="https://"></div>
-          <div class="field"><label>Chave de acesso</label><input class="inp" value="••••••••••••" type="password"></div>
-          <div class="field"><label>Lojas vinculadas</label><input class="inp" value="00 lojas"></div>
-          <div class="field"><label>Intervalo de leitura</label><input class="inp" value="00 min"></div>
+          <div class="field"><label>URL de consulta de estoque*</label><input class="inp" placeholder="https://erp.rede.com.br/estoque"></div>
+          <div class="field"><label>Chave de acesso*</label><input class="inp" value="••••••••••••••••" type="password"></div>
+          <div class="field"><label>Autenticação</label><select class="inp"><option>Bearer token</option><option>Chave no cabeçalho</option><option>Básica (usuário e senha)</option></select></div>
+          <div class="field"><label>Identificador da loja</label><input class="inp" value="VIDAPLENA-01"></div>
         </div>
-        <div class="row end mt"><button class="btn secondary">Testar conexão</button><button class="btn primary">Salvar</button></div>
+        <div class="row end mt"><button class="btn secondary">Testar conexão</button><button class="btn primary">Conectar</button></div>
+        <div class="note ok mt">✓ Conexão testada · 00 itens lidos · resposta em 000 ms</div>
+      </div>
+
+      <div class="grid g2" style="align-items:start">
+        <div class="card">
+          <b style="font-size:13px;display:block;margin-bottom:10px">2 · De que campo vem cada coisa</b>
+          <p style="font-size:11.5px;color:var(--muted);line-height:1.5;margin-bottom:11px">Cada ERP nomeia diferente. O administrador aponta uma vez e a plataforma entende o resto.</p>
+          <div class="grid g2">
+            <div class="field"><label>Princípio ativo</label><input class="inp" value="descricao_principio"></div>
+            <div class="field"><label>Produto</label><input class="inp" value="nome_produto"></div>
+            <div class="field"><label>Quantidade</label><input class="inp" value="saldo_disponivel"></div>
+            <div class="field"><label>Preço</label><input class="inp" value="preco_venda"></div>
+          </div>
+          <div class="note info mt">⌾ Só esses quatro campos são obrigatórios. Quanto menor o escopo, mais rápido a rede libera a API — e é o que torna essa conexão uma conversa de uma reunião, não de um trimestre.</div>
+        </div>
+
+        <div class="card">
+          <b style="font-size:13px;display:block;margin-bottom:10px">3 · Velocidade</b>
+          <div class="kv"><span>Consulta na prescrição</span><b>Direto na API, resposta em ms</b></div>
+          <div class="kv"><span>Cache local</span><b>00 s · evita repetir chamada na mesma consulta</b></div>
+          <div class="kv"><span>Busca do farmacêutico</span><b>Instantânea, sobre o cache</b></div>
+          <div class="kv"><span>Se a API demorar</span><b>Mostra o cache com a hora da leitura</b></div>
+          <div class="kv"><span>Sem API disponível</span><b>Catálogo manual de itens que a loja garante ter</b></div>
+          <div class="note info mt">⌾ Para o piloto, o catálogo manual sobe em um dia e já prova o valor; a API entra quando a rede quiser escala.</div>
+        </div>
       </div>
 
       <div class="grid g2">
@@ -1668,8 +1669,8 @@
           <table class="tb tight">
             <tr><th>Loja</th><th>Forma</th><th>Última leitura</th><th>Itens no catálogo</th><th>Status</th></tr>
             <tr><td>Vida Plena · Centro</td><td>API do ERP</td><td>00:00</td><td>00</td><td><span class="badge ok"><span class="dot"></span>Conectado</span></td></tr>
-            <tr><td>Loja exemplo 2</td><td>Arquivo periódico</td><td>00:00</td><td>00</td><td><span class="badge warn"><span class="dot"></span>Defasado 00 min</span></td></tr>
-            <tr><td>Loja exemplo 3</td><td>Catálogo manual</td><td>—</td><td>00</td><td><span class="badge neutral"><span class="dot"></span>Sem integração</span></td></tr>
+            <tr><td>Loja exemplo 2</td><td>API do ERP</td><td>00:00</td><td>00</td><td><span class="badge warn"><span class="dot"></span>Lenta · usando cache</span></td></tr>
+            <tr><td>Loja exemplo 3</td><td>Catálogo manual</td><td>—</td><td>00</td><td><span class="badge neutral"><span class="dot"></span>Sem API</span></td></tr>
           </table>
         </div>
         <div class="row end mt"><button class="btn secondary sm" data-go="px">Ver como aparece na prescrição →</button></div>
@@ -1946,7 +1947,7 @@
     b10:['10 · Interconsulta','Ao vivo · duas salas'],
     ra:['Interconsulta','Resposta assíncrona e retorno'],
     px:['Interconsulta','Prescrever com estoque da loja'],
-    ig:['Gestão','Integração do estoque da farmácia'],
+    ig:['Admin','Conectar a API de estoque'],
     b11:['11 · Desfecho','Receita, declaração e retorno'],
     g1:['Gestão','Pacientes da loja'],
     g2:['Gestão','Relatório de faturamento'],
