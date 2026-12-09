@@ -55,7 +55,7 @@
     <button class="navlink" data-screen="fl"><i>▦</i>Fila da loja</button>
     <button class="navlink" data-screen="b9"><i>9</i>Atendimento no totem</button>
     <button class="navlink" data-screen="du"><i>?</i>Abrir a dúvida</button>
-    <button class="navlink" data-screen="b10"><i>10</i>Interconsulta ao vivo</button>
+    <button class="navlink" data-screen="b10"><i>10</i>Interconsulta · com ou sem o paciente</button>
     <button class="navlink" data-screen="ra"><i>✉</i>Resposta assíncrona</button>
     <button class="navlink" data-screen="fm"><i>▦</i>Fila do médico</button>
     <button class="navlink" data-screen="px"><i>℞</i>Prescrever com estoque</button>
@@ -1474,9 +1474,11 @@
             <b style="font-size:13px;display:block;margin-bottom:10px">Como quer a resposta</b>
             <div class="list">
               <button class="item" data-go="b10"><div class="av">◉</div><div class="meta"><b>Ao vivo, agora</b><small>Paciente fica em espera na chamada. Para o que impede concluir o atendimento.</small></div></button>
+              <button class="item" data-go="b10" data-icgo="com"><div class="av">◎</div><div class="meta"><b>Ao vivo, com o paciente na sala</b><small>Vira teleconsulta médica assistida. Para o caso que só fecha com receita, exame ou atestado.</small></div></button>
               <button class="item" data-go="ra" data-async><div class="av">✉</div><div class="meta"><b>Por escrito, assíncrono</b><small>Conclui o atendimento, o médico responde depois e você retorna o contato.</small></div></button>
             </div>
             <div class="note info mt">⌾ Assíncrono é o padrão sugerido: tira pressão do plantão e derruba o custo do canal mais do que qualquer outra medida. Ao vivo só quando a resposta muda o que o paciente leva hoje.</div>
+            <div class="note warn mt">⚠ A terceira opção é um ato diferente, não um detalhe de sala: com o paciente dentro, quem atende é o médico. Ela existe para o caso que precisa de receita — não para encurtar a fila.</div>
           </div>
 
           <div class="card">
@@ -1510,9 +1512,22 @@
     <div class="body">
       <p class="kicker">Duas salas ao mesmo tempo</p>
       <h2 class="title">Interconsulta farmacêutico–médico</h2>
-      <p class="lead">O paciente fala só com o farmacêutico, do começo ao fim. Quando surge dúvida, o farmacêutico abre uma segunda sala com o médico, sem o paciente, e volta para transmitir a conduta. Médico e paciente nunca se falam.</p>
+      <p class="lead">O farmacêutico abre a sala com o médico. Daí saem dois atos diferentes, e a escolha é feita aqui: <b>sem o paciente</b>, o médico orienta o farmacêutico e não prescreve; <b>com o paciente</b>, o médico passa a atender e o ato vira teleconsulta — com consentimento próprio, registro médico e receita possível.</p>
 
-      <div class="grid g2 mt2" style="align-items:start">
+      <div class="card mt2">
+        <div class="row between mb"><b style="font-size:13px">Quem entra na sala</b><span class="badge" id="icAto">—</span></div>
+        <div class="row" style="gap:7px;flex-wrap:wrap">
+          <button class="tgl on" data-icm="so">Sem o paciente · interconsulta</button>
+          <button class="tgl" data-icm="com">Com o paciente · teleconsulta assistida</button>
+        </div>
+        <label class="check" style="margin-top:11px"><input type="checkbox" id="icConsent"><span>O paciente foi convidado, entendeu que vai falar com um médico e aceitou. Consentimento específico de teleconsulta registrado, separado do consentimento do atendimento farmacêutico.</span></label>
+        <div class="note warn mt" id="icTrava" style="display:none">⚠ Sem esse consentimento, a sala não recebe o paciente. Puxar alguém para uma consulta médica que ele não pediu é o tipo de coisa que aparece em reclamação de conselho.</div>
+        <div class="note info mt" id="icModoTxt"></div>
+      </div>
+
+      <div class="note warn mt" id="icCinza" style="display:none">⚠ Não existe meio caminho: "o paciente só ouve" não é categoria. Se ele está na sala e o médico fala do caso dele, o médico está atendendo — com tudo que isso obriga. Ou ele entra como paciente da teleconsulta, ou fica fora da sala.</div>
+
+      <div class="grid g2 mt2" id="icSalas2" style="align-items:start">
         <div>
           <span class="badge neutral mb">Totem · o que o paciente vê</span>
           <div class="video">
@@ -1558,22 +1573,87 @@
         </div>
       </div>
 
-      <div class="card mt2">
-        <div class="row between mb"><b style="font-size:13px">Como a interconsulta funciona</b><span class="mock">fluxo ilustrativo</span></div>
-        <div class="kv"><span>Quem pede</span><b>Farmacêutico, de dentro do atendimento</b></div>
-        <div class="kv"><span>Quem atende</span><b>Médico de plantão do FarmaConsulta</b></div>
-        <div class="kv"><span>Formato</span><b>Sala paralela, só entre profissionais</b></div>
-        <div class="kv"><span>O paciente</span><b>Fica na chamada com aviso de espera</b></div>
-        <div class="kv"><span>Quem devolve a conduta</span><b>O farmacêutico, de volta na sala do paciente</b></div>
-        <div class="kv"><span>Se não houver médico livre</span><b>Resposta assíncrona ou encaminhamento registrado</b></div>
-        <div class="kv"><span>Registro</span><b>Prontuário único, com a dúvida e a resposta do médico</b></div>
+      <div id="icSalas3" style="display:none">
+        <span class="badge info mb">Uma sala só · paciente, farmacêutico e médico</span>
+        <div class="grid g2" style="align-items:start">
+          <div>
+            <div class="video">
+              <div class="live"><span class="dot"></span>Teleconsulta médica · 03:05 · três participantes</div>
+              <div class="peer">
+                <div class="av">RM</div>
+                <b style="font-size:14px">Dr. Ricardo Moura</b>
+                <p style="font-size:11.5px;color:var(--muted);margin-top:3px">Clínico · CRM 00000 · conduzindo o atendimento</p>
+              </div>
+              <div class="self">Dra. Juliana + paciente</div>
+            </div>
+            <div class="card">
+              <div class="row between mb"><b style="font-size:13px">O farmacêutico continua na sala</b><span class="mock">cena ilustrativa</span></div>
+              <p style="font-size:11.5px;color:var(--muted);line-height:1.6">É o que diferencia isso de telemedicina comum: o paciente não é largado numa chamada com um desconhecido. O farmacêutico apresenta o caso, fica presente, mede o que precisa ser medido na loja e depois executa a conduta no balcão. O médico conduz a parte médica.</p>
+            </div>
+            <div class="note ok mt">✓ O farmacêutico presente é o que torna esta consulta melhor do que uma teleconsulta de aplicativo: tem sinal vital medido na hora, histórico de dispensação e alguém para garantir que o paciente saia com o medicamento certo.</div>
+          </div>
+
+          <div>
+            <div class="card">
+              <div class="row between mb"><b style="font-size:13px">O que o médico pode fazer aqui</b><span class="badge ok">atendeu o paciente</span></div>
+              <div class="kv"><span>Receita médica</span><b>sim · ele atendeu</b></div>
+              <div class="kv"><span>Pedido de exame</span><b>sim</b></div>
+              <div class="kv"><span>Atestado</span><b>sim, se couber</b></div>
+              <div class="kv"><span>Exame físico</span><b>só o que o farmacêutico medir ou guiar na loja</b></div>
+              <div class="kv"><span>Prontuário</span><b>médico, próprio, assinado por ele</b></div>
+              <div class="kv"><span>Faturamento</span><b>consulta médica · preço e imposto próprios</b></div>
+            </div>
+            <div class="card">
+              <div class="row between mb"><b style="font-size:13px">Entrar foi decisão do paciente</b><span class="mock">registro fictício</span></div>
+              <div class="kv"><span>Convite feito por</span><b>Dra. Juliana Prado · CRF 00000</b></div>
+              <div class="kv"><span>Aceite do paciente</span><b>registrado com hora e IP do totem</b></div>
+              <div class="kv"><span>Recusou?</span><b>volta a ser interconsulta, sem o paciente</b></div>
+              <div class="kv"><span>Pode sair da sala</span><b>a qualquer momento, sem perder o atendimento farmacêutico</b></div>
+            </div>
+            <div class="row end mt" style="gap:8px"><button class="btn secondary sm" data-go="px">Ver a tela de prescrição →</button></div>
+          </div>
+        </div>
       </div>
 
-      <div class="note info mt">⌾ Essa é a diferença que vende o canal: a rede não compra telemedicina, compra um farmacêutico com retaguarda médica. Mais barato de operar e sem prometer consulta médica na loja.</div>
+      <div class="card mt2">
+        <div class="row between mb"><b style="font-size:13px">Como a interconsulta funciona</b><span class="mock">fluxo ilustrativo</span></div>
+        <div id="icComo"></div>
+      </div>
 
-      <div class="note warn mt">⚠ O limite a respeitar: o médico orienta o farmacêutico, não trata o paciente — portanto <b>não emite receita</b> para quem ele não atendeu. Se o caso precisar de prescrição médica, o desfecho é encaminhamento a consulta médica, não receita saída da sala paralela. Confirmar o enquadramento como teleinterconsulta (CFM nº 2.314/2022) antes de pôr no material de venda, porque é o ponto que um conselho vai olhar primeiro.</div>
+      <div class="grid g2 mt2" style="align-items:start">
+        <div class="model" data-icm="so">
+          <div class="row between mb"><b style="font-size:13.5px">Sem o paciente</b><span class="badge neutral">—</span></div>
+          <div class="pz">Interconsulta<em> · ato entre profissionais</em></div>
+          <ul>
+            <li>Quem conduz: o farmacêutico, do começo ao fim</li>
+            <li>O médico orienta e <b>não prescreve</b></li>
+            <li>Consentimento: o do atendimento farmacêutico, já assinado</li>
+            <li>Minuto de médico menor — dá para ter plantão enxuto</li>
+            <li>Fatura como serviço farmacêutico</li>
+            <li>Para dúvida técnica: dose, interação, se encaminha ou não</li>
+          </ul>
+        </div>
+        <div class="model" data-icm="com">
+          <div class="row between mb"><b style="font-size:13.5px">Com o paciente</b><span class="badge neutral">—</span></div>
+          <div class="pz">Teleconsulta<em> · ato médico, assistido pelo farmacêutico</em></div>
+          <ul>
+            <li>Quem conduz: o médico, com o farmacêutico presente</li>
+            <li>Receita, exame e atestado <b>passam a ser possíveis</b></li>
+            <li>Consentimento específico de teleconsulta, com aceite registrado</li>
+            <li>Prontuário médico próprio, assinado pelo médico</li>
+            <li>Fatura como consulta médica — outro preço, outro imposto</li>
+            <li>Para o caso que só fecha com ato médico</li>
+          </ul>
+        </div>
+      </div>
 
-      <div class="row end mt2"><button class="btn primary" data-go="b11">Voltar ao paciente e encerrar</button></div>
+      <div class="note info mt" id="icVende"></div>
+
+      <div class="note warn mt" id="icLimiteSo">⚠ O limite a respeitar: o médico orienta o farmacêutico, não trata o paciente — portanto <b>não emite receita</b> para quem ele não atendeu. Se o caso precisar de prescrição médica, o desfecho é encaminhamento a consulta médica, não receita saída da sala paralela. Confirmar o enquadramento como teleinterconsulta (CFM nº 2.314/2022) antes de pôr no material de venda, porque é o ponto que um conselho vai olhar primeiro.</div>
+
+      <div class="note warn mt" id="icLimiteCom" style="display:none">⚠ Com o paciente na sala, isto deixa de ser retaguarda e passa a ser telemedicina: a empresa precisa de inscrição no CRM, diretor técnico médico, prontuário médico, guarda e assinatura — e a farmácia não pode aparecer como quem vende a consulta. Vender os dois modos no mesmo contrato sem separar isso é o erro mais caro possível neste canal.</div>
+
+      <div class="row end mt2"><button class="btn primary" id="icEncerrar" data-go="b11">Voltar ao paciente e encerrar</button></div>
     </div>
   </section>
 
@@ -1830,6 +1910,7 @@
           <div class="card">
             <b style="font-size:13px;display:block;margin-bottom:9px">Retorno agendado</b>
             <div class="kv"><span>Intervalo definido na triagem</span><b id="b11Ret">4 dias</b></div>
+            <div class="kv"><span>Ato registrado com o médico</span><b id="b11Ato">interconsulta · sem o paciente</b></div>
             <div class="kv"><span>Lembrete</span><b>WhatsApp, 1 dia antes</b></div>
             <div class="kv"><span>Onde</span><b>Mesma loja ou pelo app</b></div>
             <button class="btn primary block mt">Confirmar retorno</button>
@@ -2232,7 +2313,7 @@
       procs: {}, intervalo: 4,
       docs: [{t:'Exame · documento 1', d:'PDF · enviado pelo celular'},
              {t:'Receita anterior',    d:'JPG · foto no balcão'}],
-      pag: null, pagOk: false, seg: 0, rx: []
+      pag: null, pagOk: false, seg: 0, rx: [], icModo: 'so', icConsent: false
     };
   });
   var ST = E.st;
@@ -2415,6 +2496,79 @@
   }
 
   /* ── b11 · desfecho ──────────────────────────────────────────────────── */
+  /* ── b10 · interconsulta: com ou sem o paciente ───────────────────────── */
+  var IC_COMO = {
+    so: [['Quem pede','Farmacêutico, de dentro do atendimento'],
+         ['Quem atende','Médico de plantão do FarmaConsulta'],
+         ['Formato','Sala paralela, só entre profissionais'],
+         ['O paciente','Fica na chamada com aviso de espera'],
+         ['Quem devolve a conduta','O farmacêutico, de volta na sala do paciente'],
+         ['Receita médica','Não — o médico não atendeu o paciente'],
+         ['Se não houver médico livre','Resposta assíncrona ou encaminhamento registrado'],
+         ['Registro','Prontuário único, com a dúvida e a resposta do médico']],
+    com:[['Quem pede','Farmacêutico, com aceite do paciente'],
+         ['Quem atende','Médico do FarmaConsulta, conduzindo a consulta'],
+         ['Formato','Uma sala só: paciente, farmacêutico e médico'],
+         ['O paciente','Participa, fala com o médico e pode sair quando quiser'],
+         ['Quem devolve a conduta','O médico explica; o farmacêutico executa no balcão'],
+         ['Receita médica','Sim — com prontuário médico e assinatura dele'],
+         ['Se não houver médico livre','Agendar a teleconsulta; o atendimento farmacêutico fecha hoje'],
+         ['Registro','Dois registros: o farmacêutico e o prontuário médico']]
+  };
+  function renderIC(){
+    var com = ST.icModo === 'com';
+    var s2 = $('icSalas2'), s3 = $('icSalas3');
+    if(s2) s2.style.display = com ? 'none' : 'grid';
+    if(s3) s3.style.display = com ? 'block' : 'none';
+    var ato = $('icAto');
+    if(ato){
+      ato.className = 'badge ' + (com ? 'warn' : 'ok');
+      ato.textContent = com ? 'teleconsulta médica' : 'teleinterconsulta';
+    }
+    var como = $('icComo');
+    if(como) como.innerHTML = IC_COMO[ST.icModo].map(function(l){ return kv(l[0], l[1]); }).join('');
+    var txt = $('icModoTxt');
+    if(txt) txt.textContent = com
+      ? '⌾ O farmacêutico apresenta o caso e fica na sala. Quem conduz a parte médica é o médico, e o paciente sai com receita quando é isso que o caso pede.'
+      : '⌾ O paciente fica na sala dele, com aviso de espera. O médico orienta o farmacêutico, que volta e transmite a conduta — é o modo que sustenta o preço do canal.';
+    var vende = $('icVende');
+    if(vende) vende.textContent = com
+      ? '⌾ Vendido como teleconsulta assistida, isto compete com aplicativo de telemedicina — e ganha em uma coisa: tem um farmacêutico do lado do paciente, com sinal vital medido na hora e o medicamento no balcão ao lado.'
+      : '⌾ Essa é a diferença que vende o canal: a rede não compra telemedicina, compra um farmacêutico com retaguarda médica. Mais barato de operar e sem prometer consulta médica na loja.';
+    var ls = $('icLimiteSo'), lc = $('icLimiteCom'), cz = $('icCinza');
+    if(ls) ls.style.display = com ? 'none' : 'flex';
+    if(lc) lc.style.display = com ? 'flex' : 'none';
+    if(cz) cz.style.display = com ? 'flex' : 'none';
+    var enc = $('icEncerrar');
+    if(enc) enc.textContent = com ? 'Encerrar a teleconsulta e voltar ao balcão' : 'Voltar ao paciente e encerrar';
+    var ck = $('icConsent');
+    if(ck) ck.checked = !!ST.icConsent;
+    var tr = $('icTrava');
+    if(tr) tr.style.display = 'none';
+    document.querySelectorAll('[data-icm]').forEach(function(x){
+      var on = x.dataset.icm === ST.icModo;
+      if(x.classList.contains('model')){
+        x.classList.toggle('pick', on);
+        var b = x.querySelector('.badge');
+        if(b){ b.className = 'badge ' + (on ? 'info' : 'neutral'); b.textContent = on ? 'Em uso nesta sala' : 'Alternativa'; }
+      } else {
+        x.classList.toggle('on', on);
+      }
+    });
+    var at = $('b11Ato');
+    if(at) at.textContent = com ? 'teleconsulta médica · paciente na sala' : 'interconsulta · sem o paciente';
+  }
+  function icModo(m){
+    if(m === 'com' && !ST.icConsent){
+      ST.icModo = 'so'; renderIC();
+      var tr = $('icTrava'); if(tr) tr.style.display = 'flex';
+      return;
+    }
+    ST.icModo = m;
+    var tr = $('icTrava'); if(tr) tr.style.display = 'none';
+    renderIC();
+  }
+
   function renderDesfecho(){
     var box = $('b11Itens');
     if(box){
@@ -2458,12 +2612,21 @@
     var del = t.closest('[data-rxdel]');
     if(del){ ST.rx.splice(+del.dataset.rxdel, 1); renderRx(); }
     if(t.closest('#pxGo') && ST.rx.length) show('b11');
+    var icg = t.closest('[data-icgo]');
+    if(icg){ ST.icConsent = true; ST.icModo = icg.dataset.icgo; renderIC(); }
+    var icm = t.closest('[data-icm]');
+    if(icm) icModo(icm.dataset.icm);
   });
   document.addEventListener('input', function(e){
     if(e.target.closest('#b5')) renderTriagemHooks();
   });
   document.addEventListener('change', function(e){
     if(e.target.closest('#b5')) renderTriagemHooks();
+    if(e.target.id === 'icConsent'){
+      ST.icConsent = e.target.checked;
+      if(!ST.icConsent && ST.icModo === 'com') ST.icModo = 'so';
+      renderIC();
+    }
   });
 
   Proto.wireReset('reset', function(){
@@ -2471,6 +2634,7 @@
     ['ftQueixa','ftGlicV','ftPa','ftTemp'].forEach(function(id){ var el = $(id); if(el) el.value = ''; });
     var gp = $('ftGlicP'); if(gp) gp.selectedIndex = 0;
     document.querySelectorAll('#b5 .proc .hd input').forEach(function(cb, i){ cb.checked = i === 0; cb.dispatchEvent(new Event('change', {bubbles:true})); });
+    renderIC();
     show('b1');
   });
 
@@ -2483,7 +2647,8 @@
     if(id === 'pa') renderEstacao();
     if(id === 'pb') renderSala();
     if(id === 'px') renderRx();
-    if(id === 'b11') renderDesfecho();
+    if(id === 'b10') renderIC();
+    if(id === 'b11'){ renderDesfecho(); renderIC(); }
   }
 
   var order = ['a1','t1','t2','t3','t4','t5','t6','c1','c2','c3','c4','c5',
@@ -2515,7 +2680,7 @@
     m2:['Comercial','Escalonamento e metas do piloto'],
     b9:['9 · Totem','Atendimento com o farmacêutico'],
     du:['Interconsulta','Abrir a dúvida ao médico'],
-    b10:['10 · Interconsulta','Ao vivo · duas salas'],
+    b10:['10 · Interconsulta','Com ou sem o paciente na sala'],
     ra:['Interconsulta','Resposta assíncrona e retorno'],
     px:['Interconsulta','Prescrever com estoque da loja'],
     pa:['Farmacêutico','Estação de trabalho e fila'],
