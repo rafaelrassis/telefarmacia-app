@@ -37,6 +37,7 @@
     <button class="navlink" data-screen="f1"><i>▦</i>Chamados da central</button>
     <button class="navlink" data-screen="s8"><i>8</i>Vídeo no totem</button>
     <button class="navlink" data-screen="f2"><i>◉</i>Sala de atendimento</button>
+    <button class="navlink" data-screen="f3"><i>⇄</i>Interconsulta com o prescritor</button>
     <button class="navlink" data-screen="s9"><i>9</i>Orientação registrada</button>
   </div>
 
@@ -150,7 +151,7 @@
     <div class="body">
       <p class="kicker">Balcão · tablet da CAF</p>
       <h2 class="title">Conferência dos itens</h2>
-      <p class="lead">A receita reconhecida, item por item, contra o estoque da central. Toque em cada linha para conferir — o balconista confere e separa, não decide nada sobre a medicação.</p>
+      <p class="lead">A receita reconhecida, item por item, contra o estoque da central. Toque em cada linha para conferir. O balconista confere, separa e aponta inconsistência — não decide nada sobre a medicação.</p>
 
       <div class="rx mt2">
         <header>
@@ -167,7 +168,16 @@
         </footer>
       </div>
 
-      <div class="note warn mt">⚠ Item parcial é um caso frequente na central e costuma ser a origem da dúvida do paciente — por isso ele puxa a orientação farmacêutica mais adiante.</div>
+      <div class="card mt">
+        <div class="row between mb"><b style="font-size:12.5px">Inconsistências na prescrição</b><span class="badge neutral" id="incBadge">—</span></div>
+        <div class="inc" id="incLista"></div>
+        <p style="font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:10px">Três tipos entram aqui: divergência de dose, divergência de apresentação e necessidade de orientação sobre o tratamento. Item com inconsistência fica <b>retido</b> — não sai do balcão antes da conferência farmacêutica.</p>
+        <div class="row end mt" style="gap:8px">
+          <button class="btn primary sm" id="btnConsultar">Consultar o farmacêutico no totem</button>
+        </div>
+      </div>
+
+      <div class="note warn mt">⚠ Item parcial e item com inconsistência são os dois casos frequentes da central — os dois puxam o farmacêutico antes de o paciente sair com a caixa.</div>
 
       <div class="row end mt2">
         <button class="btn ghost" data-go="s1">Voltar</button>
@@ -195,7 +205,8 @@
         <label class="check" style="margin-top:9px"><input type="checkbox" id="ck2" checked><span>Registrar a dispensação no prontuário do paciente (CPF).</span></label>
       </div>
 
-      <div class="note warn mt" id="avisoEntrega" style="display:none">⚠ Decida todos os itens e confirme a conferência do paciente para registrar a entrega.</div>
+      <div class="note warn mt" id="avisoEntrega" style="display:none">⚠ Decida todos os itens liberados e confirme a conferência do paciente para registrar a entrega.</div>
+      <div class="note info mt" id="avisoRetido" style="display:none">⌾ Há item retido por inconsistência na prescrição. A entrega dos demais pode ser registrada agora: o retido sai depois da conferência farmacêutica, no mesmo atendimento.</div>
 
       <div class="row end mt2">
         <button class="btn ghost" data-go="s2">Voltar</button>
@@ -213,7 +224,7 @@
     <div class="body">
       <p class="kicker">Balcão · tablet da CAF</p>
       <h2 class="title">Entrega registrada</h2>
-      <p class="lead">Com o medicamento na mão, abre-se o único ponto de decisão deste canal: o paciente tem dúvida? Se tiver, sai daqui com senha para o farmacêutico.</p>
+      <p class="lead">Com o medicamento na mão, a pergunta do balcão: o paciente tem dúvida? Se tiver, sai daqui com senha para o farmacêutico. Inconsistência na prescrição não espera essa pergunta — ela encaminha sozinha, na tela 2.</p>
 
       <div class="split mt2">
         <div>
@@ -415,6 +426,10 @@
             </div>
             <p style="font-size:12px;color:var(--muted);line-height:1.6">Se o paciente tiver celular, o plano de uso vai por mensagem. Não é condição para o atendimento: quem não tem sai com o papel do totem.</p>
           </div>
+          <div class="card">
+            <div class="row between mb"><b style="font-size:12.5px">Prescrição</b><span class="badge neutral" id="rxStatus">—</span></div>
+            <div id="rxResolucao"></div>
+          </div>
           <div class="note ok mt">✓ Registro no prontuário do CPF — a próxima retirada já abre com esta orientação à vista do balcão.</div>
         </div>
       </div>
@@ -512,12 +527,22 @@
           </div>
 
           <div class="card">
+            <div class="row between mb"><b style="font-size:12.5px">Inconsistências da prescrição</b><span class="badge neutral" id="fIncBadge">—</span></div>
+            <div class="inc" id="fIncLista"></div>
+            <p style="font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:10px">O farmacêutico avalia e, quando a resolução depende de quem prescreveu, abre a interconsulta. Alterar a receita por conta própria não é opção.</p>
+            <div class="row end mt" style="gap:8px">
+              <button class="btn secondary sm" id="btnInter">Abrir interconsulta com o prescritor →</button>
+            </div>
+          </div>
+
+          <div class="card">
             <b style="font-size:12.5px;display:block;margin-bottom:9px">Desfecho</b>
             <div class="row" style="gap:7px">
               <button class="tgl on" data-fdesf="res">Resolvido aqui</button>
               <button class="tgl" data-fdesf="enc">Encaminhar ao médico</button>
             </div>
             <div class="note warn mt" id="encAviso" style="display:none">⚠ O encaminhamento sai com a receita, a retirada do dia e esta anotação anexadas. O paciente não é devolvido à estaca zero.</div>
+            <div class="note warn mt" id="fIncAviso" style="display:none">⚠ Há inconsistência em aberto. Resolva na interconsulta — corrigida, validada ou resolvida na orientação — antes de encerrar: é o que libera o item retido no balcão.</div>
             <button class="btn primary block mt" id="fFinalizar">Gerar plano de uso e encerrar</button>
           </div>
         </div>
@@ -525,6 +550,93 @@
 
       <div class="row end mt2">
         <button class="btn ghost" data-go="s8">Ver o lado do paciente</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ INTERCONSULTA COM O MÉDICO PRESCRITOR ═══════ -->
+  <section class="screen" id="f3">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta · Interconsulta</div>
+      <div class="who"><b>Dr. Rogério Camargo</b><span id="interBar">CAF-18 · interconsulta</span></div>
+    </div>
+    <div class="body">
+      <p class="kicker">Duas salas ao mesmo tempo</p>
+      <h2 class="title">Interconsulta com o médico prescritor</h2>
+      <p class="lead">A inconsistência da receita se resolve com quem prescreveu. O farmacêutico abre uma sala paralela com o prescritor — sem o paciente — e volta com a prescrição corrigida ou validada. O paciente recebe o medicamento e a orientação no mesmo atendimento.</p>
+
+      <div class="row mt2" style="gap:7px">
+        <button class="tgl on" data-imodo="viva">Prescritor disponível · sala ao vivo</button>
+        <button class="tgl" data-imodo="assinc">Prescritor indisponível · pergunta escrita</button>
+      </div>
+      <div class="note info mt" id="interModoTxt"></div>
+
+      <div class="grid g2 mt2" style="align-items:start">
+        <div>
+          <span class="badge neutral mb">Totem · o que o paciente vê</span>
+          <div class="video">
+            <div class="live"><span class="dot"></span><span id="interEspera">Chamada em espera · 00:42</span></div>
+            <div class="peer">
+              <div class="av">RC</div>
+              <b style="font-size:14px">Dr. Rogério Camargo</b>
+              <p style="font-size:11.5px;color:var(--muted);margin-top:3px">Está confirmando um ponto da sua receita com o médico.<br>Aguarde, já volto.</p>
+            </div>
+            <div class="self">você</div>
+          </div>
+          <div class="card">
+            <b style="font-size:13px;display:block;margin-bottom:9px">Por que o paciente fica numa sala só</b>
+            <p style="font-size:11.5px;color:var(--muted);line-height:1.6">Trazer o médico para a chamada criaria uma segunda consulta médica, à distância, com outras obrigações e outro preço. Aqui o médico não reatende: ele confirma ou corrige o que ele mesmo prescreveu hoje. Quem conversa com o paciente, orienta e registra continua sendo o farmacêutico.</p>
+          </div>
+          <div class="note warn mt">⚠ Enquadramento como teleinterconsulta (CFM nº 2.314/2022) é pendência de validação, e vale também para este canal.</div>
+        </div>
+
+        <div>
+          <span class="badge info mb">Sala paralela · farmacêutico e prescritor</span>
+          <div class="video">
+            <div class="live"><span class="dot"></span>Ao vivo · 02:18 · sem o paciente</div>
+            <div class="peer">
+              <div class="av">HM</div>
+              <b style="font-size:14px">Dr. Hélio Maciel</b>
+              <p style="font-size:11.5px;color:var(--muted);margin-top:3px">CRM 000.000 · prescritor da receita de hoje</p>
+            </div>
+            <div class="self">Dr. Rogério</div>
+          </div>
+          <div class="card">
+            <div class="row between mb"><b style="font-size:13px">O que o prescritor recebe antes de atender</b><span class="mock">conteúdo fictício</span></div>
+            <div class="kv"><span>Receita de hoje</span><b>íntegra, como foi emitida</b></div>
+            <div class="kv"><span>Itens retidos</span><b>com o motivo apontado no balcão</b></div>
+            <div class="kv"><span>Dispensado hoje</span><b>o que já saiu e o que ficou parcial</b></div>
+            <div class="kv"><span>Histórico de retiradas</span><b>intervalo entre as últimas dispensações</b></div>
+            <div class="kv"><span>Pergunta do farmacêutico</span><b>escrita antes de abrir a sala</b></div>
+            <div class="kv"><span>Disponível na central</span><b>apresentações que a CAF dispensa</b></div>
+          </div>
+          <div class="note ok mt">✓ A central informa, não restringe: se a conduta certa não existe no estoque, isso vira encaminhamento registrado — não troca de medicamento por conveniência.</div>
+        </div>
+      </div>
+
+      <div class="card mt2">
+        <div class="row between mb"><b style="font-size:13px">Resolução item por item</b><span class="badge warn" id="interStatus">—</span></div>
+        <div id="interItens"></div>
+        <p style="font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:11px">Só o prescritor altera a prescrição. O farmacêutico propõe; a alteração sai assinada por quem prescreveu, com registro de quem pediu, o que mudou e quando. Prescritor indisponível não vira alteração por conta do farmacêutico — vira pendência registrada, com o item ainda retido.</p>
+        <div class="row end mt" style="gap:8px">
+          <button class="btn ghost" data-go="f2">Voltar ao atendimento</button>
+          <button class="btn primary" id="interFinalizar">Registrar e voltar ao paciente</button>
+        </div>
+      </div>
+
+      <div class="card mt2">
+        <div class="row between mb"><b style="font-size:13px">Como a interconsulta funciona neste canal</b><span class="mock">fluxo ilustrativo</span></div>
+        <div class="kv"><span>Quem pede</span><b>Farmacêutico, de dentro do atendimento</b></div>
+        <div class="kv"><span>Quem atende</span><b>O médico que prescreveu, não um plantonista</b></div>
+        <div class="kv"><span>Formato</span><b>Sala paralela, só entre profissionais</b></div>
+        <div class="kv"><span>Quando não há ninguém</span><b>Pergunta escrita, resposta em até 4 h úteis</b></div>
+        <div class="kv"><span>O que não espera</span><b>Os demais itens da receita, já entregues</b></div>
+        <div class="kv"><span>O que fica registrado</span><b>Pergunta, resposta, alteração e quem assinou</b></div>
+      </div>
+
+      <div class="row end mt2">
+        <button class="btn ghost" data-go="f2">Voltar ao atendimento</button>
+        <a class="btn secondary" href="../">Voltar aos protótipos</a>
       </div>
     </div>
   </section>
@@ -673,7 +785,7 @@
 <script src="../assets/proto-state.js"></script>
 <script>
 (function(){
-  var order = ['s1','s2','s3','s4','s5','s6','s7','f1','s8','f2','s9','s10','s11'];
+  var order = ['s1','s2','s3','s4','s5','s6','s7','f1','s8','f2','f3','s9','s10','s11'];
   var names = {
     s1:['1 · Balcão','Identificação e receita'],
     s2:['2 · Balcão','Conferência dos itens'],
@@ -685,6 +797,7 @@
     f1:['Farmacêutico','Chamados da central'],
     s8:['8 · Totem','Vídeo no totem'],
     f2:['Farmacêutico','Sala de atendimento'],
+    f3:['Farmacêutico','Interconsulta com o prescritor'],
     s9:['9 · Totem','Orientação registrada'],
     s10:['Gestão','Metas do piloto'],
     s11:['Comercial','Modelo de contratação']
@@ -695,15 +808,18 @@
 
   // ── estado do fluxo, compartilhado entre as telas ──────────────────────
   var BASE = [
-    {nome:'Losartana 50 mg', pos:'1 cp 1x ao dia', presc:60, dado:60, lote:'L-0001', val:'08/2028', plano:'manhã, ao acordar, antes do café', novo:false},
-    {nome:'Hidroclorotiazida 25 mg', pos:'1 cp pela manhã', presc:30, dado:30, lote:'L-0002', val:'03/2028', plano:'manhã, junto da losartana · evitar à noite', novo:false},
-    {nome:'Metformina 850 mg', pos:'1 cp após as refeições', presc:90, dado:60, lote:'L-0003', val:'11/2027', plano:'após almoço e jantar', novo:true}
+    {nome:'Losartana 50 mg', pos:'1 cp 1x ao dia', presc:60, dado:60, lote:'L-0001', val:'08/2028', plano:'manhã, ao acordar, antes do café', novo:false, inc:null},
+    {nome:'Hidroclorotiazida 25 mg', pos:'1 cp pela manhã', presc:30, dado:30, lote:'L-0002', val:'03/2028', plano:'manhã, junto da losartana · evitar à noite', novo:false, inc:null},
+    {nome:'Metformina 850 mg', pos:'1 cp após as refeições', presc:90, dado:60, lote:'L-0003', val:'11/2027', plano:'após almoço e jantar', novo:true,
+      inc:{tipo:'apresentacao', txt:'Receita em 850 mg; a central dispensa 500 mg. Entregar sem equivalência de dose definida muda a dose diária do paciente.', sug:'500 mg · 2 cp após almoço e jantar'}},
+    {nome:'Enalapril 20 mg', pos:'1 cp 12/12h', presc:60, dado:60, lote:'L-0004', val:'05/2028', plano:'manhã e noite', novo:true,
+      inc:{tipo:'dose', txt:'Prescrito junto da losartana — dois bloqueadores do mesmo eixo, com dose diária no teto. Pode ser substituição que ficou somada por engano.', sug:'confirmar se substitui a losartana ou se os dois seguem'}}
   ];
   var ST;
   function zerar(){
     ST = {
-      itens: Proto.clone(BASE).map(function(c){ c.dec=null; c.conf=false; c.orient=true; return c; }),
-      origem:'o1', upload:false, senha:null, caminho:null, hora:null,
+      itens: Proto.clone(BASE).map(function(c){ c.dec=null; c.conf=false; c.orient=true; c.res=null; return c; }),
+      origem:'o1', upload:false, senha:null, caminho:null, hora:null, interModo:'viva',
       fila:2, seg:0, desfecho:'res', zap:false, modelo:'a', cob:25, tags:[]
     };
   }
@@ -718,6 +834,47 @@
   function cpf(){ return ($('cpfBalcao').value || '000.000.000-00').trim(); }
   function iniciais(){ return Proto.iniciais(nome(), 3); }
   var h2 = Proto.pad;
+
+  function caminhoTxt(){
+    return ST.caminho === 'totem' ? 'pedido no totem'
+      : (ST.caminho === 'inconsistencia' ? 'inconsistência apontada no balcão' : 'encaminhado pelo balcão');
+  }
+
+  // ── inconsistências da prescrição ──────────────────────────────────────
+  var INC_TIPO = {dose:'dose', apresentacao:'apresentação', orientacao:'orientação'};
+  var RES_TXT = {
+    corrigida:'prescrição corrigida e reassinada pelo prescritor',
+    validada:'prescrição validada pelo prescritor, sem alteração',
+    orientada:'resolvido na orientação farmacêutica, sem alterar a receita'
+  };
+  function incTodas(){ return ST.itens.filter(function(i){ return i.inc; }); }
+  function incAbertas(){ return ST.itens.filter(function(i){ return i.inc && !i.res; }); }
+  function incHtml(it){
+    var ok = !!it.res;
+    return '<div class="incit' + (ok ? ' done' : '') + '">' +
+      '<span class="tp">' + INC_TIPO[it.inc.tipo] + '</span>' +
+      '<div class="bd"><b>' + (it.nome || 'Item') + '</b>' +
+      '<small>' + it.inc.txt + '</small>' +
+      '<small>' + (ok ? '✓ ' + RES_TXT[it.res] : '◻ a confirmar com o prescritor: ' + it.inc.sug) + '</small>' +
+      '</div></div>';
+  }
+  function incBadge(el, ab, todas){
+    el.className = 'badge ' + (!todas ? 'neutral' : (ab ? 'warn' : 'ok'));
+    el.textContent = !todas ? 'nenhuma' : (ab ? ab + (ab === 1 ? ' em aberto' : ' em aberto') : 'resolvidas');
+  }
+  function renderInc(){
+    var ab = incAbertas().length, todas = incTodas();
+    incBadge($('incBadge'), ab, todas.length);
+    $('incLista').innerHTML = todas.length
+      ? todas.map(incHtml).join('')
+      : '<p style="font-size:12px;color:var(--muted);line-height:1.6">Receita sem divergência de dose ou de apresentação. O fluxo segue direto para a entrega.</p>';
+    $('btnConsultar').disabled = !ab;
+    $('btnConsultar').classList.toggle('off', !ab);
+  }
+  $('btnConsultar').addEventListener('click', function(){
+    if(!incAbertas().length) return;
+    emitirSenha('inconsistencia'); show('s5');
+  });
 
   // ── tela 1: itens manuais ──────────────────────────────────────────────
   function renderManuais(){
@@ -791,14 +948,17 @@
         '<b>' + (it.nome || 'Item sem nome') + ' · ' + it.presc + ' comprimidos</b>' +
         '<small>' + (it.pos || 'posologia não informada') + ' · uso contínuo · ' +
         (parcial ? '<span style="color:var(--alert)">estoque parcial: ' + it.dado + ' disponíveis</span>' : 'em estoque') +
-        (it.novo ? ' · <span style="color:var(--brand-deep)">novo na receita</span>' : '') + '</small>';
+        (it.novo ? ' · <span style="color:var(--brand-deep)">novo na receita</span>' : '') +
+        (it.inc ? ' · <span style="color:var(--alert)">' + (it.res ? 'inconsistência resolvida' : INC_TIPO[it.inc.tipo] + ' divergente') + '</span>' : '') + '</small>';
       el.addEventListener('click', function(){ it.conf = !it.conf; renderRx(); });
       box.appendChild(el);
     });
     var conf = ST.itens.filter(function(i){ return i.conf; }).length;
     var parc = ST.itens.filter(function(i){ return i.dado < i.presc; }).length;
+    var ab = incAbertas().length;
     $('rxResumo').innerHTML = ST.itens.length + ' itens prescritos · <b>' + conf + ' conferidos</b>' +
-      (parc ? ' · <span style="color:var(--alert)">' + parc + ' com estoque parcial</span>' : '');
+      (parc ? ' · <span style="color:var(--alert)">' + parc + ' com estoque parcial</span>' : '') +
+      (ab ? ' · <span style="color:var(--alert)">' + ab + ' com inconsistência</span>' : '');
     $('conferirTudo').textContent = conf === ST.itens.length ? 'Desmarcar todos' : 'Conferir todos';
   }
   $('conferirTudo').addEventListener('click', function(){
@@ -812,6 +972,18 @@
     var box = $('libItems'); box.innerHTML = '';
     ST.itens.forEach(function(it, i){
       var el = document.createElement('div');
+      if(it.inc && !it.res){
+        el.className = 'ln hold';
+        el.innerHTML = '<div class="qt">—</div>' +
+          '<div class="tx"><b>' + (it.nome || 'Item sem nome') + '</b>' +
+          '<small>retido · ' + INC_TIPO[it.inc.tipo] + ' divergente · não sai do balcão antes da conferência farmacêutica</small>' +
+          '<div class="row mt" style="gap:7px"><button class="btn secondary sm">Encaminhar ao farmacêutico</button></div></div>';
+        el.querySelector('button').addEventListener('click', function(){
+          emitirSenha('inconsistencia'); show('s5');
+        });
+        box.appendChild(el);
+        return;
+      }
       el.className = 'ln' + Proto.triCls(it.dec);
       var qtd = it.dec === 'nao' ? 0 : (it.dec === 'parcial' ? it.dado : it.presc);
       el.innerHTML =
@@ -823,17 +995,20 @@
       Proto.triBind(el, function(d){ it.dec = (it.dec === d) ? null : d; renderLib(); });
       box.appendChild(el);
     });
-    var dec = ST.itens.filter(function(i){ return i.dec; }).length;
+    var livres = ST.itens.filter(function(i){ return !(i.inc && !i.res); });
+    var dec = livres.filter(function(i){ return i.dec; }).length;
+    var ret = ST.itens.length - livres.length;
     var tag = $('libResumo');
-    if(!dec){ tag.className = 'badge neutral'; tag.textContent = 'nada decidido'; }
-    else if(dec < ST.itens.length){ tag.className = 'badge warn'; tag.textContent = dec + ' de ' + ST.itens.length + ' itens decididos'; }
+    if(!dec){ tag.className = 'badge neutral'; tag.textContent = 'nada decidido' + (ret ? ' · ' + ret + ' retido' : ''); }
+    else if(dec < livres.length){ tag.className = 'badge warn'; tag.textContent = dec + ' de ' + livres.length + ' liberáveis decididos'; }
     else {
-      var entregues = ST.itens.filter(function(i){ return i.dec === 'ok'; }).length;
-      tag.className = 'badge ok'; tag.textContent = entregues + ' integrais · ' + (ST.itens.length - entregues) + ' parciais ou negados';
+      var entregues = livres.filter(function(i){ return i.dec === 'ok'; }).length;
+      tag.className = 'badge ok'; tag.textContent = entregues + ' integrais · ' + (livres.length - entregues) + ' parciais ou negados' + (ret ? ' · ' + ret + ' retido' : '');
     }
+    $('avisoRetido').style.display = ret ? 'flex' : 'none';
   }
   $('btnRegistrar').addEventListener('click', function(){
-    var faltam = ST.itens.some(function(i){ return !i.dec; });
+    var faltam = ST.itens.some(function(i){ return !i.dec && !(i.inc && !i.res); });
     if(faltam || !$('ck1').checked){
       $('avisoEntrega').style.display = 'flex';
       ST.itens.forEach(function(i){ if(!i.dec) i.dec = null; });
@@ -851,9 +1026,11 @@
   function renderComprovante(){
     $('horaEntrega').textContent = '08/12/2026 · ' + (ST.hora || '09:42');
     var linhas = ST.itens.map(function(it){
+      if(it.inc && !it.res) return (it.nome || 'Item') + ' — 0 de ' + it.presc + ' cp · retido para conferência farmacêutica';
       var q = it.dec === 'nao' ? 0 : (it.dec === 'parcial' ? it.dado : it.presc);
       var st = it.dec === 'nao' ? 'não entregue' : (it.dec === 'parcial' ? 'parcial por estoque' : 'entregue');
-      return (it.nome || 'Item') + ' — ' + q + ' de ' + it.presc + ' cp · ' + st;
+      return (it.nome || 'Item') + ' — ' + q + ' de ' + it.presc + ' cp · ' + st +
+        (it.res === 'corrigida' ? ' · dose corrigida pelo prescritor' : '');
     }).join('<br>');
     $('comprovante').innerHTML =
       '<b>Comprovante de retirada</b><br>' +
@@ -863,11 +1040,16 @@
       linhas + '<br><br><span class="mock">comprovante fictício</span>';
 
     var g = [], parc = ST.itens.some(function(i){ return i.dec === 'parcial' || i.dec === 'nao'; });
-    if(ST.itens.some(function(i){ return i.novo; })) g.push('Medicamento novo na receita');
-    if(parc) g.push('Item entregue parcial ou negado');
-    if(ST.itens.length >= 4) g.push(ST.itens.length + ' medicamentos de uso contínuo');
+    var ab = incAbertas().length;
+    if(ab) g.push([ab + (ab === 1 ? ' inconsistência na prescrição' : ' inconsistências na prescrição'), 'obrigatório']);
+    if(ST.itens.some(function(i){ return i.novo; })) g.push(['Medicamento novo na receita', 'oferecer']);
+    if(parc) g.push(['Item entregue parcial ou negado', 'oferecer']);
+    if(ST.itens.length >= 4) g.push([ST.itens.length + ' medicamentos de uso contínuo', 'oferecer']);
     $('gatilhos').innerHTML = g.length
-      ? g.map(function(t){ return '<div class="kv"><span>' + t + '</span><b style="color:var(--brand-deep)">oferecer</b></div>'; }).join('')
+      ? g.map(function(t){
+          var cor = t[1] === 'obrigatório' ? 'var(--alert)' : 'var(--brand-deep)';
+          return '<div class="kv"><span>' + t[0] + '</span><b style="color:' + cor + '">' + t[1] + '</b></div>';
+        }).join('')
       : '<p style="font-size:12px;color:var(--muted);line-height:1.6">Nenhum gatilho nesta retirada. O balcão oferece se o paciente perguntar — ou ele procura o totem.</p>';
     $('btnImprimir').disabled = false;
     $('impresso').style.display = 'none';
@@ -878,11 +1060,12 @@
   function emitirSenha(caminho){
     ST.caminho = caminho;
     ST.senha = 'CAF-' + (10 + Math.floor(Math.random()*80));
-    ST.fila = caminho === 'balcao' ? 2 : 3;
+    ST.fila = caminho === 'totem' ? 3 : 2;
     $('senhaGrande').textContent = ST.senha;
     $('senhaBar').textContent = ST.senha;
     $('senhaCard').textContent = ST.senha;
-    $('origemSenha').textContent = caminho === 'balcao' ? 'Encaminhado pelo balcão' : 'Pedido pelo próprio paciente no totem';
+    $('origemSenha').textContent = caminho === 'totem' ? 'Pedido pelo próprio paciente no totem'
+      : (caminho === 'inconsistencia' ? 'Encaminhado pelo balcão · inconsistência na prescrição' : 'Encaminhado pelo balcão · dúvida do paciente');
     renderFila(); renderFicha();
   }
   $('simDuvida').addEventListener('click', function(){ emitirSenha('balcao'); show('s5'); });
@@ -934,7 +1117,8 @@
       '<div class="kv"><span>Receita</span><b>' + ST.itens.length + ' itens · consulta de hoje</b></div>' +
       '<div class="kv"><span>Entregue</span><b>' + integrais + ' integrais · ' + outros + ' parciais ou negados</b></div>' +
       '<div class="kv"><span>Origem da receita</span><b>' + (ST.origem==='o1'?'prescrição eletrônica':(ST.origem==='o2'?'foto no balcão':'digitada no balcão')) + '</b></div>' +
-      '<div class="kv"><span>Caminho até a fila</span><b>' + (ST.caminho==='totem'?'pedido no totem':'encaminhado pelo balcão') + '</b></div>';
+      '<div class="kv"><span>Caminho até a fila</span><b>' + caminhoTxt() + '</b></div>' +
+      (incTodas().length ? '<div class="kv"><span>Prescrição</span><b style="color:var(--alert)">' + (incAbertas().length ? incAbertas().length + ' inconsistência(s) em aberto' : 'inconsistências resolvidas') + '</b></div>' : '');
     $('fichaFarm').innerHTML = ficha;
     $('telaFarm').innerHTML = ficha +
       '<div class="kv"><span>Retiradas anteriores</span><b>3 nos últimos 6 meses · intervalo irregular</b></div>';
@@ -969,8 +1153,24 @@
       box.appendChild(el);
     });
     if(!box.children.length) box.innerHTML = '<div class="ln"><div class="tx"><b>Nenhum item no plano</b><small>nada foi entregue, ou nada foi marcado como orientado no console</small></div></div>';
+    renderRxResolucao();
     renderDesfecho();
   }
+  function renderRxResolucao(){
+    var todas = incTodas(), ab = incAbertas().length;
+    var tag = $('rxStatus');
+    tag.className = 'badge ' + (!todas.length ? 'neutral' : (ab ? 'warn' : 'ok'));
+    tag.textContent = !todas.length ? 'sem inconsistência' : (ab ? ab + ' em aberto' : 'resolvida na interconsulta');
+    $('rxResolucao').innerHTML = todas.length
+      ? todas.map(function(it){
+          return '<div class="kv"><span>' + (it.nome || 'Item') + '</span><b>' +
+            (it.res ? RES_TXT[it.res] : 'pendente · item retido no balcão') + '</b></div>';
+        }).join('') +
+        '<div class="kv"><span>Via</span><b>' + (ST.interModo === 'viva' ? 'sala paralela com o prescritor' : 'pergunta escrita ao prescritor') + '</b></div>' +
+        '<p style="font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:9px">Correção de receita sai assinada pelo prescritor. O registro guarda quem apontou, quem pediu, o que mudou e a hora.</p>'
+      : '<p style="font-size:12px;color:var(--muted);line-height:1.6">Receita sem divergência: a orientação foi o único ato do farmacêutico neste atendimento.</p>';
+  }
+
   function renderDesfecho(){
     var parc = ST.itens.filter(function(i){ return i.dec === 'parcial'; }).length;
     $('desfecho').innerHTML =
@@ -1067,7 +1267,7 @@
     nosso.innerHTML = '<div class="av">' + iniciais() + '</div>' +
       '<div class="meta"><b>' + (ST.senha || 'CAF-18') + ' · ' + nome() + '</b>' +
       '<small>Central de Abastecimento Farmacêutico · ' + ST.itens.length + ' itens · ' +
-      (ST.caminho === 'totem' ? 'pediu no totem' : 'encaminhado pelo balcão') + '</small></div>' +
+      caminhoTxt() + '</small></div>' +
       '<div class="row" style="gap:7px;align-items:center"><span class="badge warn">aguardando</span>' +
       '<span class="btn primary sm">Atender</span></div>';
     nosso.addEventListener('click', function(){ show('s8'); });
@@ -1092,7 +1292,8 @@
       '<div class="kv"><span>CPF</span><b>' + cpf() + '</b></div>' +
       '<div class="kv"><span>Retirada de hoje</span><b>' + integrais + ' integrais · ' + (ST.itens.length - integrais) + ' parciais ou negados</b></div>' +
       '<div class="kv"><span>Origem da receita</span><b>' + (ST.origem==='o1'?'prescrição eletrônica':(ST.origem==='o2'?'foto no balcão':'digitada no balcão')) + '</b></div>' +
-      '<div class="kv"><span>Caminho até a fila</span><b>' + (ST.caminho==='totem'?'pedido no totem':'encaminhado pelo balcão') + '</b></div>' +
+      '<div class="kv"><span>Caminho até a fila</span><b>' + caminhoTxt() + '</b></div>' +
+      '<div class="kv"><span>Itens retidos</span><b>' + (incAbertas().length || 'nenhum') + '</b></div>' +
       '<div class="kv"><span>Retiradas anteriores</span><b>3 nos últimos 6 meses · intervalo irregular</b></div>';
 
     var box = $('orientItens'); box.innerHTML = '';
@@ -1114,7 +1315,19 @@
     tag.textContent = m + ' de ' + elegiveis.length;
     $('encAviso').style.display = ST.desfecho === 'enc' ? 'flex' : 'none';
     $('consoleBar').textContent = (ST.senha || 'CAF-18') + ' · ' + Proto.mmss(ST.seg);
+    renderFInc();
   }
+
+  function renderFInc(){
+    var ab = incAbertas().length, todas = incTodas();
+    incBadge($('fIncBadge'), ab, todas.length);
+    $('fIncLista').innerHTML = todas.length
+      ? todas.map(incHtml).join('')
+      : '<p style="font-size:12px;color:var(--muted);line-height:1.6">Nada a validar com o prescritor nesta receita.</p>';
+    $('btnInter').textContent = ab ? 'Abrir interconsulta com o prescritor →' : 'Ver a interconsulta →';
+    $('fIncAviso').style.display = ab ? 'flex' : 'none';
+  }
+  $('btnInter').addEventListener('click', function(){ show('f3'); });
   [['fTglMic','Microfone'],['fTglCam','Câmera']].forEach(function(p){
     $(p[0]).addEventListener('click', function(){
       var on = this.classList.toggle('on');
@@ -1139,8 +1352,54 @@
       renderConsole();
     });
   });
-  $('fFinalizar').addEventListener('click', function(){ show('s9'); });
-  $('fEncerrar').addEventListener('click', function(){ show('s9'); });
+  function encerrarAtendimento(){
+    if(incAbertas().length){ $('fIncAviso').style.display = 'flex'; return; }
+    show('s9');
+  }
+  $('fFinalizar').addEventListener('click', encerrarAtendimento);
+  $('fEncerrar').addEventListener('click', encerrarAtendimento);
+
+  // ── tela f3: interconsulta com o médico prescritor ─────────────────────
+  function renderInter(){
+    $('interBar').textContent = (ST.senha || 'CAF-18') + ' · interconsulta';
+    var todas = incTodas();
+    var box = $('interItens'); box.innerHTML = '';
+    todas.forEach(function(it){
+      var el = document.createElement('div');
+      el.className = 'incit' + (it.res ? ' done' : '');
+      el.innerHTML = '<span class="tp">' + INC_TIPO[it.inc.tipo] + '</span>' +
+        '<div class="bd"><b>' + (it.nome || 'Item') + '</b>' +
+        '<small>' + it.inc.txt + '</small>' +
+        '<small>Proposta do farmacêutico: ' + it.inc.sug + '</small>' +
+        '<div class="row mt" style="gap:7px;flex-wrap:wrap">' +
+        '<button class="tgl' + (it.res === 'corrigida' ? ' on' : '') + '" data-r="corrigida">Prescritor corrigiu</button>' +
+        '<button class="tgl' + (it.res === 'validada' ? ' on' : '') + '" data-r="validada">Validada como está</button>' +
+        '<button class="tgl' + (it.res === 'orientada' ? ' on' : '') + '" data-r="orientada">Resolvido na orientação</button>' +
+        '</div></div>';
+      el.querySelectorAll('[data-r]').forEach(function(b){
+        b.addEventListener('click', function(){
+          it.res = (it.res === b.dataset.r) ? null : b.dataset.r;
+          renderInter(); renderFInc(); renderLib(); renderInc(); renderRx(); renderFicha();
+        });
+      });
+      box.appendChild(el);
+    });
+    if(!todas.length) box.innerHTML = '<p style="font-size:12px;color:var(--muted);line-height:1.6">Nenhuma inconsistência nesta receita — a interconsulta não é aberta.</p>';
+    var ab = incAbertas().length;
+    var tag = $('interStatus');
+    tag.className = 'badge ' + (ab ? 'warn' : 'ok');
+    tag.textContent = !todas.length ? 'sem pendência' : (ab ? ab + ' pendente(s)' : 'prescrição resolvida');
+    var viva = ST.interModo === 'viva';
+    $('interModoTxt').textContent = viva
+      ? '⌾ O prescritor atendeu o paciente hoje, na mesma unidade. A sala paralela abre em segundos e o caso fecha no mesmo atendimento — é o cenário que o canal vende.'
+      : '⌾ Sem prescritor disponível, a pergunta vai por escrito com receita, retirada do dia e nota do farmacêutico. O paciente é liberado com o que não depende da resposta; o item retido fica para a volta.';
+    $('interEspera').textContent = viva ? 'Chamada em espera · 00:42' : 'Paciente liberado · resposta em até 4 h úteis';
+    document.querySelectorAll('[data-imodo]').forEach(function(x){ x.classList.toggle('on', x.dataset.imodo === ST.interModo); });
+  }
+  document.querySelectorAll('[data-imodo]').forEach(function(b){
+    b.addEventListener('click', function(){ ST.interModo = b.dataset.imodo; renderInter(); });
+  });
+  $('interFinalizar').addEventListener('click', function(){ show('f2'); });
 
   // ── navegação ──────────────────────────────────────────────────────────
   function show(id){
@@ -1157,8 +1416,12 @@
     nav.classList.remove('open');
 
     Proto.timers.clear();
-    if(id === 's2' || id === 's1'){ renderRx(); }
+    if(id === 's2' || id === 's1'){ renderRx(); renderInc(); }
     if(id === 's3'){ renderLib(); }
+    if(id === 'f3'){
+      if(!ST.senha) emitirSenha('inconsistencia');
+      renderInter();
+    }
     if(id === 's4'){ renderComprovante(); }
     if(id === 's5' && !ST.senha){ emitirSenha('balcao'); }
     if(id === 's7'){
@@ -1191,8 +1454,10 @@
   document.querySelectorAll('.navlink').forEach(function(b){
     b.addEventListener('click', function(){ show(b.dataset.screen); });
   });
-  document.querySelectorAll('[data-go]').forEach(function(b){
-    b.addEventListener('click', function(){ show(b.dataset.go); });
+  document.addEventListener('click', function(ev){
+    var b = ev.target.closest && ev.target.closest('[data-go]');
+    if(!b || b.classList.contains('off') || b.disabled) return;
+    show(b.dataset.go);
   });
   $('prev').addEventListener('click', function(){
     var i = order.indexOf(current()); if(i > 0) show(order[i-1]);
@@ -1213,13 +1478,15 @@
     campo.value = '';
     $('tglZap').textContent = 'enviar'; $('tglZap').classList.remove('on');
     $('avisoEntrega').style.display = 'none';
+    $('avisoRetido').style.display = 'none';
+    $('fIncAviso').style.display = 'none';
     document.querySelectorAll('[data-origem]').forEach(function(x){ x.classList.toggle('on', x.dataset.origem === 'o1'); });
     document.querySelectorAll('.origem').forEach(function(p){ p.classList.toggle('on', p.id === 'o1'); });
     document.querySelectorAll('[data-desf]').forEach(function(x){ x.classList.toggle('on', x.dataset.desf === 'res'); });
     document.querySelectorAll('[data-fdesf]').forEach(function(x){ x.classList.toggle('on', x.dataset.fdesf === 'res'); });
     document.querySelectorAll('[data-tag]').forEach(function(x){ x.classList.remove('on'); });
     $('refazerUpload') && $('refazerUpload').click();
-    checaCpf(); renderManuais(); renderRx(); renderLib(); renderMetas(); renderModelo();
+    checaCpf(); renderManuais(); renderRx(); renderInc(); renderLib(); renderInter(); renderMetas(); renderModelo();
     show('s1');
   }
   ['reset','btnRecomecar','btnRecomecar2','btnRecomecar3'].forEach(function(id){
@@ -1245,7 +1512,7 @@
     $(id).addEventListener('input', function(){ renderRx(); renderFicha(); });
   });
 
-  renderManuais(); renderRx(); renderLib(); renderMetas(); renderModelo(); checaCpf();
+  renderManuais(); renderRx(); renderInc(); renderLib(); renderInter(); renderMetas(); renderModelo(); checaCpf();
   show((window.location.hash || '').slice(1) || 's1');
 })();
 </script>

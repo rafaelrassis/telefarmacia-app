@@ -18,7 +18,7 @@ prototipo/
 │   ├── demo-mode.js           avanço automático das telas
 │   ├── proto-docs.js          documentação dentro do protótipo
 │   └── text-editor.js         edição de texto nas telas de documento
-├── caf/                       Central de Abastecimento Farmacêutico (11 telas)
+├── caf/                       Central de Abastecimento Farmacêutico (14 telas)
 ├── farmacias-parceiras/       loja: totem, balcão assistido, estoque (34 telas)
 ├── remedio-em-casa/           entrega domiciliar com consulta (10 telas)
 ├── dispensacao-assistida/     unidade sem farmacêutico presente (13 telas)

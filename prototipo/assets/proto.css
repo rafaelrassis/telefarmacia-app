@@ -526,3 +526,16 @@ body.demo-on.demo-idle .demo-bar{transform:translateX(-50%) translateY(140%)}
 .tgl{height:36px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--canvas);font-size:12px;font-weight:600;color:var(--muted)}
 .tgl.on{border-color:var(--brand);background:var(--brand-wash);color:var(--brand-deep)}
 .tgl.off{border-color:var(--error);background:var(--error-wash);color:var(--error)}
+
+/* ── CAF: inconsistências da prescrição e interconsulta ────────────────── */
+.inc{display:grid;gap:9px}
+.incit{display:flex;gap:11px;align-items:flex-start;border:1px solid var(--line);border-left:3px solid var(--alert);border-radius:12px;padding:11px 13px;background:var(--canvas)}
+.incit+.incit{margin-top:0}
+.incit.done{border-left-color:var(--success);background:var(--success-wash)}
+.incit .tp{flex:0 0 auto;height:21px;padding:0 9px;border-radius:999px;background:var(--alert-wash);color:var(--alert);font-size:10px;font-weight:800;display:grid;place-items:center;text-transform:uppercase;letter-spacing:.05em}
+.incit.done .tp{background:color-mix(in srgb,var(--success) 18%,transparent);color:var(--success)}
+.incit .bd{flex:1;min-width:0}
+.incit .bd b{display:block;font-size:13px;font-weight:600}
+.incit .bd small{display:block;font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.5}
+.lib .ln.hold{background:var(--alert-wash)}
+.lib .ln.hold .qt{border-color:color-mix(in srgb,var(--alert) 40%,transparent);color:var(--alert)}
