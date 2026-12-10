@@ -593,3 +593,8 @@ body.demo-on.demo-idle .demo-bar{transform:translateX(-50%) translateY(140%)}
 .btn.ok{background:var(--success);border-color:var(--success);color:#fff}
 .btn.ok:hover{filter:brightness(.95)}
 .dim{opacity:.45;filter:saturate(.6)}
+.pm .pmbd .cols{display:grid;grid-template-columns:minmax(0,40fr) minmax(0,60fr);gap:18px;align-items:start}
+@media (max-width:860px){.pm .pmbd .cols{grid-template-columns:1fr}}
+.btn.wline{background:transparent;border-color:color-mix(in srgb,var(--alert) 55%,transparent);color:var(--alert)}
+.btn.dline{background:transparent;border-color:color-mix(in srgb,var(--error) 55%,transparent);color:var(--error)}
+.pm .pmft .col{display:grid;gap:8px;justify-items:start}
