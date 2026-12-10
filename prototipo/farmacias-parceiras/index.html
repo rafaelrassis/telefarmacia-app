@@ -27,6 +27,7 @@
     <button class="navlink" data-screen="t1"><i>1</i>Totem em repouso</button>
     <button class="navlink" data-screen="t2"><i>2</i>Entrar ou se cadastrar</button>
     <button class="navlink" data-screen="tc"><i>✎</i>Cadastro no totem</button>
+    <button class="navlink" data-screen="tt"><i>✓</i>Termo de consentimento</button>
     <button class="navlink" data-screen="t3"><i>3</i>Home · Falar agora</button>
     <button class="navlink" data-screen="te"><i>4</i>Aguardando farmacêutico</button>
     <button class="navlink" data-screen="t4"><i>5</i>Atendimento</button>
@@ -298,7 +299,6 @@
             <div class="field"><label>Data de nascimento*</label><input class="inp" id="tcNasc" placeholder="00/00/0000"></div>
             <div class="field"><label>Celular com WhatsApp</label><input class="inp" id="tcCel" placeholder="(00) 00000-0000"></div>
           </div>
-          <label class="check mt"><input type="checkbox" id="tcAceite"><span>Autorizo o uso dos meus dados para o atendimento farmacêutico e concordo com os termos.</span></label>
           <button class="btn primary block mt off" id="tcGo">Preencha nome e nascimento</button>
           <button class="btn ghost block" data-go="b1">Pedir ajuda no balcão</button>
         </div>
@@ -311,6 +311,7 @@
             <div class="kv"><span>Não se pede aqui</span><b>Endereço, e-mail, convênio</b></div>
             <div class="kv"><span>Vínculo</span><b>Nasce na farmácia VIDAPLENA-01</b></div>
             <div class="note info mt">⌾ Cada campo a mais no totem é gente desistindo de pé. O resto do cadastro se completa depois, no app ou no balcão, quando houver motivo.</div>
+            <div class="note ok mt">✓ Quem se cadastra sozinho aqui aceita o termo de consentimento na tela seguinte, no próprio totem. Quem pede ajuda no balcão segue o fluxo do balcão assistido, onde o aceite é coletado pelo atendente — no tablet ou no celular do paciente.</div>
           </div>
           <div class="note warn mt">⚠ Totem em loja é ambiente público: a tela precisa apagar o cadastro em andamento depois de um tempo sem toque, ou o dado do paciente fica à vista do próximo cliente.</div>
         </div>
@@ -326,6 +327,63 @@
           <div class="kr"><button class="fn">?123</button><button class="sp">espaço</button><button class="fn">Concluir</button></div>
         </div>
         <p style="font-size:11px;color:var(--muted);line-height:1.5;margin-top:9px">Formato do tablet: teclado fixo na parte de baixo da tela, em paisagem. No totem em pé (tela vertical) ele ocupa quase metade da altura — motivo para o cadastro ter poucos campos.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ TT · TERMO DE CONSENTIMENTO NO TOTEM ═══════ -->
+  <section class="screen" id="tt">
+    <div class="appbar">
+      <div class="brand"><div class="mark loja">V</div>Vida Plena</div>
+      <span class="badge neutral">Totem 01 · Centro</span>
+    </div>
+    <div class="body">
+      <p class="kicker">Paciente · totem da loja</p>
+      <h2 class="title">Termo de consentimento</h2>
+      <p class="lead">Antes do primeiro atendimento, leia e aceite. Sem aceite não há consulta — e o aceite fica registrado com data, hora e equipamento.</p>
+
+      <div class="grid g2 mt2" style="align-items:start">
+        <div>
+          <div class="term" id="ttTexto">
+            <b>Consentimento para atendimento farmacêutico a distância</b>
+            <h5>1. O que é este atendimento</h5>
+            Você será atendido por videochamada por um farmacêutico clínico inscrito no Conselho Regional de Farmácia, que não está nesta loja. O nome e o número de inscrição do profissional aparecem na tela antes do início.
+            <h5>2. O que o farmacêutico pode fazer</h5>
+            Orientar sobre uso, dose, horário e interação de medicamentos; avaliar a sua receita; indicar medicamentos isentos de prescrição; e emitir prescrição farmacêutica dentro do que a legislação permite.
+            <h5>3. O que ele não pode fazer</h5>
+            Não há diagnóstico médico, não há prescrição de medicamento sujeito a receita médica e não há substituição de consulta médica. Se o caso exigir avaliação médica, você será orientado a procurar atendimento presencial.
+            <h5>4. Quando houver dúvida clínica</h5>
+            O farmacêutico pode consultar um médico da plataforma em sala separada, sem a sua participação, apenas para apoiar a decisão dele. Esse médico não atende você e não emite receita para você.
+            <h5>5. Seus dados</h5>
+            Ficam registrados o seu cadastro, o motivo do atendimento, as orientações dadas e os documentos que você enviar. O registro é mantido pelo prazo legal e pode ser acessado por você a qualquer momento. A videochamada não é gravada.
+            <h5>6. Quem vê o quê</h5>
+            A farmácia onde você está vê o seu atendimento como atendimento realizado e os itens da receita, se houver. O conteúdo clínico da consulta fica com o farmacêutico, no prontuário.
+            <h5>7. Recusa e revogação</h5>
+            Você pode recusar agora, sem nenhum prejuízo na compra de qualquer produto desta loja, e pode pedir a exclusão dos seus dados depois, pelo aplicativo ou no balcão.
+            <span class="mock mt">texto ilustrativo · não é um termo jurídico revisado</span>
+          </div>
+          <div class="note info mt" id="ttRolagem">⌾ Role o texto até o fim para liberar o aceite.</div>
+        </div>
+
+        <div>
+          <div class="card">
+            <b style="font-size:13px;display:block;margin-bottom:10px">Aceite</b>
+            <label class="check"><input type="checkbox" id="ttOk"><span>Li e concordo com o termo de consentimento para atendimento farmacêutico a distância.</span></label>
+            <label class="check mt"><input type="checkbox" id="ttCopia" checked><span>Quero receber uma cópia do termo no meu WhatsApp.</span></label>
+            <button class="btn primary block mt off" id="ttGo">Leia o termo até o fim</button>
+            <button class="btn ghost block" data-go="t1">Recusar e sair</button>
+            <div id="ttReg"></div>
+          </div>
+          <div class="card">
+            <b style="font-size:13px;display:block;margin-bottom:9px">O que fica registrado</b>
+            <div class="kv"><span>Versão do termo</span><b>v1 · 00/00/0000</b></div>
+            <div class="kv"><span>Forma do aceite</span><b>Toque no totem da loja</b></div>
+            <div class="kv"><span>Equipamento</span><b>TOTEM-01 · VIDAPLENA-01</b></div>
+            <div class="kv"><span>Data e hora</span><b id="ttHora">—</b></div>
+            <div class="note info mt">⌾ Guardar a <b>versão</b> do termo importa tanto quanto guardar o aceite: quando o texto mudar, quem aceitou a versão antiga precisa aceitar de novo, e só dá para provar isso com a versão gravada no registro.</div>
+          </div>
+          <div class="note warn mt">⚠ Aceite em totem é o elo mais fraco da cadeia: não há assinatura, só toque na tela. Vale no piloto porque o paciente está presencialmente na loja e o equipamento é identificado — mas, se o canal crescer, isso precisa virar aceite com confirmação no celular do paciente, como no balcão assistido.</div>
+        </div>
       </div>
     </div>
   </section>
@@ -2563,7 +2621,8 @@
              {t:'Receita anterior',    d:'JPG · foto no balcão'}],
       pag: null, pagOk: false, seg: 0, rx: [],
       fbSim: 'achado', fbBusca: null,
-      fim: null, tbImpresso: false, tcNome: '', tcNasc: '', tcCel: '', tcAceite: false, cgSeg: 90, cgAberto: false, cwSeg: 0, cwAceito: false,
+      fim: null, tbImpresso: false, tcNome: '', tcNasc: '', tcCel: '',
+      ttLido: false, ttOk: false, ttHora: null, cgSeg: 90, cgAberto: false, cwSeg: 0, cwAceito: false,
       cwCenario: 'aberto',
       raMsgs: [], raResp: false, raDigitando: false, raQuando: 'agora', raReaberto: false, raZap: false, raDraft: ''
     };
@@ -2797,11 +2856,36 @@
   function renderCadTotem(){
     var go = $('tcGo'); if(!go) return;
     ['tcNome','tcNasc','tcCel'].forEach(function(id){ var el = $(id); if(el) ST[id] = el.value; });
-    var ac = $('tcAceite'); if(ac) ST.tcAceite = ac.checked;
-    var falta = !ST.tcNome.trim() || !ST.tcNasc.trim() ? 'Preencha nome e nascimento'
-      : (!ST.tcAceite ? 'Aceite os termos para continuar' : '');
+    var falta = !ST.tcNome.trim() || !ST.tcNasc.trim() ? 'Preencha nome e nascimento' : '';
     go.classList.toggle('off', !!falta);
     go.textContent = falta || 'Criar cadastro e continuar';
+  }
+
+  /* ── tt · termo de consentimento no totem ────────────────────────────── */
+  function renderTermo(){
+    var box = $('ttTexto'); if(!box) return;
+    box.onscroll = function(){
+      if(box.scrollTop + box.clientHeight >= box.scrollHeight - 8 && !ST.ttLido){
+        ST.ttLido = true; renderTermo();
+      }
+    };
+    if(!ST.ttLido && box.scrollHeight <= box.clientHeight + 8) ST.ttLido = true;
+    var ok = $('ttOk'); if(ok) ST.ttOk = ok.checked;
+    var rol = $('ttRolagem');
+    if(rol){
+      rol.className = ST.ttLido ? 'note ok mt' : 'note info mt';
+      rol.textContent = ST.ttLido ? '✓ Termo lido até o fim.' : '⌾ Role o texto até o fim para liberar o aceite.';
+    }
+    var go = $('ttGo');
+    if(go){
+      var falta = !ST.ttLido ? 'Leia o termo até o fim' : (!ST.ttOk ? 'Marque o aceite para continuar' : '');
+      go.classList.toggle('off', !!falta);
+      go.textContent = falta || 'Aceitar e continuar';
+    }
+    var h = $('ttHora'); if(h) h.textContent = ST.ttHora || '—';
+    var reg = $('ttReg');
+    if(reg) reg.innerHTML = ST.ttHora
+      ? '<div class="note ok mt">✓ Aceite registrado às ' + ST.ttHora + ', com a versão do termo e a identificação do totem.</div>' : '';
   }
 
   /* ── te · fila do totem até o farmacêutico aceitar ───────────────────── */
@@ -3070,7 +3154,10 @@
     var del = t.closest('[data-rxdel]');
     if(del){ ST.rx.splice(+del.dataset.rxdel, 1); renderRx(); }
     if(t.closest('#pxGo') && ST.rx.length) show('b11');
-    if(t.closest('#tcGo') && !t.closest('#tcGo').classList.contains('off')) show('t3');
+    if(t.closest('#tcGo') && !t.closest('#tcGo').classList.contains('off')) show('tt');
+    if(t.closest('#ttGo') && !t.closest('#ttGo').classList.contains('off')){
+      ST.ttHora = hora(); renderTermo(); show('t3');
+    }
     if(t.closest('#t6Fin') && !ST.fim){ ST.fim = {senha:'VP-042', hora:hora()}; renderBalcao(); }
     if(t.closest('#cgAdiantar')){ ST.cgSeg = 0; ST.cgAberto = true; renderAgendada(); }
     if(t.closest('#cgEntrar') && ST.cgAberto) show('c4');
@@ -3091,13 +3178,14 @@
   document.addEventListener('change', function(e){
     if(e.target.closest('#b5')) renderTriagemHooks();
     if(e.target.closest('#tc')) renderCadTotem();
+    if(e.target.closest('#tt')) renderTermo();
   });
 
   Proto.wireReset('reset', function(){
     ST = E.reset();
     ['ftQueixa','ftGlicV','ftPa','ftTemp','duPerg','duCond','raTxt','tcNome','tcNasc','tcCel'].forEach(function(id){ var el = $(id); if(el) el.value = ''; });
     var dc = $('duCat'); if(dc) dc.selectedIndex = 0;
-    var ta = $('tcAceite'); if(ta) ta.checked = false;
+    var to = $('ttOk'); if(to) to.checked = false;
     document.querySelectorAll('[data-raq]').forEach(function(x){ x.classList.toggle('on', x.dataset.raq === 'agora'); });
     document.querySelectorAll('[data-cwc]').forEach(function(x){ x.classList.toggle('on', x.dataset.cwc === 'aberto'); });
     var gp = $('ftGlicP'); if(gp) gp.selectedIndex = 0;
@@ -3118,6 +3206,7 @@
       Proto.timers.every(1000, function(){ if(++tws >= 15) show('t4'); });
     }
     if(id === 'tc') renderCadTotem();
+    if(id === 'tt') renderTermo();
     if(id === 'te'){
       var tes = 0;
       renderEspFila(0);
@@ -3146,13 +3235,14 @@
     if(id === 'b11') renderDesfecho();
   }
 
-  var order = ['a1','t1','t2','tc','t3','te','t4','tw','t5','tb','b0','b1','b2','b3','as','b4','b5','b6','b7','b8','fl','b9','du','b10','ra','fm','px','b11','t6','pa','pb','pc','pd',
+  var order = ['a1','t1','t2','tc','tt','t3','te','t4','tw','t5','tb','b0','b1','b2','b3','as','b4','b5','b6','b7','b8','fl','b9','du','b10','ra','fm','px','b11','t6','pa','pb','pc','pd',
                'c1','c2','c3','cg','cw','c4','c5','ig','g1','g2','m1','m2'];
   var names = {
     a1:['0 · Backoffice','Cadastro da farmácia parceira'],
     t1:['1 · Totem','Tela de atração'],
     t2:['2 · Totem','Entrar ou se cadastrar'],
     tc:['Totem','Cadastro no totem'],
+    tt:['Totem','Termo de consentimento · primeiro acesso'],
     t3:['3 · Totem','Home · Falar agora'],
     te:['4 · Totem','Aguardando farmacêutico disponível'],
     t4:['5 · Totem','Atendimento'],
@@ -3200,7 +3290,7 @@
   var crumb = document.getElementById('crumb');
 
   /* ── totem é ambiente público: a tela se apaga sozinha ───────────────── */
-  var IDLE_TELAS = {t2:1, tc:1, t3:1, t5:1};
+  var IDLE_TELAS = {t2:1, tc:1, tt:1, t3:1, t5:1};
   var IDLE_TOTAL = 40, idleSeg = 0, idleTel = null;
   function idleBox(){ return document.getElementById('totIdle'); }
   function idleParar(){
@@ -3221,8 +3311,8 @@
     if(falta <= 0){
       idleParar();
       ['tcNome','tcNasc','tcCel'].forEach(function(id){ var el = $(id); if(el) el.value = ''; });
-      var ac = $('tcAceite'); if(ac) ac.checked = false;
-      ST.tcNome = ST.tcNasc = ST.tcCel = ''; ST.tcAceite = false;
+      var to2 = $('ttOk'); if(to2) to2.checked = false;
+      ST.tcNome = ST.tcNasc = ST.tcCel = ''; ST.ttOk = ST.ttLido = false; ST.ttHora = null;
       show('t1');
     }
   }
