@@ -145,6 +145,35 @@
       </div>
 
       <div class="card">
+        <div class="row between mb"><b style="font-size:13px">Identidade visual do totem</b><span class="badge info">marca da loja</span></div>
+        <p style="font-size:11.5px;color:var(--muted);line-height:1.6;margin-bottom:11px">O totem fica dentro da farmácia e usa a marca da farmácia. A logo enviada aqui passa a aparecer em todas as telas do totem.</p>
+        <div class="grid g2" style="align-items:start">
+          <div>
+            <div class="drop" data-own id="agLogo">
+              <div class="ic">⇪</div>
+              <b style="font-size:12.5px">Enviar a logo da farmácia</b>
+              <small style="display:block;font-size:11px;color:var(--muted);margin-top:3px">PNG ou SVG com fundo transparente · altura mínima 240 px</small>
+            </div>
+            <div class="grid g2 mt">
+              <div class="field"><label>Cor principal da marca</label><input class="inp" value="#2F8F5B"></div>
+              <div class="field"><label>Nome exibido no totem</label><input class="inp" value="Vida Plena"></div>
+            </div>
+          </div>
+          <div>
+            <p style="font-size:11px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:7px">Como fica o topo do totem</p>
+            <div class="card" style="margin:0">
+              <div class="appbar" style="border:0;padding:0">
+                <div class="brand"><div class="mark loja">V</div>Vida Plena</div>
+                <span class="badge neutral">Totem 01 · Centro</span>
+              </div>
+            </div>
+            <div class="note info mt">⌾ A marca FarmaConsulta <b>não aparece no totem</b>. Para o cliente, o serviço é da farmácia onde ele está; a plataforma é fornecedor, não marca de vitrine.</div>
+            <div class="note warn mt">⚠ O que não pode sumir: o paciente precisa saber que vai falar com um farmacêutico remoto, de outra empresa, e ver o nome e o CRF dele antes de aceitar. Marca branca esconde a plataforma, não o profissional — essa linha é de transparência, e o CRF olha para ela.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
         <b style="font-size:13px;display:block;margin-bottom:11px">Canais habilitados</b>
         <div class="grid g2">
           <label class="check"><input type="checkbox" checked><span><b>Totem na loja</b><br>Atendimento imediato, sem agendamento, pelo totem da farmácia.</span></label>
@@ -183,8 +212,8 @@
   <!-- ═══════ 1 · TOTEM EM REPOUSO ═══════ -->
   <section class="screen" id="t1">
     <div class="appbar">
-      <div class="brand"><div class="mark">F</div>FarmaConsulta</div>
-      <div class="pharm"><div class="mk">V</div>Vida Plena · Centro <small>TOTEM-01</small></div>
+      <div class="brand"><div class="mark loja">V</div>Vida Plena</div>
+      <span class="badge neutral">Totem 01 · Centro</span>
     </div>
     <div class="totem">
       <span class="badge ok"><span class="dot"></span>Farmacêutico disponível agora</span>
@@ -192,7 +221,8 @@
       <p>Dúvida sobre um remédio, receita, dose ou interação. O atendimento é por vídeo, leva poucos minutos e é gratuito para você.</p>
       <button class="btn primary lg" data-go="t2">Falar com farmacêutico</button>
       <button class="btn ghost" data-go="t2" style="margin-top:2px">Já tenho cadastro</button>
-      <span class="mock" style="margin-top:14px">tela de atração do totem · conteúdo fictício</span>
+      <p style="font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:10px">Atendimento farmacêutico a distância prestado por farmacêutico clínico inscrito no CRF, em parceria com a Vida Plena. Você vê o nome e o CRF do profissional antes de começar.</p>
+      <span class="mock" style="margin-top:12px">tela de atração do totem · conteúdo fictício</span>
     </div>
     <div class="body" style="border-top:1px solid var(--line);padding-top:16px">
       <div class="grid g3">
@@ -206,8 +236,8 @@
   <!-- ═══════ 2 · ENTRAR OU CADASTRAR ═══════ -->
   <section class="screen" id="t2">
     <div class="appbar">
-      <div class="brand"><div class="mark">F</div>FarmaConsulta</div>
-      <div class="pharm"><div class="mk">V</div>Vida Plena · Centro <small>TOTEM-01</small></div>
+      <div class="brand"><div class="mark loja">V</div>Vida Plena</div>
+      <span class="badge neutral">Totem 01 · Centro</span>
     </div>
     <div class="body">
       <p class="kicker">Paciente · totem da loja</p>
@@ -250,8 +280,8 @@
   <!-- ═══════ TC · CADASTRO NO TOTEM ═══════ -->
   <section class="screen" id="tc">
     <div class="appbar">
-      <div class="brand"><div class="mark">F</div>FarmaConsulta</div>
-      <div class="pharm"><div class="mk">V</div>Vida Plena · Centro <small>TOTEM-01</small></div>
+      <div class="brand"><div class="mark loja">V</div>Vida Plena</div>
+      <span class="badge neutral">Totem 01 · Centro</span>
     </div>
     <div class="body">
       <p class="kicker">Paciente · totem da loja</p>
@@ -302,9 +332,9 @@
   <!-- ═══════ 3 · HOME NO TOTEM ═══════ -->
   <section class="screen" id="t3">
     <div class="navbar">
-      <div class="logo"><div class="mk">F</div><div class="wd">Farma<em>Consulta</em></div></div>
+      <div class="logo"><div class="mk loja">V</div><div class="wd">Vida <em>Plena</em></div></div>
       <div class="navr">
-        <div class="pharm"><div class="mk">V</div>Vida Plena · Centro</div>
+        <span class="badge neutral">Totem 01 · Centro</span>
         <span class="hi">Olá, <b>Carlos</b></span>
         <button class="chipbtn">Sair</button>
       </div>
@@ -338,8 +368,8 @@
   <!-- ═══════ TE · AGUARDANDO FARMACÊUTICO (TOTEM) ═══════ -->
   <section class="screen" id="te">
     <div class="appbar">
-      <div class="brand"><div class="mark">F</div>FarmaConsulta</div>
-      <div class="pharm"><div class="mk">V</div>Vida Plena · Centro <small>TOTEM-01</small></div>
+      <div class="brand"><div class="mark loja">V</div>Vida Plena</div>
+      <span class="badge neutral">Totem 01 · Centro</span>
     </div>
     <div class="body">
       <div class="wait" style="padding:48px 20px 16px">
@@ -370,8 +400,8 @@
   <!-- ═══════ 5 · ATENDIMENTO NO TOTEM ═══════ -->
   <section class="screen" id="t4">
     <div class="appbar">
-      <div class="brand"><div class="mark">F</div>FarmaConsulta · Atendimento</div>
-      <div class="pharm"><div class="mk">V</div>Vida Plena · Centro</div>
+      <div class="brand"><div class="mark loja">V</div>Vida Plena · Atendimento</div>
+      <span class="badge neutral">Centro</span>
     </div>
     <div class="body">
       <p class="kicker">Paciente · totem da loja</p>
@@ -402,8 +432,8 @@
   <!-- ═══════ TW · ESPERA NO TOTEM · FARMACÊUTICO COM O MÉDICO ═══════ -->
   <section class="screen" id="tw">
     <div class="appbar">
-      <div class="brand"><div class="mark">F</div>FarmaConsulta · Atendimento</div>
-      <div class="pharm"><div class="mk">V</div>Vida Plena · Centro <small>TOTEM-01</small></div>
+      <div class="brand"><div class="mark loja">V</div>Vida Plena · Atendimento</div>
+      <span class="badge neutral">Totem 01 · Centro</span>
     </div>
     <div class="body">
       <p class="kicker">Paciente · totem da loja</p>
@@ -431,8 +461,8 @@
   <!-- ═══════ 5 · RECEITA EMITIDA (TOTEM) ═══════ -->
   <section class="screen" id="t5">
     <div class="appbar">
-      <div class="brand"><div class="mark">F</div>FarmaConsulta</div>
-      <div class="pharm"><div class="mk">V</div>Vida Plena · Centro</div>
+      <div class="brand"><div class="mark loja">V</div>Vida Plena</div>
+      <span class="badge neutral">Centro</span>
     </div>
     <div class="body">
       <span class="badge ok"><span class="dot"></span>Atendimento concluído</span>
@@ -479,8 +509,8 @@
   <!-- ═══════ TB · DIRIJA-SE AO BALCÃO ═══════ -->
   <section class="screen" id="tb">
     <div class="appbar">
-      <div class="brand"><div class="mark">F</div>FarmaConsulta</div>
-      <div class="pharm"><div class="mk">V</div>Vida Plena · Centro <small>TOTEM-01</small></div>
+      <div class="brand"><div class="mark loja">V</div>Vida Plena</div>
+      <span class="badge neutral">Totem 01 · Centro</span>
     </div>
     <div class="body">
       <div class="wait" style="padding:58px 20px 20px">
@@ -1231,8 +1261,8 @@
   <!-- ═══════ B8 · FILA DE ESPERA ═══════ -->
   <section class="screen" id="b8">
     <div class="appbar">
-      <div class="brand"><div class="mark">F</div>FarmaConsulta</div>
-      <div class="pharm"><div class="mk">V</div>Vida Plena · Centro <small>TOTEM-01</small></div>
+      <div class="brand"><div class="mark loja">V</div>Vida Plena</div>
+      <span class="badge neutral">Totem 01 · Centro</span>
     </div>
     <div class="body">
       <div class="wait">
@@ -1641,8 +1671,8 @@
   <!-- ═══════ B9 · ATENDIMENTO NO TOTEM ═══════ -->
   <section class="screen" id="b9">
     <div class="appbar">
-      <div class="brand"><div class="mark">F</div>FarmaConsulta · Atendimento</div>
-      <div class="pharm"><div class="mk">V</div>Vida Plena · Centro <small>TOTEM-01</small></div>
+      <div class="brand"><div class="mark loja">V</div>Vida Plena · Atendimento</div>
+      <span class="badge neutral">Totem 01 · Centro</span>
     </div>
     <div class="body">
       <p class="kicker">Paciente · totem da loja</p>
@@ -2722,7 +2752,7 @@
       '<div class="card" style="text-align:center;border-style:dashed">' +
         '<span class="mock">via impressa · ilustrativa</span>' +
         '<p style="font-size:11px;color:var(--muted);margin-top:8px;letter-spacing:.08em;text-transform:uppercase">Vida Plena · Centro</p>' +
-        '<p style="font-size:11.5px;color:var(--muted);margin-top:2px">Retirada de receita FarmaConsulta</p>' +
+        '<p style="font-size:11.5px;color:var(--muted);margin-top:2px">Retirada de receita · atendimento farmacêutico</p>' +
         '<div class="tm" style="font-size:34px;margin:6px 0 2px">RX-7KQ92</div>' +
         '<div class="qrbox" style="margin:8px auto 0"><svg viewBox="0 0 29 29" id="qrcells4"></svg></div>' +
         '<p style="font-size:11.5px;color:var(--muted);margin-top:8px">Entregue esta via no balcão</p>' +
@@ -2746,7 +2776,7 @@
       '<div class="card" style="text-align:center;border-style:dashed">' +
         '<span class="mock">via impressa · ilustrativa</span>' +
         '<p style="font-size:11px;color:var(--muted);margin-top:8px;letter-spacing:.08em;text-transform:uppercase">Vida Plena · Centro</p>' +
-        '<p style="font-size:11.5px;color:var(--muted);margin-top:2px">Retirada de receita FarmaConsulta</p>' +
+        '<p style="font-size:11.5px;color:var(--muted);margin-top:2px">Retirada de receita · atendimento farmacêutico</p>' +
         '<div class="tm" style="font-size:38px;margin:6px 0 2px">' + ST.fim.senha + '</div>' +
         '<p style="font-size:11.5px;color:var(--muted)">Senha de retirada · chame no caixa</p>' +
         '<div style="text-align:left;margin-top:12px">' +
