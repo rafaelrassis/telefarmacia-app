@@ -443,44 +443,86 @@
 
   <!-- ═══════ 8 · CHAMADOS DA CENTRAL (FARMACÊUTICO) ═══════ -->
   <section class="screen" id="f1">
-    <div class="appbar">
-      <div class="brand"><div class="mark">F</div>FarmaConsulta · Farmacêutico</div>
-      <div class="who"><b>Dr. Rogério Camargo</b>CRF 00.000 · online</div>
+    <div class="navbar">
+      <div class="logo"><div class="mk">F</div><div class="wd">Farma<em>Consulta</em></div>
+        <button class="chipbtn" style="margin-left:8px">⇩ Instalar</button></div>
+      <div class="navr">
+        <span class="hi">Olá, <b>Rogério</b></span>
+        <span class="badge ok"><span class="dot"></span>Farmacêutico</span>
+        <button class="chipbtn">Trocar perfil ⌄</button>
+        <div class="bell">◔<em>2</em></div>
+        <button class="chipbtn">Sair</button>
+      </div>
     </div>
     <div class="body">
-      <p class="kicker">Fila do farmacêutico</p>
-      <h2 class="title">Chamados da central</h2>
-      <p class="lead">A mesma fila dos outros canais. Os chamados da CAF chegam com a retirada do dia já anexada — o farmacêutico não precisa perguntar o que o paciente levou.</p>
-
-      <div class="grid g3 mt2">
-        <div class="card metric"><small>Na fila agora</small><b id="fNaFila">3</b><p>chamados aguardando</p></div>
-        <div class="card metric"><small>Centrais conectadas</small><b>4</b><p>com totem ativo</p></div>
-        <div class="card metric"><small>Atendidos hoje</small><b>17</b><p>por este farmacêutico</p></div>
-      </div>
-
-      <div class="panel">
-        <div class="ph">
-          <h3>Próximos chamados</h3>
-          <span class="mock">fila fictícia</span>
+      <div class="row between mb" style="align-items:flex-start">
+        <div>
+          <h2 class="title" style="margin:0">Olá, Rogério</h2>
+          <span class="badge ok mt"><span class="dot"></span>Ativo</span>
         </div>
+        <div class="wstog" style="min-width:300px"><p>⚡ Disponível p/ chamados da central</p><button class="sw on" data-sw></button></div>
+      </div>
+
+      <div class="card">
+        <div class="grid g3">
+          <div><small style="font-size:11.5px;color:var(--muted)">Na fila agora</small><b style="display:block;font-family:var(--font-heading);font-size:18px;font-weight:800;margin-top:2px" id="fNaFila">3</b></div>
+          <div><small style="font-size:11.5px;color:var(--muted)">Centrais conectadas</small><b style="display:block;font-family:var(--font-heading);font-size:18px;font-weight:800;margin-top:2px">4</b></div>
+          <div><small style="font-size:11.5px;color:var(--muted)">Atendidos hoje</small><b style="display:block;font-family:var(--font-heading);font-size:18px;font-weight:800;margin-top:2px">17</b></div>
+        </div>
+        <span class="mock mt">dados fictícios</span>
+      </div>
+
+      <div class="live-strip mb">
+        <p><span class="dot"></span>Atendimento em andamento</p>
+        <button class="btn primary sm" data-go="f2">Reabrir</button>
+      </div>
+
+      <p class="kicker">Atendimentos</p>
+
+      <div class="card">
+        <div class="row between mb"><b style="font-size:13px">⚡ Chamados aguardando</b><span class="badge neutral">🔊 ↻ 5s</span></div>
         <div class="list" id="chamados"></div>
+        <div class="note info mt"><div>⌾ É a mesma tela do farmacêutico nos outros canais. O que a CAF acrescenta em cada linha: a <b>senha</b>, a <b>central de origem</b>, os <b>itens da retirada do dia</b> e o caminho que trouxe o caso — dúvida no balcão, totem ou inconsistência na receita.</div></div>
       </div>
 
-      <div class="note info mt">⌾ A ordem é de chegada, independente do canal e de quem encaminhou. O farmacêutico vê a origem, não a prioridade.</div>
-
-      <div class="row end mt2">
-        <button class="btn ghost" data-go="s7">Voltar</button>
+      <div class="wstabs">
+        <button class="on" data-filter="all">Chamados</button>
+        <button data-filter="all">Minha agenda</button>
+        <button data-filter="all">Templates</button>
+        <button data-filter="all">Consultas</button>
+        <button data-filter="all">Métricas</button>
       </div>
+
+      <div class="note warn mt2"><div>⚠ A ordem é de chegada, independente do canal. Mas o paciente da CAF está <b>de pé no totem da unidade</b>: se a fila misturar canais sem considerar isso, ele é quem desiste. Decidir a regra de prioridade antes do piloto.</div></div>
     </div>
   </section>
 
   <!-- ═══════ 10 · CONSOLE DO FARMACÊUTICO ═══════ -->
   <section class="screen" id="f2">
-    <div class="appbar">
-      <div class="brand"><div class="mark">F</div>FarmaConsulta · Farmacêutico</div>
-      <div class="who"><b>Dr. Rogério Camargo</b><span id="consoleBar">CAF-18 · 00:00</span></div>
+    <div class="navbar">
+      <div class="logo"><div class="mk">F</div><div class="wd">Farma<em>Consulta</em></div></div>
+      <div class="navr"><span class="hi">Olá, <b>Rogério</b></span><div class="bell">◔<em>2</em></div><button class="chipbtn">Sair</button></div>
     </div>
-    <div class="body">
+    <div class="body dim" style="min-height:900px">
+      <div class="row between mb" style="align-items:flex-start">
+        <div><h2 class="title" style="margin:0">Olá, Rogério</h2><span class="badge ok mt"><span class="dot"></span>Ativo</span></div>
+      </div>
+      <p class="kicker">Atendimentos</p>
+      <div class="card"><div class="row between"><b style="font-size:13px">⚡ Chamados aguardando</b><span class="badge neutral">↻ 5s</span></div></div>
+    </div>
+
+    <div class="pmodal">
+      <div class="pm">
+        <div class="pmhd">
+          <div style="flex:1;min-width:0">
+            <div class="row" style="gap:8px;align-items:center;flex-wrap:wrap">
+              <h3>Atendimento na central</h3><span class="badge ok">Em atendimento</span><span class="badge neutral" id="consoleBar">CAF-18 · 00:00</span>
+            </div>
+            <p style="font-size:11.5px;color:var(--muted);margin-top:5px">Paciente no totem da Central de Abastecimento Farmacêutico · retirada do dia anexada</p>
+          </div>
+          <div class="row" style="gap:7px"><button class="btn ghost sm" data-go="f1">✕</button></div>
+        </div>
+        <div class="pmbd">
       <p class="kicker">Em atendimento</p>
       <h2 class="title">Sala de atendimento</h2>
       <p class="lead">A mesma chamada da tela anterior, vista do outro lado. É aqui que o atendimento vira registro: orientação item por item, anotação e desfecho.</p>
@@ -551,16 +593,47 @@
       <div class="row end mt2">
         <button class="btn ghost" data-go="s8">Ver o lado do paciente</button>
       </div>
+    
+        </div>
+        <div class="pmft">
+          <div class="row" style="gap:7px;flex-wrap:wrap">
+            <button class="btn wline sm" data-go="f1">↩ Devolver para a fila</button>
+          </div>
+          <div class="row" style="gap:7px;flex-wrap:wrap">
+            <button class="btn secondary sm" data-go="f3">⇄ Interconsulta com o prescritor</button>
+            <button class="btn secondary sm">▤ Salvar rascunho</button>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- ═══════ INTERCONSULTA COM O MÉDICO PRESCRITOR ═══════ -->
   <section class="screen" id="f3">
-    <div class="appbar">
-      <div class="brand"><div class="mark">F</div>FarmaConsulta · Interconsulta</div>
-      <div class="who"><b>Dr. Rogério Camargo</b><span id="interBar">CAF-18 · interconsulta</span></div>
+    <div class="navbar">
+      <div class="logo"><div class="mk">F</div><div class="wd">Farma<em>Consulta</em></div></div>
+      <div class="navr"><span class="hi">Olá, <b>Rogério</b></span><div class="bell">◔<em>2</em></div><button class="chipbtn">Sair</button></div>
     </div>
-    <div class="body">
+    <div class="body dim" style="min-height:900px">
+      <div class="row between mb" style="align-items:flex-start">
+        <div><h2 class="title" style="margin:0">Olá, Rogério</h2><span class="badge ok mt"><span class="dot"></span>Ativo</span></div>
+      </div>
+      <p class="kicker">Atendimentos</p>
+      <div class="card"><div class="row between"><b style="font-size:13px">⚡ Chamados aguardando</b><span class="badge neutral">↻ 5s</span></div></div>
+    </div>
+
+    <div class="pmodal">
+      <div class="pm">
+        <div class="pmhd">
+          <div style="flex:1;min-width:0">
+            <div class="row" style="gap:8px;align-items:center;flex-wrap:wrap">
+              <h3>Interconsulta com o prescritor</h3><span class="badge warn"><span class="dot"></span>Sem o paciente na sala</span><span class="badge neutral" id="interBar">CAF-18 · interconsulta</span>
+            </div>
+            <p style="font-size:11.5px;color:var(--muted);margin-top:5px">Dr. Hélio Maciel · CRM 000.000 · prescritor da receita de hoje · o paciente segue na chamada com o farmacêutico</p>
+          </div>
+          <div class="row" style="gap:7px"><button class="btn ghost sm" data-go="f2">✕</button></div>
+        </div>
+        <div class="pmbd">
       <p class="kicker">Duas salas ao mesmo tempo</p>
       <h2 class="title">Interconsulta com o médico prescritor</h2>
       <p class="lead">A inconsistência da receita se resolve com quem prescreveu. O farmacêutico abre uma sala paralela com o prescritor — sem o paciente — e volta com a prescrição corrigida ou validada. O paciente recebe o medicamento e a orientação no mesmo atendimento.</p>
@@ -658,6 +731,17 @@
       <div class="row end mt2">
         <button class="btn ghost" data-go="f2">Voltar ao atendimento</button>
         <a class="btn secondary" href="../">Voltar aos protótipos</a>
+      </div>
+    
+        </div>
+        <div class="pmft">
+          <div class="row" style="gap:7px;flex-wrap:wrap">
+            <button class="btn ghost sm" data-go="f2">↩ Voltar ao atendimento</button>
+          </div>
+          <div class="row" style="gap:7px;flex-wrap:wrap">
+            <button class="btn ok sm" data-go="f2">✓ Registrar e voltar ao paciente</button>
+          </div>
+        </div>
       </div>
     </div>
   </section>
