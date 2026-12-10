@@ -26,6 +26,7 @@
     <span>Totem na farmácia</span>
     <button class="navlink" data-screen="t1"><i>1</i>Totem em repouso</button>
     <button class="navlink" data-screen="t2"><i>2</i>Entrar ou se cadastrar</button>
+    <button class="navlink" data-screen="tc"><i>✎</i>Cadastro no totem</button>
     <button class="navlink" data-screen="t3"><i>3</i>Home · Falar agora</button>
     <button class="navlink" data-screen="te"><i>4</i>Aguardando farmacêutico</button>
     <button class="navlink" data-screen="t4"><i>5</i>Atendimento</button>
@@ -236,11 +237,63 @@
           <div class="card">
             <b style="font-size:13px;display:block;margin-bottom:9px">Primeira vez aqui?</b>
             <div class="list">
-              <button class="item"><div class="av">+</div><div class="meta"><b>Fazer cadastro no totem</b><small>Nome, nascimento e celular. Leva 1 minuto.</small></div></button>
-              <button class="item"><div class="av">⌾</div><div class="meta"><b>Pedir ajuda no balcão</b><small>Um atendente da farmácia faz o cadastro para você.</small></div></button>
+              <button class="item" data-go="tc"><div class="av">+</div><div class="meta"><b>Fazer cadastro no totem</b><small>Nome, nascimento e celular. Leva 1 minuto.</small></div></button>
+              <button class="item" data-go="b1"><div class="av">⌾</div><div class="meta"><b>Pedir ajuda no balcão</b><small>Um atendente da farmácia faz o cadastro para você, no fluxo do balcão assistido.</small></div></button>
             </div>
             <div class="note info mt">⌾ O cadastro feito aqui nasce vinculado à farmácia <b>VIDAPLENA-01</b>. É o que permite atribuir o atendimento e a venda à loja.</div>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ TC · CADASTRO NO TOTEM ═══════ -->
+  <section class="screen" id="tc">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta</div>
+      <div class="pharm"><div class="mk">V</div>Vida Plena · Centro <small>TOTEM-01</small></div>
+    </div>
+    <div class="body">
+      <p class="kicker">Paciente · totem da loja</p>
+      <h2 class="title">Cadastro no totem</h2>
+      <p class="lead">CPF não encontrado. O cadastro é curto e acontece aqui mesmo, com o teclado da tela — ninguém precisa sair da fila nem pegar o celular.</p>
+
+      <div class="grid g2 mt2" style="align-items:start">
+        <div class="card">
+          <div class="row between mb"><b style="font-size:13px">Seus dados</b><span class="mock">campos fictícios</span></div>
+          <div class="field"><label>CPF</label><input class="inp" id="tcCpf" value="000.000.000-00" readonly></div>
+          <div class="field mt"><label>Nome completo*</label><input class="inp" id="tcNome" placeholder="Toque para digitar"></div>
+          <div class="grid g2 mt">
+            <div class="field"><label>Data de nascimento*</label><input class="inp" id="tcNasc" placeholder="00/00/0000"></div>
+            <div class="field"><label>Celular com WhatsApp</label><input class="inp" id="tcCel" placeholder="(00) 00000-0000"></div>
+          </div>
+          <label class="check mt"><input type="checkbox" id="tcAceite"><span>Autorizo o uso dos meus dados para o atendimento farmacêutico e concordo com os termos.</span></label>
+          <button class="btn primary block mt off" id="tcGo">Preencha nome e nascimento</button>
+          <button class="btn ghost block" data-go="b1">Pedir ajuda no balcão</button>
+        </div>
+
+        <div>
+          <div class="card">
+            <b style="font-size:13px;display:block;margin-bottom:9px">Teclado na tela</b>
+            <div class="kb">
+              <button>Q</button><button>W</button><button>E</button><button>R</button><button>T</button>
+              <button>Y</button><button>U</button><button>I</button><button>O</button><button>P</button>
+              <button>A</button><button>S</button><button>D</button><button>F</button><button>G</button>
+              <button>H</button><button>J</button><button>K</button><button>L</button><button>Ç</button>
+              <button>Z</button><button>X</button><button>C</button><button>V</button><button>B</button>
+              <button>N</button><button>M</button><button class="wide">Espaço</button><button>Apagar</button>
+            </div>
+            <span class="mock mt">teclado ilustrativo · digite pelos campos</span>
+          </div>
+          <div class="card">
+            <b style="font-size:13px;display:block;margin-bottom:9px">O mínimo necessário, e nada além</b>
+            <div class="kv"><span>Obrigatório</span><b>CPF, nome e nascimento</b></div>
+            <div class="kv"><span>Opcional</span><b>Celular, para receber a receita</b></div>
+            <div class="kv"><span>Não se pede aqui</span><b>Endereço, e-mail, convênio</b></div>
+            <div class="kv"><span>Vínculo</span><b>Nasce na farmácia VIDAPLENA-01</b></div>
+            <div class="note info mt">⌾ Cada campo a mais no totem é gente desistindo de pé. O resto do cadastro se completa depois, no app ou no balcão, quando houver motivo.</div>
+          </div>
+          <div class="note warn mt">⚠ Totem em loja é ambiente público: a tela precisa apagar o cadastro em andamento depois de um tempo sem toque, ou o dado do paciente fica à vista do próximo cliente.</div>
         </div>
       </div>
     </div>
@@ -1662,7 +1715,7 @@
               <button class="item" data-go="b10"><div class="av">◉</div><div class="meta"><b>Ao vivo, agora</b><small>Paciente fica em espera na chamada. Para o que impede concluir o atendimento.</small></div></button>
               <button class="item" data-go="ra" data-async id="duAsync"><div class="av">✉</div><div class="meta"><b>Por escrito, assíncrono</b><small>Conclui o atendimento, o médico responde depois e você retorna o contato.</small></div></button>
             </div>
-            <div id="duBloqueio"></div>
+            <div class="note warn mt" data-async-warn style="display:none">✕ Sinal de alarme marcado: a resposta por escrito está <b>bloqueada</b>. Só sala ao vivo ou encaminhamento ao serviço presencial — o app não oferece fila de horas para caso agudo.</div>
             <div class="note info mt">⌾ Assíncrono é o padrão sugerido: tira pressão do plantão e derruba o custo do canal mais do que qualquer outra medida. Ao vivo só quando a resposta muda o que o paciente leva hoje.</div>
           </div>
 
@@ -2429,8 +2482,8 @@
       docs: [{t:'Exame · documento 1', d:'PDF · enviado pelo celular'},
              {t:'Receita anterior',    d:'JPG · foto no balcão'}],
       pag: null, pagOk: false, seg: 0, rx: [],
-      fim: null, tbImpresso: false, cgSeg: 90, cgAberto: false, cwSeg: 0, cwAceito: false,
-      cwCenario: 'aberto', urgencia: false,
+      fim: null, tbImpresso: false, tcNome: '', tcNasc: '', tcCel: '', tcAceite: false, cgSeg: 90, cgAberto: false, cwSeg: 0, cwAceito: false,
+      cwCenario: 'aberto',
       raMsgs: [], raResp: false, raDigitando: false, raQuando: 'agora', raReaberto: false, raZap: false, raDraft: ''
     };
   });
@@ -2627,6 +2680,17 @@
     if(r) r.textContent = ST.intervalo ? ST.intervalo + ' dias' : 'sem retorno';
   }
 
+  /* ── tc · cadastro no totem ──────────────────────────────────────────── */
+  function renderCadTotem(){
+    var go = $('tcGo'); if(!go) return;
+    ['tcNome','tcNasc','tcCel'].forEach(function(id){ var el = $(id); if(el) ST[id] = el.value; });
+    var ac = $('tcAceite'); if(ac) ST.tcAceite = ac.checked;
+    var falta = !ST.tcNome.trim() || !ST.tcNasc.trim() ? 'Preencha nome e nascimento'
+      : (!ST.tcAceite ? 'Aceite os termos para continuar' : '');
+    go.classList.toggle('off', !!falta);
+    go.textContent = falta || 'Criar cadastro e continuar';
+  }
+
   /* ── te · fila do totem até o farmacêutico aceitar ───────────────────── */
   function renderEspFila(seg){
     var aceito = seg >= 8;
@@ -2753,22 +2817,6 @@
     if(ad) ad.style.display = ST.cwAceito ? 'none' : '';
   }
 
-  /* ── du · urgência bloqueia o assíncrono de verdade ──────────────────── */
-  function lerUrgencia(){
-    var marc = false;
-    document.querySelectorAll('#du [data-exclusive-group] input').forEach(function(cb){
-      if(cb.checked && !cb.hasAttribute('data-exclusive')) marc = true;
-    });
-    ST.urgencia = marc;
-  }
-  function renderDuvida(){
-    lerUrgencia();
-    var a = $('duAsync'), box = $('duBloqueio');
-    if(a) a.classList.toggle('off', ST.urgencia);
-    if(box) box.innerHTML = ST.urgencia
-      ? '<div class="note warn mt">✕ Sinal de alarme marcado: a resposta por escrito está <b>bloqueada</b>. Só sala ao vivo ou encaminhamento ao serviço presencial. O app não oferece a fila de horas para caso agudo.</div>'
-      : '';
-  }
   function duCampo(id, pad){
     var el = $(id); var v = el ? (el.value || '').trim() : '';
     if(el && el.tagName === 'SELECT' && /selecione/i.test(v)) v = '';
@@ -2905,6 +2953,7 @@
     var del = t.closest('[data-rxdel]');
     if(del){ ST.rx.splice(+del.dataset.rxdel, 1); renderRx(); }
     if(t.closest('#pxGo') && ST.rx.length) show('b11');
+    if(t.closest('#tcGo') && !t.closest('#tcGo').classList.contains('off')) show('t3');
     if(t.closest('#t6Fin') && !ST.fim){ ST.fim = {senha:'VP-042', hora:hora()}; renderBalcao(); }
     if(t.closest('#cgAdiantar')){ ST.cgSeg = 0; ST.cgAberto = true; renderAgendada(); }
     if(t.closest('#cgEntrar') && ST.cgAberto) show('c4');
@@ -2920,16 +2969,18 @@
   });
   document.addEventListener('input', function(e){
     if(e.target.closest('#b5')) renderTriagemHooks();
+    if(e.target.closest('#tc')) renderCadTotem();
   });
   document.addEventListener('change', function(e){
     if(e.target.closest('#b5')) renderTriagemHooks();
-    if(e.target.closest('#du')) renderDuvida();
+    if(e.target.closest('#tc')) renderCadTotem();
   });
 
   Proto.wireReset('reset', function(){
     ST = E.reset();
-    ['ftQueixa','ftGlicV','ftPa','ftTemp','duPerg','duCond','raTxt'].forEach(function(id){ var el = $(id); if(el) el.value = ''; });
+    ['ftQueixa','ftGlicV','ftPa','ftTemp','duPerg','duCond','raTxt','tcNome','tcNasc','tcCel'].forEach(function(id){ var el = $(id); if(el) el.value = ''; });
     var dc = $('duCat'); if(dc) dc.selectedIndex = 0;
+    var ta = $('tcAceite'); if(ta) ta.checked = false;
     document.querySelectorAll('[data-raq]').forEach(function(x){ x.classList.toggle('on', x.dataset.raq === 'agora'); });
     document.querySelectorAll('[data-cwc]').forEach(function(x){ x.classList.toggle('on', x.dataset.cwc === 'aberto'); });
     var gp = $('ftGlicP'); if(gp) gp.selectedIndex = 0;
@@ -2948,6 +2999,7 @@
       var tws = 0;
       Proto.timers.every(1000, function(){ if(++tws >= 15) show('t4'); });
     }
+    if(id === 'tc') renderCadTotem();
     if(id === 'te'){
       var tes = 0;
       renderEspFila(0);
@@ -2969,7 +3021,6 @@
     if(id === 't6') renderBalcao();
     if(id === 'cg'){ renderAgendada(); Proto.timers.every(1000, function(){ if(ST.cgSeg > 0) ST.cgSeg--; renderAgendada(); }); }
     if(id === 'cw'){ renderEspCel(); Proto.timers.every(1000, function(){ if(!ST.cwAceito) ST.cwSeg++; renderEspCel(); }); }
-    if(id === 'du') renderDuvida();
     if(id === 'ra') renderRa();
     if(id === 'pa') renderEstacao();
     if(id === 'pb') renderSala();
@@ -2977,12 +3028,13 @@
     if(id === 'b11') renderDesfecho();
   }
 
-  var order = ['a1','t1','t2','t3','te','t4','tw','t5','tb','b1','b2','b3','as','b4','b5','b6','b7','b8','fl','b9','du','b10','ra','fm','px','b11','t6',
+  var order = ['a1','t1','t2','tc','t3','te','t4','tw','t5','tb','b1','b2','b3','as','b4','b5','b6','b7','b8','fl','b9','du','b10','ra','fm','px','b11','t6',
                'c1','c2','c3','cg','cw','c4','c5','pa','pb','pc','pd','ig','g1','g2','m1','m2'];
   var names = {
     a1:['0 · Backoffice','Cadastro da farmácia parceira'],
     t1:['1 · Totem','Tela de atração'],
     t2:['2 · Totem','Entrar ou se cadastrar'],
+    tc:['Totem','Cadastro no totem'],
     t3:['3 · Totem','Home · Falar agora'],
     te:['4 · Totem','Aguardando farmacêutico disponível'],
     t4:['5 · Totem','Atendimento'],
@@ -3115,7 +3167,7 @@
     }
     return o;
   }
-  document.querySelectorAll('.kb button').forEach(function(b){
+  document.querySelectorAll('#t2 .kb button').forEach(function(b){
     b.addEventListener('click', function(){
       var d = cpf.value.replace(/\D/g, '');
       var k = b.dataset.k;
