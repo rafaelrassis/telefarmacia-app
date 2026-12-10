@@ -447,12 +447,15 @@
         <span class="mock" style="margin-top:12px">fila fictícia</span>
       </div>
 
+      <div id="teDoc"></div>
+
       <div class="card">
         <div class="row between mb"><b style="font-size:13px">O que o farmacêutico recebe antes de atender</b><span class="mock">dados fictícios</span></div>
         <div class="kv"><span>Paciente</span><b>Carlos Eduardo Lima</b></div>
         <div class="kv"><span>Origem</span><b>Totem · Vida Plena · Centro</b></div>
         <div class="kv"><span>Histórico na rede</span><b>Dispensações das últimas compras</b></div>
         <div class="kv"><span>Triagem</span><b>Nenhuma · autoatendimento sem atendente</b></div>
+        <div class="kv"><span>Documentos</span><b id="teDocKv">nenhum</b></div>
       </div>
 
       <div class="note info mt">⌾ Diferença do totem para o celular: aqui o paciente está parado na loja, de pé. A fila precisa mostrar posição e tempo, e o atendimento tem que começar na mesma tela — nada de "avisamos quando chegar sua vez".</div>
@@ -2622,7 +2625,7 @@
       pag: null, pagOk: false, seg: 0, rx: [],
       fbSim: 'achado', fbBusca: null,
       fim: null, tbImpresso: false, tcNome: '', tcNasc: '', tcCel: '',
-      ttLido: false, ttOk: false, ttHora: null, cgSeg: 90, cgAberto: false, cwSeg: 0, cwAceito: false,
+      ttLido: false, ttOk: false, ttHora: null, teModo: 'escolha', teDocs: [], cgSeg: 90, cgAberto: false, cwSeg: 0, cwAceito: false,
       cwCenario: 'aberto',
       raMsgs: [], raResp: false, raDigitando: false, raQuando: 'agora', raReaberto: false, raZap: false, raDraft: ''
     };
@@ -2886,6 +2889,42 @@
     var reg = $('ttReg');
     if(reg) reg.innerHTML = ST.ttHora
       ? '<div class="note ok mt">✓ Aceite registrado às ' + ST.ttHora + ', com a versão do termo e a identificação do totem.</div>' : '';
+  }
+
+  /* ── te · documentos enviados durante a espera ───────────────────────── */
+  function renderDocEspera(){
+    var box = $('teDoc'); if(!box) return;
+    var docs = ST.teDocs;
+    var kv0 = $('teDocKv');
+    if(kv0) kv0.textContent = docs.length ? docs.length + ' foto(s) do totem' : 'nenhum';
+    if(ST.teModo === 'escolha'){
+      box.innerHTML =
+        '<div class="card">' +
+          '<div class="row between mb"><b style="font-size:13px">Tem receita ou exame para mostrar?</b><span class="badge neutral">opcional</span></div>' +
+          '<p style="font-size:12px;color:var(--muted);line-height:1.6">Use a câmera do totem para fotografar agora, enquanto espera. O farmacêutico já abre o atendimento com o documento na tela.</p>' +
+          '<div class="row mt"><button class="btn primary sm" id="teAdd">Adicionar documentos</button>' +
+          '<button class="btn secondary sm" id="teSkip">Não adicionar</button></div>' +
+        '</div>';
+      return;
+    }
+    if(ST.teModo === 'upload'){
+      box.innerHTML =
+        '<div class="card">' +
+          '<div class="row between mb"><b style="font-size:13px">Fotografar documento</b><span class="badge warn">a fila continua correndo</span></div>' +
+          '<div class="drop" data-own id="teDrop"><div class="ic">⎙</div><b style="font-size:12.5px">Tocar para fotografar</b>' +
+          '<small style="display:block;font-size:11px;color:var(--muted);margin-top:3px">Receita, exame ou a caixa do medicamento. Dá para enviar mais de um.</small></div>' +
+          (docs.length ? '<div class="mt">' + docs.map(function(d, i){
+            return '<div class="doc' + (i ? ' mt' : '') + '"><div class="ic">▤</div><div><b>' + d.t + '</b><small>' + d.d + '</small></div></div>';
+          }).join('') + '</div>' : '') +
+          '<div class="row mt"><button class="btn primary sm" id="teDone">Concluir e aguardar</button>' +
+          '<button class="btn ghost sm" id="teSkip">Pular</button></div>' +
+          '<div class="note info mt">⌾ Se o farmacêutico aceitar antes de você terminar, o atendimento começa e o que já foi enviado vai junto — o resto você mostra na câmera, com ele.</div>' +
+        '</div>';
+      return;
+    }
+    box.innerHTML = docs.length
+      ? '<div class="note ok">✓ ' + docs.length + ' documento(s) enviado(s). O farmacêutico recebe junto com a chamada.</div>'
+      : '<div class="note info">⌾ Sem documentos anexados. Se precisar, você mostra na câmera durante o atendimento.</div>';
   }
 
   /* ── te · fila do totem até o farmacêutico aceitar ───────────────────── */
@@ -3154,6 +3193,14 @@
     var del = t.closest('[data-rxdel]');
     if(del){ ST.rx.splice(+del.dataset.rxdel, 1); renderRx(); }
     if(t.closest('#pxGo') && ST.rx.length) show('b11');
+    if(t.closest('#teAdd')){ ST.teModo = 'upload'; renderDocEspera(); }
+    if(t.closest('#teSkip')){ ST.teModo = 'aguardando'; renderDocEspera(); }
+    if(t.closest('#teDone')){ ST.teModo = 'aguardando'; renderDocEspera(); }
+    if(t.closest('#teDrop')){
+      ST.teDocs.push({t:'Documento ' + (ST.teDocs.length + 1), d:'Foto no totem · agora'});
+      ST.docs.push({t:'Documento ' + ST.teDocs.length + ' · totem', d:'Foto enviada pelo paciente na fila'});
+      renderDocEspera();
+    }
     if(t.closest('#tcGo') && !t.closest('#tcGo').classList.contains('off')) show('tt');
     if(t.closest('#ttGo') && !t.closest('#ttGo').classList.contains('off')){
       ST.ttHora = hora(); renderTermo(); show('t3');
@@ -3209,8 +3256,10 @@
     if(id === 'tt') renderTermo();
     if(id === 'te'){
       var tes = 0;
-      renderEspFila(0);
+      ST.teModo = 'escolha'; ST.teDocs = [];
+      renderDocEspera(); renderEspFila(0);
       Proto.timers.every(1000, function(){
+        if(ST.teModo === 'upload') return;   // ninguém perde a vez fotografando
         tes++; renderEspFila(tes);
         if(tes >= 10) show('t4');
       });
