@@ -27,10 +27,11 @@
     <button class="navlink" data-screen="t1"><i>1</i>Totem em repouso</button>
     <button class="navlink" data-screen="t2"><i>2</i>Entrar ou se cadastrar</button>
     <button class="navlink" data-screen="t3"><i>3</i>Home · Falar agora</button>
-    <button class="navlink" data-screen="t4"><i>4</i>Atendimento</button>
+    <button class="navlink" data-screen="te"><i>4</i>Aguardando farmacêutico</button>
+    <button class="navlink" data-screen="t4"><i>5</i>Atendimento</button>
     <button class="navlink" data-screen="tw"><i>⇄</i>Espera · consulta ao médico</button>
-    <button class="navlink" data-screen="t5"><i>5</i>Receita emitida</button>
-    <button class="navlink" data-screen="tb"><i>6</i>Dirija-se ao balcão</button>
+    <button class="navlink" data-screen="t5"><i>6</i>Receita emitida</button>
+    <button class="navlink" data-screen="tb"><i>7</i>Dirija-se ao balcão</button>
   </div>
 
   <div class="navgroup">
@@ -262,7 +263,7 @@
       </div>
 
       <div class="actions">
-        <button class="action hot" data-go="t4">
+        <button class="action hot" data-go="te">
           <div class="ic">▶</div>
           <b>Falar agora</b>
           <span>Atendimento imediato por vídeo, sem agendamento. Tempo de espera estimado: 2 min.</span>
@@ -281,7 +282,39 @@
     </div>
   </section>
 
-  <!-- ═══════ 4 · ATENDIMENTO NO TOTEM ═══════ -->
+  <!-- ═══════ TE · AGUARDANDO FARMACÊUTICO (TOTEM) ═══════ -->
+  <section class="screen" id="te">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta</div>
+      <div class="pharm"><div class="mk">V</div>Vida Plena · Centro <small>TOTEM-01</small></div>
+    </div>
+    <div class="body">
+      <div class="wait" style="padding:48px 20px 16px">
+        <div class="spin" style="width:46px;height:46px;border-width:3.5px;margin-bottom:18px" id="teSpin"></div>
+        <h2 style="font-family:var(--font-heading);font-size:23px;font-weight:800;color:var(--ink);line-height:1.3;letter-spacing:-.02em;max-width:460px;margin:0 auto" id="teTit">Aguardando o próximo farmacêutico disponível</h2>
+        <div class="tm" id="teTempo" style="font-size:38px">00:00</div>
+        <span class="badge info" id="tePos"><span class="dot"></span>2º na fila</span>
+        <p style="font-size:13px;color:var(--muted);line-height:1.55;max-width:420px;margin:12px auto 0" id="teMsg">Fique por aqui. O atendimento começa nesta tela, por vídeo.</p>
+        <div class="row mt2" style="justify-content:center">
+          <button class="btn ghost" data-go="t3">Cancelar</button>
+        </div>
+        <span class="mock" style="margin-top:12px">fila fictícia</span>
+      </div>
+
+      <div class="card">
+        <div class="row between mb"><b style="font-size:13px">O que o farmacêutico recebe antes de atender</b><span class="mock">dados fictícios</span></div>
+        <div class="kv"><span>Paciente</span><b>Carlos Eduardo Lima</b></div>
+        <div class="kv"><span>Origem</span><b>Totem · Vida Plena · Centro</b></div>
+        <div class="kv"><span>Histórico na rede</span><b>Dispensações das últimas compras</b></div>
+        <div class="kv"><span>Triagem</span><b>Nenhuma · autoatendimento sem atendente</b></div>
+      </div>
+
+      <div class="note info mt">⌾ Diferença do totem para o celular: aqui o paciente está parado na loja, de pé. A fila precisa mostrar posição e tempo, e o atendimento tem que começar na mesma tela — nada de "avisamos quando chegar sua vez".</div>
+      <div class="note warn mt">⚠ Sem farmacêutico livre no horário de pico, esta tela é onde o canal perde o cliente. É o número a medir no piloto: quantos desistem antes do aceite, e em quantos minutos.</div>
+    </div>
+  </section>
+
+  <!-- ═══════ 5 · ATENDIMENTO NO TOTEM ═══════ -->
   <section class="screen" id="t4">
     <div class="appbar">
       <div class="brand"><div class="mark">F</div>FarmaConsulta · Atendimento</div>
@@ -301,9 +334,6 @@
         <button class="btn secondary">Microfone</button>
         <button class="btn secondary">Câmera</button>
         <button class="btn danger" data-go="t5">Encerrar</button>
-      </div>
-      <div class="row mt" style="justify-content:center">
-        <button class="btn secondary sm" data-go="tw">⇄ A farmacêutica saiu para consultar um médico →</button>
       </div>
 
       <div class="card mt2">
@@ -1671,7 +1701,8 @@
 
       <div class="grid g2 mt2" style="align-items:start">
         <div>
-          <span class="badge neutral mb">Totem · o que o paciente vê</span>
+          <div class="row between mb" style="align-items:center"><span class="badge neutral">Totem · o que o paciente vê</span>
+            <button class="btn ghost sm" data-go="tw">Ver em tela cheia →</button></div>
           <div class="video">
             <div class="live"><span class="dot"></span>Chamada em espera · 00:42</div>
             <div class="peer">
@@ -2596,6 +2627,21 @@
     if(r) r.textContent = ST.intervalo ? ST.intervalo + ' dias' : 'sem retorno';
   }
 
+  /* ── te · fila do totem até o farmacêutico aceitar ───────────────────── */
+  function renderEspFila(seg){
+    var aceito = seg >= 8;
+    var t = $('teTempo'); if(t) t.textContent = Proto.mmss(seg);
+    var p = $('tePos');
+    if(p){
+      p.className = 'badge ' + (aceito ? 'ok' : 'info');
+      p.innerHTML = '<span class="dot"></span>' + (aceito ? 'Dra. Juliana Prado vai atender você' : (seg < 4 ? '2º na fila' : '1º na fila · você é o próximo'));
+    }
+    var ti = $('teTit');
+    if(ti) ti.textContent = aceito ? 'Conectando o seu atendimento' : 'Aguardando o próximo farmacêutico disponível';
+    var m = $('teMsg');
+    if(m) m.textContent = aceito ? 'O vídeo abre em instantes nesta tela.' : 'Fique por aqui. O atendimento começa nesta tela, por vídeo.';
+  }
+
   /* ── tb · via impressa automática do totem ───────────────────────────── */
   function renderVia(){
     var box = $('tbVia'); if(!box) return;
@@ -2902,6 +2948,14 @@
       var tws = 0;
       Proto.timers.every(1000, function(){ if(++tws >= 15) show('t4'); });
     }
+    if(id === 'te'){
+      var tes = 0;
+      renderEspFila(0);
+      Proto.timers.every(1000, function(){
+        tes++; renderEspFila(tes);
+        if(tes >= 10) show('t4');
+      });
+    }
     // totem imprime a via sozinho e se libera para o próximo paciente
     if(id === 'tb'){
       var tbs = 0;
@@ -2923,17 +2977,18 @@
     if(id === 'b11') renderDesfecho();
   }
 
-  var order = ['a1','t1','t2','t3','t4','tw','t5','tb','b1','b2','b3','as','b4','b5','b6','b7','b8','fl','b9','du','b10','ra','fm','px','b11','t6',
+  var order = ['a1','t1','t2','t3','te','t4','tw','t5','tb','b1','b2','b3','as','b4','b5','b6','b7','b8','fl','b9','du','b10','ra','fm','px','b11','t6',
                'c1','c2','c3','cg','cw','c4','c5','pa','pb','pc','pd','ig','g1','g2','m1','m2'];
   var names = {
     a1:['0 · Backoffice','Cadastro da farmácia parceira'],
     t1:['1 · Totem','Tela de atração'],
     t2:['2 · Totem','Entrar ou se cadastrar'],
     t3:['3 · Totem','Home · Falar agora'],
-    t4:['4 · Totem','Atendimento'],
+    te:['4 · Totem','Aguardando farmacêutico disponível'],
+    t4:['5 · Totem','Atendimento'],
     tw:['Totem','Espera · farmacêutico consultando o médico'],
-    t5:['5 · Totem','Receita emitida'],
-    tb:['6 · Totem','Dirija-se ao balcão de atendimento'],
+    t5:['6 · Totem','Receita emitida'],
+    tb:['7 · Totem','Dirija-se ao balcão de atendimento'],
     t6:['Balcão assistido','Balcão da farmácia · retirada'],
     c1:['1 · Celular','Entrar pela farmácia'],
     c2:['2 · Celular','Home · Agendar'],
