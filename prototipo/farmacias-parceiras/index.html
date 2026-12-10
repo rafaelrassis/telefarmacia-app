@@ -274,18 +274,6 @@
 
         <div>
           <div class="card">
-            <b style="font-size:13px;display:block;margin-bottom:9px">Teclado na tela</b>
-            <div class="kb">
-              <button>Q</button><button>W</button><button>E</button><button>R</button><button>T</button>
-              <button>Y</button><button>U</button><button>I</button><button>O</button><button>P</button>
-              <button>A</button><button>S</button><button>D</button><button>F</button><button>G</button>
-              <button>H</button><button>J</button><button>K</button><button>L</button><button>Ç</button>
-              <button>Z</button><button>X</button><button>C</button><button>V</button><button>B</button>
-              <button>N</button><button>M</button><button class="wide">Espaço</button><button>Apagar</button>
-            </div>
-            <span class="mock mt">teclado ilustrativo · digite pelos campos</span>
-          </div>
-          <div class="card">
             <b style="font-size:13px;display:block;margin-bottom:9px">O mínimo necessário, e nada além</b>
             <div class="kv"><span>Obrigatório</span><b>CPF, nome e nascimento</b></div>
             <div class="kv"><span>Opcional</span><b>Celular, para receber a receita</b></div>
@@ -295,6 +283,18 @@
           </div>
           <div class="note warn mt">⚠ Totem em loja é ambiente público: a tela precisa apagar o cadastro em andamento depois de um tempo sem toque, ou o dado do paciente fica à vista do próximo cliente.</div>
         </div>
+      </div>
+
+      <div class="card mt">
+        <div class="row between mb"><b style="font-size:13px">Teclado na tela</b><span class="mock">teclado ilustrativo · digite pelos campos</span></div>
+        <div class="tkb" id="tcKb">
+          <div class="kr num"><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button><button>6</button><button>7</button><button>8</button><button>9</button><button>0</button></div>
+          <div class="kr"><button>Q</button><button>W</button><button>E</button><button>R</button><button>T</button><button>Y</button><button>U</button><button>I</button><button>O</button><button>P</button></div>
+          <div class="kr"><button class="fn">⇧</button><button>A</button><button>S</button><button>D</button><button>F</button><button>G</button><button>H</button><button>J</button><button>K</button><button>L</button><button>Ç</button></div>
+          <div class="kr"><button>Z</button><button>X</button><button>C</button><button>V</button><button>B</button><button>N</button><button>M</button><button>.</button><button>-</button><button class="fn">⌫</button></div>
+          <div class="kr"><button class="fn">?123</button><button class="sp">espaço</button><button class="fn">Concluir</button></div>
+        </div>
+        <p style="font-size:11px;color:var(--muted);line-height:1.5;margin-top:9px">Formato do tablet: teclado fixo na parte de baixo da tela, em paisagem. No totem em pé (tela vertical) ele ocupa quase metade da altura — motivo para o cadastro ter poucos campos.</p>
       </div>
     </div>
   </section>
