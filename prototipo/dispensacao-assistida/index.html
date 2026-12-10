@@ -37,6 +37,7 @@
     <button class="navlink" data-screen="d1"><i>▦</i>Chamados de dispensação</button>
     <button class="navlink" data-screen="d3"><i>◉</i>Sala de atendimento</button>
     <button class="navlink" data-screen="d2"><i>8</i>Avaliação e liberação</button>
+    <button class="navlink" data-screen="d4"><i>⇄</i>Interconsulta com o prescritor</button>
   </div>
 
   <div class="navgroup">
@@ -529,6 +530,103 @@
     </div>
   </section>
 
+  <!-- ═══════ INTERCONSULTA COM O PRESCRITOR ═══════ -->
+  <section class="screen" id="d4">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta · Interconsulta</div>
+      <div class="who">D-042 · interconsulta<b>Dra. Juliana R. · CRF 00000</b></div>
+    </div>
+    <div class="body">
+      <p class="kicker">Duas salas ao mesmo tempo</p>
+      <h2 class="title">Interconsulta com o médico prescritor</h2>
+      <p class="lead">Receita com divergência não vira recusa no balcão nem item segurado sem explicação: o farmacêutico fala com quem prescreveu, sem o paciente na sala, e volta com a prescrição corrigida ou validada. É a mesma saída da Central de Abastecimento — aqui o paciente está no totem da unidade.</p>
+
+      <div class="row mt2" style="gap:7px">
+        <button class="tgl on" data-imodo="viva">Prescritor disponível · sala ao vivo</button>
+        <button class="tgl" data-imodo="assinc">Prescritor indisponível · pergunta escrita</button>
+      </div>
+      <div class="note info mt" id="interModoTxt"></div>
+
+      <div class="grid g2 mt2" style="align-items:start">
+        <div>
+          <span class="badge neutral mb">Totem da unidade · o que o paciente vê</span>
+          <div class="video">
+            <div class="live"><span class="dot"></span><span id="interEspera">Chamada em espera · 00:42</span></div>
+            <div class="peer">
+              <div class="av">JR</div>
+              <b style="font-size:14px">Dra. Juliana R.</b>
+              <p style="font-size:11.5px;color:var(--muted);margin-top:3px">Está confirmando um ponto da sua receita com o médico.<br>Aguarde com o auxiliar, já volto.</p>
+            </div>
+            <div class="self">você</div>
+          </div>
+          <div class="card">
+            <b style="font-size:13px;display:block;margin-bottom:9px">Por que o paciente fica numa sala só</b>
+            <p style="font-size:11.5px;color:var(--muted);line-height:1.6">Trazer o médico para a chamada criaria uma segunda consulta médica, à distância, com outras obrigações e outro preço. Aqui o médico não reatende: ele confirma ou corrige o que ele mesmo prescreveu. Quem conversa com o paciente, orienta, decide a dispensação e registra continua sendo o farmacêutico.</p>
+          </div>
+          <div class="note warn mt">⚠ Enquadramento como teleinterconsulta (CFM nº 2.314/2022) é pendência de validação, e vale também para este canal.</div>
+        </div>
+
+        <div>
+          <span class="badge info mb" id="interLadoTit">Sala paralela · farmacêutico e prescritor</span>
+          <div class="video" id="interVideo">
+            <div class="live"><span class="dot"></span>Ao vivo · 02:18 · sem o paciente</div>
+            <div class="peer">
+              <div class="av">HM</div>
+              <b style="font-size:14px">Dr. Hélio Maciel</b>
+              <p style="font-size:11.5px;color:var(--muted);margin-top:3px">CRM 000.000 · prescritor da receita</p>
+            </div>
+            <div class="self">Dra. Juliana</div>
+          </div>
+
+          <div class="ichat" id="interChat" hidden>
+            <div class="ih">
+              <div class="av">HM</div>
+              <div style="flex:1;min-width:0"><b>Dr. Hélio Maciel · CRM 000.000</b><small>prescritor da receita · sem o paciente</small></div>
+              <span class="badge warn" id="chatSla">aguardando · até 4 h úteis</span>
+            </div>
+            <div class="thread" id="chatThread"></div>
+            <div class="comp">
+              <textarea id="chatTxt" placeholder="Escreva a pergunta ao prescritor…"></textarea>
+              <div class="row" style="gap:7px;flex-wrap:wrap">
+                <button class="tgl on" data-iqdo="agora">Paciente ainda no totem</button>
+                <button class="tgl" data-iqdo="depois">Paciente já foi embora</button>
+              </div>
+              <div class="row between" style="gap:8px">
+                <span style="font-size:10.5px;color:var(--muted)">Receita, anexos e itens retidos seguem anexados</span>
+                <button class="btn primary sm" id="chatEnviar">Enviar ao prescritor</button>
+              </div>
+              <p style="font-size:10.5px;color:var(--muted);line-height:1.5;margin:0">⚠ As 4 h úteis são prazo de referência do piloto, não prazo contratado: o prescritor é da rede, não do FarmaConsulta.</p>
+            </div>
+          </div>
+
+          <div class="card mt">
+            <div class="row between mb"><b style="font-size:13px">O que o prescritor recebe antes de atender</b><span class="mock">conteúdo fictício</span></div>
+            <div class="kv"><span>Receita de hoje</span><b>íntegra, como foi fotografada</b></div>
+            <div class="kv"><span>Itens retidos</span><b>com a divergência apontada</b></div>
+            <div class="kv"><span>Anamnese do atendimento</span><b>o que o paciente relatou agora</b></div>
+            <div class="kv"><span>Disponível na unidade</span><b>o que o dispensário tem hoje</b></div>
+          </div>
+          <div class="note ok mt">✓ A unidade informa, não restringe: se a conduta certa não existe no dispensário, isso vira encaminhamento registrado — não troca de medicamento por conveniência.</div>
+        </div>
+      </div>
+
+      <div class="card mt2">
+        <div class="row between mb"><b style="font-size:13px">Resolução item por item</b><span class="badge warn" id="interStatus">—</span></div>
+        <div class="inc" id="interItens"></div>
+        <p style="font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:11px">Só o prescritor altera a prescrição. O farmacêutico propõe; a alteração sai assinada por quem prescreveu, com registro de quem pediu, o que mudou e quando. Prescritor indisponível não vira alteração por conta do farmacêutico — vira pendência registrada, com o item ainda retido.</p>
+        <div class="row end mt" style="gap:8px">
+          <button class="btn ghost" data-go="d2">Voltar à avaliação</button>
+          <button class="btn primary" data-go="d2">Registrar e voltar ao paciente</button>
+        </div>
+      </div>
+
+      <div class="row end mt2">
+        <button class="btn ghost" data-go="d2">Voltar à avaliação</button>
+        <a class="btn secondary" href="../">Voltar aos protótipos</a>
+      </div>
+    </div>
+  </section>
+
   <!-- ═══════ 10 · AUXILIAR · LIBERAÇÃO NO BALCÃO ═══════ -->
   <section class="screen" id="e1">
     <div class="appbar">
@@ -714,7 +812,7 @@
 <script src="../assets/proto-state.js"></script>
 <script>
 (function(){
-  var order = ['a1','a2','a3','a4','a5','t1','t2','d1','d3','d2','e1','e2','g1','m1'];
+  var order = ['a1','a2','a3','a4','a5','t1','t2','d1','d3','d2','d4','e1','e2','g1','m1'];
   var names = {
     a1:['1 · Auxiliar','Recepção do paciente'],
     a2:['2 · Auxiliar','Receita e documentos'],
@@ -726,6 +824,7 @@
     d1:['Farmacêutico','Chamados de dispensação'],
     d3:['Farmacêutico','Sala de atendimento'],
     d2:['8 · Farmacêutico','Avaliação e liberação'],
+    d4:['Farmacêutico','Interconsulta com o prescritor'],
     e1:['9 · Auxiliar','Liberação no balcão'],
     e2:['10 · Auxiliar','Entrega registrada'],
     g1:['Gestão','Metas do piloto'],
@@ -737,10 +836,12 @@
   // ── estado do atendimento, compartilhado entre as telas ───────────────
   var $ = Proto.$;
   var BASE_ITENS = [
-    {nome:'Losartana 50 mg', pos:'1 comprimido de 12 em 12 horas · uso contínuo', presc:60, disp:60, dec:'ok', caixas:'1 caixa', orient:'Losartana sempre nos mesmos horários, manhã e noite.'},
+    {nome:'Losartana 50 mg', pos:'1 comprimido de 12 em 12 horas · uso contínuo', presc:60, disp:60, dec:'ok', caixas:'1 caixa', orient:'Losartana sempre nos mesmos horários, manhã e noite.',
+      inc:{tipo:'dose', txt:'Receita em 12/12h: 100 mg ao dia. A paciente relatou na anamnese que vinha tomando 1 cp por dia e que o médico falou em "um por dia".', sug:'confirmar se é 50 mg 1x ao dia ou 50 mg 12/12h'}},
     {nome:'Metformina 850 mg', pos:'1 comprimido após o almoço e o jantar', presc:60, disp:60, dec:'ok', caixas:'2 caixas de 30', orient:'Metformina sempre após a refeição, para não pesar no estômago.'},
     {nome:'Dipirona 500 mg', pos:'Se dor ou febre, até 6 em 6 horas', presc:20, disp:10, dec:'parcial', caixas:'10 comprimidos', orient:'Dipirona só se sentir dor.'},
-    {nome:'Clonazepam 2 mg', pos:'1 comprimido à noite · receita de controle especial', presc:30, disp:0, dec:'nao', caixas:'—', motivo:'receita de controle especial fora do prazo de validade', orient:'Levar a receita do clonazepam ao médico antes da próxima semana.'}
+    {nome:'Clonazepam 2 mg', pos:'1 comprimido à noite · receita de controle especial', presc:30, disp:0, dec:'nao', caixas:'—', motivo:'receita de controle especial fora do prazo de validade', orient:'Levar a receita do clonazepam ao médico antes da próxima semana.',
+      inc:{tipo:'validade', txt:'Receita de controle especial vencida (30 dias). Não existe correção possível pelo farmacêutico: só o prescritor reemite, e a paciente usa o medicamento há meses.', sug:'reemitir a receita de controle especial ou suspender formalmente'}}
   ];
   var BASE_ANEXOS = [
     {ic:'℞', nome:'Receita.jpg', sub:'Receita de controle especial · 2 vias · 02/12', on:true, req:true},
@@ -755,7 +856,8 @@
       itens: Proto.clone(BASE_ITENS),
       anexos: Proto.clone(BASE_ANEXOS),
       anam: ANAM.map(function(){ return false; }),
-      tags: [], orient:'', entregue:false
+      tags: [], orient:'', entregue:false,
+      interModo:'viva', imsgs:[], iresp:false, idigitando:false, iquando:'agora', ireaberto:false
     };
   }
   zerar();
@@ -839,18 +941,170 @@
   if($('dEncerrar')) $('dEncerrar').addEventListener('click', function(){ show('d2'); });
 
   // ── d2: liberação item por item ───────────────────────────────────────
+  // ── d4: interconsulta com o prescritor ────────────────────────────────
+  var INC_TIPO = {dose:'dose', validade:'validade', apresentacao:'apresentação', orientacao:'orientação'};
+  var CHAT_RESP = {
+    dose:'É 50 mg 1x ao dia — o 12/12h saiu errado na emissão. Corrijo a receita e assino agora; dispense para 30 dias e oriente a dose única da manhã.',
+    validade:'Reemito a receita de controle especial hoje e assino digitalmente — ela não deve ficar sem o clonazepam. Dispense assim que a via nova chegar ao seu sistema.',
+    apresentacao:'Pode dispensar a apresentação que a unidade tem, mantendo a dose diária que prescrevi. Corrijo a receita e assino.',
+    orientacao:'Sem alteração na prescrição. Oriente conforme o plano de uso e registre o que ela relatou.'
+  };
+  function incTodas(){ return ST.itens.filter(function(i){ return i.inc; }); }
+  function incAbertas(){ return ST.itens.filter(function(i){ return i.inc && !i.res; }); }
+  function chatHora(min){
+    var d = new Date(Date.now() + (min || 0) * 60000);
+    return Proto.pad(d.getHours()) + ':' + Proto.pad(d.getMinutes());
+  }
+  function chatRascunho(){
+    var ab = incAbertas();
+    if(!ab.length) return '';
+    return 'Dr. Hélio, dispensação assistida na UBS (D-042), paciente no totem. ' +
+      ab.map(function(it){ return it.nome + ': ' + it.inc.sug + '.'; }).join(' ') +
+      ' Pode confirmar ou corrigir? O item fica retido até sua resposta; o resto da receita já foi liberado.';
+  }
+  function renderChat(){
+    var th = $('chatThread'); if(!th) return;
+    th.innerHTML = '';
+    var sys = document.createElement('div');
+    sys.className = 'ib sys';
+    sys.innerHTML = '<p>Sem prescritor disponível agora. A pergunta segue por escrito, com a receita fotografada, os anexos e os itens retidos. <span class="mock">conversa fictícia</span></p>';
+    th.appendChild(sys);
+    ST.imsgs.forEach(function(m){
+      var el = document.createElement('div');
+      el.className = 'ib' + (m.de === 'farm' ? ' me' : '');
+      el.innerHTML = '<span class="who">' + (m.de === 'farm' ? 'Dra. Juliana R. · farmacêutica' : 'Dr. Hélio Maciel · prescritor') + '</span>' +
+        '<p>' + m.txt + '</p><span class="meta">' + m.hora + (m.de === 'farm' ? ' · enviada' : ' · respondida') + '</span>';
+      th.appendChild(el);
+    });
+    if(ST.idigitando){
+      var t = document.createElement('div');
+      t.className = 'typing'; t.textContent = 'Dr. Hélio Maciel está escrevendo…';
+      th.appendChild(t);
+    }
+    if(ST.iresp && !ST.ireaberto){
+      var nota = document.createElement('div');
+      nota.className = 'ib sys';
+      nota.innerHTML = '<p>Resposta recebida ainda no atendimento. A correção sai assinada pelo prescritor; registre a resolução item por item abaixo para liberar o que ficou retido.</p>';
+      th.appendChild(nota);
+    }
+    if(ST.ireaberto){
+      var re = document.createElement('div');
+      re.className = 'ib sys';
+      re.style.borderColor = 'var(--alert)';
+      re.innerHTML = '<p><b style="color:var(--alert)">Resposta fora do atendimento.</b> O paciente já tinha ido embora quando o prescritor respondeu. ' +
+        'O item segue retido no dispensário e alguém da unidade precisa chamar o paciente de volta — numa UBS sem farmacêutico, quem faz isso é o auxiliar.</p>' +
+        '<div class="row mt" style="gap:7px;flex-wrap:wrap">' +
+        '<button class="btn secondary sm" id="chatReabrir">Reabrir na fila da unidade</button>' +
+        '<button class="btn ghost sm" id="chatZap">Pedir ao auxiliar que avise o paciente</button></div>';
+      th.appendChild(re);
+      re.querySelector('#chatReabrir').addEventListener('click', function(){ show('a4'); });
+      re.querySelector('#chatZap').addEventListener('click', function(){
+        this.textContent = '✓ Pedido registrado'; this.disabled = true;
+      });
+    }
+    th.scrollTop = th.scrollHeight;
+    var sla = $('chatSla');
+    sla.className = 'badge ' + (ST.ireaberto ? 'warn' : (ST.iresp ? 'ok' : (ST.imsgs.length ? 'info' : 'warn')));
+    sla.textContent = ST.ireaberto ? 'respondido fora do atendimento'
+      : (ST.iresp ? 'respondido · prescritor assinou'
+      : (ST.imsgs.length ? 'enviada · aguardando resposta' : 'aguardando · até 4 h úteis'));
+    document.querySelectorAll('[data-iqdo]').forEach(function(x){ x.classList.toggle('on', x.dataset.iqdo === ST.iquando); });
+    var cx = $('chatTxt');
+    if(!ST.imsgs.length && !cx.value) cx.value = chatRascunho();
+    cx.placeholder = ST.imsgs.length ? 'Responder ao prescritor…' : 'Escreva a pergunta ao prescritor…';
+    $('chatEnviar').textContent = ST.imsgs.length ? 'Enviar nova mensagem' : 'Enviar ao prescritor';
+  }
+  function chatEnviar(){
+    var cx = $('chatTxt'); var txt = (cx.value || '').trim();
+    if(!txt) return;
+    ST.imsgs.push({de:'farm', txt:txt, hora:chatHora(0)});
+    cx.value = ''; ST.idigitando = true; ST.iresp = false; ST.ireaberto = false;
+    renderChat();
+    setTimeout(function(){
+      if(ST.interModo !== 'assinc'){ ST.idigitando = false; return; }
+      ST.idigitando = false;
+      var ab = incAbertas();
+      var tipo = ab.length ? ab[0].inc.tipo : 'orientacao';
+      var tarde = ST.iquando === 'depois';
+      ST.imsgs.push({
+        de:'presc',
+        txt:(CHAT_RESP[tipo] || CHAT_RESP.orientacao) + (tarde ? ' (Desculpe a demora, só vi agora entre consultas.)' : ''),
+        hora:chatHora(tarde ? 290 : 2)
+      });
+      ST.iresp = true; ST.ireaberto = tarde;
+      renderChat(); renderInter();
+    }, 2200);
+  }
+  function renderInter(){
+    var box = $('interItens'); if(!box) return;
+    box.innerHTML = '';
+    var todas = incTodas();
+    todas.forEach(function(it){
+      var el = document.createElement('div');
+      el.className = 'incit' + (it.res ? ' done' : '');
+      el.innerHTML = '<span class="tp">' + (INC_TIPO[it.inc.tipo] || it.inc.tipo) + '</span>' +
+        '<div class="bd"><b>' + it.nome + '</b>' +
+        '<small>' + it.inc.txt + '</small>' +
+        '<small>Proposta do farmacêutico: ' + it.inc.sug + '</small>' +
+        '<div class="row mt" style="gap:7px;flex-wrap:wrap">' +
+        '<button class="tgl' + (it.res === 'corrigida' ? ' on' : '') + '" data-r="corrigida">Prescritor corrigiu</button>' +
+        '<button class="tgl' + (it.res === 'validada' ? ' on' : '') + '" data-r="validada">Validada como está</button>' +
+        '<button class="tgl' + (it.res === 'orientada' ? ' on' : '') + '" data-r="orientada">Resolvido na orientação</button>' +
+        '</div></div>';
+      el.querySelectorAll('[data-r]').forEach(function(b){
+        b.addEventListener('click', function(){
+          it.res = (it.res === b.dataset.r) ? null : b.dataset.r;
+          renderInter(); renderLib();
+        });
+      });
+      box.appendChild(el);
+    });
+    if(!todas.length) box.innerHTML = '<p style="font-size:12px;color:var(--muted);line-height:1.6">Nenhuma divergência nesta receita — a interconsulta não é aberta.</p>';
+    var ab = incAbertas().length;
+    var tag = $('interStatus');
+    tag.className = 'badge ' + (ab ? 'warn' : 'ok');
+    tag.textContent = !todas.length ? 'sem pendência' : (ab ? ab + ' pendente(s)' : 'prescrição resolvida');
+    var viva = ST.interModo === 'viva';
+    $('interModoTxt').textContent = viva
+      ? '⌾ O prescritor atende na mesma rede e está alcançável. A sala paralela abre em segundos e o caso fecha com o paciente ainda no totem — é o cenário que o canal vende.'
+      : '⌾ Sem prescritor disponível, a pergunta vai por escrito com receita, anexos e nota do farmacêutico. A paciente leva o que não depende da resposta; o item retido fica para a volta.';
+    $('interEspera').textContent = viva ? 'Chamada em espera · 00:42' : 'Paciente liberado · resposta em até 4 h úteis';
+    $('interVideo').hidden = !viva;
+    $('interChat').hidden = viva;
+    $('interLadoTit').textContent = viva ? 'Sala paralela · farmacêutico e prescritor' : 'Pergunta escrita · farmacêutico e prescritor';
+    document.querySelectorAll('[data-imodo]').forEach(function(x){ x.classList.toggle('on', x.dataset.imodo === ST.interModo); });
+    if(!viva) renderChat();
+  }
+  document.querySelectorAll('[data-imodo]').forEach(function(b){
+    b.addEventListener('click', function(){ ST.interModo = b.dataset.imodo; renderInter(); });
+  });
+  document.querySelectorAll('[data-iqdo]').forEach(function(b){
+    b.addEventListener('click', function(){ ST.iquando = b.dataset.iqdo; renderChat(); });
+  });
+  if($('chatEnviar')) $('chatEnviar').addEventListener('click', chatEnviar);
+  if($('chatTxt')) $('chatTxt').addEventListener('keydown', function(e){
+    if((e.metaKey || e.ctrlKey) && e.key === 'Enter'){ e.preventDefault(); chatEnviar(); }
+  });
+
   function renderLib(){
     var box = $('libItems'); if(!box) return;
     box.innerHTML = '';
     ST.itens.forEach(function(it){
       var el = document.createElement('div');
-      el.className = 'ln' + Proto.triCls(it.dec, {parcialOk:true});
+      var retido = it.inc && !it.res;
+      el.className = 'ln' + (retido ? ' hold' : Proto.triCls(it.dec, {parcialOk:true}));
       var sub = it.dec === 'nao' ? ('Não liberado: ' + (it.motivo || 'motivo a registrar') + '.')
               : (it.dec === 'parcial' ? ('Liberação parcial: ' + it.disp + ' de ' + it.presc + ' comprimidos · estoque da unidade') : it.pos);
-      el.innerHTML = '<div class="qt">' + (it.dec === 'nao' ? '—' : qtd(it)) + '</div>' +
+      el.innerHTML = '<div class="qt">' + (retido ? '⇄' : (it.dec === 'nao' ? '—' : qtd(it))) + '</div>' +
         '<div class="tx"><b>' + it.nome + '</b><small>' + sub + '</small>' +
-        Proto.triHtml(it.dec, ['Liberar','Parcial','Não liberar'], {parcialOk:true}) + '</div>';
-      Proto.triBind(el, function(d){ it.dec = (it.dec === d) ? null : d; renderLib(); });
+        (retido
+          ? '<small style="color:var(--alert)"><b>Divergência de ' + (INC_TIPO[it.inc.tipo] || it.inc.tipo) + ':</b> ' + it.inc.txt +
+            ' O item fica retido: não sai do dispensário antes de falar com quem prescreveu.</small>' +
+            '<div class="row mt" style="gap:7px"><button class="btn secondary sm" data-go="d4">⇄ Interconsulta com o prescritor</button></div>'
+          : (it.inc ? '<small style="color:var(--success)">✓ Resolvido na interconsulta: ' +
+              ({corrigida:'o prescritor corrigiu e assinou', validada:'validada como está pelo prescritor', orientada:'resolvido na orientação'})[it.res] + '.</small>' : '') +
+            Proto.triHtml(it.dec, ['Liberar','Parcial','Não liberar'], {parcialOk:true})) + '</div>';
+      if(!retido) Proto.triBind(el, function(d){ it.dec = (it.dec === d) ? null : d; renderLib(); });
       box.appendChild(el);
     });
     var dec = ST.itens.filter(function(i){ return i.dec; }).length;
@@ -861,13 +1115,21 @@
       tag.className = 'badge ' + (dec === ST.itens.length ? 'ok' : (dec ? 'warn' : 'neutral'));
       tag.textContent = dec === ST.itens.length ? (lib + (lib===1?' liberado':' liberados') + ' · ' + neg + (neg===1?' negado':' negados')) : (dec + ' de ' + ST.itens.length + ' decididos');
     }
-    if($('kvEnc')) $('kvEnc').textContent = neg ? ('Sim · ' + neg + (neg > 1 ? ' itens' : ' item')) : 'Não';
+    if($('kvEnc')) $('kvEnc').textContent = incAbertas().length
+      ? ('Interconsulta aberta · ' + incAbertas().length + ' item(ns) retido(s)')
+      : (neg ? ('Sim · ' + neg + (neg > 1 ? ' itens' : ' item')) : 'Não');
     if($('orientTxt') && !$('orientTxt').value) $('orientTxt').value = orientAuto();
     if(dec === ST.itens.length && $('avisoLib')) $('avisoLib').style.display = 'none';
   }
   if($('orientAuto')) $('orientAuto').addEventListener('click', function(){ $('orientTxt').value = orientAuto(); ST.orient = ''; });
   if($('orientTxt')) $('orientTxt').addEventListener('input', function(){ ST.orient = this.value; });
   if($('btnLiberar')) $('btnLiberar').addEventListener('click', function(){
+    if(incAbertas().length){
+      $('avisoLib').textContent = '⚠ Há ' + incAbertas().length + ' item(ns) com divergência na receita. Resolva na interconsulta com o prescritor antes de liberar para o balcão.';
+      $('avisoLib').style.display = 'flex';
+      return;
+    }
+    $('avisoLib').textContent = '⚠ Decida todos os itens antes de liberar para o balcão.';
     if(ST.itens.some(function(i){ return !i.dec; })){ $('avisoLib').style.display = 'flex'; return; }
     ST.orient = $('orientTxt').value;
     show('e1');
@@ -921,9 +1183,12 @@
     zerar();
     ['cf1','cf2','cf3'].forEach(function(id){ if($(id)) $(id).checked = false; });
     if($('orientTxt')) $('orientTxt').value = '';
+    if($('chatTxt')) $('chatTxt').value = '';
+    document.querySelectorAll('[data-imodo]').forEach(function(x){ x.classList.toggle('on', x.dataset.imodo === 'viva'); });
+    document.querySelectorAll('[data-iqdo]').forEach(function(x){ x.classList.toggle('on', x.dataset.iqdo === 'agora'); });
     ['avisoAnexo','avisoLib','avisoEnt'].forEach(function(id){ if($(id)) $(id).style.display = 'none'; });
     document.querySelectorAll('[data-dtag]').forEach(function(x){ x.classList.remove('on'); });
-    renderAnexos(); renderRx(); renderConsole(); renderLib(); renderSep(); renderComprovante();
+    renderAnexos(); renderRx(); renderConsole(); renderLib(); renderInter(); renderSep(); renderComprovante();
     show('a1');
   }
   Proto.wireReset('reset', recomecar);
@@ -944,6 +1209,7 @@
     if(id === 'a2'){ renderAnexos(); renderRx(); }
     if(id === 'd3'){ renderConsole(); }
     if(id === 'd2'){ renderLib(); }
+    if(id === 'd4'){ renderInter(); }
     if(id === 'e1'){ renderSep(); }
     if(id === 'e2'){ renderComprovante(); }
   }
@@ -952,8 +1218,10 @@
   document.querySelectorAll('.navlink').forEach(function(b){
     b.addEventListener('click', function(){ show(b.dataset.screen); });
   });
-  document.querySelectorAll('[data-go]').forEach(function(b){
-    b.addEventListener('click', function(){ show(b.dataset.go); });
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('[data-go]');
+    if(!b || b.classList.contains('off')) return;
+    show(b.dataset.go);
   });
   document.getElementById('prev').addEventListener('click', function(){
     var i = order.indexOf(current()); if(i > 0) show(order[i-1]);
@@ -1000,7 +1268,7 @@
     });
   });
 
-  renderAnexos(); renderRx(); renderConsole(); renderLib(); renderSep(); renderComprovante();
+  renderAnexos(); renderRx(); renderConsole(); renderLib(); renderInter(); renderSep(); renderComprovante();
 
   show((window.location.hash || '').slice(1) || 'a1');
 })();

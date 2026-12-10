@@ -21,7 +21,7 @@ prototipo/
 ├── caf/                       Central de Abastecimento Farmacêutico (14 telas)
 ├── farmacias-parceiras/       loja: totem, balcão assistido, estoque (34 telas)
 ├── remedio-em-casa/           entrega domiciliar com consulta (10 telas)
-├── dispensacao-assistida/     unidade sem farmacêutico presente (13 telas)
+├── dispensacao-assistida/     unidade sem farmacêutico presente (15 telas)
 └── plataforma/                a tese: um sistema, vários canais (7 telas)
 ```
 
