@@ -324,6 +324,7 @@
         <div class="row" style="justify-content:center;gap:8px;margin-top:12px">
           <button class="btn ghost sm" id="acelerarFila">Adiantar a fila (demo)</button>
         </div>
+        <div class="spin" style="margin-top:14px" id="filaSpin"></div>
       </div>
 
       <div class="split mt">
@@ -342,11 +343,9 @@
         </div>
       </div>
 
-      <div class="note info mt">⌾ A fila é a mesma dos outros canais: o paciente da CAF entra por ordem de chegada, sem agendamento e sem pagar nada.</div>
+      <div class="note info mt"><div>⌾ A fila é a mesma dos outros canais: o paciente da CAF entra por ordem de chegada, sem agendamento e sem pagar nada. Quando chega a vez, <b>o vídeo abre sozinho</b> — paciente de pé no totem não deveria precisar apertar nada para ser atendido.</div></div>
 
-      <div class="row end mt2">
-        <button class="btn primary" id="btnMinhaVez" data-go="f1">Chegou a minha vez</button>
-      </div>
+      <div class="note ok mt" id="filaAviso" style="display:none"><div>✓ É a sua vez. O atendimento abre nesta tela em instantes — não saia do totem.</div></div>
     </div>
   </section>
 
@@ -1213,7 +1212,9 @@
     $('filaKicker').textContent = ST.fila > 0 ? 'Você está na fila' : 'É a sua vez';
     $('filaMin').textContent = ST.fila > 0 ? (ST.fila * 3) + ' minutos' : 'agora';
     $('filaBar').style.width = Math.max(8, 100 - ST.fila * 28) + '%';
-    $('btnMinhaVez').textContent = ST.fila > 0 ? 'Chegou a minha vez' : 'Entrar no atendimento';
+    var av = $('filaAviso'), sp = $('filaSpin');
+    if(av) av.style.display = ST.fila > 0 ? 'none' : '';
+    if(sp) sp.style.visibility = ST.fila > 0 ? '' : 'hidden';
   }
   function renderFicha(){
     var integrais = ST.itens.filter(function(i){ return i.dec === 'ok'; }).length;
@@ -1230,7 +1231,13 @@
       '<div class="kv"><span>Retiradas anteriores</span><b>3 nos últimos 6 meses · intervalo irregular</b></div>';
   }
   function tickFila(){
-    if(ST.fila > 0){ ST.fila--; renderFila(); }
+    if(ST.fila > 0){
+      ST.fila--; renderFila();
+      // chegou a vez: a chamada abre sozinha, o paciente não precisa confirmar nada
+      if(ST.fila === 0) setTimeout(function(){
+        if(document.querySelector('.screen.on').id === 's7') show('s8');
+      }, 2200);
+    }
   }
   $('acelerarFila').addEventListener('click', tickFila);
 
