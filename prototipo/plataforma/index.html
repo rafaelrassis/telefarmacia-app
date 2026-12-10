@@ -38,6 +38,7 @@
   <div class="navgroup">
     <span>Escala</span>
     <button class="navlink" data-screen="p8"><i>8</i>Um atendimento, várias origens</button>
+    <button class="navlink" data-screen="p9"><i>⇄</i>A interconsulta é transversal</button>
     <button class="navlink" data-screen="p7"><i>◧</i>Canal novo é configuração</button>
   </div>
 
@@ -384,6 +385,65 @@
     </div>
   </section>
 
+  <!-- ═══════ 9 · A INTERCONSULTA É TRANSVERSAL ═══════ -->
+  <section class="screen" id="p9">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta</div>
+      <span class="mock">◆ dados fictícios</span>
+    </div>
+    <div class="body">
+      <p class="kicker">A tese, no ponto mais difícil</p>
+      <h2 class="title">A interconsulta é transversal, não um recurso de canal</h2>
+      <p class="lead">Ela já aparece em três dos cinco canais e vai aparecer no quarto. O componente é um só: o farmacêutico abre uma sala paralela com um médico, sem o paciente, e volta com a conduta. O que muda por canal é <b>quem é esse médico</b> — e é isso que muda o enquadramento, o custo e quem assina.</p>
+
+      <div class="card mt2">
+        <div class="row between mb"><b style="font-size:13px">O mesmo componente, quatro contextos</b><span class="mock">quadro ilustrativo</span></div>
+        <div class="scrollx">
+          <table class="tb tight">
+            <tr><th>Canal</th><th>Quem é o médico</th><th>O que ele faz</th><th>Vínculo com o paciente</th><th>Custo para nós</th></tr>
+            <tr><td><b>Farmácia parceira</b></td><td><span class="badge warn">Corpo clínico nosso</span></td><td>Apoia a decisão do farmacêutico</td><td>Nenhum · nunca atendeu</td><td>Plantão contratado</td></tr>
+            <tr><td><b>CAF</b></td><td><span class="badge neutral">Prescritor da rede</span></td><td>Corrige ou valida a receita que ele emitiu</td><td>Atendeu hoje, na mesma rede</td><td>Zero · é da rede</td></tr>
+            <tr><td><b>Unidade sem farmacêutico</b></td><td><span class="badge neutral">Prescritor da rede</span></td><td>Resolve divergência antes da liberação</td><td>Atendeu, prescreveu</td><td>Zero · é da rede</td></tr>
+            <tr><td><b>Remédio em Casa</b></td><td><span class="badge info">Prescritor · a definir</span></td><td>Polifarmácia e receita antiga do acamado</td><td>Prescreveu, muitas vezes distante</td><td>A definir no piloto</td></tr>
+          </table>
+        </div>
+        <div class="note warn mt">▲ A linha do domiciliar é a única sem interconsulta hoje — e é o caso mais provável de todos: paciente acamado, polifarmácia, prescritor longe. É a próxima a receber o componente.</div>
+      </div>
+
+      <div class="grid g3 mt2">
+        <div class="card">
+          <span class="badge info">Igual em todos</span>
+          <h4 style="font-family:var(--font-heading);font-size:14.5px;font-weight:700;margin:9px 0 6px">A regra do paciente</h4>
+          <p style="font-size:12px;color:var(--muted);line-height:1.55">O paciente nunca entra na sala com o médico. Se ele entra e o médico fala do caso dele, o médico atendeu — e aí é telemedicina, com inscrição no CRM, diretor técnico, prontuário médico e outro preço. Um componente, uma regra, cinco canais.</p>
+        </div>
+        <div class="card">
+          <span class="badge info">Igual em todos</span>
+          <h4 style="font-family:var(--font-heading);font-size:14.5px;font-weight:700;margin:9px 0 6px">Ao vivo ou por escrito</h4>
+          <p style="font-size:12px;color:var(--muted);line-height:1.55">Médico disponível vira sala ao vivo e o caso fecha no mesmo atendimento. Indisponível vira pergunta escrita com a mesma thread, o mesmo anexo e o mesmo registro — e o caso que responde tarde volta para a fila como reaberto.</p>
+        </div>
+        <div class="card">
+          <span class="badge warn">Muda por canal</span>
+          <h4 style="font-family:var(--font-heading);font-size:14.5px;font-weight:700;margin:9px 0 6px">Quem pode alterar a receita</h4>
+          <p style="font-size:12px;color:var(--muted);line-height:1.55">Só quem prescreveu. Na CAF e na unidade, o médico da sala é o próprio prescritor, então a correção sai assinada por ele. Na farmácia, o médico não prescreve para quem não atendeu — o desfecho é encaminhamento, não receita.</p>
+        </div>
+      </div>
+
+      <div class="card mt2">
+        <div class="row between mb"><b style="font-size:13px">Por que isso importa para quem investe</b><span class="mock">tese, não medição</span></div>
+        <div class="kv"><span>Para o produto</span><b>Um componente a manter, não três implementações</b></div>
+        <div class="kv"><span>Para o farmacêutico</span><b>Mesmo gesto em qualquer canal, um treinamento</b></div>
+        <div class="kv"><span>Para a venda</span><b>Não vendemos telemedicina: vendemos farmacêutico com retaguarda</b></div>
+        <div class="kv"><span>Para o custo</span><b>Nos canais públicos o médico é da rede — retaguarda sem plantão</b></div>
+        <div class="kv"><span>Para o risco</span><b>Uma regra para auditar, não uma por contrato</b></div>
+      </div>
+
+      <div class="split mt2">
+        <div class="note info"><span>▪</span><div><b>É o segundo componente a unificar.</b> Depois da sala de atendimento, a interconsulta é o que mais se repete entre canais. No código real ela precisa nascer uma vez, com o médico como parâmetro do contrato — não copiada canal a canal, como está nos protótipos.</div></div>
+        <div class="note warn"><span>▲</span><div><b>Pendência que vale dinheiro.</b> O enquadramento da interconsulta farmacêutico–médico (CFM nº 2.314/2022) não está validado, e é diferente nos dois casos: médico nosso exige inscrição da empresa no CRM e diretor técnico médico; médico da rede pública, provavelmente não. Vale perguntar ao CRM e ao CRF separadamente, antes de vender os dois.</div></div>
+      </div>
+    </div>
+  </section>
+
   <!-- ═══════ 7 · CANAL NOVO É CONFIGURAÇÃO ═══════ -->
   <section class="screen" id="p7">
     <div class="appbar">
@@ -443,7 +503,7 @@
 
 <script>
 (function(){
-  var order = ['p1','p2','p3','p4','p5','p6','p8','p7'];
+  var order = ['p1','p2','p3','p4','p5','p6','p8','p9','p7'];
   var names = {
     p1:['1 · A tese','Cinco portas, um núcleo'],
     p2:['2 · A tese','O paciente é o mesmo'],
@@ -452,6 +512,7 @@
     p5:['5 · Parametrização','Uma pessoa, dois canais'],
     p6:['Comercial','Quem paga em cada canal'],
     p8:['A tese','Um atendimento, várias origens'],
+    p9:['A tese','A interconsulta é transversal'],
     p7:['Escala','Canal novo é configuração']
   };
   var nav = document.getElementById('nav');

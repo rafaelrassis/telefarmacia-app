@@ -616,18 +616,23 @@
     </div>
     <div class="body">
       <div class="pharm mb"><div class="mk">V</div>Vida Plena · Centro</div>
+      <div class="row" style="gap:7px">
+        <button class="tgl on" data-cwc="aberto">Plantão aberto</button>
+        <button class="tgl" data-cwc="fechado">Fora do plantão</button>
+      </div>
       <div class="wait" style="padding:30px 20px 10px">
         <div class="spin" id="cwSpin"></div>
         <span class="badge info" id="cwPos"><span class="dot"></span>2º na fila</span>
         <div class="tm" id="cwTempo">00:00</div>
         <p style="font-size:13.5px;color:var(--muted)" id="cwMsg">Procurando um farmacêutico livre…</p>
-        <div class="row mt2" style="justify-content:center">
+        <div class="row mt2" style="justify-content:center" id="cwAcoes">
           <button class="btn primary off" id="cwGo">Aguardando o aceite</button>
           <button class="btn secondary sm" id="cwAdiantar">Adiantar</button>
           <button class="btn ghost sm" data-go="c2">Sair da fila</button>
         </div>
         <span class="mock" style="margin-top:12px">fila fictícia</span>
       </div>
+      <div id="cwFora"></div>
 
       <div class="card">
         <div class="row between mb"><b style="font-size:13px">O que o farmacêutico já recebeu</b><span class="mock">dados fictícios</span></div>
@@ -1588,10 +1593,10 @@
       <div class="grid g2 mt2" style="align-items:start">
         <div class="card">
           <div class="row between mb"><b style="font-size:13px">Sua dúvida</b><span class="mock">campos fictícios</span></div>
-          <div class="field"><label>Pergunta ao médico*</label><textarea class="inp" placeholder="Em uma frase: o que você precisa decidir e não consegue decidir sozinho."></textarea></div>
+          <div class="field"><label>Pergunta ao médico*</label><textarea class="inp" id="duPerg" placeholder="Em uma frase: o que você precisa decidir e não consegue decidir sozinho."></textarea></div>
           <div class="grid g2 mt">
-            <div class="field"><label>Categoria*</label><select class="inp"><option>Selecione</option><option>Ajuste de dose</option><option>Interação medicamentosa</option><option>Sintoma fora do escopo farmacêutico</option><option>Necessidade de exame</option><option>Suspeita de reação adversa</option><option>Dúvida sobre encaminhamento</option><option>Dúvida sobre substituição por item disponível</option></select></div>
-            <div class="field"><label>Conduta que você pretende*</label><input class="inp" placeholder="O que você faria se não houvesse médico"></div>
+            <div class="field"><label>Categoria*</label><select class="inp" id="duCat"><option>Selecione</option><option>Ajuste de dose</option><option>Interação medicamentosa</option><option>Sintoma fora do escopo farmacêutico</option><option>Necessidade de exame</option><option>Suspeita de reação adversa</option><option>Dúvida sobre encaminhamento</option><option>Dúvida sobre substituição por item disponível</option></select></div>
+            <div class="field"><label>Conduta que você pretende*</label><input class="inp" id="duCond" placeholder="O que você faria se não houvesse médico"></div>
           </div>
           <div class="note info mt">⌾ Categoria é lista fechada, não texto livre. Se nascer livre no piloto, em seis meses não existe base de dúvidas, não existe treinamento e a taxa de escalonamento não cai.</div>
           <div class="note warn mt">⚠ O campo "conduta que você pretende" é o que torna a interconsulta rápida: o médico confirma ou corrige, em vez de reconstruir o raciocínio do zero.</div>
@@ -1616,8 +1621,9 @@
             <b style="font-size:13px;display:block;margin-bottom:10px">Como quer a resposta</b>
             <div class="list">
               <button class="item" data-go="b10"><div class="av">◉</div><div class="meta"><b>Ao vivo, agora</b><small>Paciente fica em espera na chamada. Para o que impede concluir o atendimento.</small></div></button>
-              <button class="item" data-go="ra" data-async><div class="av">✉</div><div class="meta"><b>Por escrito, assíncrono</b><small>Conclui o atendimento, o médico responde depois e você retorna o contato.</small></div></button>
+              <button class="item" data-go="ra" data-async id="duAsync"><div class="av">✉</div><div class="meta"><b>Por escrito, assíncrono</b><small>Conclui o atendimento, o médico responde depois e você retorna o contato.</small></div></button>
             </div>
+            <div id="duBloqueio"></div>
             <div class="note info mt">⌾ Assíncrono é o padrão sugerido: tira pressão do plantão e derruba o custo do canal mais do que qualquer outra medida. Ao vivo só quando a resposta muda o que o paciente leva hoje.</div>
           </div>
 
@@ -1732,26 +1738,34 @@
 
       <div class="grid g2 mt2" style="align-items:start">
         <div>
-          <div class="card">
-            <div class="row between mb"><b style="font-size:13px">A dúvida enviada</b><span class="mock">conteúdo fictício</span></div>
-            <div class="kv"><span>Caso</span><b>Paciente Exemplo 3 · Vida Plena · Centro</b></div>
-            <div class="kv"><span>Categoria</span><b>Ajuste de dose</b></div>
-            <div class="kv"><span>Conduta pretendida</span><b>Registrada pelo farmacêutico</b></div>
-            <div class="kv"><span>Enviada em</span><b>00/00 às 00:00</b></div>
-            <div class="kv"><span>Respondida em</span><b>00/00 às 00:00 · 00 h depois</b></div>
+          <span class="badge info mb" id="raTit">Thread com o médico de plantão · sem o paciente</span>
+          <div class="ichat" id="raChat">
+            <div class="ih">
+              <div class="av">RM</div>
+              <div style="flex:1;min-width:0"><b>Dr. Ricardo Moura · CRM 00000</b><small>clínico · corpo clínico FarmaConsulta · sem o paciente</small></div>
+              <span class="badge warn" id="raSla">aguardando · meta de 4 h</span>
+            </div>
+            <div class="thread" id="raThread"></div>
+            <div class="comp">
+              <textarea id="raTxt" placeholder="Escreva a dúvida ao médico…"></textarea>
+              <div class="row" style="gap:7px;flex-wrap:wrap">
+                <button class="tgl on" data-raq="agora">Paciente ainda na loja</button>
+                <button class="tgl" data-raq="depois">Paciente já foi embora</button>
+              </div>
+              <div class="row between" style="gap:8px">
+                <span style="font-size:10.5px;color:var(--muted)">Triagem, sinais vitais, documentos e histórico da rede seguem anexados</span>
+                <button class="btn primary sm" id="raEnviar">Enviar ao médico</button>
+              </div>
+              <p style="font-size:10.5px;color:var(--muted);line-height:1.5;margin:0">⌾ As 4 h são meta do piloto. Aqui o médico é do nosso corpo clínico, então o prazo pode ser contratado de verdade — diferente da CAF, onde o prescritor é da rede.</p>
+            </div>
           </div>
 
           <div class="card">
-            <div class="row between mb"><b style="font-size:13px">Resposta do médico</b><span class="badge neutral">Dr. Ricardo Moura · CRM 00000</span></div>
-            <div class="term">
-              <b>Orientação ao farmacêutico</b><br>
-              Texto ilustrativo da resposta clínica, com a confirmação ou correção da conduta pretendida, o que observar no retorno e em que situação encaminhar a consulta médica.
-              <h5>Limite registrado</h5>
-              Orientação dirigida ao farmacêutico. Não constitui prescrição médica nem atendimento ao paciente.
-              <span class="mock mt">texto ilustrativo</span>
-            </div>
-            <div class="note ok mt">✓ Resposta anexada ao prontuário do atendimento, junto com a dúvida original.</div>
+            <div class="row between mb"><b style="font-size:13px">A dúvida enviada</b><span class="mock">conteúdo fictício</span></div>
+            <div id="raResumo"></div>
           </div>
+
+          <div class="note warn mt">⚠ Limite registrado na thread: orientação dirigida ao farmacêutico. Não constitui prescrição médica nem atendimento ao paciente — o médico não prescreve para quem não atendeu.</div>
         </div>
 
         <div>
@@ -2375,7 +2389,9 @@
       docs: [{t:'Exame · documento 1', d:'PDF · enviado pelo celular'},
              {t:'Receita anterior',    d:'JPG · foto no balcão'}],
       pag: null, pagOk: false, seg: 0, rx: [],
-      twSeg: 0, fim: null, cgSeg: 90, cgAberto: false, cwSeg: 0, cwAceito: false
+      twSeg: 0, fim: null, cgSeg: 90, cgAberto: false, cwSeg: 0, cwAceito: false,
+      cwCenario: 'aberto', urgencia: false,
+      raMsgs: [], raResp: false, raDigitando: false, raQuando: 'agora', raReaberto: false, raZap: false, raDraft: ''
     };
   });
   var ST = E.st;
@@ -2632,6 +2648,26 @@
 
   /* ── cw · espera do falar agora até o farmacêutico aceitar ───────────── */
   function renderEspCel(){
+    document.querySelectorAll('[data-cwc]').forEach(function(x){ x.classList.toggle('on', x.dataset.cwc === ST.cwCenario); });
+    var fora = ST.cwCenario === 'fechado';
+    var fb = $('cwFora'), ac = $('cwAcoes'), sp0 = $('cwSpin');
+    if(fb) fb.innerHTML = fora
+      ? '<div class="card"><div class="row between mb"><b style="font-size:13px">Nenhum farmacêutico de plantão agora</b><span class="badge warn">21:40</span></div>' +
+        '<p style="font-size:11.5px;color:var(--muted);line-height:1.6">O plantão da rede atende das 08:00 às 20:00. Em vez de deixar o paciente numa fila que não anda, o app oferece o primeiro horário livre e registra a intenção de atendimento.</p>' +
+        '<div class="list mt"><button class="item" data-go="cg"><div class="av">▦</div><div class="meta"><b>Agendar para amanhã, 08:30</b><small>Primeiro horário livre na Vida Plena · Centro.</small></div></button>' +
+        '<button class="item" data-go="c3"><div class="av">⌾</div><div class="meta"><b>Escolher outro horário</b><small>Abre a agenda completa dos farmacêuticos da loja.</small></div></button>' +
+        '<button class="item" data-go="t3"><div class="av">▶</div><div class="meta"><b>Ir até a loja agora</b><small>No totem o atendimento é imediato no horário de funcionamento.</small></div></button></div>' +
+        '<div class="note warn mt">⚠ Fila sem plantão é a pior tela do produto: o paciente espera por algo que não vai acontecer e desiste do canal. Aqui a ausência de farmacêutico virou oferta, não espera.</div></div>'
+      : '';
+    if(ac) ac.style.display = fora ? 'none' : '';
+    if(sp0) sp0.style.display = fora ? 'none' : '';
+    if(fora){
+      var pos0 = $('cwPos'), m0 = $('cwMsg'), tm0 = $('cwTempo');
+      if(pos0){ pos0.className = 'badge warn'; pos0.innerHTML = '<span class="dot"></span>Fora do horário de plantão'; }
+      if(m0) m0.textContent = 'Ninguém disponível para atender agora.';
+      if(tm0) tm0.textContent = '--:--';
+      return;
+    }
     var t = $('cwTempo'); if(t) t.textContent = Proto.mmss(ST.cwSeg);
     if(ST.cwSeg >= 10) ST.cwAceito = true;
     var pos = $('cwPos'), m = $('cwMsg'), go = $('cwGo'), sp = $('cwSpin'), ad = $('cwAdiantar');
@@ -2648,6 +2684,128 @@
       go.textContent = ST.cwAceito ? 'Entrar na chamada' : 'Aguardando o aceite';
     }
     if(ad) ad.style.display = ST.cwAceito ? 'none' : '';
+  }
+
+  /* ── du · urgência bloqueia o assíncrono de verdade ──────────────────── */
+  function lerUrgencia(){
+    var marc = false;
+    document.querySelectorAll('#du [data-exclusive-group] input').forEach(function(cb){
+      if(cb.checked && !cb.hasAttribute('data-exclusive')) marc = true;
+    });
+    ST.urgencia = marc;
+  }
+  function renderDuvida(){
+    lerUrgencia();
+    var a = $('duAsync'), box = $('duBloqueio');
+    if(a) a.classList.toggle('off', ST.urgencia);
+    if(box) box.innerHTML = ST.urgencia
+      ? '<div class="note warn mt">✕ Sinal de alarme marcado: a resposta por escrito está <b>bloqueada</b>. Só sala ao vivo ou encaminhamento ao serviço presencial. O app não oferece a fila de horas para caso agudo.</div>'
+      : '';
+  }
+  function duCampo(id, pad){
+    var el = $(id); var v = el ? (el.value || '').trim() : '';
+    if(el && el.tagName === 'SELECT' && /selecione/i.test(v)) v = '';
+    return v || pad;
+  }
+
+  /* ── ra · interconsulta assíncrona: thread real com o médico ──────────── */
+  var RA_RESP = {
+    'Ajuste de dose':'Confirmo a sua conduta: pode manter a dose que você propôs e orientar o paciente a tomar sempre no mesmo horário. Se a pressão não ceder em 7 dias, aí sim encaminhe para consulta — eu não prescrevo para quem não atendi.',
+    'Interação medicamentosa':'A interação existe mas é de baixa relevância nessa combinação. Oriente o intervalo de 2 h entre as tomadas e registre. Se aparecer sintoma novo, suspenda o item e me avise pelo mesmo canal.',
+    'Sintoma fora do escopo farmacêutico':'Esse quadro precisa de exame físico. Não é caso de orientação farmacêutica nem de receita minha: encaminhe para consulta médica e registre o encaminhamento no atendimento.',
+    'Necessidade de exame':'Faz sentido o exame que você pensou, mas o pedido tem que sair de quem vai avaliar o resultado. Encaminhe para consulta e deixe registrado o que você já mediu na loja — economiza tempo do colega.',
+    'Suspeita de reação adversa':'Concordo com a suspeita. Suspender o item, registrar a notificação e encaminhar para reavaliação do prescritor. Não substitua por conta — a troca é de quem prescreveu.',
+    'Dúvida sobre encaminhamento':'Pelo que você descreveu, dá para resolver na loja hoje: oriente e marque o retorno. Encaminhamento só se o sintoma persistir depois do intervalo que vocês combinaram.',
+    'Dúvida sobre substituição por item disponível':'Pode orientar a apresentação disponível na loja, é equivalente para esse uso. Deixe claro na orientação que foi substituição de apresentação, não mudança de tratamento.',
+    '_':'Confirmo a conduta que você pretendia. Oriente, registre e marque o retorno. Se o quadro mudar, abra nova dúvida pelo mesmo canal — e lembre que eu oriento você, não atendo o paciente.'
+  };
+  function raHora(min){
+    var d = new Date(Date.now() + (min || 0) * 60000);
+    return Proto.pad(d.getHours()) + ':' + Proto.pad(d.getMinutes());
+  }
+  function raRascunho(){
+    var cat = duCampo('duCat', 'Ajuste de dose');
+    var perg = duCampo('duPerg', '');
+    var cond = duCampo('duCond', 'orientar e marcar retorno');
+    var q = ST.queixa.trim() || 'dúvida sobre medicamento';
+    return (perg ? perg + ' ' : 'Dr. Ricardo, caso do balcão assistido da Vida Plena · Centro. Queixa: ' + q + '. ') +
+      'Categoria: ' + cat + '. Minha conduta pretendida: ' + cond + '. Pode confirmar ou corrigir? Triagem e sinais vitais estão anexados.';
+  }
+  function raBolha(cls, html){
+    var el = document.createElement('div'); el.className = cls; el.innerHTML = html; return el;
+  }
+  function renderRa(){
+    var th = $('raThread'); if(!th) return;
+    th.innerHTML = '';
+    th.appendChild(raBolha('ib sys', '<p>Sem médico de plantão livre agora. A dúvida segue por escrito, com a triagem, os sinais vitais medidos na loja e os documentos anexados. <span class="mock">conversa fictícia</span></p>'));
+    ST.raMsgs.forEach(function(m){
+      th.appendChild(raBolha('ib' + (m.de === 'farm' ? ' me' : ''),
+        '<span class="who">' + (m.de === 'farm' ? 'Dra. Juliana Prado · farmacêutica' : 'Dr. Ricardo Moura · plantão clínico') + '</span>' +
+        '<p>' + m.txt + '</p><span class="meta">' + m.hora + (m.de === 'farm' ? ' · enviada' : ' · respondida') + '</span>'));
+    });
+    if(ST.raDigitando) { var t = raBolha('typing', ''); t.textContent = 'Dr. Ricardo Moura está escrevendo…'; th.appendChild(t); }
+    if(ST.raResp && !ST.raReaberto){
+      th.appendChild(raBolha('ib sys', '<p>Resposta recebida com o paciente ainda na loja: a conduta volta para a sala e o atendimento fecha hoje, sem segundo contato.</p>'));
+    }
+    if(ST.raReaberto){
+      var re = raBolha('ib sys',
+        '<p><b style="color:var(--alert)">Resposta fora do atendimento.</b> O paciente já tinha saído da loja quando o médico respondeu. ' +
+        'O atendimento foi concluído sem a conduta confirmada, e agora alguém tem que retornar o contato — ' +
+        'o caso volta para a <b>fila da loja</b> como reaberto.</p>' +
+        '<div class="row mt" style="gap:7px;flex-wrap:wrap">' +
+        '<button class="btn secondary sm" id="raReabrir">Reabrir na fila da loja</button>' +
+        '<button class="btn ghost sm" id="raZap">' + (ST.raZap ? '✓ Aviso registrado' : 'Avisar o paciente por WhatsApp') + '</button></div>');
+      re.style.borderColor = 'var(--alert)';
+      th.appendChild(re);
+    }
+    th.scrollTop = th.scrollHeight;
+    var sla = $('raSla');
+    if(sla){
+      sla.className = 'badge ' + (ST.raReaberto ? 'warn' : (ST.raResp ? 'ok' : (ST.raMsgs.length ? 'info' : 'warn')));
+      sla.textContent = ST.raReaberto ? 'respondido fora do atendimento'
+        : (ST.raResp ? 'respondido · dentro da meta'
+        : (ST.raMsgs.length ? 'enviada · aguardando resposta' : 'aguardando · meta de 4 h'));
+    }
+    document.querySelectorAll('[data-raq]').forEach(function(x){ x.classList.toggle('on', x.dataset.raq === ST.raQuando); });
+    var cx = $('raTxt');
+    if(cx){
+      // regera o rascunho enquanto o farmacêutico não editou nem enviou nada
+      if(!ST.raMsgs.length && (!cx.value || cx.value === ST.raDraft)){
+        ST.raDraft = raRascunho(); cx.value = ST.raDraft;
+      }
+      cx.placeholder = ST.raMsgs.length ? 'Responder ao médico…' : 'Escreva a dúvida ao médico…';
+    }
+    var bt = $('raEnviar'); if(bt) bt.textContent = ST.raMsgs.length ? 'Enviar nova mensagem' : 'Enviar ao médico';
+    var rs = $('raResumo');
+    if(rs){
+      var resp = ST.raMsgs.filter(function(m){ return m.de === 'med'; });
+      rs.innerHTML =
+        kv('Caso', pnome() + ' · Vida Plena · Centro') +
+        kv('Categoria', duCampo('duCat', '<span style="color:var(--muted)">não selecionada na abertura</span>')) +
+        kv('Conduta pretendida', duCampo('duCond', '<span style="color:var(--muted)">não registrada</span>')) +
+        kv('Enviada em', ST.raMsgs.length ? ST.raMsgs[0].hora : '—') +
+        kv('Respondida em', resp.length ? resp[resp.length-1].hora + (ST.raReaberto ? ' · ~5 h depois' : ' · minutos depois') : 'aguardando') +
+        kv('Mensagens na thread', ST.raMsgs.length || '—');
+    }
+  }
+  function raEnviar(){
+    var cx = $('raTxt'); var txt = (cx.value || '').trim();
+    if(!txt) return;
+    ST.raMsgs.push({de:'farm', txt:txt, hora:raHora(0)});
+    cx.value = ''; ST.raDigitando = true; ST.raResp = false; ST.raReaberto = false; ST.raZap = false;
+    renderRa();
+    setTimeout(function(){
+      ST.raDigitando = false;
+      var cat = duCampo('duCat', '');
+      var tarde = ST.raQuando === 'depois';
+      ST.raMsgs.push({
+        de:'med',
+        txt: (RA_RESP[cat] || RA_RESP._) + (tarde ? ' (Desculpe a demora, só consegui olhar agora entre atendimentos.)' : ''),
+        hora: raHora(tarde ? 295 : 3)
+      });
+      ST.raResp = true; ST.raReaberto = tarde;
+      renderRa();
+    }, 2200);
   }
 
   /* ── ligações ────────────────────────────────────────────────────────── */
@@ -2685,17 +2843,28 @@
     if(t.closest('#cgEntrar') && ST.cgAberto) show('c4');
     if(t.closest('#cwAdiantar')){ ST.cwSeg = 10; ST.cwAceito = true; renderEspCel(); }
     if(t.closest('#cwGo') && ST.cwAceito) show('c4');
+    var cwc = t.closest('[data-cwc]');
+    if(cwc){ ST.cwCenario = cwc.dataset.cwc; renderEspCel(); }
+    var raq = t.closest('[data-raq]');
+    if(raq){ ST.raQuando = raq.dataset.raq; renderRa(); }
+    if(t.closest('#raEnviar')) raEnviar();
+    if(t.closest('#raReabrir')) show('fl');
+    if(t.closest('#raZap')){ ST.raZap = true; renderRa(); }
   });
   document.addEventListener('input', function(e){
     if(e.target.closest('#b5')) renderTriagemHooks();
   });
   document.addEventListener('change', function(e){
     if(e.target.closest('#b5')) renderTriagemHooks();
+    if(e.target.closest('#du')) renderDuvida();
   });
 
   Proto.wireReset('reset', function(){
     ST = E.reset();
-    ['ftQueixa','ftGlicV','ftPa','ftTemp'].forEach(function(id){ var el = $(id); if(el) el.value = ''; });
+    ['ftQueixa','ftGlicV','ftPa','ftTemp','duPerg','duCond','raTxt'].forEach(function(id){ var el = $(id); if(el) el.value = ''; });
+    var dc = $('duCat'); if(dc) dc.selectedIndex = 0;
+    document.querySelectorAll('[data-raq]').forEach(function(x){ x.classList.toggle('on', x.dataset.raq === 'agora'); });
+    document.querySelectorAll('[data-cwc]').forEach(function(x){ x.classList.toggle('on', x.dataset.cwc === 'aberto'); });
     var gp = $('ftGlicP'); if(gp) gp.selectedIndex = 0;
     document.querySelectorAll('#b5 .proc .hd input').forEach(function(cb, i){ cb.checked = i === 0; cb.dispatchEvent(new Event('change', {bubbles:true})); });
     show('b1');
@@ -2711,6 +2880,8 @@
     if(id === 't6') renderBalcao();
     if(id === 'cg'){ renderAgendada(); Proto.timers.every(1000, function(){ if(ST.cgSeg > 0) ST.cgSeg--; renderAgendada(); }); }
     if(id === 'cw'){ renderEspCel(); Proto.timers.every(1000, function(){ if(!ST.cwAceito) ST.cwSeg++; renderEspCel(); }); }
+    if(id === 'du') renderDuvida();
+    if(id === 'ra') renderRa();
     if(id === 'pa') renderEstacao();
     if(id === 'pb') renderSala();
     if(id === 'px') renderRx();
