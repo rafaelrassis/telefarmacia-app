@@ -28,6 +28,7 @@
     <button class="navlink" data-screen="t2"><i>2</i>Entrar ou se cadastrar</button>
     <button class="navlink" data-screen="t3"><i>3</i>Home · Falar agora</button>
     <button class="navlink" data-screen="t4"><i>4</i>Atendimento</button>
+    <button class="navlink" data-screen="tw"><i>⇄</i>Espera · consulta ao médico</button>
     <button class="navlink" data-screen="t5"><i>5</i>Receita emitida</button>
     <button class="navlink" data-screen="t6"><i>6</i>Balcão da farmácia</button>
   </div>
@@ -37,8 +38,10 @@
     <button class="navlink" data-screen="c1"><i>1</i>Entrar pela farmácia</button>
     <button class="navlink" data-screen="c2"><i>2</i>Home · Agendar</button>
     <button class="navlink" data-screen="c3"><i>3</i>Agendamento</button>
-    <button class="navlink" data-screen="c4"><i>4</i>Atendimento na agenda</button>
-    <button class="navlink" data-screen="c5"><i>5</i>Receita e compra online</button>
+    <button class="navlink" data-screen="cg"><i>4</i>Consulta agendada</button>
+    <button class="navlink" data-screen="cw"><i>▦</i>Espera · falar agora</button>
+    <button class="navlink" data-screen="c4"><i>5</i>Atendimento na agenda</button>
+    <button class="navlink" data-screen="c5"><i>6</i>Receita e compra online</button>
   </div>
 
   <div class="navgroup">
@@ -298,6 +301,9 @@
         <button class="btn secondary">Câmera</button>
         <button class="btn danger" data-go="t5">Encerrar</button>
       </div>
+      <div class="row mt" style="justify-content:center">
+        <button class="btn secondary sm" data-go="tw">⇄ A farmacêutica saiu para consultar um médico →</button>
+      </div>
 
       <div class="card mt2">
         <div class="row between mb"><b style="font-size:13px">O que o farmacêutico está registrando</b><span class="mock">lado do farmacêutico, sem alteração</span></div>
@@ -306,6 +312,49 @@
         <div class="kv"><span>Encaminhamento</span><b>Não necessário</b></div>
       </div>
       <div class="note info mt">⌾ Esta é a tela que o paciente vê. A tela do farmacêutico é a que já existe no app e não muda neste protótipo.</div>
+    </div>
+  </section>
+
+  <!-- ═══════ TW · ESPERA NO TOTEM · FARMACÊUTICO COM O MÉDICO ═══════ -->
+  <section class="screen" id="tw">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta · Atendimento</div>
+      <div class="pharm"><div class="mk">V</div>Vida Plena · Centro <small>TOTEM-01</small></div>
+    </div>
+    <div class="body">
+      <p class="kicker">Paciente · totem da loja</p>
+      <h2 class="title">A farmacêutica está consultando um médico</h2>
+
+      <div class="video mt">
+        <div class="live"><span class="dot"></span>Chamada em espera · <span id="twTempo">00:00</span></div>
+        <div class="peer">
+          <div class="av">JP</div>
+          <b style="font-size:14px">Dra. Juliana Prado</b>
+          <p style="font-size:11.5px;color:var(--muted);margin-top:3px" id="twMsg">Saiu da sala por um instante. Já volto.</p>
+        </div>
+        <div class="self">você</div>
+      </div>
+
+      <div class="wait" style="padding:26px 20px 10px">
+        <div class="spin"></div>
+        <p style="font-size:13.5px;color:var(--muted)">Não encerre o atendimento. A chamada continua aberta e a farmacêutica volta nesta mesma tela.</p>
+        <div class="row mt2" style="justify-content:center">
+          <button class="btn primary" data-go="t4">Farmacêutica voltou à chamada</button>
+          <button class="btn ghost" data-go="b10">Ver as duas salas →</button>
+        </div>
+        <span class="mock" style="margin-top:12px">tempo fictício</span>
+      </div>
+
+      <div class="card">
+        <div class="row between mb"><b style="font-size:13px">O que acontece enquanto você espera</b><span class="mock">fluxo ilustrativo</span></div>
+        <div class="kv"><span>Quem você vê</span><b>Só a farmacêutica, do começo ao fim</b></div>
+        <div class="kv"><span>Com quem ela está</span><b>Médico do FarmaConsulta, em sala separada</b></div>
+        <div class="kv"><span>O médico vê você?</span><b>Não. O paciente não entra nessa sala</b></div>
+        <div class="kv"><span>Espera média</span><b>00 min</b></div>
+        <div class="kv"><span>Se demorar</span><b>A dúvida vira resposta por escrito e você é avisado</b></div>
+      </div>
+
+      <div class="note info mt">⌾ Sem esta tela o paciente acha que a chamada caiu e sai do totem. É ela que sustenta a promessa de “um atendimento só” quando o farmacêutico precisa do médico.</div>
     </div>
   </section>
 
@@ -390,7 +439,9 @@
 
       <div class="grid g2">
         <div class="card"><b style="font-size:13px;display:block;margin-bottom:9px">Ações do balcão</b>
-          <div class="row"><button class="btn primary sm">Enviar ao caixa</button><button class="btn secondary sm">Imprimir via</button><button class="btn ghost sm">Item sem estoque</button></div>
+          <div class="row"><button class="btn primary sm" id="t6Fin">Finalizar</button><button class="btn ghost sm">Item sem estoque</button></div>
+          <p style="font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:9px">Um clique faz as duas coisas: envia os itens ao caixa e imprime a via de retirada com a senha do pedido.</p>
+          <div id="t6Fim"></div>
           <div class="note warn mt">⚠ Se faltar item, a farmácia marca aqui. O paciente recebe aviso no app e a métrica de conversão separa “sem estoque” de “desistiu”.</div>
         </div>
         <div class="card"><b style="font-size:13px;display:block;margin-bottom:9px">Hoje nesta loja</b>
@@ -446,7 +497,7 @@
           <b>Agendar consulta</b>
           <span>Escolha dia e horário com um farmacêutico da sua farmácia.</span>
         </button>
-        <button class="action" data-go="c4">
+        <button class="action" data-go="cw">
           <div class="ic">▶</div>
           <b>Falar agora</b>
           <span>Se houver farmacêutico livre, entra na fila imediata.</span>
@@ -460,7 +511,7 @@
           <div class="field"><label>Período</label><select class="inp"><option>Últimos 90 dias</option></select></div>
         </div>
         <div class="list mt">
-          <div class="item"><div class="av">JP</div><div class="meta"><b>Dra. Juliana Prado</b><small>Amanhã, 09:30 · por vídeo</small></div><span class="badge info">Agendada</span></div>
+          <button class="item" data-go="cg"><div class="av">JP</div><div class="meta"><b>Dra. Juliana Prado</b><small>Hoje, 09:30 · por vídeo</small></div><span class="badge info">Agendada</span></button>
         </div>
       </div>
     </div>
@@ -510,7 +561,88 @@
         <div class="kv"><span>Farmácia vinculada</span><b>Vida Plena · Centro</b></div>
       </div>
 
-      <button class="btn primary block mt" data-go="c4">Confirmar agendamento</button>
+      <button class="btn primary block mt" data-go="cg">Confirmar agendamento</button>
+    </div>
+  </section>
+
+  <!-- ═══════ CG · CONSULTA AGENDADA ═══════ -->
+  <section class="screen" id="cg">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta</div>
+      <span class="badge info"><span class="dot"></span>Agendada</span>
+    </div>
+    <div class="body">
+      <h2 class="title">Sua consulta</h2>
+      <p class="lead">Confirmada com a farmacêutica da Vida Plena · Centro. Você recebe aviso no app e no WhatsApp 1 h antes.</p>
+
+      <div class="card mt">
+        <div class="list">
+          <div class="item"><div class="av">JP</div><div class="meta"><b>Dra. Juliana Prado · CRF 00000</b><small>Farmacêutica clínica · Vida Plena · Centro</small></div><span class="badge info">Hoje</span></div>
+        </div>
+        <div class="kv"><span>Quando</span><b>Hoje · 09:30</b></div>
+        <div class="kv"><span>Como</span><b>Vídeo, aqui no app</b></div>
+        <div class="kv"><span>Motivo informado</span><b>Dúvida sobre dose e horário</b></div>
+        <div class="kv"><span>Preparo</span><b>Tenha as caixas dos medicamentos em mãos</b></div>
+        <span class="mock mt">agendamento fictício</span>
+      </div>
+
+      <div class="wait" style="padding:26px 20px 10px">
+        <span class="badge neutral" id="cgEstado"><span class="dot"></span>A sala abre no horário</span>
+        <div class="tm" id="cgTempo">00:00</div>
+        <p style="font-size:12.5px;color:var(--muted)" id="cgMsg">Você pode fechar o app: avisamos quando a farmacêutica entrar.</p>
+        <div class="row mt2" style="justify-content:center">
+          <button class="btn primary off" id="cgEntrar">Entrar na consulta</button>
+          <button class="btn secondary sm" id="cgAdiantar">Adiantar o relógio</button>
+        </div>
+        <span class="mock" style="margin-top:12px">contagem fictícia</span>
+      </div>
+
+      <div class="card">
+        <div class="list">
+          <button class="item" data-go="c3"><div class="av">▦</div><div class="meta"><b>Reagendar</b><small>Escolher outro dia ou horário na agenda da loja.</small></div></button>
+          <button class="item" data-go="c2"><div class="av">✕</div><div class="meta"><b>Cancelar consulta</b><small>Libera o horário para outro paciente da farmácia.</small></div></button>
+        </div>
+      </div>
+
+      <div class="note info mt">⌾ Faltava a tela que separa “marquei” de “estou entrando”. É aqui que o paciente confirma presença — e é a presença confirmada que derruba o buraco de agenda do farmacêutico.</div>
+    </div>
+  </section>
+
+  <!-- ═══════ CW · ESPERA · FALAR AGORA ═══════ -->
+  <section class="screen" id="cw">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta</div>
+      <span class="badge warn"><span class="dot"></span>Na fila</span>
+    </div>
+    <div class="body">
+      <div class="pharm mb"><div class="mk">V</div>Vida Plena · Centro</div>
+      <div class="wait" style="padding:30px 20px 10px">
+        <div class="spin" id="cwSpin"></div>
+        <span class="badge info" id="cwPos"><span class="dot"></span>2º na fila</span>
+        <div class="tm" id="cwTempo">00:00</div>
+        <p style="font-size:13.5px;color:var(--muted)" id="cwMsg">Procurando um farmacêutico livre…</p>
+        <div class="row mt2" style="justify-content:center">
+          <button class="btn primary off" id="cwGo">Aguardando o aceite</button>
+          <button class="btn secondary sm" id="cwAdiantar">Adiantar</button>
+          <button class="btn ghost sm" data-go="c2">Sair da fila</button>
+        </div>
+        <span class="mock" style="margin-top:12px">fila fictícia</span>
+      </div>
+
+      <div class="card">
+        <div class="row between mb"><b style="font-size:13px">O que o farmacêutico já recebeu</b><span class="mock">dados fictícios</span></div>
+        <div class="kv"><span>Paciente</span><b>Carlos Eduardo Lima</b></div>
+        <div class="kv"><span>Farmácia vinculada</span><b>Vida Plena · Centro</b></div>
+        <div class="kv"><span>Motivo informado</span><b>Dúvida sobre medicamento</b></div>
+        <div class="kv"><span>Histórico na rede</span><b>Dispensações das últimas compras</b></div>
+      </div>
+
+      <div class="card">
+        <b style="font-size:13px;display:block;margin-bottom:9px">Pode fechar o app</b>
+        <p style="font-size:11.5px;color:var(--muted);line-height:1.6">A fila não depende da tela aberta: quando um farmacêutico aceita, chega notificação e a chamada abre. É o que diferencia o “falar agora” do celular do “falar agora” do totem, onde o paciente está parado na loja esperando.</p>
+      </div>
+
+      <div class="note warn mt">⚠ Fora do horário de plantão o “falar agora” tem que oferecer agendamento, não fila infinita. Sem isso o paciente espera por um atendimento que não vai acontecer.</div>
     </div>
   </section>
 
@@ -1120,6 +1252,16 @@
             <button class="btn secondary">Microfone</button>
             <button class="btn secondary">Câmera</button>
             <button class="btn secondary">Compartilhar tela</button>
+          </div>
+          <div class="row mt" style="justify-content:center">
+            <button class="btn primary" data-go="du">⇄ Falar com o médico</button>
+          </div>
+
+          <div class="csec mt">
+            <h4>Retaguarda médica <span class="badge neutral">sem o paciente na sala</span></h4>
+            <p style="font-size:11.5px;color:var(--muted);line-height:1.6">A dúvida é escrita antes de abrir a sala — é o que alimenta a base de dúvidas da rede e o que o médico lê em 10 segundos.</p>
+            <div class="row mt"><button class="btn secondary sm" data-go="b10">Abrir sala ao vivo com o médico</button><button class="btn secondary sm" data-go="ra">✉ Perguntar por escrito</button></div>
+            <div class="note info mt">⌾ Enquanto você estiver com o médico, o paciente continua na chamada vendo a tela de espera do totem (“Espera · consulta ao médico”).</div>
           </div>
 
           <div class="csec mt">
@@ -2232,7 +2374,8 @@
       procs: {}, intervalo: 4,
       docs: [{t:'Exame · documento 1', d:'PDF · enviado pelo celular'},
              {t:'Receita anterior',    d:'JPG · foto no balcão'}],
-      pag: null, pagOk: false, seg: 0, rx: []
+      pag: null, pagOk: false, seg: 0, rx: [],
+      twSeg: 0, fim: null, cgSeg: 90, cgAberto: false, cwSeg: 0, cwAceito: false
     };
   });
   var ST = E.st;
@@ -2428,6 +2571,85 @@
     if(r) r.textContent = ST.intervalo ? ST.intervalo + ' dias' : 'sem retorno';
   }
 
+  /* ── tw · espera no totem enquanto o farmacêutico fala com o médico ─── */
+  function renderEspTotem(){
+    var t = $('twTempo'); if(t) t.textContent = Proto.mmss(ST.twSeg);
+    var m = $('twMsg');
+    if(m){
+      m.innerHTML = ST.twSeg < 12
+        ? 'Saiu da sala por um instante. Já volto.'
+        : (ST.twSeg < 26
+            ? 'Está consultando um médico sobre o seu caso.<br>Aguarde, a chamada segue aberta.'
+            : 'Já volto: terminando com o médico.');
+    }
+  }
+
+  /* ── t6 · finalizar: envia ao caixa e imprime a via com a senha ───────── */
+  function renderBalcao(){
+    var box = $('t6Fim'); if(!box) return;
+    var fin = $('t6Fin');
+    if(!ST.fim){
+      box.innerHTML = '';
+      if(fin){ fin.textContent = 'Finalizar'; fin.classList.remove('off'); }
+      return;
+    }
+    if(fin){ fin.textContent = 'Finalizado'; fin.classList.add('off'); }
+    box.innerHTML =
+      '<div class="note ok mt">✓ Itens enviados ao caixa às ' + ST.fim.hora + ' · via de retirada impressa com a senha.</div>' +
+      '<div class="card" style="text-align:center;border-style:dashed">' +
+        '<span class="mock">via impressa · ilustrativa</span>' +
+        '<p style="font-size:11px;color:var(--muted);margin-top:8px;letter-spacing:.08em;text-transform:uppercase">Vida Plena · Centro</p>' +
+        '<p style="font-size:11.5px;color:var(--muted);margin-top:2px">Retirada de receita FarmaConsulta</p>' +
+        '<div class="tm" style="font-size:38px;margin:6px 0 2px">' + ST.fim.senha + '</div>' +
+        '<p style="font-size:11.5px;color:var(--muted)">Senha de retirada · chame no caixa</p>' +
+        '<div style="text-align:left;margin-top:12px">' +
+          kv('Paciente', 'Carlos Eduardo Lima') +
+          kv('Receita', 'RX-7KQ92') +
+          kv('Itens', '2 · enviados ao caixa') +
+          kv('Impresso em', ST.fim.hora) +
+        '</div>' +
+      '</div>';
+  }
+
+  /* ── cg · consulta agendada ──────────────────────────────────────────── */
+  function renderAgendada(){
+    var t = $('cgTempo'); if(t) t.textContent = Proto.mmss(ST.cgSeg);
+    if(ST.cgSeg <= 0) ST.cgAberto = true;
+    var es = $('cgEstado'), m = $('cgMsg'), go = $('cgEntrar'), ad = $('cgAdiantar');
+    if(es){
+      es.className = 'badge ' + (ST.cgAberto ? 'ok' : 'neutral');
+      es.innerHTML = '<span class="dot"></span>' + (ST.cgAberto ? 'A farmacêutica já está na sala' : 'A sala abre no horário');
+    }
+    if(m) m.textContent = ST.cgAberto
+      ? 'Entre agora. A farmacêutica está aguardando você na chamada.'
+      : 'Você pode fechar o app: avisamos quando a farmacêutica entrar.';
+    if(go){
+      go.classList.toggle('off', !ST.cgAberto);
+      go.textContent = ST.cgAberto ? 'Entrar na consulta' : 'A sala abre em ' + Proto.mmss(ST.cgSeg);
+    }
+    if(ad) ad.style.display = ST.cgAberto ? 'none' : '';
+  }
+
+  /* ── cw · espera do falar agora até o farmacêutico aceitar ───────────── */
+  function renderEspCel(){
+    var t = $('cwTempo'); if(t) t.textContent = Proto.mmss(ST.cwSeg);
+    if(ST.cwSeg >= 10) ST.cwAceito = true;
+    var pos = $('cwPos'), m = $('cwMsg'), go = $('cwGo'), sp = $('cwSpin'), ad = $('cwAdiantar');
+    if(pos){
+      pos.className = 'badge ' + (ST.cwAceito ? 'ok' : 'info');
+      pos.innerHTML = '<span class="dot"></span>' + (ST.cwAceito ? 'Aceito pela Dra. Juliana Prado' : (ST.cwSeg < 5 ? '2º na fila' : '1º na fila'));
+    }
+    if(m) m.textContent = ST.cwAceito
+      ? 'A farmacêutica aceitou e está na sala. Entre na chamada.'
+      : (ST.cwSeg < 5 ? 'Procurando um farmacêutico livre…' : 'Você é o próximo. Não feche a fila.');
+    if(sp) sp.style.visibility = ST.cwAceito ? 'hidden' : '';
+    if(go){
+      go.classList.toggle('off', !ST.cwAceito);
+      go.textContent = ST.cwAceito ? 'Entrar na chamada' : 'Aguardando o aceite';
+    }
+    if(ad) ad.style.display = ST.cwAceito ? 'none' : '';
+  }
+
   /* ── ligações ────────────────────────────────────────────────────────── */
   document.addEventListener('click', function(e){
     var t = e.target;
@@ -2458,6 +2680,11 @@
     var del = t.closest('[data-rxdel]');
     if(del){ ST.rx.splice(+del.dataset.rxdel, 1); renderRx(); }
     if(t.closest('#pxGo') && ST.rx.length) show('b11');
+    if(t.closest('#t6Fin') && !ST.fim){ ST.fim = {senha:'VP-042', hora:hora()}; renderBalcao(); }
+    if(t.closest('#cgAdiantar')){ ST.cgSeg = 0; ST.cgAberto = true; renderAgendada(); }
+    if(t.closest('#cgEntrar') && ST.cgAberto) show('c4');
+    if(t.closest('#cwAdiantar')){ ST.cwSeg = 10; ST.cwAceito = true; renderEspCel(); }
+    if(t.closest('#cwGo') && ST.cwAceito) show('c4');
   });
   document.addEventListener('input', function(e){
     if(e.target.closest('#b5')) renderTriagemHooks();
@@ -2480,13 +2707,17 @@
     if(id === 'b6') renderDocs();
     if(id === 'b7') renderPag();
     if(id === 'b8'){ renderFila(); Proto.timers.every(1000, function(){ ST.seg++; renderFila(); }); }
+    if(id === 'tw'){ renderEspTotem(); Proto.timers.every(1000, function(){ ST.twSeg++; renderEspTotem(); }); }
+    if(id === 't6') renderBalcao();
+    if(id === 'cg'){ renderAgendada(); Proto.timers.every(1000, function(){ if(ST.cgSeg > 0) ST.cgSeg--; renderAgendada(); }); }
+    if(id === 'cw'){ renderEspCel(); Proto.timers.every(1000, function(){ if(!ST.cwAceito) ST.cwSeg++; renderEspCel(); }); }
     if(id === 'pa') renderEstacao();
     if(id === 'pb') renderSala();
     if(id === 'px') renderRx();
     if(id === 'b11') renderDesfecho();
   }
 
-  var order = ['a1','t1','t2','t3','t4','t5','t6','c1','c2','c3','c4','c5',
+  var order = ['a1','t1','t2','t3','t4','tw','t5','t6','c1','c2','c3','cg','cw','c4','c5',
                'b1','b2','b3','as','b4','b5','b6','b7','b8','fl','b9','du','b10','ra','fm','px','b11','pa','pb','pc','pd','ig','g1','g2','m1','m2'];
   var names = {
     a1:['0 · Backoffice','Cadastro da farmácia parceira'],
@@ -2494,13 +2725,16 @@
     t2:['2 · Totem','Entrar ou se cadastrar'],
     t3:['3 · Totem','Home · Falar agora'],
     t4:['4 · Totem','Atendimento'],
+    tw:['Totem','Espera · farmacêutico consultando o médico'],
     t5:['5 · Totem','Receita emitida'],
     t6:['6 · Farmácia','Balcão'],
     c1:['1 · Celular','Entrar pela farmácia'],
     c2:['2 · Celular','Home · Agendar'],
     c3:['3 · Celular','Agendamento'],
-    c4:['4 · Celular','Atendimento na agenda'],
-    c5:['5 · Celular','Receita e compra online'],
+    cg:['4 · Celular','Consulta agendada'],
+    cw:['Celular','Espera · falar agora'],
+    c4:['5 · Celular','Atendimento na agenda'],
+    c5:['6 · Celular','Receita e compra online'],
     b1:['1 · Balcão assistido','Recepção · CPF do paciente'],
     b2:['2 · Balcão assistido','Cadastrar paciente'],
     b3:['3 · Balcão assistido','Consentimento de telessaúde'],
@@ -2528,7 +2762,7 @@
     g2:['Gestão','Relatório de faturamento'],
     m1:['Comercial','Modelos de remuneração']
   };
-  var phoneOnly = {c1:1,c2:1,c3:1,c4:1,c5:1,b4:1,pd:1};
+  var phoneOnly = {c1:1,c2:1,c3:1,cg:1,cw:1,c4:1,c5:1,b4:1,pd:1};
   var nav = document.getElementById('nav');
   var crumb = document.getElementById('crumb');
 
