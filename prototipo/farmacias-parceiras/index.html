@@ -469,6 +469,11 @@
         <div class="spin" style="width:46px;height:46px;border-width:3.5px;margin-bottom:18px" id="teSpin"></div>
         <h2 style="font-family:var(--font-heading);font-size:23px;font-weight:800;color:var(--ink);line-height:1.3;letter-spacing:-.02em;max-width:460px;margin:0 auto" id="teTit">Aguardando o próximo farmacêutico disponível</h2>
         <div class="tm" id="teTempo" style="font-size:38px">00:00</div>
+        <div class="card" style="max-width:250px;margin:8px auto 10px">
+          <p style="font-size:11px;color:var(--muted);letter-spacing:.07em;text-transform:uppercase">Sua senha</p>
+          <div class="tm" style="font-size:30px;margin:2px 0 0" id="teSenha">VP-016</div>
+          <p style="font-size:11px;color:var(--muted);margin-top:3px">Se precisar de ajuda, informe esta senha no balcão</p>
+        </div>
         <span class="badge info" id="tePos"><span class="dot"></span>2º na fila</span>
         <p style="font-size:13px;color:var(--muted);line-height:1.55;max-width:420px;margin:12px auto 0" id="teMsg">Fique por aqui. O atendimento começa nesta tela, por vídeo.</p>
         <div class="row mt2" style="justify-content:center">
@@ -993,7 +998,8 @@
         <div class="on"><span>1</span>Paciente</div><hr>
         <div><span>2</span>Triagem <em>farmacêutico</em></div><hr>
         <div><span>3</span>Documentos</div><hr>
-        <div><span>4</span>Pagamento</div>
+        <div><span>4</span>Pagamento</div><hr>
+        <div><span>5</span>Fila da loja</div>
       </div>
 
       <div class="card">
@@ -1209,7 +1215,8 @@
         <div class="on"><span>✓</span>Paciente</div><hr>
         <div class="on"><span>2</span>Triagem</div><hr>
         <div><span>3</span>Documentos</div><hr>
-        <div><span>4</span>Pagamento</div>
+        <div><span>4</span>Pagamento</div><hr>
+        <div><span>5</span>Fila da loja</div>
       </div>
 
       <div class="card">
@@ -1311,7 +1318,8 @@
         <div class="on"><span>✓</span>Paciente</div><hr>
         <div class="on"><span>✓</span>Triagem</div><hr>
         <div class="on"><span>3</span>Documentos</div><hr>
-        <div><span>4</span>Pagamento</div>
+        <div><span>4</span>Pagamento</div><hr>
+        <div><span>5</span>Fila da loja</div>
       </div>
 
       <div class="grid g2" style="align-items:start">
@@ -1370,7 +1378,8 @@
         <div class="on"><span>✓</span>Paciente</div><hr>
         <div class="on"><span>✓</span>Triagem</div><hr>
         <div class="on"><span>✓</span>Documentos</div><hr>
-        <div class="on"><span>4</span>Pagamento</div>
+        <div class="on"><span>4</span>Pagamento</div><hr>
+        <div><span>5</span>Fila da loja</div>
       </div>
 
       <div class="grid g2" style="align-items:start">
@@ -1765,7 +1774,7 @@
               <td>Atendimento</td>
               <td><span class="badge bad"><span class="dot"></span>Ao vivo</span></td>
               <td>—</td><td>TOTEM-02</td>
-              <td><button class="btn ghost sm" data-go="t4">Acompanhar</button></td>
+              <td><span class="badge neutral">TOTEM-02 · acompanhe no painel</span></td>
             </tr>
             <tr data-tag="fim">
               <td><b class="sen">VP-015</b></td>
@@ -1791,10 +1800,13 @@
           </div>
         </div>
         <div class="card">
-          <b style="font-size:13px;display:block;margin-bottom:9px">Totens da loja</b>
-          <div class="kv"><span>TOTEM-01</span><b><span class="badge ok"><span class="dot"></span>Livre</span></b></div>
-          <div class="kv"><span>TOTEM-02</span><b><span class="badge bad"><span class="dot"></span>Em atendimento</span></b></div>
-          <div class="note info mt">⌾ Com dois totens e cinco atendimentos abertos, o gargalo deixa de ser o farmacêutico e passa a ser o espaço físico. É o número que define quantos totens a loja precisa.</div>
+          <div class="row between mb"><b style="font-size:13px">Totens agora</b><span class="badge neutral" id="flRelogio">00:00</span></div>
+          <div class="list">
+            <div class="item"><div class="av">▭</div><div class="meta"><b>TOTEM-01 · livre</b><small>Pronto para receber o próximo da fila.</small></div><span class="badge ok"><span class="dot"></span>Livre</span></div>
+            <div class="item"><div class="av">▭</div><div class="meta"><b>TOTEM-02 · <span class="sen">VP-014</span> Paciente Exemplo 4</b><small>Em atendimento com Dra. Juliana Prado · há <b id="flT2">00:00</b></small></div><span class="badge bad"><span class="dot"></span>Ao vivo</span></div>
+          </div>
+          <div class="note info mt">⌾ O balcão acompanha por aqui, não pela tela do paciente: o atendente vê quem está em qual totem e há quanto tempo, sem entrar na consulta. Conteúdo clínico é do farmacêutico.</div>
+          <div class="note warn mt">⚠ Com dois totens e cinco atendimentos abertos, o gargalo deixa de ser o farmacêutico e passa a ser o espaço físico. É o número que define quantos totens a loja precisa.</div>
         </div>
       </div>
     </div>
@@ -2644,7 +2656,7 @@
       fim: null, tbImpresso: false, tcNome: '', tcNasc: '', tcCel: '',
       ttLido: false, ttOk: false, ttHora: null,
       teModo: 'escolha', teDocs: [], cwModo: 'escolha', cwDocs: [],
-      tpContrato: 'cortesia', tpForma: null, tpPago: false, cgSeg: 90, cgAberto: false, cwSeg: 0, cwAceito: false,
+      tpContrato: 'cortesia', tpForma: null, tpPago: false, senha: 'VP-016', cgSeg: 90, cgAberto: false, cwSeg: 0, cwAceito: false,
       cwCenario: 'aberto',
       raMsgs: [], raResp: false, raDigitando: false, raQuando: 'agora', raReaberto: false, raZap: false, raDraft: ''
     };
@@ -3063,6 +3075,7 @@
         '<p style="font-size:11px;color:var(--muted);margin-top:8px;letter-spacing:.08em;text-transform:uppercase">Vida Plena · Centro</p>' +
         '<p style="font-size:11.5px;color:var(--muted);margin-top:2px">Retirada de receita · atendimento farmacêutico</p>' +
         '<div class="tm" style="font-size:34px;margin:6px 0 2px">RX-7KQ92</div>' +
+        '<p style="font-size:11.5px;color:var(--muted)">Senha do atendimento <b>' + ST.senha + '</b></p>' +
         '<div class="qrbox" style="margin:8px auto 0"><svg viewBox="0 0 29 29" id="qrcells4"></svg></div>' +
         '<p style="font-size:11.5px;color:var(--muted);margin-top:8px">Entregue esta via no balcão</p>' +
         (ST.tpPago
@@ -3382,7 +3395,7 @@
     if(t.closest('#ttGo') && !t.closest('#ttGo').classList.contains('off')){
       ST.ttHora = hora(); renderTermo(); show('t3');
     }
-    if(t.closest('#t6Fin') && !ST.fim){ ST.fim = {senha:'VP-042', hora:hora()}; renderBalcao(); }
+    if(t.closest('#t6Fin') && !ST.fim){ ST.fim = {senha:ST.senha, hora:hora()}; renderBalcao(); }
     if(t.closest('#cgAdiantar')){ ST.cgSeg = 0; ST.cgAberto = true; renderAgendada(); }
     if(t.closest('#cgEntrar') && ST.cgAberto) show('c4');
     if(t.closest('#cwAdiantar')){ ST.cwSeg = 10; ST.cwAceito = true; renderEspCel(); }
@@ -3463,6 +3476,15 @@
       });
     }
     if(id === 'ra') renderRa();
+    if(id === 'fl'){
+      var fls = 0;
+      Proto.timers.every(1000, function(){
+        fls++;
+        var r = $('flRelogio'), t2 = $('flT2');
+        if(r) r.textContent = Proto.mmss(fls);
+        if(t2) t2.textContent = Proto.mmss(180 + fls);
+      });
+    }
     if(id === 'pa') renderEstacao();
     if(id === 'pb') renderSala();
     if(id === 'px') renderRx();
