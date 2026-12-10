@@ -822,12 +822,15 @@
       </div>
       <div id="cwFora"></div>
 
+      <div id="cwDoc"></div>
+
       <div class="card">
         <div class="row between mb"><b style="font-size:13px">O que o farmacêutico já recebeu</b><span class="mock">dados fictícios</span></div>
         <div class="kv"><span>Paciente</span><b>Carlos Eduardo Lima</b></div>
         <div class="kv"><span>Farmácia vinculada</span><b>Vida Plena · Centro</b></div>
         <div class="kv"><span>Motivo informado</span><b>Dúvida sobre medicamento</b></div>
         <div class="kv"><span>Histórico na rede</span><b>Dispensações das últimas compras</b></div>
+        <div class="kv"><span>Documentos</span><b id="cwDocKv">nenhum</b></div>
       </div>
 
       <div class="card">
@@ -1510,6 +1513,11 @@
               <div id="pbTriagem"></div>
               <div class="note info mt">⌾ É o que o canal de farmácia traz de novo: o farmacêutico remoto começa com medida objetiva, não com relato.</div>
             </div>
+          </div>
+
+          <div class="csec">
+            <h4>Documentos enviados pelo paciente</h4>
+            <div id="pbDocs"></div>
           </div>
 
           <div class="csec fold">
@@ -2625,7 +2633,8 @@
       pag: null, pagOk: false, seg: 0, rx: [],
       fbSim: 'achado', fbBusca: null,
       fim: null, tbImpresso: false, tcNome: '', tcNasc: '', tcCel: '',
-      ttLido: false, ttOk: false, ttHora: null, teModo: 'escolha', teDocs: [], cgSeg: 90, cgAberto: false, cwSeg: 0, cwAceito: false,
+      ttLido: false, ttOk: false, ttHora: null,
+      teModo: 'escolha', teDocs: [], cwModo: 'escolha', cwDocs: [], cgSeg: 90, cgAberto: false, cwSeg: 0, cwAceito: false,
       cwCenario: 'aberto',
       raMsgs: [], raResp: false, raDigitando: false, raQuando: 'agora', raReaberto: false, raZap: false, raDraft: ''
     };
@@ -2804,6 +2813,15 @@
         kv('Temperatura', ST.temp ? ST.temp + ' °C' : '—') +
         kv('Procedimentos na loja', procs.length ? procs.join(' · ') : 'nenhum');
     }
+    var dc = $('pbDocs');
+    if(dc){
+      dc.innerHTML = ST.docs.length
+        ? '<div class="list">' + ST.docs.map(function(d){
+            return '<button class="item"><div class="av">▤</div><div class="meta"><b>' + d.t + '</b><small>' + d.d + '</small></div><span class="badge neutral">abrir</span></button>';
+          }).join('') + '</div>' +
+          '<div class="note info mt">⌾ Vêm da fila (totem ou celular) e do balcão. Abrir o documento antes de falar encurta o atendimento — é a parte mais cara do canal.</div>'
+        : '<p style="font-size:11.5px;color:var(--muted);line-height:1.5">Nenhum documento enviado. Se o paciente tiver receita em mãos, peça para mostrar na câmera.</p>';
+    }
     var rx = $('pbRx');
     if(rx){
       rx.innerHTML = ST.rx.length
@@ -2910,9 +2928,28 @@
     if(ST.teModo === 'upload'){
       box.innerHTML =
         '<div class="card">' +
-          '<div class="row between mb"><b style="font-size:13px">Fotografar documento</b><span class="badge warn">a fila continua correndo</span></div>' +
-          '<div class="drop" data-own id="teDrop"><div class="ic">⎙</div><b style="font-size:12.5px">Tocar para fotografar</b>' +
-          '<small style="display:block;font-size:11px;color:var(--muted);margin-top:3px">Receita, exame ou a caixa do medicamento. Dá para enviar mais de um.</small></div>' +
+          '<div class="row between mb"><b style="font-size:13px">Enviar documento</b><span class="badge warn">a fila continua correndo</span></div>' +
+          '<div class="grid g2" style="align-items:start">' +
+            '<div>' +
+              '<p style="font-size:11px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px">1 · Pelo seu celular <b style="color:var(--brand-deep)">recomendado</b></p>' +
+              '<div class="card" style="margin:0;display:flex;gap:14px;align-items:center">' +
+                '<div class="qrbox"><svg viewBox="0 0 29 29" id="qrcells5"></svg></div>' +
+                '<div><b style="font-size:13px;display:block">Aponte a câmera do celular</b>' +
+                '<p style="font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:5px">Abre uma página só para este atendimento. Você escolhe as fotos que já tem na galeria.</p>' +
+                '<p style="font-size:11.5px;color:var(--muted);margin-top:6px">Sem câmera? <b>vidaplena.exemplo/env</b> · código <b>7KQ92</b></p>' +
+                '<span class="mock mt">QR ilustrativo</span></div>' +
+              '</div>' +
+              '<div class="note ' + (docs.length ? 'ok' : 'info') + ' mt" id="teEspelho">' +
+                (docs.length ? '✓ ' + docs.length + ' arquivo(s) recebido(s) do celular.' : '⌾ Aguardando o envio pelo celular…') + '</div>' +
+              '<div class="row mt"><button class="btn secondary sm" id="teDrop">Simular envio pelo celular</button></div>' +
+            '</div>' +
+            '<div>' +
+              '<p style="font-size:11px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px">2 · Pela câmera do totem</p>' +
+              '<div class="drop" data-own id="teFoto"><div class="ic">⎙</div><b style="font-size:12.5px">Tocar para fotografar</b>' +
+              '<small style="display:block;font-size:11px;color:var(--muted);margin-top:3px">Receita, exame ou a caixa do medicamento.</small></div>' +
+              '<div class="note warn mt">⚠ Enquadre a receita inteira, sem dobrar o papel, e evite a sombra da sua mão. Câmera de totem fica no alto: foto cortada ou com reflexo faz o atendimento começar com documento ilegível.</div>' +
+            '</div>' +
+          '</div>' +
           (docs.length ? '<div class="mt">' + docs.map(function(d, i){
             return '<div class="doc' + (i ? ' mt' : '') + '"><div class="ic">▤</div><div><b>' + d.t + '</b><small>' + d.d + '</small></div></div>';
           }).join('') + '</div>' : '') +
@@ -2920,6 +2957,7 @@
           '<button class="btn ghost sm" id="teSkip">Pular</button></div>' +
           '<div class="note info mt">⌾ Se o farmacêutico aceitar antes de você terminar, o atendimento começa e o que já foi enviado vai junto — o resto você mostra na câmera, com ele.</div>' +
         '</div>';
+      pintarQr('qrcells5', 4);
       return;
     }
     box.innerHTML = docs.length
@@ -3011,6 +3049,40 @@
       go.textContent = ST.cgAberto ? 'Entrar na consulta' : 'A sala abre em ' + Proto.mmss(ST.cgSeg);
     }
     if(ad) ad.style.display = ST.cgAberto ? 'none' : '';
+  }
+
+  /* ── cw · documentos enviados enquanto espera o aceite ───────────────── */
+  function renderDocCel(){
+    var box = $('cwDoc'); if(!box) return;
+    var docs = ST.cwDocs, kv0 = $('cwDocKv');
+    if(kv0) kv0.textContent = docs.length ? docs.length + ' arquivo(s)' : 'nenhum';
+    if(ST.cwModo === 'escolha'){
+      box.innerHTML =
+        '<div class="card">' +
+          '<div class="row between mb"><b style="font-size:13px">Tem receita ou exame?</b><span class="badge neutral">opcional</span></div>' +
+          '<p style="font-size:12px;color:var(--muted);line-height:1.6">Envie da galeria agora, enquanto espera. O farmacêutico abre o atendimento com o documento na tela.</p>' +
+          '<div class="row mt"><button class="btn primary sm" id="cwAdd">Adicionar documentos</button>' +
+          '<button class="btn secondary sm" id="cwSkip">Não adicionar</button></div>' +
+        '</div>';
+      return;
+    }
+    if(ST.cwModo === 'upload'){
+      box.innerHTML =
+        '<div class="card">' +
+          '<div class="row between mb"><b style="font-size:13px">Enviar documento</b><span class="badge warn">a fila continua correndo</span></div>' +
+          '<div class="drop" data-own id="cwDrop"><div class="ic">⎙</div><b style="font-size:12.5px">Galeria ou câmera</b>' +
+          '<small style="display:block;font-size:11px;color:var(--muted);margin-top:3px">Enquadre a receita inteira, sem dobra e sem reflexo.</small></div>' +
+          (docs.length ? '<div class="mt">' + docs.map(function(d, i){
+            return '<div class="doc' + (i ? ' mt' : '') + '"><div class="ic">▤</div><div><b>' + d.t + '</b><small>' + d.d + '</small></div></div>';
+          }).join('') + '</div>' : '') +
+          '<div class="row mt"><button class="btn primary sm" id="cwDone">Concluir</button>' +
+          '<button class="btn ghost sm" id="cwSkip">Pular</button></div>' +
+        '</div>';
+      return;
+    }
+    box.innerHTML = docs.length
+      ? '<div class="note ok">✓ ' + docs.length + ' documento(s) enviado(s). Seguem com a chamada.</div>'
+      : '<div class="note info">⌾ Sem documentos anexados. Você pode mostrar na câmera durante o atendimento.</div>';
   }
 
   /* ── cw · espera do falar agora até o farmacêutico aceitar ───────────── */
@@ -3196,10 +3268,18 @@
     if(t.closest('#teAdd')){ ST.teModo = 'upload'; renderDocEspera(); }
     if(t.closest('#teSkip')){ ST.teModo = 'aguardando'; renderDocEspera(); }
     if(t.closest('#teDone')){ ST.teModo = 'aguardando'; renderDocEspera(); }
-    if(t.closest('#teDrop')){
-      ST.teDocs.push({t:'Documento ' + (ST.teDocs.length + 1), d:'Foto no totem · agora'});
-      ST.docs.push({t:'Documento ' + ST.teDocs.length + ' · totem', d:'Foto enviada pelo paciente na fila'});
+    var tdoc = t.closest('#teDrop') ? 'celular' : (t.closest('#teFoto') ? 'totem' : null);
+    if(tdoc){
+      ST.teDocs.push({t:'Documento ' + (ST.teDocs.length + 1), d: tdoc === 'celular' ? 'Enviado pelo celular · agora' : 'Foto no totem · agora'});
+      ST.docs.push({t:'Documento ' + ST.teDocs.length + ' · fila do totem', d: tdoc === 'celular' ? 'Enviado pelo celular do paciente' : 'Foto tirada no totem'});
       renderDocEspera();
+    }
+    if(t.closest('#cwAdd')){ ST.cwModo = 'upload'; renderDocCel(); }
+    if(t.closest('#cwSkip') || t.closest('#cwDone')){ ST.cwModo = 'aguardando'; renderDocCel(); }
+    if(t.closest('#cwDrop')){
+      ST.cwDocs.push({t:'Documento ' + (ST.cwDocs.length + 1), d:'Da galeria do celular · agora'});
+      ST.docs.push({t:'Documento ' + ST.cwDocs.length + ' · fila do celular', d:'Enviado pelo paciente antes do aceite'});
+      renderDocCel();
     }
     if(t.closest('#tcGo') && !t.closest('#tcGo').classList.contains('off')) show('tt');
     if(t.closest('#ttGo') && !t.closest('#ttGo').classList.contains('off')){
@@ -3276,7 +3356,15 @@
     }
     if(id === 't6') renderBalcao();
     if(id === 'cg'){ renderAgendada(); Proto.timers.every(1000, function(){ if(ST.cgSeg > 0) ST.cgSeg--; renderAgendada(); }); }
-    if(id === 'cw'){ renderEspCel(); Proto.timers.every(1000, function(){ if(!ST.cwAceito) ST.cwSeg++; renderEspCel(); }); }
+    if(id === 'cw'){
+      ST.cwModo = 'escolha'; ST.cwDocs = [];
+      renderDocCel(); renderEspCel();
+      Proto.timers.every(1000, function(){
+        if(ST.cwModo === 'upload') return;
+        if(!ST.cwAceito) ST.cwSeg++;
+        renderEspCel();
+      });
+    }
     if(id === 'ra') renderRa();
     if(id === 'pa') renderEstacao();
     if(id === 'pb') renderSala();
