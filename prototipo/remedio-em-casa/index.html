@@ -39,6 +39,7 @@
 
   <div class="navgroup">
     <span>Farmacêutico</span>
+    <button class="navlink" data-screen="fh"><i>⌂</i>Tela inicial do farmacêutico</button>
     <button class="navlink" data-screen="ds"><i>◉</i>Sala de atendimento</button>
   </div>
 
@@ -359,18 +360,111 @@
     </div>
   </section>
 
-  <!-- ═══════ DS · SALA DO FARMACÊUTICO ═══════ -->
-  <section class="screen" id="ds">
-    <div class="appbar">
-      <div class="brand"><div class="mark">F</div>FarmaConsulta · Atendimento</div>
-      <div class="who"><b id="ffFarm">Dra. Juliana Prado</b>Farmacêutica clínica · CRF 00000</div>
+    <!-- ═══════ FH · TELA INICIAL DO FARMACÊUTICO (base compartilhada) ═══════ -->
+  <section class="screen" id="fh">
+    <div class="navbar">
+      <div class="logo"><div class="mk">F</div><div class="wd">Farma<em>Consulta</em></div>
+        <button class="chipbtn" style="margin-left:8px">⇩ Instalar</button></div>
+      <div class="navr">
+        <span class="hi">Olá, <b>Juliana</b></span>
+        <span class="badge ok"><span class="dot"></span>Farmacêutico</span>
+        <button class="chipbtn">Trocar perfil ⌄</button>
+        <div class="bell">◔<em>2</em></div>
+        <button class="chipbtn">Sair</button>
+      </div>
     </div>
     <div class="body">
+      <div class="row between mb" style="align-items:flex-start">
+        <div>
+          <h2 class="title" style="margin:0">Olá, Juliana</h2>
+          <span class="badge ok mt"><span class="dot"></span>Ativo</span>
+        </div>
+        <div class="wstog" style="min-width:300px"><p>⚡ Disponível p/ urgências</p><button class="sw on" data-sw></button></div>
+      </div>
+
+      <div class="card">
+        <div class="grid g3">
+          <div><small style="font-size:11.5px;color:var(--muted)">Consultas de hoje</small><b style="display:block;font-family:var(--font-heading);font-size:18px;font-weight:800;margin-top:2px">04 agendadas</b></div>
+          <div><small style="font-size:11.5px;color:var(--muted)">Concluídas</small><b style="display:block;font-family:var(--font-heading);font-size:18px;font-weight:800;margin-top:2px">00</b></div>
+          <div><small style="font-size:11.5px;color:var(--muted)">Não atenderam</small><b style="display:block;font-family:var(--font-heading);font-size:18px;font-weight:800;margin-top:2px">00</b></div>
+        </div>
+        <span class="mock mt">dados fictícios</span>
+      </div>
+
+      <div class="live-strip mb">
+        <p><span class="dot"></span>Atendimento em andamento</p>
+        <button class="btn primary sm" data-go="ds">Reabrir</button>
+      </div>
+
+      <p class="kicker">Atendimentos</p>
+
+      <div class="card">
+        <div class="row between mb"><b style="font-size:13px">⚡ Urgências aguardando</b><span class="badge neutral">🔊 ↻ 5s</span></div>
+        <div style="text-align:center;padding:30px 16px">
+          <b style="font-family:var(--font-heading);font-size:15px;color:var(--ink);display:block">Nenhuma urgência no momento</b>
+          <p style="font-size:12px;color:var(--muted);margin-top:5px">Este canal é todo agendado: a urgência entra pelos outros canais.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row between mb"><b style="font-size:13px">▦ Fila de agendamentos · hoje</b><span class="badge neutral">↻ 30s</span></div>
+        <div class="list" id="fhAgenda"></div>
+        <div class="note info mt"><div>⌾ É a mesma tela do farmacêutico nos outros canais. O que o domiciliar acrescenta em cada linha: a <b>entrega feita pela farmácia central</b>, quantos itens de uso contínuo o paciente recebeu e <b>quem vai segurar o celular</b> — paciente ou cuidador.</div></div>
+      </div>
+
+      <div class="card">
+        <div class="row between mb"><b style="font-size:13px">✓ Concluídas hoje</b><span class="badge neutral">↻ 30s</span></div>
+        <div class="list">
+          <div class="item"><div class="av">✓</div><div class="meta"><b>Paciente do programa · plano de uso emitido</b><small>Enviado no WhatsApp da cuidadora e impresso junto com a próxima entrega.</small></div><span class="badge ok">concluída</span></div>
+        </div>
+      </div>
+
+      <div class="wstabs">
+        <button class="on" data-filter="all">Minha agenda</button>
+        <button data-filter="all">Calendário</button>
+        <button data-filter="all">Templates</button>
+        <button data-filter="all">Consultas</button>
+        <button data-filter="all">Métricas</button>
+      </div>
+
+      <div class="note warn mt2"><div>⚠ Aqui ninguém espera de pé: o paciente está em casa, acamado, e quem atende o celular pode demorar. O indicador que importa não é tempo de espera, é <b>quantos agendamentos não viram atendimento</b> — e por quê.</div></div>
+    </div>
+  </section>
+
+  <!-- ═══════ DS · SALA DO FARMACÊUTICO ═══════ -->
+  <section class="screen" id="ds">
+    <div class="navbar">
+      <div class="logo"><div class="mk">F</div><div class="wd">Farma<em>Consulta</em></div></div>
+      <div class="navr"><span class="hi">Olá, <b>Juliana</b></span><div class="bell">◔<em>2</em></div><button class="chipbtn">Sair</button></div>
+    </div>
+    <div class="body dim" style="min-height:900px">
+      <div class="row between mb" style="align-items:flex-start">
+        <div><h2 class="title" style="margin:0">Olá, Juliana</h2><span class="badge ok mt"><span class="dot"></span>Ativo</span></div>
+      </div>
+      <p class="kicker">Atendimentos</p>
+      <div class="card"><div class="row between"><b style="font-size:13px">▦ Fila de agendamentos · hoje</b><span class="badge neutral">↻ 30s</span></div></div>
+    </div>
+
+    <div class="pmodal">
+      <div class="pm">
+        <div class="pmhd">
+          <div style="flex:1;min-width:0">
+            <div class="row" style="gap:8px;align-items:center;flex-wrap:wrap">
+              <h3 id="dsTitulo">Consulta agendada</h3>
+              <span class="badge info"><span class="dot"></span>Remédio em Casa</span>
+              <span class="badge ok">Em atendimento</span>
+              <span class="badge neutral" id="dsCrono">00m 00s</span>
+            </div>
+            <p style="font-size:11.5px;color:var(--muted);margin-top:5px">Paciente em casa · celular do cuidador · <b>entrega da farmácia central já realizada</b></p>
+          </div>
+          <div class="row" style="gap:7px"><button class="btn ok sm">WhatsApp</button><button class="btn ghost sm" data-go="fh">✕</button></div>
+        </div>
+        <div class="pmbd">
       <p class="kicker">Farmacêutico · consulta agendada</p>
       <h2 class="title">Atendimento</h2>
       <p class="lead">A mesma sala dos outros canais. O que muda é o que chega com o paciente: aqui vem a entrega feita pela farmácia central e quem segura o celular normalmente é o cuidador.</p>
 
-      <div class="split mt2">
+      <div class="cols">
         <div>
           <div class="video">
             <div class="live"><span class="dot"></span>Ao vivo · <span id="ffBar">00:00</span></div>
@@ -470,6 +564,19 @@
       </div>
 
       <div class="note info mt2">⌾ Nenhum dos programas municipais de entrega domiciliar levantados tem acompanhamento farmacêutico. Esta tela é a brecha do canal: a entrega já existe, o que falta é alguém perguntar se o remédio está sendo usado.</div>
+    
+        </div>
+        <div class="pmft">
+          <div class="row" style="gap:7px;flex-wrap:wrap">
+            <button class="btn wline sm" data-go="fh">↩ Reagendar</button>
+            <button class="btn dline sm" data-go="fh">☏ Não atenderam</button>
+          </div>
+          <div class="row" style="gap:7px;flex-wrap:wrap">
+            <button class="btn secondary sm">▤ Salvar rascunho</button>
+            <button class="btn ok sm" data-go="p6">✓ Concluir e emitir plano de uso</button>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -601,8 +708,9 @@
 <script src="../assets/proto-state.js"></script>
 <script>
 (function(){
-  var order = ['f1','f2','p1','p2','p3','p4','p5','ds','p6','g1','m1'];
+  var order = ['f1','f2','p1','p2','p3','p4','p5','fh','ds','p6','g1','m1'];
   var names = {
+    fh:['Farmacêutico','Tela inicial · agenda do dia'],
     f1:['1 · Farmácia central','Pacientes e entregas do mês'],
     f2:['2 · Farmácia central','Agendar a consulta'],
     p1:['3 · Celular','Mensagem recebida'],
@@ -704,6 +812,32 @@
   });
 
   // ── f2: agendamento ───────────────────────────────────────────────────
+  // ── fh · tela inicial do farmacêutico (base compartilhada entre os canais) ──
+  function renderAgendaHoje(){
+    var box = $('fhAgenda'); if(!box) return;
+    box.innerHTML = PACIENTES.map(function(pa, i){
+      var hora = ['09:30','10:15','11:00','14:00'][i] || '00:00';
+      return '<div class="item">' +
+        '<div class="av">' + Proto.iniciais(pa.nome, 2) + '</div>' +
+        '<div class="meta"><b>' + hora + ' · ' + pa.nome + ' · ' + pa.det.split(' · ')[0] + '</b>' +
+        '<small>' + pa.rota + ' · entrega ' + pa.entrega + ' · ' + pa.itens.length + ' itens de uso contínuo<br>' +
+        'Quem atende o celular: ' + pa.contato + '</small>' +
+        '<div class="row mt" style="gap:6px;flex-wrap:wrap">' +
+          (pa.pronto ? '<span class="badge ok">Entrega feita</span>' : '<span class="badge warn">Aguarda entrega</span>') +
+          ' <span class="badge neutral">' + pa.sit + '</span>' +
+          (pa.ultima.indexOf('Nunca') === 0 ? ' <span class="badge info">Primeira consulta</span>' : '') +
+        '</div></div>' +
+        '<button class="btn ' + (i === 0 ? 'primary' : 'secondary') + ' sm" data-fhpac="' + i + '">' + (i === 0 ? 'Iniciar' : 'Abrir') + '</button>' +
+      '</div>';
+    }).join('');
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('[data-fhpac]');
+    if(!b) return;
+    ST.pac = Proto.clone(PACIENTES[+b.dataset.fhpac]);
+    show('ds');
+  });
+
   function renderAgendar(){
     if(!$('f2Pac')) return;
     $('f2Pac').textContent = ST.pac.nome + ' · ' + ST.pac.cpf;
@@ -1001,6 +1135,7 @@
     nav.classList.remove('open');
 
     Proto.timers.clear();
+    if(id === 'fh'){ renderAgendaHoje(); }
     if(id === 'f1'){ renderPacientes(); }
     if(id === 'f2'){ renderAgendar(); }
     if(id === 'p1'){ renderMensagem(); }
@@ -1012,7 +1147,11 @@
     }
     if(id === 'p5' || id === 'ds'){
       renderCall(); renderFicha(); renderAgenda(); renderRevisao();
-      Proto.timers.every(1000, function(){ ST.seg++; renderCall(); });
+      Proto.timers.every(1000, function(){
+        ST.seg++; renderCall();
+        var c = $('dsCrono');
+        if(c) c.textContent = Proto.pad(Math.floor(ST.seg / 60)) + 'm ' + Proto.pad(ST.seg % 60) + 's';
+      });
     }
     if(id === 'p6'){ renderPlano(); }
   }
