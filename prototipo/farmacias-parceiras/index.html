@@ -34,17 +34,6 @@
   </div>
 
   <div class="navgroup">
-    <span>Celular do paciente</span>
-    <button class="navlink" data-screen="c1"><i>1</i>Entrar pela farmácia</button>
-    <button class="navlink" data-screen="c2"><i>2</i>Home · Agendar</button>
-    <button class="navlink" data-screen="c3"><i>3</i>Agendamento</button>
-    <button class="navlink" data-screen="cg"><i>4</i>Consulta agendada</button>
-    <button class="navlink" data-screen="cw"><i>▦</i>Espera · falar agora</button>
-    <button class="navlink" data-screen="c4"><i>5</i>Atendimento na agenda</button>
-    <button class="navlink" data-screen="c5"><i>6</i>Receita e compra online</button>
-  </div>
-
-  <div class="navgroup">
     <span>Balcão assistido</span>
     <button class="navlink" data-screen="b1"><i>1</i>Recepção · CPF</button>
     <button class="navlink" data-screen="b2"><i>2</i>Cadastrar paciente</button>
@@ -64,6 +53,17 @@
     <button class="navlink" data-screen="px"><i>℞</i>Prescrever com estoque</button>
     <button class="navlink" data-screen="b11"><i>11</i>Desfecho e retorno</button>
     <button class="navlink" data-screen="t6"><i>▣</i>Balcão da farmácia</button>
+  </div>
+
+  <div class="navgroup">
+    <span>Celular do paciente</span>
+    <button class="navlink" data-screen="c1"><i>1</i>Entrar pela farmácia</button>
+    <button class="navlink" data-screen="c2"><i>2</i>Home · Agendar</button>
+    <button class="navlink" data-screen="c3"><i>3</i>Agendamento</button>
+    <button class="navlink" data-screen="cg"><i>4</i>Consulta agendada</button>
+    <button class="navlink" data-screen="cw"><i>▦</i>Espera · falar agora</button>
+    <button class="navlink" data-screen="c4"><i>5</i>Atendimento na agenda</button>
+    <button class="navlink" data-screen="c5"><i>6</i>Receita e compra online</button>
   </div>
 
   <div class="navgroup">
@@ -2923,8 +2923,8 @@
     if(id === 'b11') renderDesfecho();
   }
 
-  var order = ['a1','t1','t2','t3','t4','tw','t5','tb','c1','c2','c3','cg','cw','c4','c5',
-               'b1','b2','b3','as','b4','b5','b6','b7','b8','fl','b9','du','b10','ra','fm','px','b11','t6','pa','pb','pc','pd','ig','g1','g2','m1','m2'];
+  var order = ['a1','t1','t2','t3','t4','tw','t5','tb','b1','b2','b3','as','b4','b5','b6','b7','b8','fl','b9','du','b10','ra','fm','px','b11','t6',
+               'c1','c2','c3','cg','cw','c4','c5','pa','pb','pc','pd','ig','g1','g2','m1','m2'];
   var names = {
     a1:['0 · Backoffice','Cadastro da farmácia parceira'],
     t1:['1 · Totem','Tela de atração'],
