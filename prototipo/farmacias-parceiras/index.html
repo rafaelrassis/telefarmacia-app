@@ -381,7 +381,7 @@
           </div>
           <div class="card">
             <div class="list">
-              <button class="item" data-go="t6"><div class="av">⌾</div><div class="meta"><b>Imprimir no totem</b><small>Sai a via em papel com o código.</small></div></button>
+              <div class="item"><div class="av">⎙</div><div class="meta"><b>A via impressa sai automaticamente</b><small>Ao finalizar o pedido, o totem imprime o código. O paciente não escolhe imprimir.</small></div></div>
               <button class="item" data-go="c5"><div class="av">✆</div><div class="meta"><b>Enviar para meu celular</b><small>Recebe no app e pode comprar online depois.</small></div></button>
             </div>
           </div>
@@ -405,17 +405,13 @@
         <h2 style="font-family:var(--font-heading);font-size:26px;font-weight:800;color:var(--ink);line-height:1.3;letter-spacing:-.02em;max-width:460px;margin:0 auto">Dirija-se ao balcão de atendimento</h2>
         <p style="font-size:13.5px;color:var(--muted);line-height:1.55;max-width:420px;margin:12px auto 0">Pedido finalizado. A farmácia já recebeu sua receita e os itens estão separados para retirada.</p>
 
-        <div class="card" style="max-width:300px;margin:22px auto 0">
-          <p style="font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase">Código da receita</p>
-          <div class="tm" style="font-size:36px;margin:4px 0 0">RX-7KQ92</div>
-          <p style="font-size:11.5px;color:var(--muted);margin-top:4px">Informe ou mostre o impresso no balcão</p>
-          <span class="mock mt">código fictício</span>
-        </div>
+        <div id="tbVia" style="max-width:320px;margin:22px auto 0"></div>
 
         <p style="font-size:11.5px;color:var(--muted);margin-top:18px">O totem volta à tela inicial em alguns segundos.</p>
       </div>
 
-      <div class="note info">⌾ A última tela do totem não é a receita: é a instrução física. O paciente precisa saber para onde andar, e o totem precisa se liberar para o próximo — por isso ela volta sozinha à tela de atração.</div>
+      <div class="note info">⌾ A última tela do totem não é a receita: é a instrução física. O paciente precisa saber para onde andar e sai com o papel na mão — por isso a impressão é automática, não uma opção a escolher, e a tela se libera sozinha para o próximo.</div>
+      <div class="note warn mt">⚠ Impressão automática depende de impressora térmica no totem com papel. Sem papel, o fluxo não pode parar: o código continua na tela e no app, e a loja recebe alerta de insumo — isso é requisito do hardware, não detalhe de tela.</div>
     </div>
   </section>
 
@@ -2402,7 +2398,7 @@
       docs: [{t:'Exame · documento 1', d:'PDF · enviado pelo celular'},
              {t:'Receita anterior',    d:'JPG · foto no balcão'}],
       pag: null, pagOk: false, seg: 0, rx: [],
-      fim: null, cgSeg: 90, cgAberto: false, cwSeg: 0, cwAceito: false,
+      fim: null, tbImpresso: false, cgSeg: 90, cgAberto: false, cwSeg: 0, cwAceito: false,
       cwCenario: 'aberto', urgencia: false,
       raMsgs: [], raResp: false, raDigitando: false, raQuando: 'agora', raReaberto: false, raZap: false, raDraft: ''
     };
@@ -2598,6 +2594,31 @@
     }
     var r = $('b11Ret');
     if(r) r.textContent = ST.intervalo ? ST.intervalo + ' dias' : 'sem retorno';
+  }
+
+  /* ── tb · via impressa automática do totem ───────────────────────────── */
+  function renderVia(){
+    var box = $('tbVia'); if(!box) return;
+    if(!ST.tbImpresso){
+      box.innerHTML =
+        '<div class="card" style="text-align:center">' +
+          '<div class="spin" style="margin-bottom:10px"></div>' +
+          '<b style="font-size:13px;display:block">Imprimindo sua via…</b>' +
+          '<p style="font-size:11.5px;color:var(--muted);margin-top:4px">Retire o papel abaixo da tela.</p>' +
+        '</div>';
+      return;
+    }
+    box.innerHTML =
+      '<div class="card" style="text-align:center;border-style:dashed">' +
+        '<span class="mock">via impressa · ilustrativa</span>' +
+        '<p style="font-size:11px;color:var(--muted);margin-top:8px;letter-spacing:.08em;text-transform:uppercase">Vida Plena · Centro</p>' +
+        '<p style="font-size:11.5px;color:var(--muted);margin-top:2px">Retirada de receita FarmaConsulta</p>' +
+        '<div class="tm" style="font-size:34px;margin:6px 0 2px">RX-7KQ92</div>' +
+        '<div class="qrbox" style="margin:8px auto 0"><svg viewBox="0 0 29 29" id="qrcells4"></svg></div>' +
+        '<p style="font-size:11.5px;color:var(--muted);margin-top:8px">Entregue esta via no balcão</p>' +
+      '</div>' +
+      '<div class="note ok mt">✓ Via impressa. A farmácia já recebeu a receita em tempo real.</div>';
+    pintarQr('qrcells4', 3);
   }
 
   /* ── t6 · finalizar: envia ao caixa e imprime a via com a senha ───────── */
@@ -2881,10 +2902,15 @@
       var tws = 0;
       Proto.timers.every(1000, function(){ if(++tws >= 15) show('t4'); });
     }
-    // totem se libera para o próximo paciente
+    // totem imprime a via sozinho e se libera para o próximo paciente
     if(id === 'tb'){
       var tbs = 0;
-      Proto.timers.every(1000, function(){ if(++tbs >= 20) show('t1'); });
+      ST.tbImpresso = false; renderVia();
+      Proto.timers.every(1000, function(){
+        tbs++;
+        if(tbs === 2){ ST.tbImpresso = true; renderVia(); }
+        if(tbs >= 20) show('t1');
+      });
     }
     if(id === 't6') renderBalcao();
     if(id === 'cg'){ renderAgendada(); Proto.timers.every(1000, function(){ if(ST.cgSeg > 0) ST.cgSeg--; renderAgendada(); }); }
@@ -3003,6 +3029,26 @@
     }
   }catch(e){}
 
+  function pintarQr(qid, qi){
+    var cells = document.getElementById(qid);
+    if(!cells) return;
+    var seed = 19 + qi * 7, out = '';
+    function rnd(){ seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
+    function finder(x, y){
+      out += '<rect x="' + x + '" y="' + y + '" width="7" height="7"/>';
+      out += '<rect x="' + (x+1) + '" y="' + (y+1) + '" width="5" height="5" fill="var(--canvas)"/>';
+      out += '<rect x="' + (x+2) + '" y="' + (y+2) + '" width="3" height="3"/>';
+    }
+    for(var y = 0; y < 29; y++){
+      for(var x = 0; x < 29; x++){
+        var inFinder = (x < 8 && y < 8) || (x > 20 && y < 8) || (x < 8 && y > 20);
+        if(!inFinder && rnd() > 0.52) out += '<rect x="' + x + '" y="' + y + '" width="1" height="1"/>';
+      }
+    }
+    finder(0,0); finder(22,0); finder(0,22);
+    cells.innerHTML = out;
+  }
+
   // teclado virtual do totem
   var cpf = document.getElementById('cpfField');
   function fmt(d){
@@ -3061,26 +3107,7 @@
   }
 
   // QR ilustrativo: padrão fixo, sem significado
-  ['qrcells','qrcells2','qrcells3'].forEach(function(qid, qi){
-  var cells = document.getElementById(qid);
-  if(cells){
-    var seed = 19 + qi * 7, out = '';
-    function rnd(){ seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
-    function finder(x, y){
-      out += '<rect x="' + x + '" y="' + y + '" width="7" height="7"/>';
-      out += '<rect x="' + (x+1) + '" y="' + (y+1) + '" width="5" height="5" fill="var(--canvas)"/>';
-      out += '<rect x="' + (x+2) + '" y="' + (y+2) + '" width="3" height="3"/>';
-    }
-    for(var y = 0; y < 29; y++){
-      for(var x = 0; x < 29; x++){
-        var inFinder = (x < 8 && y < 8) || (x > 20 && y < 8) || (x < 8 && y > 20);
-        if(!inFinder && rnd() > 0.52) out += '<rect x="' + x + '" y="' + y + '" width="1" height="1"/>';
-      }
-    }
-    finder(0,0); finder(22,0); finder(0,22);
-    cells.innerHTML = out;
-  }
-  });
+  ['qrcells','qrcells2','qrcells3'].forEach(function(qid, qi){ pintarQr(qid, qi); });
 
   show((window.location.hash || '').slice(1) || 'a1');
 })();
