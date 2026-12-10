@@ -37,12 +37,12 @@
 
   <div class="navgroup">
     <span>Balcão assistido</span>
+    <button class="navlink" data-screen="b0"><i>0</i>Boas-vindas e login</button>
     <button class="navlink" data-screen="b1"><i>1</i>Recepção · CPF</button>
     <button class="navlink" data-screen="b2"><i>2</i>Cadastrar paciente</button>
     <button class="navlink" data-screen="b3"><i>3</i>Consentimento</button>
     <button class="navlink" data-screen="as"><i>✎</i>Assinatura no balcão</button>
     <button class="navlink" data-screen="b4"><i>4</i>Termo no celular</button>
-    <button class="navlink" data-screen="b5"><i>5</i>Ficha de triagem</button>
     <button class="navlink" data-screen="b6"><i>6</i>Documentos</button>
     <button class="navlink" data-screen="b7"><i>7</i>Pagamento</button>
     <button class="navlink" data-screen="b8"><i>8</i>Fila de espera</button>
@@ -57,6 +57,15 @@
     <button class="navlink" data-screen="t6"><i>▣</i>Balcão da farmácia</button>
   </div>
 
+
+  <div class="navgroup">
+    <span>Atendimento · profissional</span>
+    <button class="navlink" data-screen="b5"><i>5</i>Ficha de triagem</button>
+    <button class="navlink" data-screen="pa"><i>▦</i>Estação do farmacêutico</button>
+    <button class="navlink" data-screen="pb"><i>◉</i>Sala de atendimento</button>
+    <button class="navlink" data-screen="pc"><i>⌥</i>Sala do médico</button>
+    <button class="navlink" data-screen="pd"><i>▭</i>Atendimento no celular</button>
+  </div>
   <div class="navgroup">
     <span>Celular do paciente</span>
     <button class="navlink" data-screen="c1"><i>1</i>Entrar pela farmácia</button>
@@ -66,14 +75,6 @@
     <button class="navlink" data-screen="cw"><i>▦</i>Espera · falar agora</button>
     <button class="navlink" data-screen="c4"><i>5</i>Atendimento na agenda</button>
     <button class="navlink" data-screen="c5"><i>6</i>Receita e compra online</button>
-  </div>
-
-  <div class="navgroup">
-    <span>Atendimento · profissional</span>
-    <button class="navlink" data-screen="pa"><i>▦</i>Estação do farmacêutico</button>
-    <button class="navlink" data-screen="pb"><i>◉</i>Sala de atendimento</button>
-    <button class="navlink" data-screen="pc"><i>⌥</i>Sala do médico</button>
-    <button class="navlink" data-screen="pd"><i>▭</i>Atendimento no celular</button>
   </div>
 
   <div class="navgroup">
@@ -343,6 +344,10 @@
       <div class="hello">
         <h1>Olá, Carlos</h1>
         <p>Bem-vindo(a) de volta. Um farmacêutico está disponível agora.</p>
+      </div>
+
+      <div class="row mb" style="justify-content:flex-end">
+        <button class="btn secondary sm" data-go="tc">✎ Editar meu cadastro</button>
       </div>
 
       <div class="actions">
@@ -838,6 +843,42 @@
     </div>
   </section>
 
+  <!-- ═══════ B0 · BOAS-VINDAS E LOGIN DO BALCÃO ═══════ -->
+  <section class="screen" id="b0">
+    <div class="appbar">
+      <div class="brand"><div class="mark loja">V</div>Vida Plena<small style="display:block;font-size:9.5px;font-weight:600;color:var(--muted);letter-spacing:.04em">no app FarmaConsulta</small></div>
+      <span class="badge neutral">Balcão assistido · Centro</span>
+    </div>
+    <div class="body">
+      <div class="grid g2 mt" style="align-items:center">
+        <div>
+          <p class="kicker">Farmácia · estação do balcão</p>
+          <h2 class="title">Bem-vindo ao balcão assistido</h2>
+          <p class="lead">Atendimento farmacêutico a distância para quem prefere ser atendido por uma pessoa da loja. Entre com o seu acesso para começar o turno.</p>
+          <div class="list mt2">
+            <div class="item"><div class="av">1</div><div class="meta"><b>Receba o cliente</b><small>CPF, cadastro e consentimento, com o paciente ao lado.</small></div></div>
+            <div class="item"><div class="av">2</div><div class="meta"><b>Chame o farmacêutico da loja</b><small>Triagem e sinais vitais são atos dele, não do atendente.</small></div></div>
+            <div class="item"><div class="av">3</div><div class="meta"><b>Leve ao totem</b><small>A consulta acontece por vídeo e a receita volta para o balcão.</small></div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="row between mb"><b style="font-size:13px">Entrar</b><span class="mock">acesso fictício</span></div>
+          <div class="field"><label>Usuário ou e-mail</label><input class="inp" value="bruno.s@vidaplena.exemplo"></div>
+          <div class="field mt"><label>Senha</label><input class="inp" type="password" value="000000"></div>
+          <label class="check mt"><input type="checkbox" checked><span>Manter conectado neste equipamento durante o turno</span></label>
+          <button class="btn primary block mt" data-go="b1">Entrar</button>
+          <button class="btn ghost block">Esqueci minha senha</button>
+          <div class="kv mt"><span>Loja</span><b>Vida Plena · Centro · VIDAPLENA-01</b></div>
+          <div class="kv"><span>Perfil</span><b>Atendente de balcão</b></div>
+          <div class="note info mt">⌾ Login é por pessoa, não por loja. Cada ação no atendimento fica registrada com quem a fez — é o que permite auditar consentimento, triagem e pagamento depois.</div>
+        </div>
+      </div>
+
+      <div class="note warn mt2">⚠ O farmacêutico da loja entra com o login dele, não com o do atendente. Ficha de triagem assinada com usuário de atendente é registro falso de ato farmacêutico — e é o primeiro lugar onde uma fiscalização olha.</div>
+    </div>
+  </section>
+
   <!-- ═══════ B1 · RECEPÇÃO NO BALCÃO ═══════ -->
   <section class="screen" id="b1">
     <div class="appbar">
@@ -851,25 +892,27 @@
 
       <div class="stepper mt2">
         <div class="on"><span>1</span>Paciente</div><hr>
-        <div><span>2</span>Triagem</div><hr>
+        <div><span>2</span>Triagem <em>farmacêutico</em></div><hr>
         <div><span>3</span>Documentos</div><hr>
         <div><span>4</span>Pagamento</div>
       </div>
 
       <div class="card">
-        <div class="row between mb"><b style="font-size:13px">Selecionar paciente</b><button class="btn secondary sm" data-go="b2">+ Cadastrar</button></div>
-        <p style="font-size:11.5px;color:var(--muted);line-height:1.5;margin-bottom:12px">Antes de prosseguir, confira se os dados de contato estão corretos. É para o celular do paciente que vai o termo de consentimento.</p>
-        <div class="grid g2"><div class="field"><label>CPF do paciente</label><input class="inp" id="fbCpf" value="000.000.000-00"></div><div class="field"><label>Nome</label><input class="inp" id="fbNome" value="Carlos Eduardo Lima"></div></div>
-        <div class="grid g2 mt">
-          <div class="field"><label>E-mail</label><input class="inp" value="nome@exemplo.com"></div>
-          <div class="field"><label>Celular</label><input class="inp" value="(00) 00000-0000"></div>
+        <div class="row between mb"><b style="font-size:13px">Buscar paciente pelo CPF</b><button class="btn secondary sm" data-go="b2">+ Cadastrar</button></div>
+        <div class="row" style="align-items:flex-end;gap:10px">
+          <div class="field" style="flex:1;max-width:280px"><label>CPF do paciente</label><input class="inp" id="fbCpf" value="000.000.000-00"></div>
+          <button class="btn primary" id="fbBuscar">Buscar</button>
         </div>
-        <span class="mock mt">paciente fictício</span>
+        <div class="row mt" style="gap:7px">
+          <button class="tgl on" data-fbsim="achado">Simular: CPF cadastrado</button>
+          <button class="tgl" data-fbsim="novo">Simular: CPF não cadastrado</button>
+        </div>
+        <div id="fbRes"></div>
       </div>
 
       <div class="note info mt">⌾ O cadastro nasce vinculado à farmácia <b>VIDAPLENA-01</b>, igual ao do totem. Mesmo paciente, mesma ficha — muda só quem opera a tela.</div>
 
-      <div class="row end mt2"><button class="btn primary" data-go="b3">Continuar</button></div>
+      <div class="row end mt2"><button class="btn primary off" id="fbGo">Busque o paciente para continuar</button></div>
     </div>
   </section>
 
@@ -2519,6 +2562,7 @@
       docs: [{t:'Exame · documento 1', d:'PDF · enviado pelo celular'},
              {t:'Receita anterior',    d:'JPG · foto no balcão'}],
       pag: null, pagOk: false, seg: 0, rx: [],
+      fbSim: 'achado', fbBusca: null,
       fim: null, tbImpresso: false, tcNome: '', tcNasc: '', tcCel: '', tcAceite: false, cgSeg: 90, cgAberto: false, cwSeg: 0, cwAceito: false,
       cwCenario: 'aberto',
       raMsgs: [], raResp: false, raDigitando: false, raQuando: 'agora', raReaberto: false, raZap: false, raDraft: ''
@@ -2530,6 +2574,38 @@
   function mascara(c){ return '•••.•••.' + String(c).slice(-6); }
   function hora(){ var d = new Date(); return Proto.pad(d.getHours()) + ':' + Proto.pad(d.getMinutes()) + ':' + Proto.pad(d.getSeconds()); }
   function kv(r, v){ return '<div class="kv"><span>' + r + '</span><b>' + v + '</b></div>'; }
+
+  /* ── b1 · busca do paciente pelo CPF ─────────────────────────────────── */
+  function renderRecepcao(){
+    var box = $('fbRes'), go = $('fbGo');
+    document.querySelectorAll('[data-fbsim]').forEach(function(x){ x.classList.toggle('on', x.dataset.fbsim === ST.fbSim); });
+    if(!box) return;
+    if(!ST.fbBusca){
+      box.innerHTML = '<div class="note info mt">⌾ Digite o CPF e busque. Se o paciente ainda não tiver cadastro, o botão <b>+ Cadastrar</b> abre a ficha já com o CPF digitado.</div>';
+    } else if(ST.fbBusca === 'novo'){
+      box.innerHTML =
+        '<div class="note warn mt">⚠ CPF não encontrado nesta rede. Nenhum atendimento pode começar sem ficha: cadastre o paciente antes de seguir.</div>' +
+        '<div class="row mt"><button class="btn primary sm" data-go="b2">Cadastrar paciente</button></div>';
+    } else {
+      box.innerHTML =
+        '<div class="card mt" style="margin-bottom:0">' +
+          '<div class="row between mb"><span class="badge ok"><span class="dot"></span>Cadastro encontrado</span>' +
+          '<button class="btn secondary sm" data-go="b2">✎ Editar cliente</button></div>' +
+          '<div class="grid g2">' +
+            kv('Nome', 'Carlos Eduardo Lima') + kv('Nascimento', '00/00/0000') +
+            kv('Celular', '(00) 00000-0000') + kv('E-mail', 'nome@exemplo.com') +
+            kv('Vínculo', 'Vida Plena · Centro') + kv('Último atendimento', 'há 3 meses · orientação') +
+          '</div>' +
+          '<input type="hidden" id="fbNome" value="Carlos Eduardo Lima">' +
+          '<div class="note info mt">⌾ Confira o celular com o paciente antes de seguir: é para esse número que vai o termo de consentimento.</div>' +
+          '<span class="mock mt">paciente fictício</span>' +
+        '</div>';
+    }
+    if(go){
+      go.classList.toggle('off', ST.fbBusca !== 'achado');
+      go.textContent = ST.fbBusca === 'achado' ? 'Continuar' : 'Busque o paciente para continuar';
+    }
+  }
 
   /* ── b3 · consentimento ──────────────────────────────────────────────── */
   function enviarLink(via){
@@ -2963,6 +3039,10 @@
   /* ── ligações ────────────────────────────────────────────────────────── */
   document.addEventListener('click', function(e){
     var t = e.target;
+    var sim = t.closest('[data-fbsim]');
+    if(sim){ ST.fbSim = sim.dataset.fbsim; ST.fbBusca = null; renderRecepcao(); }
+    if(t.closest('#fbBuscar')){ ST.fbBusca = ST.fbSim; renderRecepcao(); }
+    if(t.closest('#fbGo') && ST.fbBusca === 'achado') show('b3');
     if(t.closest('#fcWhats')) enviarLink('whats');
     if(t.closest('#fcSms'))   enviarLink('sms');
     if(t.closest('[data-cancelar]')){ ST.consent = null; ST.consentVia = null; renderConsent(); }
@@ -3022,10 +3102,11 @@
     document.querySelectorAll('[data-cwc]').forEach(function(x){ x.classList.toggle('on', x.dataset.cwc === 'aberto'); });
     var gp = $('ftGlicP'); if(gp) gp.selectedIndex = 0;
     document.querySelectorAll('#b5 .proc .hd input').forEach(function(cb, i){ cb.checked = i === 0; cb.dispatchEvent(new Event('change', {bubbles:true})); });
-    show('b1');
+    show('b0');
   });
 
   function renders(id){
+    if(id === 'b1') renderRecepcao();
     if(id === 'b3') renderConsent();
     if(id === 'b5') renderTriagemHooks();
     if(id === 'b6') renderDocs();
@@ -3065,8 +3146,8 @@
     if(id === 'b11') renderDesfecho();
   }
 
-  var order = ['a1','t1','t2','tc','t3','te','t4','tw','t5','tb','b1','b2','b3','as','b4','b5','b6','b7','b8','fl','b9','du','b10','ra','fm','px','b11','t6',
-               'c1','c2','c3','cg','cw','c4','c5','pa','pb','pc','pd','ig','g1','g2','m1','m2'];
+  var order = ['a1','t1','t2','tc','t3','te','t4','tw','t5','tb','b0','b1','b2','b3','as','b4','b5','b6','b7','b8','fl','b9','du','b10','ra','fm','px','b11','t6','pa','pb','pc','pd',
+               'c1','c2','c3','cg','cw','c4','c5','ig','g1','g2','m1','m2'];
   var names = {
     a1:['0 · Backoffice','Cadastro da farmácia parceira'],
     t1:['1 · Totem','Tela de atração'],
@@ -3086,12 +3167,13 @@
     cw:['Celular','Espera · falar agora'],
     c4:['5 · Celular','Atendimento na agenda'],
     c5:['6 · Celular','Receita e compra online'],
+    b0:['0 · Balcão assistido','Boas-vindas e login do atendente'],
     b1:['1 · Balcão assistido','Recepção · CPF do paciente'],
     b2:['2 · Balcão assistido','Cadastrar paciente'],
     b3:['3 · Balcão assistido','Consentimento de telessaúde'],
     as:['3 · Balcão assistido','Assinatura presencial do termo'],
     b4:['4 · Celular','Termo de consentimento'],
-    b5:['5 · Balcão assistido','Ficha de triagem · RDC 44/2009'],
+    b5:['5 · Farmacêutico da loja','Ficha de triagem · RDC 44/2009'],
     b6:['6 · Balcão assistido','Documentos do paciente'],
     b7:['7 · Balcão assistido','Pagamento'],
     b8:['8 · Totem','Fila de espera'],
