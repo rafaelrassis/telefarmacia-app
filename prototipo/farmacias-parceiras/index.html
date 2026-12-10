@@ -342,18 +342,22 @@
       <h2 class="title">Termo de consentimento</h2>
       <p class="lead">Antes do primeiro atendimento, leia e aceite. Sem aceite não há consulta — e o aceite fica registrado com data, hora e equipamento.</p>
 
+      <div class="note warn mt"><div>⚠ <b>Termo atualizado para a versão 2</b> (fictícia): passou a prever prescrição médica a distância. Quem aceitou a versão 1 precisa aceitar de novo antes do próximo atendimento — é por isso que o registro guarda a versão, e não só o aceite.</div></div>
+
       <div class="grid g2 mt2" style="align-items:start">
         <div>
           <div class="term" id="ttTexto">
-            <b>Consentimento para atendimento farmacêutico a distância</b>
+            <b>Consentimento para atendimento farmacêutico e médico a distância</b> <span class="badge warn">versão 2 · fictícia</span>
             <h5>1. O que é este atendimento</h5>
             Você será atendido por videochamada por um farmacêutico clínico inscrito no Conselho Regional de Farmácia, que não está nesta loja. O nome e o número de inscrição do profissional aparecem na tela antes do início.
             <h5>2. O que o farmacêutico pode fazer</h5>
             Orientar sobre uso, dose, horário e interação de medicamentos; avaliar a sua receita; indicar medicamentos isentos de prescrição; e emitir prescrição farmacêutica dentro do que a legislação permite.
             <h5>3. O que ele não pode fazer</h5>
-            Não há diagnóstico médico, não há prescrição de medicamento sujeito a receita médica e não há substituição de consulta médica. Se o caso exigir avaliação médica, você será orientado a procurar atendimento presencial.
+            O farmacêutico não dá diagnóstico médico e não prescreve medicamento sujeito a receita médica — isso é do médico. Se o caso exigir exame físico, você será orientado a procurar atendimento presencial.
             <h5>4. Quando houver dúvida clínica</h5>
-            O farmacêutico pode consultar um médico da plataforma em sala separada, sem a sua participação, apenas para apoiar a decisão dele. Esse médico não atende você e não emite receita para você.
+            O farmacêutico pode consultar um médico da plataforma em sala separada, sem a sua participação. Esse médico avalia o seu caso a partir do que o farmacêutico apresenta e, <b>quando entender necessário, pode emitir prescrição médica em seu nome</b>, assinada com o CRM dele. Você não participa dessa sala; a conduta e a receita voltam pelo farmacêutico, que explica tudo antes de você sair.
+            <h5>4.1. O que isso significa</h5>
+            Este atendimento passa a incluir <b>ato médico a distância</b>. A prescrição médica emitida aqui tem a mesma validade de uma receita de consultório e fica registrada no seu prontuário, com data, hora e identificação do profissional.
             <h5>5. Seus dados</h5>
             Ficam registrados o seu cadastro, o motivo do atendimento, as orientações dadas e os documentos que você enviar. O registro é mantido pelo prazo legal e pode ser acessado por você a qualquer momento. A videochamada não é gravada.
             <h5>6. Quem vê o quê</h5>
@@ -376,7 +380,7 @@
           </div>
           <div class="card">
             <b style="font-size:13px;display:block;margin-bottom:9px">O que fica registrado</b>
-            <div class="kv"><span>Versão do termo</span><b>v1 · 00/00/0000</b></div>
+            <div class="kv"><span>Versão do termo</span><b>v2 · 00/00/0000 · inclui ato médico</b></div>
             <div class="kv"><span>Forma do aceite</span><b>Toque no totem da loja</b></div>
             <div class="kv"><span>Equipamento</span><b>TOTEM-01 · VIDAPLENA-01</b></div>
             <div class="kv"><span>Data e hora</span><b id="ttHora">—</b></div>
@@ -1446,7 +1450,7 @@
                   <p style="font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:11px 0 6px">Farmácia parceira</p>
                   <div class="kv"><span>Canal de origem</span><b>Balcão assistido · Vida Plena · Centro</b></div>
                   <div class="kv"><span>Senha e totem</span><b class="sen" id="pbSenha2">VP-016 · TOTEM-02</b></div>
-                  <div class="kv"><span>Consentimento</span><b>Aceito presencialmente · termo v1</b></div>
+                  <div class="kv"><span>Consentimento</span><b>Aceito presencialmente · termo v2</b></div>
                   <div class="kv"><span>Pagamento</span><b id="pbPag">Confirmado</b></div>
                   <p style="font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:11px 0 6px">Medido na loja</p>
                   <div id="pbTriagem"></div>
@@ -1711,7 +1715,7 @@
               </div>
             </div>
             <div class="field"><label>Orientação ao farmacêutico*</label><textarea class="inp" placeholder="O que confirmar, o que ajustar, o que observar no retorno..."></textarea></div>
-            <div class="note warn"><div>⚠ Esta orientação é dirigida ao farmacêutico e <b>não é prescrição</b>. Para prescrever, seria necessário atender o paciente — por isso não existe campo de receita nesta tela.</div></div>
+            <div class="note warn"><div>⚠ A orientação ao farmacêutico e a <b>prescrição médica</b> são dois atos distintos: a orientação volta pelo farmacêutico; a receita sai assinada com o seu CRM, em nome do paciente, e entra no prontuário dele. Só emita quando a avaliação que você fez bastar para isso.</div></div>
             <div class="csec">
               <h4>Prescrição <span class="badge ok">Estoque da loja ligado</span></h4>
               <div class="list" id="pcRx"></div>
@@ -2016,7 +2020,7 @@
 
       <div class="note info mt">⌾ Essa é a diferença que vende o canal: a rede não compra telemedicina, compra um farmacêutico com retaguarda médica. Mais barato de operar e sem prometer consulta médica na loja.</div>
 
-      <div class="note warn mt"><div>⚠ O limite a respeitar: o médico orienta o farmacêutico, não trata o paciente — portanto <b>não emite receita</b> para quem ele não atendeu. Se o caso precisar de prescrição médica, o desfecho é encaminhamento a consulta médica, não receita saída da sala paralela. Confirmar o enquadramento como teleinterconsulta (CFM nº 2.314/2022) antes de pôr no material de venda, porque é o ponto que um conselho vai olhar primeiro.</div></div>
+      <div class="note warn mt"><div>⚠ <b>Mudança de enquadramento (10/12).</b> O médico passou a poder prescrever a partir desta sala, sem o paciente presente. Isso deixa de ser teleinterconsulta pura (CFM nº 2.314/2022) e passa a envolver ato médico a distância: inscrição da empresa no CRM, diretor técnico médico, prontuário médico, guarda e assinatura. Validar com o CRM antes de qualquer material de venda — é o primeiro ponto que um conselho vai olhar.</div></div>
 
       <div class="row end mt2"><button class="btn primary" data-go="b11">Voltar ao paciente e encerrar</button></div>
     
@@ -2099,7 +2103,7 @@
             <div id="raResumo"></div>
           </div>
 
-          <div class="note warn mt">⚠ Limite registrado na thread: orientação dirigida ao farmacêutico. Não constitui prescrição médica nem atendimento ao paciente — o médico não prescreve para quem não atendeu.</div>
+          <div class="note warn mt"><div>⚠ Registrado na thread: o que é <b>orientação ao farmacêutico</b> e o que é <b>prescrição médica</b>. São atos diferentes, com responsáveis diferentes — e, se houver receita, ela sai assinada pelo médico, em nome do paciente.</div></div>
         </div>
 
         <div>
@@ -2343,7 +2347,7 @@
     </div>
     <div class="body">
       <h2 class="title">O que o paciente leva</h2>
-      <p class="lead">Duas saídas do mesmo atendimento: a receita para o balcão e a declaração do serviço farmacêutico.</p>
+      <p class="lead">Três saídas do mesmo atendimento: a prescrição farmacêutica, a prescrição médica quando houve interconsulta, e a declaração do serviço farmacêutico.</p>
 
       <div class="grid g2 mt2" style="align-items:start">
         <div class="rx">
@@ -2356,6 +2360,19 @@
         </div>
 
         <div>
+          <div class="rx" style="margin-bottom:14px">
+            <header>
+              <div><b>Prescrição médica</b><small>Dr. Ricardo Moura · CRM 00000<br>00/00/0000 · assinada digitalmente · ICP-Brasil</small></div>
+              <span class="mock">receita fictícia</span>
+            </header>
+            <div class="items">
+              <div class="it"><b>Item sujeito a receita médica</b><small>Posologia registrada pelo médico na interconsulta.</small></div>
+              <div class="it"><b>Via de dispensação</b><small>Retirada no balcão da Vida Plena · Centro, com conferência da receita.</small></div>
+            </div>
+            <footer><span>Código <b>RM-00000</b></span><span>Emitida em interconsulta, sem o paciente na sala</span></footer>
+          </div>
+          <div class="note warn" style="margin-bottom:14px"><div>⚠ Esta é a saída nova do canal: receita assinada por médico que avaliou o caso pelo farmacêutico. Exige prontuário médico, guarda e assinatura — e muda o preço, o imposto e o faturamento do atendimento.</div></div>
+
           <div class="card">
             <b style="font-size:13px;display:block;margin-bottom:9px">Declaração de serviço farmacêutico</b>
             <p style="font-size:11.5px;color:var(--muted);line-height:1.55;margin-bottom:10px">Gerada a partir da ficha de triagem, como manda a RDC nº 44/2009. Sai com os procedimentos feitos, lote e validade do que foi aplicado e o CRF de <b>quem registrou cada um</b>.</p>
@@ -2564,8 +2581,9 @@
 
       <div class="card">
         <div class="row between mb"><b style="font-size:13px">Receita por tipo de serviço</b><span class="mock">valores fictícios</span></div>
-        <p style="font-size:11.5px;color:var(--muted);line-height:1.5;margin-bottom:12px">São três origens diferentes e não devem somar no mesmo total: a consulta é receita da plataforma, o serviço farmacêutico é receita da loja e a venda da receita é margem do balcão.</p>
-        <div class="grid g3">
+        <p style="font-size:11.5px;color:var(--muted);line-height:1.5;margin-bottom:12px">São origens diferentes e não devem somar no mesmo total: a consulta farmacêutica e o ato médico são receita da plataforma, o serviço farmacêutico é receita da loja e a venda da receita é margem do balcão. O ato médico tem imposto, obrigação e preço próprios — misturá-lo com a consulta farmacêutica no relatório esconde o que mudou no canal.</p>
+        <div class="grid g4">
+          <div class="soft"><small style="font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)">Ato médico com receita</small><b style="display:block;font-family:var(--font-heading);font-size:23px;font-weight:800;margin:4px 0 2px">R$ 00</b><p style="font-size:11px;color:var(--muted);line-height:1.45">00 prescrições médicas emitidas em interconsulta</p></div>
           <div class="soft"><small style="font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)">Consulta farmacêutica</small><b style="display:block;font-family:var(--font-heading);font-size:23px;font-weight:800;margin:4px 0 2px">R$ 00</b><p style="font-size:11px;color:var(--muted);line-height:1.45">00 atendimentos · PIX, cartão e voucher</p></div>
           <div class="soft"><small style="font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)">Serviços farmacêuticos</small><b style="display:block;font-family:var(--font-heading);font-size:23px;font-weight:800;margin:4px 0 2px">R$ 00</b><p style="font-size:11px;color:var(--muted);line-height:1.45">Glicemia, sinais vitais, aplicação e inaloterapia</p></div>
           <div class="soft"><small style="font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)">Retaguarda médica</small><b style="display:block;font-family:var(--font-heading);font-size:23px;font-weight:800;margin:4px 0 2px">R$ 00</b><p style="font-size:11px;color:var(--muted);line-height:1.45">00 interconsultas entre profissionais</p></div>
@@ -2576,6 +2594,7 @@
             <tr><th>Serviço</th><th>Qtd.</th><th>Valor unitário</th><th>Total</th><th>Quem fatura</th></tr>
             <tr><td><b>Consulta farmacêutica</b></td><td>00</td><td>R$ 00,00</td><td>R$ 00,00</td><td>FarmaConsulta</td></tr>
             <tr><td><b>Interconsulta farmacêutico–médico</b></td><td>00</td><td>R$ 00,00</td><td>R$ 00,00</td><td>FarmaConsulta</td></tr>
+            <tr><td><b>Ato médico a distância · com prescrição</b></td><td>00</td><td>R$ 00,00</td><td>R$ 00,00</td><td>FarmaConsulta</td></tr>
             <tr><td>Glicemia capilar</td><td>00</td><td>R$ 00,00</td><td>R$ 00,00</td><td>Loja</td></tr>
             <tr><td>Aferição de sinais vitais</td><td>00</td><td>R$ 00,00</td><td>R$ 00,00</td><td>Loja</td></tr>
             <tr><td>Aplicação de injetável</td><td>00</td><td>R$ 00,00</td><td>R$ 00,00</td><td>Loja</td></tr>
