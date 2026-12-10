@@ -2060,7 +2060,32 @@
       <div class="brand"><div class="mark">F</div>FarmaConsulta · Interconsulta assíncrona</div>
       <span class="badge info"><span class="dot"></span>Respondida · aguardando retorno ao paciente</span>
     </div>
-    <div class="body">
+    <div class="navbar">
+      <div class="logo"><div class="mk">F</div><div class="wd">Farma<em>Consulta</em></div></div>
+      <div class="navr"><span class="hi">Olá, <b>Juliana</b></span><div class="bell">◔<em>2</em></div><button class="chipbtn">Sair</button></div>
+    </div>
+    <div class="body dim" style="min-height:900px">
+      <div class="row between mb" style="align-items:flex-start">
+        <div><h2 class="title" style="margin:0">Olá, Juliana</h2><span class="badge ok mt"><span class="dot"></span>Ativo</span></div>
+      </div>
+      <p class="kicker">Atendimentos</p>
+      <div class="card"><div class="row between"><b style="font-size:13px">⚡ Urgências aguardando</b><span class="badge neutral">↻ 5s</span></div></div>
+      <div class="card"><div class="row between"><b style="font-size:13px">⏱ Aceitas por você</b><span class="badge neutral">↻ 30s</span></div></div>
+    </div>
+
+    <div class="pmodal">
+      <div class="pm">
+        <div class="pmhd">
+          <div style="flex:1;min-width:0">
+            <div class="row" style="gap:8px;align-items:center;flex-wrap:wrap">
+              <h3>Interconsulta por escrito</h3>
+              <span class="badge info"><span class="dot"></span>Sem o paciente na sala</span>
+            </div>
+            <p style="font-size:11.5px;color:var(--muted);margin-top:5px">Caso: Paciente Exemplo 3 · Vida Plena · Centro · médico de plantão Dr. Ricardo Moura</p>
+          </div>
+          <div class="row" style="gap:7px"><button class="btn ghost sm" data-go="pb">✕</button></div>
+        </div>
+        <div class="pmbd">
       <p class="kicker">FarmaConsulta · lado do farmacêutico</p>
       <h2 class="title">Resposta do médico, por escrito</h2>
       <p class="lead">O atendimento foi concluído sem o paciente esperar. O médico respondeu depois e agora o farmacêutico retorna o contato — é ele quem fala com o paciente, como no fluxo ao vivo.</p>
@@ -2121,6 +2146,18 @@
             <b style="font-size:13px;display:block;margin-bottom:10px">Por que isso derruba o custo</b>
             <p style="font-size:11.5px;color:var(--muted);line-height:1.6">Plantão ao vivo precisa de médico disponível no pico das lojas. Assíncrono distribui o trabalho ao longo do dia e permite ao mesmo médico atender muito mais casos — sem fila e sem paciente esperando no totem.</p>
             <div class="row mt"><button class="btn secondary sm" data-go="m2">Ver efeito nas metas →</button></div>
+          </div>
+        </div>
+      </div>
+    
+        </div>
+        <div class="pmft">
+          <div class="row" style="gap:7px;flex-wrap:wrap">
+            <button class="btn ghost sm" data-go="b10">◉ Abrir sala ao vivo com o médico</button>
+          </div>
+          <div class="row" style="gap:7px;flex-wrap:wrap">
+            <button class="btn secondary sm" data-go="fl">▦ Ver a fila da loja</button>
+            <button class="btn ok sm" data-go="pb">✓ Voltar ao atendimento</button>
           </div>
         </div>
       </div>
@@ -2307,7 +2344,8 @@
         <div>
           <div class="card">
             <b style="font-size:13px;display:block;margin-bottom:9px">Declaração de serviço farmacêutico</b>
-            <p style="font-size:11.5px;color:var(--muted);line-height:1.55;margin-bottom:10px">Gerada a partir da ficha de triagem, como manda a RDC nº 44/2009. Sai com os procedimentos feitos, lote e validade do que foi aplicado e o CRF do responsável.</p>
+            <p style="font-size:11.5px;color:var(--muted);line-height:1.55;margin-bottom:10px">Gerada a partir da ficha de triagem, como manda a RDC nº 44/2009. Sai com os procedimentos feitos, lote e validade do que foi aplicado e o CRF de <b>quem registrou cada um</b>.</p>
+            <div id="b11Decl"></div>
             <div class="doc"><div class="ic">▤</div><div><b>Declaração · documento 1</b><small>PDF · assinado digitalmente</small></div></div>
             <div class="row mt"><button class="btn secondary sm">Imprimir</button><button class="btn ghost sm">Enviar ao paciente</button></div>
           </div>
@@ -2883,9 +2921,10 @@
   }
   function renderMedPedida(){
     var box = $('pbMedPed'); if(!box) return;
-    box.innerHTML = ST.medPedida
-      ? '<div class="note ok mb"><div>✓ Medição pedida ao balcão às ' + ST.medPedida.hora + '. A solicitação está na fila da loja, aguardando o farmacêutico presencial.</div></div>'
-      : '';
+    box.innerHTML = !ST.medPedida ? ''
+      : (ST.medPedida.feita
+        ? '<div class="note ok mb"><div>✓ Medição feita no balcão às ' + ST.medPedida.feita + ' por ' + F_AUTOR.loja.nome + '. Valores já lançados abaixo, assinados com o CRF da loja.</div></div>'
+        : '<div class="note warn mb"><div>⏳ Medição pedida ao balcão às ' + ST.medPedida.hora + '. Aguardando o farmacêutico presencial — a solicitação está na fila da loja.</div></div>');
     var bt = $('pbPedirMed');
     if(bt){ bt.classList.toggle('off', !!ST.medPedida); bt.textContent = ST.medPedida ? 'Medição já pedida' : '⇧ Pedir medição no balcão'; }
   }
@@ -3028,6 +3067,27 @@
 
   /* ── b11 · desfecho ──────────────────────────────────────────────────── */
   function renderDesfecho(){
+    var dec = $('b11Decl');
+    if(dec){
+      var chaves = Object.keys(ST.fReg);
+      dec.innerHTML = chaves.length
+        ? '<div class="term" style="max-height:none;margin-bottom:11px">' +
+            '<b>Declaração de Serviços Farmacêuticos</b><br>' +
+            'Paciente: ' + pnome() + ' · Vida Plena · Centro · ' + (ST.senha || '—') +
+            '<h5>Procedimentos registrados</h5>' +
+            chaves.map(function(k){
+              var r = ST.fReg[k], a = F_AUTOR[r.autor];
+              var val = k.indexOf('Glicemia') === 0 ? ' — ' + (ST.glicV || '—') + ' mg/dL · ' + (ST.glicP || '—')
+                      : (k === 'Sinais vitais' ? ' — PA ' + (ST.pa || '—') + ' · ' + (ST.temp || '—') + ' °C'
+                      : (k === 'Queixa do paciente' ? ' — ' + (ST.queixa.trim() || '—') : ''));
+              return '• ' + k + val + '<br><span style="color:var(--muted)">registrado por ' + a.nome + ' · ' + a.reg + ' · ' + r.hora + '</span>';
+            }).join('<br>') +
+            '<h5>Orientação farmacêutica</h5>' +
+            'Registrada no atendimento por Dra. Juliana Prado · CRF 00000, com retorno em ' + (ST.intervalo ? ST.intervalo + ' dias' : 'aberto') + '.' +
+            '<span class="mock mt">documento ilustrativo</span>' +
+          '</div>'
+        : '<div class="note warn mb"><div>⚠ Nenhum procedimento registrado na ficha. Sem registro não há declaração — e sem declaração o serviço não pode ser cobrado como serviço farmacêutico.</div></div>';
+    }
     var box = $('b11Itens');
     if(box){
       box.innerHTML = (ST.rx.length ? ST.rx : [{nome:'Nenhum item prescrito', disp:true}]).map(function(i, n){
@@ -3485,6 +3545,17 @@
     var t = e.target;
     var fa = t.closest('[data-fautor]');
     if(fa){ ST.fAutor = fa.dataset.fautor; renderAutores(); }
+    if(t.closest('#flMedOk') && ST.medPedida && !ST.medPedida.feita){
+      ST.medPedida.feita = hora();
+      ST.glicV = '000'; ST.glicP = 'Jejum'; ST.pa = '000/00 mmHg'; ST.temp = '00,0';
+      var antes = ST.fAutor; ST.fAutor = 'loja';
+      marcarAutor('Glicemia capilar (mg/dL)'); marcarAutor('Sinais vitais');
+      ST.fAutor = antes;
+      ['ftGlicV','ftPa','ftTemp'].forEach(function(id){
+        var el = $(id); if(el) el.value = {ftGlicV:'000', ftPa:'000/00 mmHg', ftTemp:'00,0'}[id];
+      });
+      show('fl');
+    }
     if(t.closest('#pbPedirMed') && !ST.medPedida){
       ST.medPedida = {hora: hora()};
       renderMedPedida();
@@ -3655,12 +3726,14 @@
     if(id === 'ra') renderRa();
     if(id === 'fl'){
       var fp = $('flPend');
-      if(fp) fp.innerHTML = ST.medPedida
-        ? '<div class="list mb"><button class="item" data-go="pb"><div class="av" style="background:var(--alert-wash);color:var(--alert)">⇧</div>' +
-          '<div class="meta"><b>Medição pedida pelo farmacêutico remoto · ' + ST.medPedida.hora + '</b>' +
-          '<small>Glicemia ou sinais vitais do paciente que está no TOTEM-02. O farmacêutico da loja mede e registra na ficha.</small></div>' +
-          '<span class="badge warn">pendente</span></button></div>'
-        : '';
+      if(fp) fp.innerHTML = !ST.medPedida ? ''
+        : (ST.medPedida.feita
+          ? '<div class="note ok mb"><div>✓ Medição registrada às ' + ST.medPedida.feita + ' por ' + F_AUTOR.loja.nome + ' · ' + F_AUTOR.loja.reg + '. Os valores já estão na ficha do atendimento.</div></div>'
+          : '<div class="card mb"><div class="row between mb" style="gap:8px;flex-wrap:wrap">' +
+            '<div><b style="font-size:13px">Medição pedida pelo farmacêutico remoto · ' + ST.medPedida.hora + '</b>' +
+            '<p style="font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:3px">Glicemia e sinais vitais do paciente no TOTEM-02. Quem mede é o farmacêutico da loja, e o registro sai com o CRF dele.</p></div>' +
+            '<span class="badge warn">pendente</span></div>' +
+            '<button class="btn primary sm" id="flMedOk">Registrar medição feita</button></div>');
       var fls = 0;
       Proto.timers.every(1000, function(){
         fls++;
@@ -3679,7 +3752,7 @@
       });
     }
     if(id === 'pb'){
-      renderSala();
+      renderSala(); renderTriagemHooks();
       var pbs = 0;
       Proto.timers.every(1000, function(){
         pbs++;
