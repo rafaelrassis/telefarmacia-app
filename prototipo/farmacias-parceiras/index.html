@@ -55,9 +55,7 @@
 
   <div class="navgroup">
     <span>Farmacêutico</span>
-    <button class="navlink" data-screen="ph"><i>⌂</i>Tela inicial do app</button>
-    <button class="navlink" data-screen="b5"><i>5</i>Ficha de triagem</button>
-    <button class="navlink" data-screen="pa"><i>▦</i>Estação do farmacêutico</button>
+    <button class="navlink" data-screen="ph"><i>⌂</i>Tela inicial do farmacêutico</button>
     <button class="navlink" data-screen="pb"><i>◉</i>Sala de atendimento</button>
     <button class="navlink" data-screen="du"><i>?</i>Abrir a dúvida</button>
     <button class="navlink" data-screen="b10"><i>9</i>Interconsulta ao vivo</button>
@@ -997,10 +995,9 @@
 
       <div class="stepper mt2">
         <div class="on"><span>1</span>Paciente</div><hr>
-        <div><span>2</span>Triagem <em>farmacêutico</em></div><hr>
-        <div><span>3</span>Documentos</div><hr>
-        <div><span>4</span>Pagamento</div><hr>
-        <div><span>5</span>Fila da loja</div>
+        <div><span>2</span>Documentos</div><hr>
+        <div><span>3</span>Pagamento</div><hr>
+        <div><span>4</span>Fila da loja</div>
       </div>
 
       <div class="card">
@@ -1201,26 +1198,262 @@
     </div>
   </section>
 
-  <!-- ═══════ B5 · FICHA DE TRIAGEM ═══════ -->
-  <section class="screen" id="b5">
+    <!-- ═══════ B6 · DOCUMENTOS ═══════ -->
+  <section class="screen" id="b6">
     <div class="appbar">
       <div class="brand"><div class="mark">F</div>FarmaConsulta · Balcão assistido</div>
-      <div class="who"><b>Dra. Mariana Alves</b>Farmacêutica da loja · CRF 00000</div>
+      <div class="who"><b>Vida Plena · Centro</b>Atendimento em aberto</div>
     </div>
     <div class="body">
-      <p class="kicker">Farmácia · farmacêutico presencial</p>
-      <h2 class="title">Ficha de triagem</h2>
-      <p class="lead">Declaração de Serviços Farmacêuticos — RDC nº 44/2009. Quem preenche é o farmacêutico da loja: glicemia, sinais vitais e aplicação são atos dele, não do atendente.</p>
+      <p class="kicker">Farmácia · tela do atendente</p>
+      <h2 class="title">Documentos do paciente</h2>
+      <p class="lead">Exames, receitas anteriores e fotos. Vão junto para o farmacêutico antes da consulta começar — é o que evita repetir a anamnese no vídeo.</p>
 
       <div class="stepper mt2">
         <div class="on"><span>✓</span>Paciente</div><hr>
-        <div class="on"><span>2</span>Triagem</div><hr>
-        <div><span>3</span>Documentos</div><hr>
-        <div><span>4</span>Pagamento</div><hr>
-        <div><span>5</span>Fila da loja</div>
+        <div class="on"><span>2</span>Documentos</div><hr>
+        <div><span>3</span>Pagamento</div><hr>
+        <div><span>4</span>Fila da loja</div>
+      </div>
+
+      <div class="grid g2" style="align-items:start">
+        <div class="card">
+          <div class="grid g2">
+            <div class="field"><label>Título do documento*</label><input class="inp" placeholder="Digite"></div>
+            <div class="field"><label>Categoria*</label><select class="inp"><option>Selecione</option><option>Exame</option><option>Receita</option><option>Foto</option></select></div>
+          </div>
+          <div class="field mt"><label>Descrição</label><input class="inp" placeholder="Digite"></div>
+          <div class="drop mt" data-own id="fdDrop">
+            <div class="ic">⇧</div>
+            <b>Arraste ou clique para adicionar</b>
+            <small>PDF, JPEG, JPG ou PNG · até 10 MB</small>
+          </div>
+        </div>
+
+        <div>
+          <div class="card" style="display:flex;gap:15px;align-items:center">
+            <div class="qrbox"><svg viewBox="0 0 29 29" id="qrcells2"></svg></div>
+            <div>
+              <b style="font-size:13.5px;display:block">Enviar pelo celular</b>
+              <p style="font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:5px">O paciente lê o QR e manda fotos direto da câmera. O link expira em 10 minutos e pode ser gerado de novo sem perder o que já foi preenchido.</p>
+              <span class="mock mt">QR ilustrativo</span>
+            </div>
+          </div>
+          <div class="card">
+            <b style="font-size:13px;display:block;margin-bottom:9px">Anexados</b>
+            <div id="fdLista">
+            <div class="doc"><div class="ic">▤</div><div><b>Exame · documento 1</b><small>PDF · enviado pelo celular</small></div></div>
+            <div class="doc mt"><div class="ic">▣</div><div><b>Receita anterior</b><small>JPG · foto no balcão</small></div></div>
+            <span class="mock mt">arquivos fictícios</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row between mt2">
+        <button class="btn ghost" data-go="pb">← Voltar</button>
+        <div class="row"><button class="btn secondary" data-go="b7">Pular</button><button class="btn primary" data-go="b7">Continuar</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ B7 · PAGAMENTO ═══════ -->
+  <section class="screen" id="b7">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta · Balcão assistido</div>
+      <div class="who"><b>Vida Plena · Centro</b>Atendente: Bruno S.</div>
+    </div>
+    <div class="body">
+      <p class="kicker">Farmácia · tela do atendente</p>
+      <h2 class="title">Pagamento</h2>
+      <p class="lead">Última etapa antes da fila, de propósito: a triagem já aconteceu, então ninguém paga por um atendimento que a loja vai descobrir que não é elegível.</p>
+
+      <div class="stepper mt2">
+        <div class="on"><span>✓</span>Paciente</div><hr>
+        <div class="on"><span>✓</span>Documentos</div><hr>
+        <div class="on"><span>3</span>Pagamento</div><hr>
+        <div><span>4</span>Fila da loja</div>
+      </div>
+
+      <div class="grid g2" style="align-items:start">
+        <div class="card">
+          <b style="font-size:13px;display:block;margin-bottom:11px">Forma de pagamento</b>
+          <div class="list">
+            <button class="item" data-pag="voucher"><div class="av">◍</div><div class="meta"><b>Voucher do convênio</b><small>Sem cobrança ao paciente. Faturado para o contratante.</small></div></button>
+            <button class="item" data-pag="cartao"><div class="av">▤</div><div class="meta"><b>Cartão no PDV da loja</b><small>Cobrado no caixa junto com a compra.</small></div></button>
+            <button class="item" data-pag="pix"><div class="av">◆</div><div class="meta"><b>PIX</b><small>QR na tela, confirmação automática.</small></div></button>
+          </div>
+          <div class="note info mt">⌾ Quando a consulta é gratuita para o paciente — rede bancando como serviço da loja — esta etapa some e o fluxo vai direto para a fila.</div>
+        </div>
+
+        <div class="card" style="text-align:center">
+          <div class="qrbox" style="margin:0 auto"><svg viewBox="0 0 29 29" id="qrcells3"></svg></div>
+          <b style="font-size:13.5px;display:block;margin-top:12px">Escaneie para pagar</b>
+          <p style="font-size:12.5px;color:var(--muted);margin-top:4px">Valor: <b style="color:var(--ink)">R$ 00,00</b> · expira em 09:59</p>
+          <div class="note ok mt" style="justify-content:center" id="fpgOk">✓ Pagamento confirmado</div>
+          <span class="mock mt">QR e valor fictícios</span>
+        </div>
+      </div>
+
+      <div class="row between mt2">
+        <button class="btn ghost" data-go="b6">← Voltar</button>
+        <button class="btn primary" id="fpgGo">Confirmar consulta</button>
+      </div>
+    </div>
+  </section>
+
+    <!-- ═══════ PH · TELA INICIAL DO APP (FARMACÊUTICO) ═══════ -->
+  <section class="screen" id="ph">
+    <div class="navbar">
+      <div class="logo"><div class="mk">F</div><div class="wd">Farma<em>Consulta</em></div>
+        <button class="chipbtn" style="margin-left:8px">⇩ Instalar</button></div>
+      <div class="navr">
+        <span class="hi">Olá, <b>Juliana</b></span>
+        <span class="badge ok"><span class="dot"></span>Farmacêutico</span>
+        <button class="chipbtn">Trocar perfil ⌄</button>
+        <div class="bell">◔<em>2</em></div>
+        <button class="chipbtn">Meu Perfil</button>
+        <button class="chipbtn">Sair</button>
+      </div>
+    </div>
+    <div class="body">
+      <div class="row between mb" style="align-items:flex-start">
+        <div>
+          <h2 class="title" style="margin:0">Olá, Juliana</h2>
+          <span class="badge ok mt"><span class="dot"></span>Ativo</span>
+        </div>
+        <div class="wstog" style="min-width:300px"><p>⚡ Disponível p/ urgências</p><button class="sw on" data-sw></button></div>
       </div>
 
       <div class="card">
+        <div class="grid g2">
+          <div><small style="font-size:11.5px;color:var(--muted)">Consultas de hoje</small><b style="display:block;font-family:var(--font-heading);font-size:18px;font-weight:800;margin-top:2px">02 aceitas</b></div>
+          <div><small style="font-size:11.5px;color:var(--muted)">Urgentes aguardando</small><b style="display:block;font-family:var(--font-heading);font-size:18px;font-weight:800;margin-top:2px">00</b></div>
+        </div>
+        <span class="mock mt">dados fictícios</span>
+      </div>
+
+      <div class="live-strip mb">
+        <p><span class="dot"></span>Atendimento em andamento</p>
+        <button class="btn primary sm" data-go="pb">Reabrir</button>
+      </div>
+
+      <p class="kicker">Atendimentos</p>
+
+      <div class="card">
+        <div class="row between mb"><b style="font-size:13px">⚡ Urgências aguardando</b><span class="badge neutral">🔊 ↻ 5s</span></div>
+        <div class="list" id="paUrg"></div>
+        <div class="note info mt"><div>⌾ Mesma lista do app. O canal da farmácia acrescenta, em cada linha: <b>senha e totem</b>, <b>canal de origem</b>, <b>situação do pagamento</b> e <b>o que já veio</b> (triagem, sinais vitais e documentos enviados na fila).</div></div>
+      </div>
+
+      <div class="card">
+        <div class="row between mb"><b style="font-size:13px">⏱ Aceitas por você</b><span class="badge neutral">↻ 30s</span></div>
+        <div id="paAceita"></div>
+        <span class="mock mt">atendimento fictício</span>
+      </div>
+
+      <div class="card">
+        <div class="row between mb"><b style="font-size:13px">▦ Fila de agendamentos</b><span class="badge neutral">↻ 30s</span></div>
+        <div class="list">
+          <div class="item">
+            <div class="av">P9</div>
+            <div class="meta"><b>Paciente Exemplo 9 · retorno de acompanhamento</b>
+            <small>Celular · consulta agendada para hoje 09:30 · histórico de 2 consultas · incluído no retorno</small></div>
+            <button class="btn secondary sm" data-go="pb">Abrir</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="wstabs">
+        <button class="on" data-filter="all">Calendário</button>
+        <button data-filter="all">Minha agenda</button>
+        <button data-filter="all">Templates</button>
+        <button data-filter="all">Consultas</button>
+        <button data-filter="all">Ganhos</button>
+        <button data-filter="all">Avaliações</button>
+        <button data-filter="all">Métricas</button>
+      </div>
+
+      <div class="note info mt2"><div>⌾ Esta é a tela de hoje do farmacêutico — urgências, aceitas por você, fila de agendamentos e as abas de trabalho. Não existe tela nova para o canal da farmácia: os pacientes da loja entram <b>nestas mesmas listas</b>, com senha, totem, origem, pagamento e o que já veio.</div></div>
+      <div class="note warn mt"><div>⚠ Paciente de totem espera <b>de pé, dentro da loja</b>. Se a urgência for só por ordem de chegada, ele perde para quem espera em casa no celular — e é ele que desiste e reclama no balcão. A regra de prioridade por canal precisa ser decidida antes do piloto.</div></div>
+    </div>
+  </section>
+
+    <!-- ═══════ PB · SALA DO FARMACÊUTICO ═══════ -->
+  <section class="screen" id="pb">
+    <div class="navbar">
+      <div class="logo"><div class="mk">F</div><div class="wd">Farma<em>Consulta</em></div></div>
+      <div class="navr">
+        <span class="hi">Olá, <b>Juliana</b></span>
+        <span class="badge ok"><span class="dot"></span>Farmacêutico</span>
+        <div class="bell">◔<em>2</em></div>
+        <button class="chipbtn">Sair</button>
+      </div>
+    </div>
+    <div class="body dim" style="min-height:880px">
+      <div class="row between mb" style="align-items:flex-start">
+        <div><h2 class="title" style="margin:0">Olá, Juliana</h2><span class="badge ok mt"><span class="dot"></span>Ativo</span></div>
+        <div class="wstog" style="min-width:280px"><p>⚡ Disponível p/ urgências</p><button class="sw on"></button></div>
+      </div>
+      <div class="live-strip mb"><p><span class="dot"></span>Atendimento em andamento</p><span class="badge neutral">aberto</span></div>
+      <p class="kicker">Atendimentos</p>
+      <div class="card"><div class="row between"><b style="font-size:13px">⚡ Urgências aguardando</b><span class="badge neutral">↻ 5s</span></div></div>
+      <div class="card"><div class="row between"><b style="font-size:13px">⏱ Aceitas por você</b><span class="badge neutral">↻ 30s</span></div></div>
+    </div>
+
+    <div class="pmodal">
+      <div class="pm">
+        <div class="pmhd">
+          <div style="flex:1;min-width:0">
+            <div class="row" style="gap:8px;align-items:center;flex-wrap:wrap">
+              <h3>Paciente Exemplo 3</h3><span style="font-size:12.5px;color:var(--muted)">· 33 anos</span>
+              <span class="badge warn"><span class="dot"></span>⚡ Urgente</span>
+              <span style="font-size:11.5px;color:var(--muted)">00/00/0000, 00:00</span>
+              <span class="badge ok">Em atendimento</span>
+              <span class="badge neutral" id="pbCrono">00m 00s</span>
+            </div>
+            <p style="font-size:11.5px;color:var(--muted);margin-top:5px">✉ paciente@exemplo.com · ✆ (00) 00000-0000 · <b class="sen" id="pbSenha">VP-016 · TOTEM-02</b></p>
+          </div>
+          <div class="row" style="gap:7px"><button class="btn ok sm">WhatsApp</button><button class="btn ghost sm" data-go="ph">✕</button></div>
+        </div>
+
+        <div class="pmbd">
+          <div class="cols">
+            <div>
+              <div class="video">
+                <div class="live"><span class="dot"></span>Ao vivo · <span id="pbVivo">00:00</span></div>
+                <div class="peer"><div class="av">CL</div><b style="font-size:14px">Paciente Exemplo 3</b><p style="font-size:11.5px;color:var(--muted);margin-top:3px">No totem da Vida Plena · Centro</p></div>
+                <div class="self">você</div>
+              </div>
+              <div class="row mt" style="justify-content:center">
+                <button class="btn secondary sm">Microfone</button>
+                <button class="btn secondary sm">Câmera</button>
+                <button class="btn secondary sm">Compartilhar tela</button>
+              </div>
+
+              <div class="csec mt">
+                <h4>Triagem do paciente <em>fechar</em></h4>
+                <div class="inner">
+                  <p style="font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:6px">Identificação</p>
+                  <div class="kv"><span>Consulta para</span><b>Paciente Exemplo 3, 33 anos</b></div>
+                  <div class="kv"><span>Tipo de consulta</span><b>Interpretação de receita</b></div>
+                  <div class="kv"><span>Sexo</span><b>masculino</b></div>
+                  <p style="font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:11px 0 6px">Farmácia parceira</p>
+                  <div class="kv"><span>Canal de origem</span><b>Balcão assistido · Vida Plena · Centro</b></div>
+                  <div class="kv"><span>Senha e totem</span><b class="sen" id="pbSenha2">VP-016 · TOTEM-02</b></div>
+                  <div class="kv"><span>Consentimento</span><b>Aceito presencialmente · termo v1</b></div>
+                  <div class="kv"><span>Pagamento</span><b id="pbPag">Confirmado</b></div>
+                  <p style="font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:11px 0 6px">Medido na loja</p>
+                  <div id="pbTriagem"></div>
+                  <span class="mock mt">dados fictícios</span>
+                </div>
+              </div>
+
+              <div class="csec fold">
+                <h4>Ficha de triagem · RDC 44/2009 <em>mostrar</em></h4>
+                <div class="inner" id="pbFicha">
+                  <div class="row between mb"><span style="font-size:11.5px;color:var(--muted)">Preenche o farmacêutico — da loja ou você, durante o atendimento.</span><span id="pbFichaEstado"></span></div>
+<div class="card">
         <div class="field"><label>Queixa do paciente*</label><textarea class="inp" id="ftQueixa" placeholder="Digite"></textarea></div>
       </div>
 
@@ -1296,332 +1529,6 @@
         </div>
         <div class="note info mt">⌾ Essa escolha vira o agendamento de retorno na última tela, com lembrete no WhatsApp. É o que transforma atendimento avulso em acompanhamento.</div>
       </div>
-
-      <div class="row between mt2">
-        <button class="btn ghost" data-go="b3">← Voltar</button>
-        <button class="btn primary" id="ftGo">Continuar</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══════ B6 · DOCUMENTOS ═══════ -->
-  <section class="screen" id="b6">
-    <div class="appbar">
-      <div class="brand"><div class="mark">F</div>FarmaConsulta · Balcão assistido</div>
-      <div class="who"><b>Vida Plena · Centro</b>Atendimento em aberto</div>
-    </div>
-    <div class="body">
-      <p class="kicker">Farmácia · tela do atendente</p>
-      <h2 class="title">Documentos do paciente</h2>
-      <p class="lead">Exames, receitas anteriores e fotos. Vão junto para o farmacêutico antes da consulta começar — é o que evita repetir a anamnese no vídeo.</p>
-
-      <div class="stepper mt2">
-        <div class="on"><span>✓</span>Paciente</div><hr>
-        <div class="on"><span>✓</span>Triagem</div><hr>
-        <div class="on"><span>3</span>Documentos</div><hr>
-        <div><span>4</span>Pagamento</div><hr>
-        <div><span>5</span>Fila da loja</div>
-      </div>
-
-      <div class="grid g2" style="align-items:start">
-        <div class="card">
-          <div class="grid g2">
-            <div class="field"><label>Título do documento*</label><input class="inp" placeholder="Digite"></div>
-            <div class="field"><label>Categoria*</label><select class="inp"><option>Selecione</option><option>Exame</option><option>Receita</option><option>Foto</option></select></div>
-          </div>
-          <div class="field mt"><label>Descrição</label><input class="inp" placeholder="Digite"></div>
-          <div class="drop mt" data-own id="fdDrop">
-            <div class="ic">⇧</div>
-            <b>Arraste ou clique para adicionar</b>
-            <small>PDF, JPEG, JPG ou PNG · até 10 MB</small>
-          </div>
-        </div>
-
-        <div>
-          <div class="card" style="display:flex;gap:15px;align-items:center">
-            <div class="qrbox"><svg viewBox="0 0 29 29" id="qrcells2"></svg></div>
-            <div>
-              <b style="font-size:13.5px;display:block">Enviar pelo celular</b>
-              <p style="font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:5px">O paciente lê o QR e manda fotos direto da câmera. O link expira em 10 minutos e pode ser gerado de novo sem perder o que já foi preenchido.</p>
-              <span class="mock mt">QR ilustrativo</span>
-            </div>
-          </div>
-          <div class="card">
-            <b style="font-size:13px;display:block;margin-bottom:9px">Anexados</b>
-            <div id="fdLista">
-            <div class="doc"><div class="ic">▤</div><div><b>Exame · documento 1</b><small>PDF · enviado pelo celular</small></div></div>
-            <div class="doc mt"><div class="ic">▣</div><div><b>Receita anterior</b><small>JPG · foto no balcão</small></div></div>
-            <span class="mock mt">arquivos fictícios</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="row between mt2">
-        <button class="btn ghost" data-go="b5">← Voltar</button>
-        <div class="row"><button class="btn secondary" data-go="b7">Pular</button><button class="btn primary" data-go="b7">Continuar</button></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══════ B7 · PAGAMENTO ═══════ -->
-  <section class="screen" id="b7">
-    <div class="appbar">
-      <div class="brand"><div class="mark">F</div>FarmaConsulta · Balcão assistido</div>
-      <div class="who"><b>Vida Plena · Centro</b>Atendente: Bruno S.</div>
-    </div>
-    <div class="body">
-      <p class="kicker">Farmácia · tela do atendente</p>
-      <h2 class="title">Pagamento</h2>
-      <p class="lead">Última etapa antes da fila, de propósito: a triagem já aconteceu, então ninguém paga por um atendimento que a loja vai descobrir que não é elegível.</p>
-
-      <div class="stepper mt2">
-        <div class="on"><span>✓</span>Paciente</div><hr>
-        <div class="on"><span>✓</span>Triagem</div><hr>
-        <div class="on"><span>✓</span>Documentos</div><hr>
-        <div class="on"><span>4</span>Pagamento</div><hr>
-        <div><span>5</span>Fila da loja</div>
-      </div>
-
-      <div class="grid g2" style="align-items:start">
-        <div class="card">
-          <b style="font-size:13px;display:block;margin-bottom:11px">Forma de pagamento</b>
-          <div class="list">
-            <button class="item" data-pag="voucher"><div class="av">◍</div><div class="meta"><b>Voucher do convênio</b><small>Sem cobrança ao paciente. Faturado para o contratante.</small></div></button>
-            <button class="item" data-pag="cartao"><div class="av">▤</div><div class="meta"><b>Cartão no PDV da loja</b><small>Cobrado no caixa junto com a compra.</small></div></button>
-            <button class="item" data-pag="pix"><div class="av">◆</div><div class="meta"><b>PIX</b><small>QR na tela, confirmação automática.</small></div></button>
-          </div>
-          <div class="note info mt">⌾ Quando a consulta é gratuita para o paciente — rede bancando como serviço da loja — esta etapa some e o fluxo vai direto para a fila.</div>
-        </div>
-
-        <div class="card" style="text-align:center">
-          <div class="qrbox" style="margin:0 auto"><svg viewBox="0 0 29 29" id="qrcells3"></svg></div>
-          <b style="font-size:13.5px;display:block;margin-top:12px">Escaneie para pagar</b>
-          <p style="font-size:12.5px;color:var(--muted);margin-top:4px">Valor: <b style="color:var(--ink)">R$ 00,00</b> · expira em 09:59</p>
-          <div class="note ok mt" style="justify-content:center" id="fpgOk">✓ Pagamento confirmado</div>
-          <span class="mock mt">QR e valor fictícios</span>
-        </div>
-      </div>
-
-      <div class="row between mt2">
-        <button class="btn ghost" data-go="b6">← Voltar</button>
-        <button class="btn primary" id="fpgGo">Confirmar consulta</button>
-      </div>
-    </div>
-  </section>
-
-    <!-- ═══════ PH · TELA INICIAL DO APP (FARMACÊUTICO) ═══════ -->
-  <section class="screen" id="ph">
-    <div class="navbar">
-      <div class="logo"><div class="mk">F</div><div class="wd">Farma<em>Consulta</em></div>
-        <button class="chipbtn" style="margin-left:8px">⇩ Instalar</button></div>
-      <div class="navr">
-        <span class="hi">Olá, <b>Juliana</b></span>
-        <span class="badge ok"><span class="dot"></span>Farmacêutico</span>
-        <button class="chipbtn">Trocar perfil ⌄</button>
-        <div class="bell">◔<em>2</em></div>
-        <button class="chipbtn">Meu Perfil</button>
-        <button class="chipbtn">Sair</button>
-      </div>
-    </div>
-    <div class="body">
-      <div class="row between mb" style="align-items:flex-start">
-        <div>
-          <h2 class="title" style="margin:0">Olá, Juliana</h2>
-          <span class="badge ok mt"><span class="dot"></span>Ativo</span>
-        </div>
-        <div class="wstog" style="min-width:300px"><p>⚡ Disponível p/ urgências</p><button class="sw on" data-sw></button></div>
-      </div>
-
-      <div class="card">
-        <div class="grid g2">
-          <div><small style="font-size:11.5px;color:var(--muted)">Consultas de hoje</small><b style="display:block;font-family:var(--font-heading);font-size:18px;font-weight:800;margin-top:2px">02 aceitas</b></div>
-          <div><small style="font-size:11.5px;color:var(--muted)">Urgentes aguardando</small><b style="display:block;font-family:var(--font-heading);font-size:18px;font-weight:800;margin-top:2px">00</b></div>
-        </div>
-        <span class="mock mt">dados fictícios</span>
-      </div>
-
-      <div class="live-strip mb">
-        <p><span class="dot"></span>Atendimento em andamento</p>
-        <button class="btn primary sm" data-go="pb">Reabrir</button>
-      </div>
-
-      <p class="kicker">Atendimentos</p>
-
-      <div class="card">
-        <div class="row between mb"><b style="font-size:13px">⚡ Urgências aguardando</b><span class="badge neutral">🔊 ↻ 5s</span></div>
-        <div style="text-align:center;padding:38px 16px">
-          <b style="font-family:var(--font-heading);font-size:15px;color:var(--ink);display:block">Nenhuma urgência no momento</b>
-          <p style="font-size:12px;color:var(--muted);margin-top:5px">Verificando a cada 5s</p>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="row between mb"><b style="font-size:13px">⏱ Aceitas por você</b><span class="badge neutral">↻ 30s</span></div>
-        <div class="card" style="margin:0">
-          <div class="row between mb"><b style="font-size:13px">Paciente Exemplo 7</b><span class="badge ok">Em atendimento</span></div>
-          <p style="font-size:11.5px;color:var(--muted);line-height:1.55">Entrou: 00/00 às 00:00</p>
-          <p style="font-size:11.5px;color:var(--alert);line-height:1.55;margin-top:2px">há 00h00min — inicie o quanto antes</p>
-          <button class="btn primary block mt" data-go="pb">Abrir atendimento</button>
-        </div>
-        <span class="mock mt">atendimento fictício</span>
-      </div>
-
-      <div class="card">
-        <div class="row between mb"><b style="font-size:13px">▦ Fila de agendamentos</b><span class="badge neutral">↻ 30s</span></div>
-        <div style="text-align:center;padding:38px 16px">
-          <b style="font-family:var(--font-heading);font-size:15px;color:var(--ink);display:block">Nenhuma consulta aguardando</b>
-        </div>
-      </div>
-
-      <div class="wstabs">
-        <button class="on" data-filter="all">Calendário</button>
-        <button data-filter="all">Minha agenda</button>
-        <button data-filter="all">Templates</button>
-        <button data-filter="all">Consultas</button>
-        <button data-filter="all">Ganhos</button>
-        <button data-filter="all">Avaliações</button>
-        <button data-filter="all">Métricas</button>
-      </div>
-
-      <div class="note info mt2"><div>⌾ Esta é a tela inicial do app hoje, sem nenhum canal ligado: urgências, aceitas por você, fila de agendamentos e as abas de trabalho. É o ponto de partida — a tela seguinte mostra <b>só o que o canal da farmácia acrescenta</b> dentro dela.</div></div>
-      <div class="row end mt"><button class="btn primary" data-go="pa">Ver com o canal da farmácia ligado →</button></div>
-    </div>
-  </section>
-
-  <!-- ═══════ PA · ESTAÇÃO DE TRABALHO DO FARMACÊUTICO ═══════ -->
-  <section class="screen" id="pa">
-    <div class="appbar">
-      <div class="brand"><div class="mark">F</div>FarmaConsulta</div>
-      <div class="who"><b>Dra. Juliana Prado</b>Farmacêutica clínica · CRF 00000</div>
-    </div>
-    <div class="body">
-      <div class="row between mb" style="align-items:flex-start">
-        <div>
-          <h2 class="title" style="margin:0">Olá, Juliana</h2>
-          <span class="badge ok mt"><span class="dot"></span>Ativo</span>
-        </div>
-        <div class="wstog" style="min-width:300px"><p>⚡ Disponível p/ urgências</p><button class="sw on" data-sw></button></div>
-      </div>
-
-      <div class="card">
-        <div class="grid g2">
-          <div><small style="font-size:11.5px;color:var(--muted)">Consultas de hoje</small><b style="display:block;font-family:var(--font-heading);font-size:18px;font-weight:800;margin-top:2px">00 aceitas</b></div>
-          <div><small style="font-size:11.5px;color:var(--muted)">Urgentes aguardando</small><b style="display:block;font-family:var(--font-heading);font-size:18px;font-weight:800;margin-top:2px">00</b></div>
-        </div>
-      </div>
-
-      <div class="live-strip mb">
-        <p><span class="dot"></span>Atendimento em andamento</p>
-        <button class="btn primary sm" data-go="pb">Reabrir</button>
-      </div>
-
-      <p class="kicker">Atendimentos</p>
-
-      <div class="card">
-        <div class="row between mb"><b style="font-size:13px">⚡ Urgências aguardando</b><span class="badge neutral">↻ 5s</span></div>
-        <div class="list" id="paUrg"></div>
-        <div class="note info mt"><div>⌾ Mesma lista de urgências do app. O canal da farmácia acrescenta, em cada linha: <b>senha e totem</b>, <b>canal de origem</b>, <b>situação do pagamento</b> e <b>o que já veio</b> (triagem, sinais vitais, documentos enviados na fila).</div></div>
-      </div>
-
-      <div class="card">
-        <div class="row between mb"><b style="font-size:13px">⏱ Aceitas por você</b><span class="badge neutral">↻ 30s</span></div>
-        <div id="paAceita"></div>
-      </div>
-
-      <div class="card">
-        <div class="row between mb"><b style="font-size:13px">▦ Fila de agendamentos</b><span class="badge neutral">↻ 30s</span></div>
-        <div class="list">
-          <div class="item">
-            <div class="av">P9</div>
-            <div class="meta"><b>Paciente Exemplo 9 · retorno de acompanhamento</b>
-            <small>Celular · consulta agendada para hoje 09:30 · histórico de 2 consultas · incluído no retorno</small></div>
-            <button class="btn secondary sm" data-go="pb">Abrir</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="wstabs">
-        <button data-filter="all">Calendário</button>
-        <button class="on" data-filter="all">Minha agenda</button>
-        <button data-filter="all">Templates</button>
-        <button data-filter="all">Consultas</button>
-        <button data-filter="all">Ganhos</button>
-        <button data-filter="all">Avaliações</button>
-        <button data-filter="all">Métricas</button>
-      </div>
-
-      <div class="note warn mt2"><div>⚠ Paciente de totem espera <b>de pé, dentro da loja</b>. Se a urgência for só por ordem de chegada, ele perde para quem espera em casa no celular — e é ele que desiste e reclama no balcão. A regra de prioridade por canal precisa ser decidida antes do piloto.</div></div>
-    </div>
-  </section>
-
-  <!-- ═══════ PB · SALA DO FARMACÊUTICO ═══════ -->
-  <section class="screen" id="pb">
-    <div class="navbar">
-      <div class="logo"><div class="mk">F</div><div class="wd">Farma<em>Consulta</em></div></div>
-      <div class="navr">
-        <span class="hi">Olá, <b>Juliana</b></span>
-        <span class="badge ok"><span class="dot"></span>Farmacêutico</span>
-        <div class="bell">◔<em>2</em></div>
-        <button class="chipbtn">Sair</button>
-      </div>
-    </div>
-    <div class="body dim" style="min-height:880px">
-      <div class="row between mb" style="align-items:flex-start">
-        <div><h2 class="title" style="margin:0">Olá, Juliana</h2><span class="badge ok mt"><span class="dot"></span>Ativo</span></div>
-        <div class="wstog" style="min-width:280px"><p>⚡ Disponível p/ urgências</p><button class="sw on"></button></div>
-      </div>
-      <div class="live-strip mb"><p><span class="dot"></span>Atendimento em andamento</p><span class="badge neutral">aberto</span></div>
-      <p class="kicker">Atendimentos</p>
-      <div class="card"><div class="row between"><b style="font-size:13px">⚡ Urgências aguardando</b><span class="badge neutral">↻ 5s</span></div></div>
-      <div class="card"><div class="row between"><b style="font-size:13px">⏱ Aceitas por você</b><span class="badge neutral">↻ 30s</span></div></div>
-    </div>
-
-    <div class="pmodal">
-      <div class="pm">
-        <div class="pmhd">
-          <div style="flex:1;min-width:0">
-            <div class="row" style="gap:8px;align-items:center;flex-wrap:wrap">
-              <h3>Paciente Exemplo 3</h3><span style="font-size:12.5px;color:var(--muted)">· 33 anos</span>
-              <span class="badge warn"><span class="dot"></span>⚡ Urgente</span>
-              <span style="font-size:11.5px;color:var(--muted)">00/00/0000, 00:00</span>
-              <span class="badge ok">Em atendimento</span>
-              <span class="badge neutral" id="pbCrono">00m 00s</span>
-            </div>
-            <p style="font-size:11.5px;color:var(--muted);margin-top:5px">✉ paciente@exemplo.com · ✆ (00) 00000-0000 · <b class="sen" id="pbSenha">VP-016 · TOTEM-02</b></p>
-          </div>
-          <div class="row" style="gap:7px"><button class="btn ok sm">WhatsApp</button><button class="btn ghost sm" data-go="pa">✕</button></div>
-        </div>
-
-        <div class="pmbd">
-          <div class="cols">
-            <div>
-              <div class="video">
-                <div class="live"><span class="dot"></span>Ao vivo · <span id="pbVivo">00:00</span></div>
-                <div class="peer"><div class="av">CL</div><b style="font-size:14px">Paciente Exemplo 3</b><p style="font-size:11.5px;color:var(--muted);margin-top:3px">No totem da Vida Plena · Centro</p></div>
-                <div class="self">você</div>
-              </div>
-              <div class="row mt" style="justify-content:center">
-                <button class="btn secondary sm">Microfone</button>
-                <button class="btn secondary sm">Câmera</button>
-                <button class="btn secondary sm">Compartilhar tela</button>
-              </div>
-
-              <div class="csec mt">
-                <h4>Triagem do paciente <em>fechar</em></h4>
-                <div class="inner">
-                  <p style="font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:6px">Identificação</p>
-                  <div class="kv"><span>Consulta para</span><b>Paciente Exemplo 3, 33 anos</b></div>
-                  <div class="kv"><span>Tipo de consulta</span><b>Interpretação de receita</b></div>
-                  <div class="kv"><span>Sexo</span><b>masculino</b></div>
-                  <p style="font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:11px 0 6px">Farmácia parceira</p>
-                  <div class="kv"><span>Canal de origem</span><b>Balcão assistido · Vida Plena · Centro</b></div>
-                  <div class="kv"><span>Senha e totem</span><b class="sen" id="pbSenha2">VP-016 · TOTEM-02</b></div>
-                  <div class="kv"><span>Consentimento</span><b>Aceito presencialmente · termo v1</b></div>
-                  <div class="kv"><span>Pagamento</span><b id="pbPag">Confirmado</b></div>
-                  <p style="font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:11px 0 6px">Medido na loja</p>
-                  <div id="pbTriagem"></div>
-                  <span class="mock mt">dados fictícios</span>
                 </div>
               </div>
 
@@ -1693,11 +1600,11 @@
 
         <div class="pmft">
           <div class="col">
-            <button class="btn wline sm" data-go="pa">↩ Devolver para fila</button>
-            <button class="btn dline sm" data-go="pa">☏ Não consegui contato</button>
+            <button class="btn wline sm" data-go="ph">↩ Devolver para fila</button>
+            <button class="btn dline sm" data-go="ph">☏ Não consegui contato</button>
           </div>
           <div class="row" style="gap:8px;flex-wrap:wrap;align-items:center">
-            <button class="btn ghost sm dline" data-go="pa">✕ Cancelar consulta</button>
+            <button class="btn ghost sm dline" data-go="ph">✕ Cancelar consulta</button>
             <button class="btn secondary sm" data-go="du">⇄ Falar com o médico</button>
             <button class="btn secondary sm">▤ Salvar rascunho</button>
             <button class="btn ok sm" data-go="b11">✓ Concluir atendimento</button>
@@ -1812,7 +1719,7 @@
       <div class="card">
         <b style="font-size:13px;display:block;margin-bottom:9px">Mesmo atendimento, outro dispositivo</b>
         <p style="font-size:11.5px;color:var(--muted);line-height:1.6">O paciente que começou na loja pode continuar no próprio celular — no retorno em 4 dias, por exemplo, sem voltar à farmácia. Para a farmacêutica, é a mesma sala e o mesmo prontuário; muda só a origem na fila.</p>
-        <div class="row mt"><button class="btn secondary sm" data-go="pa">Ver como aparece na fila →</button></div>
+        <div class="row mt"><button class="btn secondary sm" data-go="ph">Ver como aparece na fila →</button></div>
       </div>
     </div>
   </section>
@@ -1862,7 +1769,7 @@
               <td>Triagem</td>
               <td><span class="badge info"><span class="dot"></span>Com a farmacêutica</span></td>
               <td>00:00</td><td>—</td>
-              <td><button class="btn ghost sm" data-go="b5">Abrir ficha</button></td>
+              <td><button class="btn ghost sm" data-go="pb">Abrir ficha</button></td>
             </tr>
             <tr data-tag="fila">
               <td><b class="sen">VP-013</b></td>
@@ -2813,7 +2720,7 @@
   }
   function aceitar(via){
     ST.consent = 'ok'; ST.consentVia = via; ST.consentHora = hora();
-    renderConsent(); show('b5');
+    renderConsent(); show('b6');
   }
   function renderConsent(){
     var box = $('fcEstado'); if(!box) return;
@@ -2853,7 +2760,7 @@
         kv('Situação', ST.consent === 'ok' ? 'Liberado para a triagem' : 'Bloqueado até o aceite') +
       '</div>';
     var go = $('fcGo');
-    if(go){ go.classList.toggle('off', ST.consent !== 'ok'); go.textContent = ST.consent === 'ok' ? 'Ir para a triagem' : 'Aguardando consentimento'; }
+    if(go){ go.classList.toggle('off', ST.consent !== 'ok'); go.textContent = ST.consent === 'ok' ? 'Ir para os documentos' : 'Aguardando consentimento'; }
   }
 
   /* ── b5 · triagem ────────────────────────────────────────────────────── */
@@ -2864,17 +2771,18 @@
     });
     var q = $('ftQueixa'); if(q) ST.queixa = q.value;
     ST.procs = {};
-    document.querySelectorAll('#b5 .proc').forEach(function(pr){
+    document.querySelectorAll('#pbFicha .proc').forEach(function(pr){
       var cb = pr.querySelector('.hd input');
       if(cb && cb.checked) ST.procs[pr.querySelector('.hd').textContent.trim()] = true;
     });
   }
   function renderTriagemHooks(){
-    var q = $('ftQueixa'); if(q && !q.value) q.value = ST.queixa;
-    var go = $('ftGo'); if(!go) return;
+    if(!$('pbFicha')) return;
     lerTriagem();
-    go.classList.toggle('off', !ST.queixa.trim());
-    go.textContent = ST.queixa.trim() ? 'Continuar' : 'Preencha a queixa';
+    var av = $('pbFichaEstado');
+    if(av) av.innerHTML = ST.queixa.trim()
+      ? '<span class="badge ok"><span class="dot"></span>Queixa registrada</span>'
+      : '<span class="badge warn"><span class="dot"></span>Queixa não registrada</span>';
   }
 
   /* ── b6 · documentos ─────────────────────────────────────────────────── */
@@ -3470,8 +3378,7 @@
     if(t.closest('[data-cancelar]')){ ST.consent = null; ST.consentVia = null; renderConsent(); }
     if(t.closest('#asOk')) aceitar('presencial');
     if(t.closest('#b4Ok')) aceitar('remoto');
-    if(t.closest('#fcGo') && ST.consent === 'ok') show('b5');
-    if(t.closest('#ftGo')){ lerTriagem(); if(ST.queixa.trim()) show('b6'); }
+    if(t.closest('#fcGo') && ST.consent === 'ok') show('b6');
     if(t.closest('#fdDrop')){
       ST.docs.push({t:'Documento ' + (ST.docs.length + 1), d:'Anexado agora · arquivo fictício'});
       renderDocs();
@@ -3547,11 +3454,11 @@
     if(t.closest('#raZap')){ ST.raZap = true; renderRa(); }
   });
   document.addEventListener('input', function(e){
-    if(e.target.closest('#b5')) renderTriagemHooks();
+    if(e.target.closest('#pbFicha')) renderTriagemHooks();
     if(e.target.closest('#tc')) renderCadTotem();
   });
   document.addEventListener('change', function(e){
-    if(e.target.closest('#b5')) renderTriagemHooks();
+    if(e.target.closest('#pbFicha')) renderTriagemHooks();
     if(e.target.closest('#tc')) renderCadTotem();
     if(e.target.closest('#tt')) renderTermo();
   });
@@ -3564,14 +3471,13 @@
     document.querySelectorAll('[data-raq]').forEach(function(x){ x.classList.toggle('on', x.dataset.raq === 'agora'); });
     document.querySelectorAll('[data-cwc]').forEach(function(x){ x.classList.toggle('on', x.dataset.cwc === 'aberto'); });
     var gp = $('ftGlicP'); if(gp) gp.selectedIndex = 0;
-    document.querySelectorAll('#b5 .proc .hd input').forEach(function(cb, i){ cb.checked = i === 0; cb.dispatchEvent(new Event('change', {bubbles:true})); });
+    document.querySelectorAll('#pbFicha .proc .hd input').forEach(function(cb, i){ cb.checked = i === 0; cb.dispatchEvent(new Event('change', {bubbles:true})); });
     show('b0');
   });
 
   function renders(id){
     if(id === 'b1') renderRecepcao();
     if(id === 'b3') renderConsent();
-    if(id === 'b5') renderTriagemHooks();
     if(id === 'b6') renderDocs();
     if(id === 'b7') renderPag();
     // o paciente não tem botão: quem volta para a chamada é o farmacêutico
@@ -3623,7 +3529,7 @@
         if(t2) t2.textContent = Proto.mmss(180 + fls);
       });
     }
-    if(id === 'pa'){ renderEstacao(); Proto.timers.every(1000, function(){ ST.seg++; renderEstacao(); }); }
+    if(id === 'ph'){ renderEstacao(); Proto.timers.every(1000, function(){ ST.seg++; renderEstacao(); }); }
     if(id === 'pb'){
       renderSala();
       var pbs = 0;
@@ -3638,8 +3544,8 @@
     if(id === 'b11') renderDesfecho();
   }
 
-  var order = ['a1','t1','t2','tc','tt','t3','tp','te','t4','tw','t5','tb','b0','b1','b2','b3','as','b4','b5','b6','b7','fl','b11','t6',
-               'ph','pa','pb','du','b10','ra','pd','fm','pc','px',
+  var order = ['a1','t1','t2','tc','tt','t3','tp','te','t4','tw','t5','tb','b0','b1','b2','b3','as','b4','b6','b7','fl','b11','t6',
+               'ph','pb','du','b10','ra','pd','fm','pc','px',
                'c1','c2','c3','cg','cw','c4','c5','ig','g1','g2','m1','m2'];
   var names = {
     a1:['0 · Backoffice','Cadastro da farmácia parceira'],
@@ -3668,7 +3574,6 @@
     b3:['3 · Balcão assistido','Consentimento de telessaúde'],
     as:['3 · Balcão assistido','Assinatura presencial do termo'],
     b4:['4 · Celular','Termo de consentimento'],
-    b5:['5 · Farmacêutico da loja','Ficha de triagem · RDC 44/2009'],
     b6:['6 · Balcão assistido','Documentos do paciente'],
     b7:['7 · Balcão assistido','Pagamento'],
     fl:['8 · Balcão assistido','Fila da loja · pacientes de hoje'],
@@ -3678,8 +3583,7 @@
     b10:['9 · Interconsulta','Ao vivo · duas salas'],
     ra:['Interconsulta','Resposta assíncrona e retorno'],
     px:['Interconsulta','Prescrever com estoque da loja'],
-    ph:['Farmacêutico','Tela inicial do app · sem canal ligado'],
-    pa:['Farmacêutico','Estação de trabalho e fila'],
+    ph:['Farmacêutico','Tela inicial · urgências, aceitas e agendamentos'],
     pb:['Farmacêutico','Sala de atendimento'],
     pc:['Médico','Sala de interconsulta'],
     pd:['Celular','Atendimento pelo celular'],
