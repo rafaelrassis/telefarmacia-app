@@ -60,7 +60,6 @@
     <button class="navlink" data-screen="du"><i>?</i>Abrir a dúvida</button>
     <button class="navlink" data-screen="b10"><i>9</i>Interconsulta ao vivo</button>
     <button class="navlink" data-screen="ra"><i>✉</i>Resposta assíncrona</button>
-    <button class="navlink" data-screen="pd"><i>▭</i>Atendimento no celular</button>
   </div>
   <div class="navgroup">
     <span>Médico</span>
@@ -598,6 +597,13 @@
               <div class="item"><div class="av">⎙</div><div class="meta"><b>A via impressa sai automaticamente</b><small>Ao finalizar o pedido, o totem imprime o código. O paciente não escolhe imprimir.</small></div></div>
               <button class="item" data-go="c5"><div class="av">✆</div><div class="meta"><b>Enviar para meu celular</b><small>Recebe no app e pode comprar online depois.</small></div></button>
             </div>
+          </div>
+          <div class="card">
+            <b style="font-size:13px;display:block;margin-bottom:9px">Declaração de serviço farmacêutico</b>
+            <p style="font-size:11.5px;color:var(--muted);line-height:1.55">Mesmo sem procedimento na loja, a orientação recebida é registrada e vira documento — RDC nº 44/2009. Sai com o CRF de quem orientou, a data e o que foi orientado.</p>
+            <div class="doc mt"><div class="ic">▤</div><div><b>Declaração · atendimento no totem</b><small>PDF · assinado digitalmente por Dra. Juliana Prado · CRF 00000</small></div></div>
+            <div class="row mt"><button class="btn secondary sm" data-go="tb">Imprimir no totem</button><button class="btn ghost sm" data-go="c5">Enviar ao meu celular</button></div>
+            <div class="note info mt"><div>⌾ Orientação sem procedimento também é ato farmacêutico. Emitir a declaração aqui é o que separa "conversei com alguém na loja" de "fui atendido por um farmacêutico" — e é o que sustenta a cobrança do canal.</div></div>
           </div>
           <div class="note ok mt">✓ A farmácia foi avisada. A receita aparece no balcão em tempo real.</div>
         </div>
@@ -1497,7 +1503,7 @@
                 <div class="field"><label>Via de administração*</label><input class="inp" placeholder="Digite"></div>
                 <div class="field"><label>Local de administração*</label><input class="inp" placeholder="Digite"></div>
                 <div class="field"><label>Fabricante*</label><input class="inp" placeholder="Digite"></div>
-                <div class="field"><label>Lote e validade*</label><input class="inp" placeholder="Lote · 00/0000"></div>
+                <div class="field"><label>Lote e validade*</label><input class="inp" data-lote placeholder="Lote · 00/0000"></div>
                 <div class="field"><label>Responsável pela aplicação*</label><input class="inp" value="Dra. Mariana Alves"></div>
                 <div class="field"><label>CRF*</label><input class="inp" value="CRF-00 00000"></div>
               </div>
@@ -1613,10 +1619,11 @@
             <button class="btn dline sm" data-go="ph">☏ Não consegui contato</button>
           </div>
           <div class="row" style="gap:8px;flex-wrap:wrap;align-items:center">
+            <span id="pbTrava" style="font-size:11px;color:var(--error);max-width:280px;line-height:1.45"></span>
             <button class="btn ghost sm dline" data-go="ph">✕ Cancelar consulta</button>
             <button class="btn secondary sm" data-go="du">⇄ Falar com o médico</button>
             <button class="btn secondary sm">▤ Salvar rascunho</button>
-            <button class="btn ok sm" data-go="b11">✓ Concluir atendimento</button>
+            <button class="btn ok sm" id="pbConcluir" data-go="b11">✓ Concluir atendimento</button>
           </div>
         </div>
       </div>
@@ -1733,43 +1740,7 @@
     </div>
   </section>
 
-  <!-- ═══════ PD · ATENDIMENTO NO CELULAR DO PACIENTE ═══════ -->
-  <section class="screen" id="pd">
-    <div class="appbar">
-      <div class="brand"><div class="mark">F</div>FarmaConsulta</div>
-      <span class="badge bad"><span class="dot"></span>Ao vivo</span>
-    </div>
-    <div class="body">
-      <h2 class="title">Sua consulta</h2>
-      <div class="video mt">
-        <div class="live"><span class="dot"></span>Ao vivo · 06:40</div>
-        <div class="peer"><div class="av">JP</div><b style="font-size:14px">Dra. Juliana Prado</b><p style="font-size:11.5px;color:var(--muted);margin-top:3px">Farmacêutica clínica · CRF 00000</p></div>
-        <div class="self">você</div>
-      </div>
-
-      <div class="row mt" style="justify-content:center">
-        <button class="btn secondary">Microfone</button>
-        <button class="btn secondary">Câmera</button>
-        <button class="btn danger" data-go="b11">Encerrar</button>
-      </div>
-
-      <div class="card mt2">
-        <b style="font-size:13px;display:block;margin-bottom:9px">Durante a consulta</b>
-        <div class="list">
-          <button class="item"><div class="av">▣</div><div class="meta"><b>Enviar foto de exame ou receita</b><small>Vai direto para a tela da farmacêutica.</small></div></button>
-          <button class="item"><div class="av">▤</div><div class="meta"><b>Ver minhas orientações anteriores</b><small>Consultas e receitas já emitidas.</small></div></button>
-        </div>
-      </div>
-
-      <div class="card">
-        <b style="font-size:13px;display:block;margin-bottom:9px">Mesmo atendimento, outro dispositivo</b>
-        <p style="font-size:11.5px;color:var(--muted);line-height:1.6">O paciente que começou na loja pode continuar no próprio celular — no retorno em 4 dias, por exemplo, sem voltar à farmácia. Para a farmacêutica, é a mesma sala e o mesmo prontuário; muda só a origem na fila.</p>
-        <div class="row mt"><button class="btn secondary sm" data-go="ph">Ver como aparece na fila →</button></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══════ FL · FILA DA LOJA ═══════ -->
+    <!-- ═══════ FL · FILA DA LOJA ═══════ -->
   <section class="screen" id="fl">
     <div class="appbar">
       <div class="brand"><div class="mark">F</div>FarmaConsulta · Fila da loja</div>
@@ -2928,10 +2899,32 @@
     var bt = $('pbPedirMed');
     if(bt){ bt.classList.toggle('off', !!ST.medPedida); bt.textContent = ST.medPedida ? 'Medição já pedida' : '⇧ Pedir medição no balcão'; }
   }
+  function faltaLote(){
+    var falta = false;
+    document.querySelectorAll('#pbFicha .proc').forEach(function(pr){
+      var cb = pr.querySelector('.hd input');
+      if(!cb || !cb.checked) return;
+      pr.querySelectorAll('[data-lote]').forEach(function(el){
+        if(!el.value.trim()) falta = true;
+      });
+    });
+    return falta;
+  }
+  function renderTrava(){
+    var bt = $('pbConcluir'), msg = $('pbTrava');
+    if(!bt) return;
+    var cobrado = ST.tpContrato === 'paciente' || !!ST.pag;
+    var vazio = !Object.keys(ST.fReg).length;
+    var motivo = faltaLote() ? 'Aplicação marcada sem lote e validade: a RDC 44 exige, e é o primeiro campo que um fiscal confere.'
+      : (cobrado && vazio ? 'Atendimento cobrado sem nada registrado na ficha. Sem registro não sai declaração — e sem declaração não há serviço a cobrar.' : '');
+    bt.classList.toggle('off', !!motivo);
+    bt.textContent = motivo ? '✓ Concluir atendimento' : '✓ Concluir atendimento';
+    if(msg) msg.textContent = motivo;
+  }
   function renderTriagemHooks(){
     if(!$('pbFicha')) return;
     lerTriagem();
-    renderAutores(); renderMedPedida();
+    renderAutores(); renderMedPedida(); renderTrava();
     var av = $('pbFichaEstado');
     if(av) av.innerHTML = ST.queixa.trim()
       ? '<span class="badge ok"><span class="dot"></span>Queixa registrada</span>'
@@ -3752,7 +3745,7 @@
       });
     }
     if(id === 'pb'){
-      renderSala(); renderTriagemHooks();
+      renderSala(); renderTriagemHooks(); renderTrava();
       var pbs = 0;
       Proto.timers.every(1000, function(){
         pbs++;
@@ -3766,7 +3759,7 @@
   }
 
   var order = ['a1','t1','t2','tc','tt','t3','tp','te','t4','tw','t5','tb','b0','b1','b2','b3','as','b4','b6','b7','fl','b11','t6',
-               'ph','pb','du','b10','ra','pd','fm','pc','px',
+               'ph','pb','du','b10','ra','fm','pc','px',
                'c1','c2','c3','cg','cw','c4','c5','ig','g1','g2','m1','m2'];
   var names = {
     a1:['0 · Backoffice','Cadastro da farmácia parceira'],
@@ -3807,14 +3800,13 @@
     ph:['Farmacêutico','Tela inicial · urgências, aceitas e agendamentos'],
     pb:['Farmacêutico','Sala de atendimento'],
     pc:['Médico','Sala de interconsulta'],
-    pd:['Celular','Atendimento pelo celular'],
     ig:['Admin','Conectar a API de estoque'],
     b11:['10 · Desfecho','Receita, declaração e retorno'],
     g1:['Gestão','Pacientes da loja'],
     g2:['Gestão','Relatório de faturamento'],
     m1:['Comercial','Modelos de remuneração']
   };
-  var phoneOnly = {c1:1,c2:1,c3:1,cg:1,cw:1,c4:1,c5:1,b4:1,pd:1};
+  var phoneOnly = {c1:1,c2:1,c3:1,cg:1,cw:1,c4:1,c5:1,b4:1};
   var nav = document.getElementById('nav');
   var crumb = document.getElementById('crumb');
 
