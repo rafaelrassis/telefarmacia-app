@@ -48,7 +48,7 @@
     <button class="navlink" data-screen="b6"><i>6</i>Documentos</button>
     <button class="navlink" data-screen="b7"><i>7</i>Pagamento</button>
     <button class="navlink" data-screen="fl"><i>8</i>Fila da loja</button>
-    <button class="navlink" data-screen="b11"><i>10</i>Desfecho e retorno</button>
+    <button class="navlink" data-screen="b11"><i>10</i>Desfecho</button>
     <button class="navlink" data-screen="t6"><i>▣</i>Balcão da farmácia</button>
   </div>
 
@@ -2338,7 +2338,7 @@
     </div>
     <div class="body">
       <h2 class="title">O que o paciente leva</h2>
-      <p class="lead">Três saídas do mesmo atendimento: a receita para o balcão, a declaração do serviço farmacêutico e o retorno agendado.</p>
+      <p class="lead">Duas saídas do mesmo atendimento: a receita para o balcão e a declaração do serviço farmacêutico.</p>
 
       <div class="grid g2 mt2" style="align-items:start">
         <div class="rx">
@@ -2360,20 +2360,12 @@
           </div>
 
           <div class="card">
-            <b style="font-size:13px;display:block;margin-bottom:9px">Retorno agendado</b>
-            <div class="kv"><span>Intervalo definido na triagem</span><b id="b11Ret">4 dias</b></div>
-            <div class="kv"><span>Lembrete</span><b>WhatsApp, 1 dia antes</b></div>
-            <div class="kv"><span>Onde</span><b>Mesma loja ou pelo app</b></div>
-            <button class="btn primary block mt">Confirmar retorno</button>
-          </div>
-
-          <div class="card">
             <div class="list"><button class="item" data-go="t6"><div class="av">⌾</div><div class="meta"><b>Ver a tela do balcão</b><small>A receita já está lá, com os itens prontos para o caixa.</small></div></button></div>
           </div>
         </div>
       </div>
 
-      <div class="note info mt2">⌾ Diferença em relação ao totem sozinho: aqui o atendimento sai com procedimento registrado, documento legal e data de retorno. É o que permite cobrar como serviço, e não como cortesia da loja.</div>
+      <div class="note info mt2"><div>⌾ Diferença em relação ao totem sozinho: aqui o atendimento sai com procedimento registrado e documento legal. É o que permite cobrar como serviço, e não como cortesia da loja.</div></div>
     </div>
   </section>
 
@@ -3114,7 +3106,7 @@
               return '• ' + k + val + '<br><span style="color:var(--muted)">registrado por ' + a.nome + ' · ' + a.reg + ' · ' + r.hora + '</span>';
             }).join('<br>') +
             '<h5>Orientação farmacêutica</h5>' +
-            'Registrada no atendimento por Dra. Juliana Prado · CRF 00000, com retorno em ' + (ST.intervalo ? ST.intervalo + ' dias' : 'aberto') + '.' +
+            'Registrada no atendimento por Dra. Juliana Prado · CRF 00000.' +
             '<span class="mock mt">documento ilustrativo</span>' +
           '</div>'
         : '<div class="note warn mb"><div>⚠ Nenhum procedimento registrado na ficha. Sem registro não há declaração — e sem declaração o serviço não pode ser cobrado como serviço farmacêutico.</div></div>';
@@ -3127,8 +3119,6 @@
                '</small></div>';
       }).join('') + '<div class="it"><b>Orientações</b><small>Registradas no atendimento e enviadas ao paciente.</small></div>';
     }
-    var r = $('b11Ret');
-    if(r) r.textContent = ST.intervalo ? ST.intervalo + ' dias' : 'sem retorno';
   }
 
   /* ── tc · cadastro no totem ──────────────────────────────────────────── */
@@ -3843,7 +3833,7 @@
     pb:['Farmacêutico','Sala de atendimento'],
     pc:['Médico','Sala de interconsulta com o farmacêutico'],
     ig:['Admin','Conectar a API de estoque'],
-    b11:['10 · Desfecho','Receita, declaração e retorno'],
+    b11:['10 · Desfecho','Receita e declaração de serviço'],
     g1:['Gestão','Pacientes da loja'],
     g2:['Gestão','Relatório de faturamento'],
     m1:['Comercial','Modelos de remuneração']
