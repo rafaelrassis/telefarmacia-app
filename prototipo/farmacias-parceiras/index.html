@@ -55,6 +55,7 @@
 
   <div class="navgroup">
     <span>Farmacêutico</span>
+    <button class="navlink" data-screen="ph"><i>⌂</i>Tela inicial do app</button>
     <button class="navlink" data-screen="b5"><i>5</i>Ficha de triagem</button>
     <button class="navlink" data-screen="pa"><i>▦</i>Estação do farmacêutico</button>
     <button class="navlink" data-screen="pb"><i>◉</i>Sala de atendimento</button>
@@ -1409,7 +1410,86 @@
     </div>
   </section>
 
-    <!-- ═══════ PA · ESTAÇÃO DE TRABALHO DO FARMACÊUTICO ═══════ -->
+    <!-- ═══════ PH · TELA INICIAL DO APP (FARMACÊUTICO) ═══════ -->
+  <section class="screen" id="ph">
+    <div class="navbar">
+      <div class="logo"><div class="mk">F</div><div class="wd">Farma<em>Consulta</em></div>
+        <button class="chipbtn" style="margin-left:8px">⇩ Instalar</button></div>
+      <div class="navr">
+        <span class="hi">Olá, <b>Juliana</b></span>
+        <span class="badge ok"><span class="dot"></span>Farmacêutico</span>
+        <button class="chipbtn">Trocar perfil ⌄</button>
+        <div class="bell">◔<em>2</em></div>
+        <button class="chipbtn">Meu Perfil</button>
+        <button class="chipbtn">Sair</button>
+      </div>
+    </div>
+    <div class="body">
+      <div class="row between mb" style="align-items:flex-start">
+        <div>
+          <h2 class="title" style="margin:0">Olá, Juliana</h2>
+          <span class="badge ok mt"><span class="dot"></span>Ativo</span>
+        </div>
+        <div class="wstog" style="min-width:300px"><p>⚡ Disponível p/ urgências</p><button class="sw on" data-sw></button></div>
+      </div>
+
+      <div class="card">
+        <div class="grid g2">
+          <div><small style="font-size:11.5px;color:var(--muted)">Consultas de hoje</small><b style="display:block;font-family:var(--font-heading);font-size:18px;font-weight:800;margin-top:2px">02 aceitas</b></div>
+          <div><small style="font-size:11.5px;color:var(--muted)">Urgentes aguardando</small><b style="display:block;font-family:var(--font-heading);font-size:18px;font-weight:800;margin-top:2px">00</b></div>
+        </div>
+        <span class="mock mt">dados fictícios</span>
+      </div>
+
+      <div class="live-strip mb">
+        <p><span class="dot"></span>Atendimento em andamento</p>
+        <button class="btn primary sm" data-go="pb">Reabrir</button>
+      </div>
+
+      <p class="kicker">Atendimentos</p>
+
+      <div class="card">
+        <div class="row between mb"><b style="font-size:13px">⚡ Urgências aguardando</b><span class="badge neutral">🔊 ↻ 5s</span></div>
+        <div style="text-align:center;padding:38px 16px">
+          <b style="font-family:var(--font-heading);font-size:15px;color:var(--ink);display:block">Nenhuma urgência no momento</b>
+          <p style="font-size:12px;color:var(--muted);margin-top:5px">Verificando a cada 5s</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row between mb"><b style="font-size:13px">⏱ Aceitas por você</b><span class="badge neutral">↻ 30s</span></div>
+        <div class="card" style="margin:0">
+          <div class="row between mb"><b style="font-size:13px">Paciente Exemplo 7</b><span class="badge ok">Em atendimento</span></div>
+          <p style="font-size:11.5px;color:var(--muted);line-height:1.55">Entrou: 00/00 às 00:00</p>
+          <p style="font-size:11.5px;color:var(--alert);line-height:1.55;margin-top:2px">há 00h00min — inicie o quanto antes</p>
+          <button class="btn primary block mt" data-go="pb">Abrir atendimento</button>
+        </div>
+        <span class="mock mt">atendimento fictício</span>
+      </div>
+
+      <div class="card">
+        <div class="row between mb"><b style="font-size:13px">▦ Fila de agendamentos</b><span class="badge neutral">↻ 30s</span></div>
+        <div style="text-align:center;padding:38px 16px">
+          <b style="font-family:var(--font-heading);font-size:15px;color:var(--ink);display:block">Nenhuma consulta aguardando</b>
+        </div>
+      </div>
+
+      <div class="wstabs">
+        <button class="on" data-filter="all">Calendário</button>
+        <button data-filter="all">Minha agenda</button>
+        <button data-filter="all">Templates</button>
+        <button data-filter="all">Consultas</button>
+        <button data-filter="all">Ganhos</button>
+        <button data-filter="all">Avaliações</button>
+        <button data-filter="all">Métricas</button>
+      </div>
+
+      <div class="note info mt2"><div>⌾ Esta é a tela inicial do app hoje, sem nenhum canal ligado: urgências, aceitas por você, fila de agendamentos e as abas de trabalho. É o ponto de partida — a tela seguinte mostra <b>só o que o canal da farmácia acrescenta</b> dentro dela.</div></div>
+      <div class="row end mt"><button class="btn primary" data-go="pa">Ver com o canal da farmácia ligado →</button></div>
+    </div>
+  </section>
+
+  <!-- ═══════ PA · ESTAÇÃO DE TRABALHO DO FARMACÊUTICO ═══════ -->
   <section class="screen" id="pa">
     <div class="appbar">
       <div class="brand"><div class="mark">F</div>FarmaConsulta</div>
@@ -3519,7 +3599,7 @@
   }
 
   var order = ['a1','t1','t2','tc','tt','t3','tp','te','t4','tw','t5','tb','b0','b1','b2','b3','as','b4','b5','b6','b7','fl','b11','t6',
-               'pa','pb','du','b10','ra','pd','fm','pc','px',
+               'ph','pa','pb','du','b10','ra','pd','fm','pc','px',
                'c1','c2','c3','cg','cw','c4','c5','ig','g1','g2','m1','m2'];
   var names = {
     a1:['0 · Backoffice','Cadastro da farmácia parceira'],
@@ -3558,6 +3638,7 @@
     b10:['9 · Interconsulta','Ao vivo · duas salas'],
     ra:['Interconsulta','Resposta assíncrona e retorno'],
     px:['Interconsulta','Prescrever com estoque da loja'],
+    ph:['Farmacêutico','Tela inicial do app · sem canal ligado'],
     pa:['Farmacêutico','Estação de trabalho e fila'],
     pb:['Farmacêutico','Sala de atendimento'],
     pc:['Médico','Sala de interconsulta'],
