@@ -1559,120 +1559,134 @@
   <section class="screen" id="pb">
     <div class="appbar">
       <div class="brand"><div class="mark">F</div>FarmaConsulta · Atendimento</div>
-      <span class="badge bad"><span class="dot"></span>Ao vivo · 06:40</span>
+      <div class="who"><b>Dra. Juliana Prado</b>Farmacêutica clínica · CRF 00000</div>
     </div>
     <div class="body">
-      <p class="kicker">Farmacêutico · sala de atendimento</p>
-      <h2 class="title">Atendimento</h2>
-
-      <div class="grid g2 mt2" style="align-items:start">
-        <div>
-          <div class="video">
-            <div class="live"><span class="dot"></span>Ao vivo · 06:40</div>
-            <div class="peer"><div class="av">CL</div><b style="font-size:14px">Paciente Exemplo 3</b><p style="font-size:11.5px;color:var(--muted);margin-top:3px">No totem da Vida Plena · Centro</p></div>
-            <div class="self">você</div>
-          </div>
-          <div class="row mt" style="justify-content:center">
-            <button class="btn secondary">Microfone</button>
-            <button class="btn secondary">Câmera</button>
-            <button class="btn secondary">Compartilhar tela</button>
-          </div>
-          <div class="row mt" style="justify-content:center">
-            <button class="btn primary" data-go="du">⇄ Falar com o médico</button>
-          </div>
-
-          <div class="csec mt">
-            <h4>Retaguarda médica <span class="badge neutral">sem o paciente na sala</span></h4>
-            <p style="font-size:11.5px;color:var(--muted);line-height:1.6">A dúvida é escrita antes de abrir a sala — é o que alimenta a base de dúvidas da rede e o que o médico lê em 10 segundos.</p>
-            <div class="row mt"><button class="btn secondary sm" data-go="b10">Abrir sala ao vivo com o médico</button><button class="btn secondary sm" data-go="ra">✉ Perguntar por escrito</button></div>
-            <div class="note info mt">⌾ Enquanto você estiver com o médico, o paciente continua na chamada vendo a tela de espera do totem (“Espera · consulta ao médico”).</div>
-          </div>
-
-          <div class="csec mt">
-            <h4>Dados do atendimento</h4>
-            <div class="kv"><span>Canal de origem</span><b>Balcão assistido · Vida Plena · Centro</b></div>
-            <div class="kv"><span>Senha e local</span><b id="pbSenha">VP-016 · TOTEM-02</b></div>
-            <div class="kv"><span>Farmacêutico da loja</span><b>Dra. Mariana Alves · CRF 00000</b></div>
-            <div class="kv"><span>Consentimento</span><b>Aceito presencialmente · 00/00 00:00 · termo v1</b></div>
-            <div class="kv"><span>Pagamento</span><b id="pbPag">Confirmado</b></div>
-            <span class="mock mt">dados fictícios</span>
-            <div class="note info mt">⌾ Senha e totem na tela do farmacêutico porque a chamada pode cair: com o número, o balcão reencontra a pessoa certa na loja em segundos.</div>
-          </div>
-
-          <div class="csec fold">
-            <h4>Triagem recebida da loja <em>mostrar</em></h4>
-            <div class="inner">
-              <div id="pbTriagem"></div>
-              <div class="note info mt">⌾ É o que o canal de farmácia traz de novo: o farmacêutico remoto começa com medida objetiva, não com relato.</div>
-              <div class="note warn mt">⚠ Paciente que entrou sozinho pelo totem não tem triagem: ninguém mediu nada. A sala mostra os campos vazios de propósito — é o farmacêutico que decide se pede uma medição no balcão antes de seguir.</div>
+      <div class="cmodal" style="max-width:none">
+        <div class="hd">
+          <div style="flex:1;min-width:0">
+            <div class="row" style="gap:8px;align-items:center;flex-wrap:wrap">
+              <h3 style="margin:0">Paciente Exemplo 3</h3><span style="font-size:12.5px;color:var(--muted)">· 33 anos</span>
+              <span class="badge warn"><span class="dot"></span>⚡ Urgente</span>
+              <span style="font-size:11.5px;color:var(--muted)">00/00/0000, 00:00</span>
+              <span class="badge ok">Em atendimento</span>
+              <span class="badge neutral" id="pbCrono">00m 00s</span>
             </div>
+            <p style="font-size:11.5px;color:var(--muted);margin-top:5px">✉ paciente@exemplo.com · ✆ (00) 00000-0000 · <b class="sen" id="pbSenha">VP-016 · TOTEM-02</b></p>
           </div>
+          <div class="row" style="gap:7px"><button class="btn secondary sm">WhatsApp</button><button class="btn ghost sm" data-go="pa">✕</button></div>
+        </div>
 
-          <div class="csec">
-            <h4>Documentos enviados pelo paciente</h4>
-            <div id="pbDocs"></div>
-          </div>
+        <div class="bd">
+          <div class="grid g2" style="align-items:start;gap:16px">
+            <div>
+              <div class="video">
+                <div class="live"><span class="dot"></span>Ao vivo · <span id="pbVivo">00:00</span></div>
+                <div class="peer"><div class="av">CL</div><b style="font-size:14px">Paciente Exemplo 3</b><p style="font-size:11.5px;color:var(--muted);margin-top:3px">No totem da Vida Plena · Centro · imagem e áudio ativos</p></div>
+                <div class="self">você</div>
+              </div>
+              <div class="row mt" style="justify-content:center">
+                <button class="btn secondary sm">Microfone</button>
+                <button class="btn secondary sm">Câmera</button>
+                <button class="btn secondary sm">Compartilhar tela</button>
+              </div>
 
-          <div class="csec fold">
-            <h4>Histórico do paciente <em>mostrar</em></h4>
-            <div class="inner">
-              <div class="list">
-                <div class="item"><div class="av">▤</div><div class="meta"><b>Consulta anterior · 00/00</b><small>Orientação registrada e receita emitida.</small></div></div>
-                <div class="item"><div class="av">▤</div><div class="meta"><b>Dispensação na rede · 00/00</b><small>Histórico de medicamentos retirados nas lojas.</small></div></div>
+              <div class="csec mt">
+                <h4>Triagem do paciente</h4>
+                <p style="font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:6px">Identificação</p>
+                <div class="kv"><span>Consulta para</span><b>Paciente Exemplo 3, 33 anos</b></div>
+                <div class="kv"><span>Tipo de consulta</span><b>Interpretação de receita</b></div>
+                <div class="kv"><span>Sexo</span><b>masculino</b></div>
+                <div class="kv"><span>Canal de origem</span><b>Balcão assistido · Vida Plena · Centro</b></div>
+                <div class="kv"><span>Consentimento</span><b>Aceito presencialmente · 00/00 00:00 · termo v1</b></div>
+                <div class="kv"><span>Pagamento</span><b id="pbPag">Confirmado</b></div>
+                <p style="font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:11px 0 6px">Medido na loja</p>
+                <div id="pbTriagem"></div>
+                <div class="note warn mt"><div>⚠ Paciente que entrou sozinho pelo totem não tem triagem: ninguém mediu nada. Os campos vêm vazios de propósito — é o farmacêutico que decide se pede uma medição no balcão antes de seguir.</div></div>
+                <span class="mock mt">dados fictícios</span>
+              </div>
+
+              <div class="csec">
+                <h4>Documentos enviados pelo paciente</h4>
+                <div id="pbDocs"></div>
+              </div>
+
+              <div class="csec fold">
+                <h4>Histórico do paciente <em>mostrar</em></h4>
+                <div class="inner">
+                  <div class="list">
+                    <div class="item"><div class="av">▤</div><div class="meta"><b>Consulta anterior · 00/00</b><small>Orientação registrada e receita emitida.</small></div></div>
+                    <div class="item"><div class="av">▤</div><div class="meta"><b>Dispensação na rede · 00/00</b><small>Histórico de medicamentos retirados nas lojas.</small></div></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="csec">
+                <h4>Retaguarda médica <span class="badge neutral">sem o paciente na sala</span></h4>
+                <p style="font-size:11.5px;color:var(--muted);line-height:1.6">A dúvida é escrita antes de abrir a sala — é o que alimenta a base de dúvidas da rede e o que o médico lê em 10 segundos. Enquanto você estiver com o médico, o paciente vê a tela de espera no totem.</p>
+                <div class="row mt"><button class="btn secondary sm" data-go="b10">Abrir sala ao vivo</button><button class="btn secondary sm" data-go="ra">✉ Perguntar por escrito</button></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="field"><label>Motivo / Queixa principal</label><textarea class="inp" placeholder="Descreva o motivo da consulta ou queixa do paciente..."></textarea></div>
+              <div class="row between" style="align-items:center;margin-top:11px">
+                <label style="font-size:11.5px;font-weight:600;color:var(--ink)">Observações do atendimento <span style="color:var(--error)">*</span></label>
+                <button class="btn ghost sm">▤ Usar template</button>
+              </div>
+              <textarea class="inp mt" placeholder="Orientações, recomendações ou observações clínicas..."></textarea>
+
+              <div class="csec mt">
+                <h4>Finalização da Consulta <span class="badge bad">* Obrigatório</span></h4>
+                <div class="qrow">
+                  <span>O problema é autolimitado?<i>*</i></span>
+                  <div class="rgroup"><button class="on">Sim</button><button>Não</button><button>Indeterminado</button></div>
+                </div>
+                <div class="qrow">
+                  <span>O paciente compreendeu as orientações?<i>*</i></span>
+                  <div class="rgroup"><button class="on">Sim</button><button>Parcialmente</button><button>Não</button></div>
+                </div>
+                <div class="qrow">
+                  <span>Existe contraindicação ao medicamento?<i>*</i></span>
+                  <div class="rgroup"><button>Sim</button><button class="on">Não</button><button>Não se aplica</button></div>
+                </div>
+                <div class="qrow">
+                  <span>Necessita encaminhamento médico?<i>*</i></span>
+                  <div class="rgroup"><button>Sim</button><button class="on">Não</button></div>
+                </div>
+              </div>
+
+              <div class="csec">
+                <h4>Prescrição farmacêutica <span class="badge ok">Estoque da loja ligado</span></h4>
+                <div class="list" id="pbRx"></div>
+                <div class="row mt"><button class="btn secondary sm" data-go="px">Buscar no estoque da loja</button></div>
+              </div>
+
+              <div class="csec">
+                <h4>Retorno sugerido</h4>
+                <div class="rgroup" id="pbRet"></div>
+                <p style="font-size:11px;color:var(--muted);line-height:1.5;margin-top:9px">Já vem preenchido com o intervalo definido na triagem da loja.</p>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="cmodal">
-          <div class="hd">
-            <div><h3>Registro clínico</h3><p style="font-size:11.5px;color:var(--muted);margin-top:3px">Paciente Exemplo 3 · CPF •••.•••.000-00</p></div>
-            <span class="badge warn"><span class="dot"></span>Rascunho</span>
+        <div class="ft" style="flex-wrap:wrap;gap:8px">
+          <div class="row" style="gap:7px;flex-wrap:wrap">
+            <button class="btn ghost sm" data-go="pa">↩ Devolver para fila</button>
+            <button class="btn ghost sm" data-go="pa">Não consegui contato</button>
+            <button class="btn ghost sm" data-go="pa">✕ Cancelar consulta</button>
           </div>
-          <div class="bd">
-            <div class="field"><label>Motivo da consulta*</label><textarea class="inp" placeholder="Descreva o motivo da consulta ou queixa do paciente..."></textarea></div>
-            <div class="field"><label>Observações clínicas</label><textarea class="inp" placeholder="Orientações, recomendações ou observações clínicas..."></textarea></div>
-
-            <div class="csec">
-              <h4>Finalização da consulta</h4>
-              <div class="qrow">
-                <span>O problema é autolimitado?<i>*</i></span>
-                <div class="rgroup"><button class="on">Sim</button><button>Não</button><button>Indeterminado</button></div>
-              </div>
-              <div class="qrow">
-                <span>O paciente compreendeu as orientações?<i>*</i></span>
-                <div class="rgroup"><button class="on">Sim</button><button>Parcialmente</button><button>Não</button></div>
-              </div>
-              <div class="qrow">
-                <span>Existe contraindicação ao medicamento?<i>*</i></span>
-                <div class="rgroup"><button>Sim</button><button class="on">Não</button><button>Não se aplica</button></div>
-              </div>
-              <div class="qrow">
-                <span>Necessita encaminhamento médico?<i>*</i></span>
-                <div class="rgroup"><button>Sim</button><button class="on">Não</button></div>
-              </div>
-            </div>
-
-            <div class="csec">
-              <h4>Prescrição farmacêutica <span class="badge ok">Estoque da loja ligado</span></h4>
-              <div class="list" id="pbRx"></div>
-              <div class="row mt"><button class="btn secondary sm" data-go="px">Buscar no estoque da loja</button></div>
-            </div>
-
-            <div class="csec">
-              <h4>Retorno sugerido</h4>
-              <div class="rgroup" id="pbRet"></div>
-              <p style="font-size:11px;color:var(--muted);line-height:1.5;margin-top:9px">Já vem preenchido com o intervalo definido na triagem da loja.</p>
-            </div>
-          </div>
-          <div class="ft">
-            <button class="btn ghost" data-go="du">Consultar um médico</button>
-            <div class="row"><button class="btn secondary">Salvar rascunho</button><button class="btn primary" data-go="b11">Concluir atendimento</button></div>
+          <div class="row" style="gap:7px;flex-wrap:wrap">
+            <button class="btn primary sm" data-go="du">⇄ Falar com o médico</button>
+            <button class="btn secondary sm">Salvar rascunho</button>
+            <button class="btn primary sm" data-go="b11">✓ Concluir atendimento</button>
           </div>
         </div>
       </div>
 
-      <div class="note warn mt2">⚠ As quatro perguntas de finalização são as que o app já exige. Mantê-las obrigatórias no canal de farmácia é o que impede o atendimento de alto volume de virar registro vazio — e é esse registro que sustenta a cobrança do serviço.</div>
+      <div class="note warn mt2"><div>⚠ As quatro perguntas de finalização são as que o app já exige. Mantê-las obrigatórias no canal de farmácia é o que impede o atendimento de alto volume de virar registro vazio — e é esse registro que sustenta a cobrança do serviço.</div></div>
+      <div class="note info mt"><div>⌾ A tela é a mesma do app. O canal da farmácia acrescenta, à esquerda: <b>vídeo com o paciente no totem</b>, a triagem medida na loja, os documentos enviados na fila e a retaguarda médica. O lado direito, do registro clínico, não muda.</div></div>
     </div>
   </section>
 
@@ -3593,7 +3607,16 @@
       });
     }
     if(id === 'pa'){ renderEstacao(); Proto.timers.every(1000, function(){ ST.seg++; renderEstacao(); }); }
-    if(id === 'pb') renderSala();
+    if(id === 'pb'){
+      renderSala();
+      var pbs = 0;
+      Proto.timers.every(1000, function(){
+        pbs++;
+        var c = $('pbCrono'), v = $('pbVivo');
+        if(c) c.textContent = Proto.pad(Math.floor(pbs / 60)) + 'm ' + Proto.pad(pbs % 60) + 's';
+        if(v) v.textContent = Proto.mmss(pbs);
+      });
+    }
     if(id === 'px') renderRx();
     if(id === 'b11') renderDesfecho();
   }
