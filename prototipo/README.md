@@ -18,11 +18,11 @@ prototipo/
 │   ├── demo-mode.js           avanço automático das telas
 │   ├── proto-docs.js          documentação dentro do protótipo
 │   └── text-editor.js         edição de texto nas telas de documento
-├── caf/                       Central de Abastecimento Farmacêutico (14 telas)
-├── farmacias-parceiras/       loja: totem, balcão assistido, estoque (34 telas)
-├── remedio-em-casa/           entrega domiciliar com consulta (10 telas)
-├── dispensacao-assistida/     unidade sem farmacêutico presente (15 telas)
-└── plataforma/                a tese: um sistema, vários canais (7 telas)
+├── caf/                       CAF · Dispensação Assistida, modo central (16 telas)
+├── farmacias-parceiras/       loja: totem, balcão assistido, estoque (43 telas)
+├── remedio-em-casa/           entrega domiciliar com consulta (12 telas)
+├── dispensacao-assistida/     CAF modo unidade: sem farmacêutico presente (15 telas)
+└── plataforma/                a tese: um sistema, quatro canais (9 telas)
 ```
 
 Cada protótipo é uma pasta com um `index.html`. O esqueleto é o mesmo:

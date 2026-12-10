@@ -15,11 +15,11 @@
 <aside class="nav" id="nav">
   <a class="backlink" href="../">← Protótipos</a>
   <h1 style="margin-top:14px">A Plataforma</h1>
-  <p class="sub">Como os cinco canais se conectam no mesmo sistema</p>
+  <p class="sub">Como os quatro canais se conectam no mesmo sistema</p>
 
   <div class="navgroup">
     <span>A tese</span>
-    <button class="navlink" data-screen="p1"><i>1</i>Cinco portas, um núcleo</button>
+    <button class="navlink" data-screen="p1"><i>1</i>Quatro portas, um núcleo</button>
     <button class="navlink" data-screen="p2"><i>2</i>O paciente é o mesmo</button>
     <button class="navlink" data-screen="p3"><i>3</i>A fila é a mesma</button>
   </div>
@@ -67,7 +67,7 @@
 
   <div class="device" id="device">
 
-  <!-- ═══════ 1 · CINCO PORTAS, UM NÚCLEO ═══════ -->
+  <!-- ═══════ 1 · QUATRO PORTAS, UM NÚCLEO ═══════ -->
   <section class="screen" id="p1">
     <div class="appbar">
       <div class="brand"><div class="mark">F</div>FarmaConsulta</div>
@@ -75,22 +75,21 @@
     </div>
     <div class="body">
       <p class="kicker">A tese</p>
-      <h2 class="title">Cinco portas de entrada, um só núcleo</h2>
-      <p class="lead">Cada canal muda o jeito que o paciente chega e quem paga a conta. O que acontece no meio — a fila, o farmacêutico, o registro do atendimento — é o mesmo código em todos eles. É isso que separa uma plataforma de cinco produtos.</p>
+      <h2 class="title">Quatro portas de entrada, um só núcleo</h2>
+      <p class="lead">Cada canal muda o jeito que o paciente chega e quem paga a conta. O que acontece no meio — a fila, o farmacêutico, o registro do atendimento — é o mesmo código em todos eles. É isso que separa uma plataforma de quatro produtos.</p>
 
       <div class="plat-flow mt2">
         <div class="plat-col">
           <span>Como o paciente chega</span>
           <div class="plat-node in"><i>1</i><div><b>Plataforma atual · crédito</b><small>Paciente entra pelo app, compra crédito por PIX e fala com o farmacêutico. É o sistema que já está no ar.</small></div></div>
-          <div class="plat-node in"><i>2</i><div><b>Central de Abastecimento Farmacêutico</b><small>Vem da retirada do medicamento, depois do médico. Login por CPF, sem pagar nada. Inconsistência na receita abre interconsulta com o prescritor.</small></div></div>
+          <div class="plat-node in"><i>2</i><div><b>CAF · Dispensação Assistida</b><small>Unidade pública, login por CPF, sem pagar nada. <b>Dois modos no mesmo canal:</b> central com farmacêutico no balcão (conferência e dúvida na retirada) ou unidade sem farmacêutico presente (o auxiliar recebe, o farmacêutico remoto libera item por item). Divergência na receita abre interconsulta com o prescritor nos dois.</small></div></div>
           <div class="plat-node in"><i>3</i><div><b>Farmácias parceiras</b><small>Totem na loja ou celular com agendamento. A farmácia paga pelo atendimento.</small></div></div>
           <div class="plat-node in"><i>4</i><div><b>Remédio em Casa</b><small>Acamado que já recebe medicamento em casa. A farmácia central agenda; o paciente só atende.</small></div></div>
-          <div class="plat-node in"><i>5</i><div><b>Dispensação assistida</b><small>Unidade sem farmacêutico. O auxiliar recebe a receita, o atendimento acontece no totem.</small></div></div>
         </div>
 
         <div class="plat-core">
           <b>Núcleo FarmaConsulta</b>
-          <p>Um backend, um banco, um app. Idêntico nos cinco canais.</p>
+          <p>Um backend, um banco, um app. Idêntico nos quatro canais.</p>
           <ul>
             <li><em>◉</em>Fila única de atendimento</li>
             <li><em>◉</em>Agenda do farmacêutico</li>
@@ -111,7 +110,7 @@
         </div>
       </div>
 
-      <div class="note info mt2"><span>▪</span><div>Os quatro canais novos não são produtos separados: são configurações do sistema que já está no ar. A maior parte das telas dos outros protótipos é a mesma tela, com outro rótulo e outro perfil de acesso.</div></div>
+      <div class="note info mt2"><span>▪</span><div>Os três canais novos não são produtos separados: são configurações do sistema que já está no ar. A maior parte das telas dos outros protótipos é a mesma tela, com outro rótulo e outro perfil de acesso.</div></div>
     </div>
   </section>
 
@@ -164,7 +163,7 @@
     </div>
     <div class="body">
       <p class="kicker">A tese</p>
-      <h2 class="title">Um farmacêutico, uma fila, cinco canais</h2>
+      <h2 class="title">Um farmacêutico, uma fila, quatro canais</h2>
       <p class="lead">O farmacêutico não escolhe em qual canal quer trabalhar: ele abre a fila e atende o próximo, com a etiqueta do canal ao lado para saber o contexto. Fragmentar a fila por contrato derrubaria a ocupação dele — e é justamente a ocupação que torna a plataforma rentável.</p>
 
       <div class="card mt2">
@@ -224,19 +223,19 @@
         <div class="card">
           <p class="kicker" style="font-size:10px">Como fica no sistema</p>
           <h4 style="font-family:var(--font-heading);font-size:15px;font-weight:700;margin:5px 0 11px">Configuração da organização</h4>
-          <div class="plat-cfg"><span class="c">// Unidade Básica de Saúde — dispensação assistida</span><br>{<br>&nbsp;&nbsp;<span class="k">"acesso"</span>: <span class="v">"cpf_totem"</span>,<br>&nbsp;&nbsp;<span class="k">"agendamento"</span>: <span class="v">"nenhum"</span>,<br>&nbsp;&nbsp;<span class="k">"cobranca"</span>: <span class="v">"contrato"</span>,<br>&nbsp;&nbsp;<span class="k">"dispositivos"</span>: [<span class="v">"tablet"</span>, <span class="v">"totem"</span>],<br>&nbsp;&nbsp;<span class="k">"liberacaoItemPorItem"</span>: <span class="v">true</span>,<br>&nbsp;&nbsp;<span class="k">"carteira"</span>: <span class="v">false</span><br>}</div>
+          <div class="plat-cfg"><span class="c">// CAF — modo unidade sem farmacêutico presente</span><br>{<br>&nbsp;&nbsp;<span class="k">"acesso"</span>: <span class="v">"cpf_totem"</span>,<br>&nbsp;&nbsp;<span class="k">"agendamento"</span>: <span class="v">"nenhum"</span>,<br>&nbsp;&nbsp;<span class="k">"cobranca"</span>: <span class="v">"contrato"</span>,<br>&nbsp;&nbsp;<span class="k">"dispositivos"</span>: [<span class="v">"tablet"</span>, <span class="v">"totem"</span>],<br>&nbsp;&nbsp;<span class="k">"liberacaoItemPorItem"</span>: <span class="v">true</span>,<br>&nbsp;&nbsp;<span class="k">"carteira"</span>: <span class="v">false</span><br>}</div>
         </div>
         <div>
           <div class="card">
             <p class="kicker" style="font-size:10px">O que nunca muda</p>
-            <h4 style="font-family:var(--font-heading);font-size:15px;font-weight:700;margin:5px 0 11px">Igual nos cinco canais</h4>
+            <h4 style="font-family:var(--font-heading);font-size:15px;font-weight:700;margin:5px 0 11px">Igual nos quatro canais</h4>
             <div class="kv"><span>Fila de atendimento</span><b>Mesmo código</b></div>
             <div class="kv"><span>Sala de vídeo</span><b>Mesmo código</b></div>
             <div class="kv"><span>Conclusão e PDF</span><b>Mesmo código</b></div>
             <div class="kv"><span>Prontuário por CPF</span><b>Mesmo código</b></div>
             <div class="kv"><span>Design system</span><b>Mesmo código</b></div>
           </div>
-          <div class="note ok mt"><span>✓</span><div>Um repositório, uma base de dados, um deploy. Sem fork por canal — e portanto sem cinco versões da mesma fila para manter em sincronia.</div></div>
+          <div class="note ok mt"><span>✓</span><div>Um repositório, uma base de dados, um deploy. Sem fork por canal — e portanto sem quatro versões da mesma fila para manter em sincronia.</div></div>
         </div>
       </div>
     </div>
@@ -286,8 +285,8 @@
     </div>
     <div class="body">
       <p class="kicker">Comercial</p>
-      <h2 class="title">Cinco canais, cinco pagadores diferentes</h2>
-      <p class="lead">O mesmo atendimento é cobrado de cinco formas, de cinco bolsos. Nenhum canal depende do outro para existir, e o risco de concentração cai a cada contrato novo. Os valores são definidos a cada piloto — os modelos abaixo são a estrutura, não uma tabela de preços.</p>
+      <h2 class="title">Quatro canais, quatro pagadores diferentes</h2>
+      <p class="lead">O mesmo atendimento é cobrado de quatro formas, de quatro bolsos. Nenhum canal depende do outro para existir, e o risco de concentração cai a cada contrato novo. Os valores são definidos a cada piloto — os modelos abaixo são a estrutura, não uma tabela de preços.</p>
 
       <div class="grid g2 mt2">
         <div class="model pick">
@@ -298,9 +297,9 @@
         </div>
         <div class="model">
           <span class="plat-ch c4">Canal 2</span>
-          <h4>Central de Abastecimento Farmacêutico</h4>
+          <h4>CAF · Dispensação Assistida</h4>
           <div class="pz">B2G<em> · a secretaria paga</em></div>
-          <ul><li>Contrato com a secretaria de saúde; o paciente não paga</li><li>O que se vende é orientação sobre uma dispensação que já acontece, e a resolução de inconsistência de receita sem segunda consulta</li><li>Valor por paciente orientado, com teto mensal</li><li>Infraestrutura já existe: entra totem e perfil, não entra obra</li></ul>
+          <ul><li>Contrato com a secretaria de saúde; o paciente não paga</li><li>Dois modos, dois preços: <b>valor por paciente orientado</b> onde há farmacêutico no balcão, <b>valor por unidade atendida</b> onde não há</li><li>O que se vende é orientação sobre uma dispensação que já acontece, e a resolução de inconsistência de receita sem segunda consulta</li><li>Infraestrutura já existe: entra totem e perfil, não entra obra</li><li>O modo sem farmacêutico é o maior mercado e o maior risco regulatório — depende de consulta formal ao conselho antes de vender</li></ul>
         </div>
         <div class="model">
           <span class="plat-ch c2">Canal 3</span>
@@ -315,16 +314,10 @@
           <ul><li>Contrato com a secretaria de saúde; paciente não paga</li><li>Programas de entrega domiciliar já existem e não têm acompanhamento farmacêutico</li><li>Valor por paciente acompanhado no mês</li><li>Entra como complemento de um programa já aprovado</li></ul>
         </div>
         <div class="model">
-          <span class="plat-ch">Canal 5</span>
-          <h4>Dispensação assistida</h4>
-          <div class="pz">B2G<em> · o município paga</em></div>
-          <ul><li>Contrato por unidade atendida</li><li>Resolve a unidade que dispensa sem farmacêutico presente</li><li>Maior mercado potencial e maior risco regulatório</li><li>Depende de consulta formal ao conselho antes de vender</li></ul>
-        </div>
-        <div class="model">
           <span class="plat-ch">Transversal</span>
           <h4>O que sustenta todos</h4>
           <div class="pz">1<em> · time e sistema</em></div>
-          <ul><li>Um time de desenvolvimento, não cinco</li><li>Um plantão de farmacêuticos atendendo todos os contratos</li><li>Canal novo entra sem aumentar custo fixo</li><li>É aqui que a margem aparece</li></ul>
+          <ul><li>Um time de desenvolvimento, não quatro</li><li>Um plantão de farmacêuticos atendendo todos os contratos</li><li>Canal novo entra sem aumentar custo fixo</li><li>É aqui que a margem aparece</li></ul>
         </div>
       </div>
 
@@ -341,20 +334,20 @@
     <div class="body">
       <p class="kicker">A tese, na tela do farmacêutico</p>
       <h2 class="title">Um atendimento, várias origens</h2>
-      <p class="lead">O canal muda o que acontece antes e depois da consulta. A consulta em si é a mesma sala, o mesmo prontuário e o mesmo farmacêutico — é isso que permite um plantão único atender quatro contratos sem quatro sistemas.</p>
+      <p class="lead">O canal muda o que acontece antes e depois da consulta. A consulta em si é a mesma sala, o mesmo prontuário e o mesmo farmacêutico — é isso que permite um plantão único atender todos os contratos sem um sistema por canal.</p>
 
       <div class="card mt2">
         <div class="row between mb">
           <b style="font-size:13px">Fila unificada do plantão</b>
-          <div class="row" style="gap:7px"><button class="pill on" data-filter="all">Todos os canais</button><button class="pill" data-filter="caf">CAF</button><button class="pill" data-filter="loja">Farmácia</button><button class="pill" data-filter="casa">Domiciliar</button><button class="pill" data-filter="unid">Unidade</button></div>
+          <div class="row" style="gap:7px"><button class="pill on" data-filter="all">Todos os canais</button><button class="pill" data-filter="caf">CAF</button><button class="pill" data-filter="loja">Farmácia</button><button class="pill" data-filter="casa">Domiciliar</button></div>
         </div>
         <div class="scrollx">
           <table class="tb tight">
             <tr><th>Paciente</th><th>Origem</th><th>Onde ele está</th><th>O que vem junto</th><th>Quem paga</th><th>Espera</th></tr>
-            <tr data-tag="caf"><td><b>Paciente Exemplo 1</b></td><td><span class="badge neutral">CAF</span></td><td>Totem da central</td><td>Receita e histórico de dispensação</td><td>Secretaria de saúde</td><td>00:00</td></tr>
+            <tr data-tag="caf"><td><b>Paciente Exemplo 1</b></td><td><span class="badge neutral">CAF · central</span></td><td>Totem da central, farmacêutico no balcão</td><td>Receita e histórico de dispensação</td><td>Secretaria de saúde</td><td>00:00</td></tr>
             <tr data-tag="loja"><td><b>Paciente Exemplo 2</b></td><td><span class="badge neutral">Farmácia</span></td><td>Totem da loja</td><td>Triagem e sinais vitais medidos</td><td>Paciente ou rede</td><td>00:00</td></tr>
             <tr data-tag="casa"><td><b>Paciente Exemplo 3</b></td><td><span class="badge neutral">Domiciliar</span></td><td>Celular, em casa</td><td>Entrega agendada e plano de uso</td><td>Secretaria de saúde</td><td>agendado</td></tr>
-            <tr data-tag="unid"><td><b>Paciente Exemplo 4</b></td><td><span class="badge neutral">Unidade</span></td><td>Totem da UBS</td><td>Receita e documentos do auxiliar</td><td>Município</td><td>00:00</td></tr>
+            <tr data-tag="caf"><td><b>Paciente Exemplo 4</b></td><td><span class="badge neutral">CAF · unidade</span></td><td>Totem da UBS, sem farmacêutico presente</td><td>Receita e documentos do auxiliar</td><td>Município</td><td>00:00</td></tr>
           </table>
         </div>
         <span class="mock mt">fila fictícia</span>
@@ -369,12 +362,12 @@
         <div class="card">
           <span class="badge warn">Muda por canal</span>
           <h4 style="font-family:var(--font-heading);font-size:14.5px;font-weight:700;margin:9px 0 6px">O que chega com o paciente</h4>
-          <p style="font-size:12px;color:var(--muted);line-height:1.55">Triagem e sinais vitais na farmácia; receita e documentos na unidade; entrega e plano de uso no domiciliar. A sala exibe o que existe e não cobra o que aquele canal não produz.</p>
+          <p style="font-size:12px;color:var(--muted);line-height:1.55">Triagem e sinais vitais na farmácia; receita e documentos na CAF; entrega e plano de uso no domiciliar. A sala exibe o que existe e não cobra o que aquele canal não produz.</p>
         </div>
         <div class="card">
           <span class="badge warn">Muda por canal</span>
           <h4 style="font-family:var(--font-heading);font-size:14.5px;font-weight:700;margin:9px 0 6px">O desfecho</h4>
-          <p style="font-size:12px;color:var(--muted);line-height:1.55">Receita para o balcão da loja, liberação item por item na unidade, plano de uso em casa. Mesmo registro clínico, saídas diferentes — e faturamento diferente.</p>
+          <p style="font-size:12px;color:var(--muted);line-height:1.55">Receita para o balcão da loja, liberação item por item na CAF sem farmacêutico, plano de uso em casa. Mesmo registro clínico, saídas diferentes — e faturamento diferente.</p>
         </div>
       </div>
 
@@ -394,16 +387,15 @@
     <div class="body">
       <p class="kicker">A tese, no ponto mais difícil</p>
       <h2 class="title">A interconsulta é transversal, não um recurso de canal</h2>
-      <p class="lead">Ela já aparece em três dos cinco canais e vai aparecer no quarto. O componente é um só: o farmacêutico abre uma sala paralela com um médico, sem o paciente, e volta com a conduta. O que muda por canal é <b>quem é esse médico</b> — e é isso que muda o enquadramento, o custo e quem assina.</p>
+      <p class="lead">Ela já aparece em três dos quatro canais e vai aparecer no quarto. O componente é um só: o farmacêutico abre uma sala paralela com um médico, sem o paciente, e volta com a conduta. O que muda por canal é <b>quem é esse médico</b> — e é isso que muda o enquadramento, o custo e quem assina.</p>
 
       <div class="card mt2">
-        <div class="row between mb"><b style="font-size:13px">O mesmo componente, quatro contextos</b><span class="mock">quadro ilustrativo</span></div>
+        <div class="row between mb"><b style="font-size:13px">O mesmo componente, três contextos</b><span class="mock">quadro ilustrativo</span></div>
         <div class="scrollx">
           <table class="tb tight">
             <tr><th>Canal</th><th>Quem é o médico</th><th>O que ele faz</th><th>Vínculo com o paciente</th><th>Custo para nós</th></tr>
             <tr><td><b>Farmácia parceira</b></td><td><span class="badge warn">Corpo clínico nosso</span></td><td>Apoia a decisão do farmacêutico</td><td>Nenhum · nunca atendeu</td><td>Plantão contratado</td></tr>
-            <tr><td><b>CAF</b></td><td><span class="badge neutral">Prescritor da rede</span></td><td>Corrige ou valida a receita que ele emitiu</td><td>Atendeu hoje, na mesma rede</td><td>Zero · é da rede</td></tr>
-            <tr><td><b>Unidade sem farmacêutico</b></td><td><span class="badge neutral">Prescritor da rede</span></td><td>Resolve divergência antes da liberação</td><td>Atendeu, prescreveu</td><td>Zero · é da rede</td></tr>
+            <tr><td><b>CAF · Dispensação Assistida</b><br><small style="color:var(--muted)">nos dois modos</small></td><td><span class="badge neutral">Prescritor da rede</span></td><td>Corrige ou valida a receita que ele emitiu — na central, depois da retirada; na unidade sem farmacêutico, antes da liberação</td><td>Atendeu hoje, na mesma rede</td><td>Zero · é da rede</td></tr>
             <tr><td><b>Remédio em Casa</b></td><td><span class="badge info">Prescritor · a definir</span></td><td>Polifarmácia e receita antiga do acamado</td><td>Prescreveu, muitas vezes distante</td><td>A definir no piloto</td></tr>
           </table>
         </div>
@@ -414,7 +406,7 @@
         <div class="card">
           <span class="badge info">Igual em todos</span>
           <h4 style="font-family:var(--font-heading);font-size:14.5px;font-weight:700;margin:9px 0 6px">A regra do paciente</h4>
-          <p style="font-size:12px;color:var(--muted);line-height:1.55">O paciente nunca entra na sala com o médico. Se ele entra e o médico fala do caso dele, o médico atendeu — e aí é telemedicina, com inscrição no CRM, diretor técnico, prontuário médico e outro preço. Um componente, uma regra, cinco canais.</p>
+          <p style="font-size:12px;color:var(--muted);line-height:1.55">O paciente nunca entra na sala com o médico. Se ele entra e o médico fala do caso dele, o médico atendeu — e aí é telemedicina, com inscrição no CRM, diretor técnico, prontuário médico e outro preço. Um componente, uma regra, quatro canais.</p>
         </div>
         <div class="card">
           <span class="badge info">Igual em todos</span>
@@ -424,7 +416,7 @@
         <div class="card">
           <span class="badge warn">Muda por canal</span>
           <h4 style="font-family:var(--font-heading);font-size:14.5px;font-weight:700;margin:9px 0 6px">Quem pode alterar a receita</h4>
-          <p style="font-size:12px;color:var(--muted);line-height:1.55">Só quem prescreveu. Na CAF e na unidade, o médico da sala é o próprio prescritor, então a correção sai assinada por ele. Na farmácia, o médico não prescreve para quem não atendeu — o desfecho é encaminhamento, não receita.</p>
+          <p style="font-size:12px;color:var(--muted);line-height:1.55">Só quem prescreveu. Na CAF, nos dois modos, o médico da sala é o próprio prescritor, então a correção sai assinada por ele. Na farmácia, o médico não prescreve para quem não atendeu — o desfecho é encaminhamento, não receita.</p>
         </div>
       </div>
 
@@ -467,13 +459,13 @@
           </div>
           <div class="field mt"><label>Tipo de canal</label>
             <div class="row" style="gap:7px;margin-top:3px">
-              <button class="pill">Crédito</button><button class="pill">CAF</button><button class="pill">Farmácia</button><button class="pill">Domiciliar</button><button class="pill on">Unidade sem RT</button>
+              <button class="pill">Crédito</button><button class="pill on">CAF</button><button class="pill">Farmácia</button><button class="pill">Domiciliar</button>
             </div>
           </div>
           <div class="sep"></div>
           <p style="font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px">Funcionalidades do canal</p>
           <div class="plat-tog"><div><b>Acesso por CPF no totem</b><br><span>Sem e-mail e sem senha</span></div><button class="sw on" data-sw data-sw-own></button></div>
-          <div class="plat-tog"><div><b>Liberação item por item</b><br><span>Farmacêutico decide cada medicamento</span></div><button class="sw on" data-sw data-sw-own></button></div>
+          <div class="plat-tog"><div><b>Liberação item por item</b><br><span>Farmacêutico remoto decide cada medicamento — é este interruptor que separa a central da unidade sem farmacêutico presente</span></div><button class="sw on" data-sw data-sw-own></button></div>
           <div class="plat-tog"><div><b>Agendamento pelo paciente</b><br><span>Fila direta quando desligado</span></div><button class="sw" data-sw data-sw-own></button></div>
           <div class="plat-tog"><div><b>Carteira e cobrança por crédito</b><br><span>Desligado em contrato público</span></div><button class="sw" data-sw data-sw-own></button></div>
           <div class="plat-tog"><div><b>Painel de indicadores do contrato</b><br><span>Visível para a gestão da unidade</span></div><button class="sw on" data-sw data-sw-own></button></div>
@@ -490,7 +482,7 @@
             <div class="kv"><span>Deploy por canal</span><b>Nenhum</b></div>
             <div class="kv"><span>Tempo para abrir um contrato</span><b>Preencher um formulário</b></div>
           </div>
-          <div class="note ok mt"><span>✓</span><div><b>A alternativa descartada.</b> Um repositório por canal daria cinco cópias da mesma fila, cinco deploys e cinco versões do prontuário divergindo entre si. O trabalho de manutenção cresceria junto com as vendas — exatamente o contrário do que se quer mostrar a um investidor.</div></div>
+          <div class="note ok mt"><span>✓</span><div><b>A alternativa descartada.</b> Um repositório por canal daria quatro cópias da mesma fila, quatro deploys e quatro versões do prontuário divergindo entre si. A fusão da CAF com a dispensação assistida é a prova disso na prática: dois canais que viraram um interruptor. O trabalho de manutenção cresceria junto com as vendas — exatamente o contrário do que se quer mostrar a um investidor.</div></div>
           <div class="note warn mt"><span>▲</span><div><b>Sequência importa.</b> Esta estrutura precisa existir antes da cobrança real entrar no ar. Se o pagamento nascer preso ao usuário em vez de à organização, refatorar depois significa mexer em cobrança com dinheiro de verdade circulando.</div></div>
         </div>
       </div>
@@ -505,7 +497,7 @@
 (function(){
   var order = ['p1','p2','p3','p4','p5','p6','p8','p9','p7'];
   var names = {
-    p1:['1 · A tese','Cinco portas, um núcleo'],
+    p1:['1 · A tese','Quatro portas, um núcleo'],
     p2:['2 · A tese','O paciente é o mesmo'],
     p3:['3 · A tese','A fila é a mesma'],
     p4:['4 · Parametrização','O que muda por canal'],
