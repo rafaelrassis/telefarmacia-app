@@ -42,6 +42,12 @@
   </div>
 
   <div class="navgroup">
+    <span>Médico prescritor</span>
+    <button class="navlink" data-screen="md1"><i>⌂</i>Tela inicial do médico</button>
+    <button class="navlink" data-screen="md2"><i>⌥</i>Sala de interconsulta</button>
+  </div>
+
+  <div class="navgroup">
     <span>Gestão</span>
     <button class="navlink" data-screen="s10"><i>◧</i>Metas do piloto</button>
     <button class="navlink" data-screen="s11"><i>$</i>Modelo de contratação</button>
@@ -743,6 +749,205 @@
     </div>
   </section>
 
+  <!-- ═══════ MD1 · TELA INICIAL DO MÉDICO PRESCRITOR ═══════ -->
+  <section class="screen" id="md1">
+    <div class="navbar">
+      <div class="logo"><div class="mk">F</div><div class="wd">Farma<em>Consulta</em></div>
+        <button class="chipbtn" style="margin-left:8px">⇩ Instalar</button></div>
+      <div class="navr">
+        <span class="hi">Olá, <b>Hélio</b></span>
+        <span class="badge info"><span class="dot"></span>Médico prescritor</span>
+        <button class="chipbtn">Trocar perfil ⌄</button>
+        <div class="bell">◔<em>1</em></div>
+        <button class="chipbtn">Sair</button>
+      </div>
+    </div>
+    <div class="body">
+      <div class="row between mb" style="align-items:flex-start">
+        <div>
+          <h2 class="title" style="margin:0">Olá, Hélio</h2>
+          <span class="badge ok mt"><span class="dot"></span>Ativo</span>
+        </div>
+        <div class="wstog" style="min-width:320px"><p>⚡ Disponível p/ interconsultas da central</p><button class="sw on" data-sw></button></div>
+      </div>
+
+      <div class="card">
+        <div class="grid g3">
+          <div><small style="font-size:11.5px;color:var(--muted)">Aguardando agora</small><b style="display:block;font-family:var(--font-heading);font-size:18px;font-weight:800;margin-top:2px">02</b></div>
+          <div><small style="font-size:11.5px;color:var(--muted)">Respondidas hoje</small><b style="display:block;font-family:var(--font-heading);font-size:18px;font-weight:800;margin-top:2px">00</b></div>
+          <div><small style="font-size:11.5px;color:var(--muted)">Receitas corrigidas</small><b style="display:block;font-family:var(--font-heading);font-size:18px;font-weight:800;margin-top:2px">00</b></div>
+        </div>
+        <span class="mock mt">dados fictícios</span>
+      </div>
+
+      <div class="live-strip mb">
+        <p><span class="dot"></span>Interconsulta em andamento</p>
+        <button class="btn primary sm" data-go="md2">Reabrir</button>
+      </div>
+
+      <p class="kicker">Interconsultas sobre receitas que você emitiu</p>
+
+      <div class="card">
+        <div class="row between mb"><b style="font-size:13px">⚡ Ao vivo aguardando</b><span class="badge neutral">🔊 ↻ 5s</span></div>
+        <div class="list">
+          <div class="item">
+            <div class="av">RC</div>
+            <div class="meta"><b>Dr. Rogério Camargo · CRF 00.000 · divergência de apresentação</b>
+            <small>Central de Abastecimento Farmacêutico · senha CAF-18 · sua receita de hoje · aguardando 00:00<br>Metformina prescrita em 850 mg; a central dispensa 500 mg.</small>
+            <div class="row mt" style="gap:6px;flex-wrap:wrap"><span class="badge warn">Paciente no totem</span> <span class="badge info">1 item retido</span></div></div>
+            <button class="btn primary sm" data-go="md2">Entrar na sala</button>
+          </div>
+          <div class="item">
+            <div class="av">AL</div>
+            <div class="meta"><b>Farmacêutico da rede · Central Zona Norte · divergência de dose</b>
+            <small>Senha CAF-21 · receita de 00/00 · aguardando 00:00 · enalapril somado à losartana no teto de dose.</small>
+            <div class="row mt" style="gap:6px;flex-wrap:wrap"><span class="badge neutral">Paciente já foi embora</span></div></div>
+            <button class="btn secondary sm" data-go="md2">Entrar na sala</button>
+          </div>
+        </div>
+        <div class="note info mt"><div>⌾ A fila é de <b>farmacêuticos</b> e só traz receitas que <b>você emitiu</b>. Por isso a linha mostra a senha, a central e se o paciente ainda está no totem — é o que decide a ordem.</div></div>
+      </div>
+
+      <div class="card">
+        <div class="row between mb"><b style="font-size:13px">✉ Por escrito</b><span class="badge neutral">↻ 30s</span></div>
+        <div class="list">
+          <div class="item">
+            <div class="av">▤</div>
+            <div class="meta"><b>Senha CAF-19 · necessidade de orientação</b><small>Enviada há 00:00 · prazo de referência do piloto: 4 h úteis · paciente liberado com o que não depende da resposta.</small></div>
+            <button class="btn secondary sm" data-go="md2">Responder</button>
+          </div>
+        </div>
+        <div class="note warn mt"><div>⚠ As 4 h úteis são <b>referência do piloto, não prazo contratado</b>: o prescritor é da rede pública, não do FarmaConsulta. Se a resposta vier depois que o paciente foi embora, o caso volta para a fila do farmacêutico como reaberto.</div></div>
+      </div>
+
+      <div class="card">
+        <div class="row between mb"><b style="font-size:13px">✓ Respondidas hoje</b><span class="badge neutral">↻ 30s</span></div>
+        <div class="list">
+          <div class="item"><div class="av">✓</div><div class="meta"><b>Senha CAF-17 · validada como está</b><small>Receita mantida, orientação registrada pelo farmacêutico e item liberado na central.</small></div><span class="badge ok">concluída</span></div>
+        </div>
+      </div>
+
+      <div class="wstabs">
+        <button class="on" data-filter="all">Interconsultas</button>
+        <button data-filter="all">Minhas prescrições</button>
+        <button data-filter="all">Pacientes</button>
+        <button data-filter="all">Métricas</button>
+      </div>
+
+      <div class="note warn mt2"><div>⚠ Diferença para o canal de farmácia: aqui o médico <b>não é do corpo clínico do FarmaConsulta</b>, é o prescritor da rede pública. Ele entra para corrigir ou validar a própria receita — o que muda o enquadramento, o custo (zero plantão) e quem assina a alteração.</div></div>
+    </div>
+  </section>
+
+  <!-- ═══════ MD2 · SALA DE INTERCONSULTA · LADO DO MÉDICO ═══════ -->
+  <section class="screen" id="md2">
+    <div class="navbar">
+      <div class="logo"><div class="mk">F</div><div class="wd">Farma<em>Consulta</em></div></div>
+      <div class="navr"><span class="hi">Olá, <b>Hélio</b></span><div class="bell">◔<em>1</em></div><button class="chipbtn">Sair</button></div>
+    </div>
+    <div class="body dim" style="min-height:900px">
+      <div class="row between mb" style="align-items:flex-start">
+        <div><h2 class="title" style="margin:0">Olá, Hélio</h2><span class="badge ok mt"><span class="dot"></span>Ativo</span></div>
+      </div>
+      <p class="kicker">Interconsultas</p>
+      <div class="card"><div class="row between"><b style="font-size:13px">⚡ Ao vivo aguardando</b><span class="badge neutral">↻ 5s</span></div></div>
+    </div>
+
+    <div class="pmodal">
+      <div class="pm">
+        <div class="pmhd">
+          <div style="flex:1;min-width:0">
+            <div class="row" style="gap:8px;align-items:center;flex-wrap:wrap">
+              <h3>Interconsulta com o farmacêutico</h3>
+              <span class="badge info"><span class="dot"></span>Entre profissionais</span>
+              <span class="badge neutral" id="mdCrono">00m 00s</span>
+            </div>
+            <p style="font-size:11.5px;color:var(--muted);margin-top:5px">Senha CAF-18 · Central de Abastecimento Farmacêutico · <b>receita emitida por você hoje</b> · o paciente não entra nesta sala</p>
+          </div>
+          <div class="row" style="gap:7px"><button class="btn ghost sm" data-go="md1">✕</button></div>
+        </div>
+
+        <div class="pmbd">
+          <div class="cols">
+            <div>
+              <div class="video">
+                <div class="live"><span class="dot"></span>Ao vivo · <span id="mdVivo">00:00</span> · com o farmacêutico</div>
+                <div class="peer"><div class="av">RC</div><b style="font-size:14px">Dr. Rogério Camargo</b><p style="font-size:11.5px;color:var(--muted);margin-top:3px">Farmacêutico clínico · CRF 00.000 · atendendo no totem da central</p></div>
+                <div class="self">você</div>
+              </div>
+              <div class="row mt" style="justify-content:center">
+                <button class="btn secondary sm">Microfone</button>
+                <button class="btn secondary sm">Câmera</button>
+              </div>
+              <div class="note info mt"><div>⌾ Do outro lado está o <b>farmacêutico</b>. O paciente segue na chamada com ele, vendo a tela de espera no totem.</div></div>
+
+              <div class="csec mt">
+                <h4>A inconsistência apontada</h4>
+                <div class="kv"><span>Tipo</span><b>Divergência de apresentação</b></div>
+                <div class="kv"><span>Item</span><b>Metformina 850 mg · prescrita por você</b></div>
+                <div class="kv"><span>Na central</span><b>Disponível em 500 mg</b></div>
+                <div class="kv"><span>Quem apontou</span><b>Conferência do balcão · 00/00 00:00</b></div>
+                <div class="kv"><span>Situação do item</span><b style="color:var(--alert)">retido até a sua resposta</b></div>
+                <span class="mock mt">conteúdo fictício</span>
+              </div>
+
+              <div class="csec fold on">
+                <h4>A receita de hoje <em>esconder</em></h4>
+                <div class="inner">
+                  <div class="kv"><span>Emitida por</span><b>Você · CRM 000.000 · 00/00 00:00</b></div>
+                  <div class="kv"><span>Itens</span><b>4 · 3 entregues, 1 retido</b></div>
+                  <div class="kv"><span>Já dispensado hoje</span><b>o que não depende da sua resposta</b></div>
+                  <div class="kv"><span>Histórico de retiradas</span><b>3 nos últimos 6 meses · intervalo irregular</b></div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="csec">
+                <h4>Sua decisão <span class="badge bad">* Obrigatório</span></h4>
+                <div class="qrow">
+                  <span>A apresentação disponível atende a prescrição?<i>*</i></span>
+                  <div class="rgroup"><button class="on">Sim, corrijo</button><button>Mantenho como está</button><button>Não, encaminhar</button></div>
+                </div>
+                <div class="qrow">
+                  <span>O caso exige reavaliação presencial?<i>*</i></span>
+                  <div class="rgroup"><button>Sim, agendar</button><button class="on">Não</button></div>
+                </div>
+              </div>
+
+              <div class="csec">
+                <h4>Correção da prescrição <span class="badge ok">assinada por você</span></h4>
+                <div class="list">
+                  <div class="item"><div class="av">℞</div><div class="meta"><b>Metformina 500 mg</b><small>2 comprimidos após almoço e jantar · mantém a dose diária prescrita.</small></div><span class="badge ok">corrigido</span></div>
+                </div>
+                <div class="row mt"><button class="btn secondary sm">Editar posologia</button><button class="btn ghost sm">Adicionar item</button></div>
+                <div class="note info mt"><div>⌾ Aqui o médico corrige <b>a própria receita</b>, emitida por ele hoje. Diferente do canal de farmácia: não é prescrever para quem ele não atendeu, é consertar o que ele mesmo prescreveu — e sai assinado com o CRM dele, com registro de quem pediu, o que mudou e quando.</div></div>
+              </div>
+
+              <div class="field"><label>Orientação ao farmacêutico</label><textarea class="inp" placeholder="O que confirmar, o que ajustar, o que observar na dispensação..."></textarea></div>
+
+              <div class="csec mt">
+                <h4>O que esta tela não tem, de propósito</h4>
+                <div class="kv"><span>Chamada com o paciente</span><b>não existe · quem conversa é o farmacêutico</b></div>
+                <div class="kv"><span>Decisão de dispensação</span><b>é do farmacêutico, não sua</b></div>
+                <div class="kv"><span>Estoque como restrição</span><b>a central informa, não limita a conduta</b></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pmft">
+          <div class="row" style="gap:7px;flex-wrap:wrap">
+            <button class="btn wline sm" data-go="md1">↩ Responder depois, por escrito</button>
+          </div>
+          <div class="row" style="gap:7px;flex-wrap:wrap">
+            <button class="btn secondary sm">▤ Salvar rascunho</button>
+            <button class="btn ok sm" data-go="f3">✓ Assinar correção e devolver ao farmacêutico</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ═══════ 10 · METAS DO PILOTO ═══════ -->
   <section class="screen" id="s10">
     <div class="appbar">
@@ -887,8 +1092,10 @@
 <script src="../assets/proto-state.js"></script>
 <script>
 (function(){
-  var order = ['s1','s2','s3','s4','s5','s6','s7','f1','s8','f2','f3','s9','s10','s11'];
+  var order = ['s1','s2','s3','s4','s5','s6','s7','f1','s8','f2','f3','s9','md1','md2','s10','s11'];
   var names = {
+    md1:['Médico prescritor','Tela inicial · interconsultas sobre as suas receitas'],
+    md2:['Médico prescritor','Sala de interconsulta com o farmacêutico'],
     s1:['1 · Balcão','Identificação e receita'],
     s2:['2 · Balcão','Conferência dos itens'],
     s3:['3 · Balcão','Entrega do medicamento'],
@@ -1640,6 +1847,15 @@
     Proto.timers.clear();
     if(id === 's2' || id === 's1'){ renderRx(); renderInc(); }
     if(id === 's3'){ renderLib(); }
+    if(id === 'md2'){
+      var mds = 0;
+      Proto.timers.every(1000, function(){
+        mds++;
+        var c = $('mdCrono'), v = $('mdVivo');
+        if(c) c.textContent = Proto.pad(Math.floor(mds / 60)) + 'm ' + Proto.pad(mds % 60) + 's';
+        if(v) v.textContent = Proto.mmss(mds);
+      });
+    }
     if(id === 'f3'){
       if(!ST.senha) emitirSenha('inconsistencia');
       renderInter();
