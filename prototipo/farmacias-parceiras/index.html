@@ -31,7 +31,6 @@
     <button class="navlink" data-screen="tw"><i>⇄</i>Espera · consulta ao médico</button>
     <button class="navlink" data-screen="t5"><i>5</i>Receita emitida</button>
     <button class="navlink" data-screen="tb"><i>6</i>Dirija-se ao balcão</button>
-    <button class="navlink" data-screen="t6"><i>7</i>Balcão da farmácia</button>
   </div>
 
   <div class="navgroup">
@@ -64,6 +63,7 @@
     <button class="navlink" data-screen="fm"><i>▦</i>Fila do médico</button>
     <button class="navlink" data-screen="px"><i>℞</i>Prescrever com estoque</button>
     <button class="navlink" data-screen="b11"><i>11</i>Desfecho e retorno</button>
+    <button class="navlink" data-screen="t6"><i>▣</i>Balcão da farmácia</button>
   </div>
 
   <div class="navgroup">
@@ -415,7 +415,7 @@
     </div>
   </section>
 
-  <!-- ═══════ 7 · BALCÃO ═══════ -->
+  <!-- ═══════ T6 · BALCÃO DA FARMÁCIA (RETIRADA) ═══════ -->
   <section class="screen" id="t6">
     <div class="appbar">
       <div class="brand"><div class="mark">F</div>FarmaConsulta · Balcão</div>
@@ -2923,8 +2923,8 @@
     if(id === 'b11') renderDesfecho();
   }
 
-  var order = ['a1','t1','t2','t3','t4','tw','t5','tb','t6','c1','c2','c3','cg','cw','c4','c5',
-               'b1','b2','b3','as','b4','b5','b6','b7','b8','fl','b9','du','b10','ra','fm','px','b11','pa','pb','pc','pd','ig','g1','g2','m1','m2'];
+  var order = ['a1','t1','t2','t3','t4','tw','t5','tb','c1','c2','c3','cg','cw','c4','c5',
+               'b1','b2','b3','as','b4','b5','b6','b7','b8','fl','b9','du','b10','ra','fm','px','b11','t6','pa','pb','pc','pd','ig','g1','g2','m1','m2'];
   var names = {
     a1:['0 · Backoffice','Cadastro da farmácia parceira'],
     t1:['1 · Totem','Tela de atração'],
@@ -2934,7 +2934,7 @@
     tw:['Totem','Espera · farmacêutico consultando o médico'],
     t5:['5 · Totem','Receita emitida'],
     tb:['6 · Totem','Dirija-se ao balcão de atendimento'],
-    t6:['7 · Farmácia','Balcão'],
+    t6:['Balcão assistido','Balcão da farmácia · retirada'],
     c1:['1 · Celular','Entrar pela farmácia'],
     c2:['2 · Celular','Home · Agendar'],
     c3:['3 · Celular','Agendamento'],
