@@ -29,11 +29,12 @@
     <button class="navlink" data-screen="tc"><i>✎</i>Cadastro no totem</button>
     <button class="navlink" data-screen="tt"><i>✓</i>Termo de consentimento</button>
     <button class="navlink" data-screen="t3"><i>3</i>Home · Falar agora</button>
-    <button class="navlink" data-screen="te"><i>4</i>Aguardando farmacêutico</button>
-    <button class="navlink" data-screen="t4"><i>5</i>Atendimento</button>
+    <button class="navlink" data-screen="tp"><i>4</i>Pagamento</button>
+    <button class="navlink" data-screen="te"><i>5</i>Aguardando farmacêutico</button>
+    <button class="navlink" data-screen="t4"><i>6</i>Atendimento</button>
     <button class="navlink" data-screen="tw"><i>⇄</i>Espera · consulta ao médico</button>
-    <button class="navlink" data-screen="t5"><i>6</i>Receita emitida</button>
-    <button class="navlink" data-screen="tb"><i>7</i>Dirija-se ao balcão</button>
+    <button class="navlink" data-screen="t5"><i>7</i>Receita emitida</button>
+    <button class="navlink" data-screen="tb"><i>8</i>Dirija-se ao balcão</button>
   </div>
 
   <div class="navgroup">
@@ -220,7 +221,7 @@
     <div class="totem">
       <span class="badge ok"><span class="dot"></span>Farmacêutico disponível agora</span>
       <h2>Fale com um farmacêutico sem sair da farmácia</h2>
-      <p>Dúvida sobre um remédio, receita, dose ou interação. O atendimento é por vídeo, leva poucos minutos e é gratuito para você.</p>
+      <p>Dúvida sobre um remédio, receita, dose ou interação. O atendimento é por vídeo e leva poucos minutos. Nesta loja, o valor aparece antes de começar — e pode ser cortesia da farmácia.</p>
       <button class="btn primary lg" data-go="t2">Falar com farmacêutico</button>
       <button class="btn ghost" data-go="t2" style="margin-top:2px">Já tenho cadastro</button>
       <p style="font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:10px">Atendimento farmacêutico a distância prestado por farmacêutico clínico inscrito no CRF, em parceria com a Vida Plena. Você vê o nome e o CRF do profissional antes de começar.</p>
@@ -409,7 +410,7 @@
       </div>
 
       <div class="actions">
-        <button class="action hot" data-go="te">
+        <button class="action hot" data-go="tp">
           <div class="ic">▶</div>
           <b>Falar agora</b>
           <span>Atendimento imediato por vídeo, sem agendamento. Tempo de espera estimado: 2 min.</span>
@@ -424,7 +425,34 @@
         </div>
       </div>
 
-      <div class="note info mt2">⌾ No totem a home traz um único botão de ação, no padrão do card “Falar agora” do app. Sem carteira, sem cobrança e sem agendamento: quem está na loja quer ser atendido agora.</div>
+      <div class="note info mt2">⌾ No totem a home traz um único botão de ação, no padrão do card “Falar agora” do app. Sem agendamento e sem carteira: quem está na loja quer ser atendido agora. O valor, quando existe, aparece na tela seguinte — nunca depois do atendimento.</div>
+    </div>
+  </section>
+
+  <!-- ═══════ TP · PAGAMENTO NO TOTEM ═══════ -->
+  <section class="screen" id="tp">
+    <div class="appbar">
+      <div class="brand"><div class="mark loja">V</div>Vida Plena</div>
+      <span class="badge neutral">Totem 01 · Centro</span>
+    </div>
+    <div class="body">
+      <p class="kicker">Paciente · totem da loja</p>
+      <h2 class="title">Pagamento do atendimento</h2>
+      <p class="lead">Quanto custa e como pagar, antes de entrar na fila. O que a loja contratou decide se o paciente paga ou não — a mesma tela serve aos dois modelos.</p>
+
+      <div class="row mt2" style="gap:7px">
+        <button class="tgl on" data-tpc="cortesia">Contrato: assinatura da loja</button>
+        <button class="tgl" data-tpc="paciente">Contrato: por atendimento</button>
+      </div>
+
+      <div id="tpCorpo" class="mt2"></div>
+
+      <div class="row end mt2">
+        <button class="btn ghost" data-go="t3">Voltar</button>
+        <button class="btn primary off" id="tpGo">Escolha a forma de pagamento</button>
+      </div>
+
+      <div class="note warn mt2">⚠ Cobrar no totem é o ponto onde o canal mais perde gente. Se o modelo for pago pelo paciente, o valor precisa estar na tela de atração, não aqui — descobrir o preço depois de decidir falar com o farmacêutico é o que gera desistência e reclamação no balcão.</div>
     </div>
   </section>
 
@@ -456,6 +484,7 @@
         <div class="kv"><span>Histórico na rede</span><b>Dispensações das últimas compras</b></div>
         <div class="kv"><span>Triagem</span><b>Nenhuma · autoatendimento sem atendente</b></div>
         <div class="kv"><span>Documentos</span><b id="teDocKv">nenhum</b></div>
+        <div class="kv"><span>Pagamento</span><b id="tePag">—</b></div>
       </div>
 
       <div class="note info mt">⌾ Diferença do totem para o celular: aqui o paciente está parado na loja, de pé. A fila precisa mostrar posição e tempo, e o atendimento tem que começar na mesma tela — nada de "avisamos quando chegar sua vez".</div>
@@ -2634,7 +2663,8 @@
       fbSim: 'achado', fbBusca: null,
       fim: null, tbImpresso: false, tcNome: '', tcNasc: '', tcCel: '',
       ttLido: false, ttOk: false, ttHora: null,
-      teModo: 'escolha', teDocs: [], cwModo: 'escolha', cwDocs: [], cgSeg: 90, cgAberto: false, cwSeg: 0, cwAceito: false,
+      teModo: 'escolha', teDocs: [], cwModo: 'escolha', cwDocs: [],
+      tpContrato: 'cortesia', tpForma: null, tpPago: false, cgSeg: 90, cgAberto: false, cwSeg: 0, cwAceito: false,
       cwCenario: 'aberto',
       raMsgs: [], raResp: false, raDigitando: false, raQuando: 'agora', raReaberto: false, raZap: false, raDraft: ''
     };
@@ -2909,12 +2939,82 @@
       ? '<div class="note ok mt">✓ Aceite registrado às ' + ST.ttHora + ', com a versão do termo e a identificação do totem.</div>' : '';
   }
 
+  /* ── tp · pagamento no totem ─────────────────────────────────────────── */
+  var TP_FORMAS = [
+    ['pix',   'PIX pelo seu celular',      'Aponte a câmera no QR que aparece aqui. Confirmação em segundos.'],
+    ['caixa', 'Somar à minha compra',      'O valor entra no caixa junto com os produtos. Você paga tudo de uma vez.'],
+    ['card',  'Cartão na maquininha',      'O atendente passa o cartão no balcão e libera a fila.']
+  ];
+  function renderPag2(){
+    var box = $('tpCorpo'); if(!box) return;
+    document.querySelectorAll('[data-tpc]').forEach(function(x){ x.classList.toggle('on', x.dataset.tpc === ST.tpContrato); });
+    var go = $('tpGo');
+    if(ST.tpContrato === 'cortesia'){
+      box.innerHTML =
+        '<div class="card" style="text-align:center">' +
+          '<span class="badge ok"><span class="dot"></span>Sem custo para você</span>' +
+          '<div class="tm" style="font-size:34px;margin:8px 0 2px">R$ 0,00</div>' +
+          '<p style="font-size:12.5px;color:var(--muted);line-height:1.6;max-width:430px;margin:6px auto 0">O atendimento farmacêutico é oferecido pela <b>Vida Plena · Centro</b>, que assina o serviço para os clientes da loja. Nada é cobrado de você, agora nem depois.</p>' +
+          '<span class="mock mt">valores fictícios</span>' +
+        '</div>' +
+        '<div class="card">' +
+          '<b style="font-size:13px;display:block;margin-bottom:9px">Por que a loja paga por isso</b>' +
+          '<div class="kv"><span>Para o cliente</span><b>Serviço de graça, sem fila de consultório</b></div>' +
+          '<div class="kv"><span>Para a loja</span><b>Atendimento que termina em receita e venda</b></div>' +
+          '<div class="kv"><span>Para a plataforma</span><b>Assinatura mensal por loja, previsível</b></div>' +
+          '<div class="note info mt">⌾ É o modelo que mais converte: tirar a cobrança do paciente elimina a maior barreira do totem. Ver <b>Modelos de remuneração</b>.</div>' +
+        '</div>';
+      if(go){ go.classList.remove('off'); go.textContent = 'Continuar para a fila'; }
+      return;
+    }
+    box.innerHTML =
+      '<div class="card">' +
+        '<div class="row between mb"><b style="font-size:13px">Atendimento farmacêutico por vídeo</b><span class="mock">valores fictícios</span></div>' +
+        '<div class="kv"><span>Consulta com farmacêutico</span><b>R$ 00,00</b></div>' +
+        '<div class="kv"><span>Prescrição farmacêutica, se houver</span><b>incluída</b></div>' +
+        '<div class="kv"><span>Retorno em até 7 dias</span><b>incluído</b></div>' +
+        '<div class="kv"><span>Total a pagar agora</span><b>R$ 00,00</b></div>' +
+      '</div>' +
+      '<div class="card">' +
+        '<b style="font-size:13px;display:block;margin-bottom:10px">Como você quer pagar</b>' +
+        '<div class="list">' +
+          TP_FORMAS.map(function(f){
+            return '<button class="item' + (ST.tpForma === f[0] ? ' sel' : '') + '" data-tpf="' + f[0] + '">' +
+              '<div class="av">' + (f[0] === 'pix' ? '⌾' : (f[0] === 'caixa' ? '▣' : '▤')) + '</div>' +
+              '<div class="meta"><b>' + f[1] + '</b><small>' + f[2] + '</small></div>' +
+              (ST.tpForma === f[0] ? '<span class="badge ok">escolhido</span>' : '') + '</button>';
+          }).join('') +
+        '</div>' +
+      '</div>' +
+      (ST.tpForma === 'pix'
+        ? '<div class="card" style="display:flex;gap:15px;align-items:center">' +
+            '<div class="qrbox"><svg viewBox="0 0 29 29" id="qrcells6"></svg></div>' +
+            '<div><b style="font-size:13px;display:block">PIX de R$ 00,00</b>' +
+            '<p style="font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:5px">Aponte a câmera do celular. Assim que o pagamento cair, a fila abre sozinha.</p>' +
+            '<span class="mock mt">QR ilustrativo · pagamento simulado</span></div>' +
+          '</div>'
+        : '') +
+      (ST.tpForma === 'caixa'
+        ? '<div class="note info mt">⌾ A fila abre na hora e o valor fica pendurado no CPF até o caixa. Se o cliente for embora sem passar no caixa, quem absorve? Essa regra precisa estar no contrato da loja, não na tela.</div>'
+        : '') +
+      (ST.tpForma === 'card'
+        ? '<div class="note info mt">⌾ Exige o atendente. É a via que mantém o totem acessível para quem não usa PIX nem tem o app — não dá para tirar.</div>'
+        : '');
+    if(ST.tpForma === 'pix') pintarQr('qrcells6', 5);
+    if(go){
+      go.classList.toggle('off', !ST.tpForma);
+      go.textContent = ST.tpForma ? 'Confirmar e entrar na fila' : 'Escolha a forma de pagamento';
+    }
+  }
+
   /* ── te · documentos enviados durante a espera ───────────────────────── */
   function renderDocEspera(){
     var box = $('teDoc'); if(!box) return;
     var docs = ST.teDocs;
     var kv0 = $('teDocKv');
     if(kv0) kv0.textContent = docs.length ? docs.length + ' foto(s) do totem' : 'nenhum';
+    var kp = $('tePag');
+    if(kp) kp.textContent = ST.tpContrato === 'cortesia' ? 'Cortesia da loja · assinatura' : (ST.tpPago ? 'Confirmado · ' + ({pix:'PIX', caixa:'no caixa', card:'cartão no balcão'}[ST.tpForma] || '—') : 'pendente');
     if(ST.teModo === 'escolha'){
       box.innerHTML =
         '<div class="card">' +
@@ -3265,6 +3365,13 @@
     var del = t.closest('[data-rxdel]');
     if(del){ ST.rx.splice(+del.dataset.rxdel, 1); renderRx(); }
     if(t.closest('#pxGo') && ST.rx.length) show('b11');
+    var tpc = t.closest('[data-tpc]');
+    if(tpc){ ST.tpContrato = tpc.dataset.tpc; ST.tpForma = null; renderPag2(); }
+    var tpf = t.closest('[data-tpf]');
+    if(tpf){ ST.tpForma = tpf.dataset.tpf; renderPag2(); }
+    if(t.closest('#tpGo') && !t.closest('#tpGo').classList.contains('off')){
+      ST.tpPago = ST.tpContrato === 'paciente'; show('te');
+    }
     if(t.closest('#teAdd')){ ST.teModo = 'upload'; renderDocEspera(); }
     if(t.closest('#teSkip')){ ST.teModo = 'aguardando'; renderDocEspera(); }
     if(t.closest('#teDone')){ ST.teModo = 'aguardando'; renderDocEspera(); }
@@ -3333,6 +3440,7 @@
       Proto.timers.every(1000, function(){ if(++tws >= 15) show('t4'); });
     }
     if(id === 'tc') renderCadTotem();
+    if(id === 'tp') renderPag2();
     if(id === 'tt') renderTermo();
     if(id === 'te'){
       var tes = 0;
@@ -3372,7 +3480,7 @@
     if(id === 'b11') renderDesfecho();
   }
 
-  var order = ['a1','t1','t2','tc','tt','t3','te','t4','tw','t5','tb','b0','b1','b2','b3','as','b4','b5','b6','b7','b8','fl','b9','du','b10','ra','fm','px','b11','t6','pa','pb','pc','pd',
+  var order = ['a1','t1','t2','tc','tt','t3','tp','te','t4','tw','t5','tb','b0','b1','b2','b3','as','b4','b5','b6','b7','b8','fl','b9','du','b10','ra','fm','px','b11','t6','pa','pb','pc','pd',
                'c1','c2','c3','cg','cw','c4','c5','ig','g1','g2','m1','m2'];
   var names = {
     a1:['0 · Backoffice','Cadastro da farmácia parceira'],
@@ -3381,11 +3489,12 @@
     tc:['Totem','Cadastro no totem'],
     tt:['Totem','Termo de consentimento · primeiro acesso'],
     t3:['3 · Totem','Home · Falar agora'],
-    te:['4 · Totem','Aguardando farmacêutico disponível'],
-    t4:['5 · Totem','Atendimento'],
+    tp:['4 · Totem','Pagamento do atendimento'],
+    te:['5 · Totem','Aguardando farmacêutico disponível'],
+    t4:['6 · Totem','Atendimento'],
     tw:['Totem','Espera · farmacêutico consultando o médico'],
-    t5:['6 · Totem','Receita emitida'],
-    tb:['7 · Totem','Dirija-se ao balcão de atendimento'],
+    t5:['7 · Totem','Receita emitida'],
+    tb:['8 · Totem','Dirija-se ao balcão de atendimento'],
     t6:['Balcão assistido','Balcão da farmácia · retirada'],
     c1:['1 · Celular','Entrar pela farmácia'],
     c2:['2 · Celular','Home · Agendar'],
@@ -3427,7 +3536,7 @@
   var crumb = document.getElementById('crumb');
 
   /* ── totem é ambiente público: a tela se apaga sozinha ───────────────── */
-  var IDLE_TELAS = {t2:1, tc:1, tt:1, t3:1, t5:1};
+  var IDLE_TELAS = {t2:1, tc:1, tt:1, t3:1, tp:1, t5:1};
   var IDLE_TOTAL = 40, idleSeg = 0, idleTel = null;
   function idleBox(){ return document.getElementById('totIdle'); }
   function idleParar(){
