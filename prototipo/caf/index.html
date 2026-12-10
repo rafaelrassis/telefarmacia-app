@@ -30,12 +30,12 @@
     <span>Totem</span>
     <button class="navlink" data-screen="s6"><i>6</i>Paciente pede sozinho</button>
     <button class="navlink" data-screen="s7"><i>7</i>Espera na fila</button>
+    <button class="navlink" data-screen="s8"><i>8</i>Vídeo no totem</button>
   </div>
 
   <div class="navgroup">
     <span>Atendimento</span>
     <button class="navlink" data-screen="f1"><i>▦</i>Chamados da central</button>
-    <button class="navlink" data-screen="s8"><i>8</i>Vídeo no totem</button>
     <button class="navlink" data-screen="f2"><i>◉</i>Sala de atendimento</button>
     <button class="navlink" data-screen="f3"><i>⇄</i>Interconsulta com o prescritor</button>
     <button class="navlink" data-screen="s9"><i>9</i>Orientação registrada</button>
@@ -591,8 +591,8 @@
         </div>
 
         <div>
-          <span class="badge info mb">Sala paralela · farmacêutico e prescritor</span>
-          <div class="video">
+          <span class="badge info mb" id="interLadoTit">Sala paralela · farmacêutico e prescritor</span>
+          <div class="video" id="interVideo">
             <div class="live"><span class="dot"></span>Ao vivo · 02:18 · sem o paciente</div>
             <div class="peer">
               <div class="av">HM</div>
@@ -600,6 +600,22 @@
               <p style="font-size:11.5px;color:var(--muted);margin-top:3px">CRM 000.000 · prescritor da receita de hoje</p>
             </div>
             <div class="self">Dr. Rogério</div>
+          </div>
+
+          <div class="ichat" id="interChat" hidden>
+            <div class="ih">
+              <div class="av">HM</div>
+              <div style="flex:1;min-width:0"><b>Dr. Hélio Maciel · CRM 000.000</b><small>prescritor da receita de hoje · sem o paciente</small></div>
+              <span class="badge warn" id="chatSla">aguardando · até 4 h úteis</span>
+            </div>
+            <div class="thread" id="chatThread"></div>
+            <div class="comp">
+              <textarea id="chatTxt" placeholder="Escreva a pergunta ao prescritor…"></textarea>
+              <div class="row between" style="gap:8px">
+                <span style="font-size:10.5px;color:var(--muted)">Receita, itens retidos e retirada do dia seguem anexados</span>
+                <button class="btn primary sm" id="chatEnviar">Enviar ao prescritor</button>
+              </div>
+            </div>
           </div>
           <div class="card">
             <div class="row between mb"><b style="font-size:13px">O que o prescritor recebe antes de atender</b><span class="mock">conteúdo fictício</span></div>
@@ -820,6 +836,7 @@
     ST = {
       itens: Proto.clone(BASE).map(function(c){ c.dec=null; c.conf=false; c.orient=true; c.res=null; return c; }),
       origem:'o1', upload:false, senha:null, caminho:null, hora:null, interModo:'viva',
+      imsgs:[], iresp:false, idigitando:false,
       fila:2, seg:0, desfecho:'res', zap:false, modelo:'a', cob:25, tags:[]
     };
   }
@@ -1360,6 +1377,74 @@
   $('fEncerrar').addEventListener('click', encerrarAtendimento);
 
   // ── tela f3: interconsulta com o médico prescritor ─────────────────────
+  // ── interconsulta assíncrona: chat com o prescritor ────────────────────
+  var CHAT_RESP = {
+    apresentacao:'Confirmo: pode dispensar 500 mg, 2 cp após almoço e jantar — mantém a dose diária que eu prescrevi. Corrijo a prescrição e assino agora pelo sistema.',
+    dose:'Era substituição, não soma: suspender o enalapril e seguir só com a losartana 50 mg. Corrijo a receita e assino — não entregue o enalapril.',
+    orientacao:'Sem alteração na prescrição. Oriente conforme o plano de uso e registre; se ela relatar tontura nos primeiros dias, me avise pelo mesmo canal.'
+  };
+  function chatHora(min){
+    var d = new Date(Date.now() + (min || 0) * 60000);
+    return Proto.pad(d.getHours()) + ':' + Proto.pad(d.getMinutes());
+  }
+  function chatRascunho(){
+    var ab = incAbertas();
+    if(!ab.length) return '';
+    return 'Dr. Hélio, retirada de hoje na CAF (' + (ST.senha || 'CAF-18') + '). ' +
+      ab.map(function(it){ return it.nome + ': ' + it.inc.sug + '.'; }).join(' ') +
+      ' Pode confirmar ou corrigir? O item fica retido até sua resposta; o resto da receita já foi entregue.';
+  }
+  function renderChat(){
+    var th = $('chatThread'); if(!th) return;
+    th.innerHTML = '';
+    var sys = document.createElement('div');
+    sys.className = 'ib sys';
+    sys.innerHTML = '<p>Sem prescritor disponível agora. A pergunta segue por escrito, com a receita de hoje, os itens retidos e o histórico de retiradas anexados. <span class="mock">conversa fictícia</span></p>';
+    th.appendChild(sys);
+    ST.imsgs.forEach(function(m){
+      var el = document.createElement('div');
+      el.className = 'ib' + (m.de === 'farm' ? ' me' : '');
+      el.innerHTML = '<span class="who">' + (m.de === 'farm' ? 'Dr. Rogério Camargo · farmacêutico' : 'Dr. Hélio Maciel · prescritor') + '</span>' +
+        '<p>' + m.txt + '</p><span class="meta">' + m.hora + (m.de === 'farm' ? ' · enviada' : ' · respondida') + '</span>';
+      th.appendChild(el);
+    });
+    if(ST.idigitando){
+      var t = document.createElement('div');
+      t.className = 'typing'; t.textContent = 'Dr. Hélio Maciel está escrevendo…';
+      th.appendChild(t);
+    }
+    if(ST.iresp){
+      var nota = document.createElement('div');
+      nota.className = 'ib sys';
+      nota.innerHTML = '<p>Resposta recebida. A correção sai assinada pelo prescritor; registre a resolução item por item abaixo para liberar o que ficou retido.</p>';
+      th.appendChild(nota);
+    }
+    th.scrollTop = th.scrollHeight;
+    var sla = $('chatSla');
+    sla.className = 'badge ' + (ST.iresp ? 'ok' : (ST.imsgs.length ? 'info' : 'warn'));
+    sla.textContent = ST.iresp ? 'respondido · prescritor assinou'
+      : (ST.imsgs.length ? 'enviada · aguardando resposta' : 'aguardando · até 4 h úteis');
+    var cx = $('chatTxt');
+    if(!ST.imsgs.length && !cx.value) cx.value = chatRascunho();
+    cx.disabled = ST.iresp;
+    $('chatEnviar').textContent = ST.imsgs.length ? 'Enviar nova mensagem' : 'Enviar ao prescritor';
+  }
+  function chatEnviar(){
+    var cx = $('chatTxt'); var txt = (cx.value || '').trim();
+    if(!txt) return;
+    ST.imsgs.push({de:'farm', txt:txt, hora:chatHora(0)});
+    cx.value = ''; ST.idigitando = true; renderChat();
+    setTimeout(function(){
+      if(ST.interModo !== 'assinc') { ST.idigitando = false; return; }
+      ST.idigitando = false;
+      var ab = incAbertas();
+      var tipo = ab.length ? ab[0].inc.tipo : 'orientacao';
+      ST.imsgs.push({de:'presc', txt: CHAT_RESP[tipo] || CHAT_RESP.orientacao, hora: chatHora(2)});
+      ST.iresp = true;
+      renderChat(); renderInter();
+    }, 2200);
+  }
+
   function renderInter(){
     $('interBar').textContent = (ST.senha || 'CAF-18') + ' · interconsulta';
     var todas = incTodas();
@@ -1394,10 +1479,18 @@
       ? '⌾ O prescritor atendeu o paciente hoje, na mesma unidade. A sala paralela abre em segundos e o caso fecha no mesmo atendimento — é o cenário que o canal vende.'
       : '⌾ Sem prescritor disponível, a pergunta vai por escrito com receita, retirada do dia e nota do farmacêutico. O paciente é liberado com o que não depende da resposta; o item retido fica para a volta.';
     $('interEspera').textContent = viva ? 'Chamada em espera · 00:42' : 'Paciente liberado · resposta em até 4 h úteis';
+    $('interVideo').hidden = !viva;
+    $('interChat').hidden = viva;
+    $('interLadoTit').textContent = viva ? 'Sala paralela · farmacêutico e prescritor' : 'Pergunta escrita · farmacêutico e prescritor';
+    if(!viva) renderChat();
     document.querySelectorAll('[data-imodo]').forEach(function(x){ x.classList.toggle('on', x.dataset.imodo === ST.interModo); });
   }
   document.querySelectorAll('[data-imodo]').forEach(function(b){
     b.addEventListener('click', function(){ ST.interModo = b.dataset.imodo; renderInter(); });
+  });
+  $('chatEnviar').addEventListener('click', chatEnviar);
+  $('chatTxt').addEventListener('keydown', function(e){
+    if((e.metaKey || e.ctrlKey) && e.key === 'Enter'){ e.preventDefault(); chatEnviar(); }
   });
   $('interFinalizar').addEventListener('click', function(){ show('f2'); });
 
@@ -1486,6 +1579,8 @@
     document.querySelectorAll('[data-fdesf]').forEach(function(x){ x.classList.toggle('on', x.dataset.fdesf === 'res'); });
     document.querySelectorAll('[data-tag]').forEach(function(x){ x.classList.remove('on'); });
     $('refazerUpload') && $('refazerUpload').click();
+    $('chatTxt').value = ''; $('chatTxt').disabled = false;
+    document.querySelectorAll('[data-imodo]').forEach(function(x){ x.classList.toggle('on', x.dataset.imodo === 'viva'); });
     checaCpf(); renderManuais(); renderRx(); renderInc(); renderLib(); renderInter(); renderMetas(); renderModelo();
     show('s1');
   }

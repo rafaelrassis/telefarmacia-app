@@ -539,3 +539,24 @@ body.demo-on.demo-idle .demo-bar{transform:translateX(-50%) translateY(140%)}
 .incit .bd small{display:block;font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.5}
 .lib .ln.hold{background:var(--alert-wash)}
 .lib .ln.hold .qt{border-color:color-mix(in srgb,var(--alert) 40%,transparent);color:var(--alert)}
+
+/* ── CAF: chat da interconsulta assíncrona com o prescritor ───────────── */
+.video[hidden],.ichat[hidden]{display:none}
+.ichat{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;min-height:430px}
+.ichat .ih{display:flex;align-items:center;gap:10px;padding:12px 13px;border-bottom:1px solid var(--line);background:var(--canvas)}
+.ichat .ih .av{width:34px;height:34px;border-radius:999px;background:var(--brand);color:#fff;display:grid;place-items:center;font-family:var(--font-heading);font-weight:800;font-size:13px;flex:0 0 34px}
+.ichat .ih b{display:block;font-size:12.5px;font-weight:600}
+.ichat .ih small{display:block;font-size:10.5px;color:var(--muted);margin-top:1px}
+.ichat .thread{flex:1;display:flex;flex-direction:column;gap:9px;padding:13px;overflow-y:auto;max-height:330px}
+.ichat .ib{max-width:88%;border-radius:14px 14px 14px 4px;border:1px solid var(--line);background:var(--canvas);padding:10px 12px}
+.ichat .ib.me{align-self:flex-end;border-radius:14px 14px 4px 14px;background:var(--brand-wash);border-color:color-mix(in srgb,var(--brand) 32%,transparent)}
+.ichat .ib.sys{align-self:center;max-width:96%;background:transparent;border:1px dashed var(--line);border-radius:10px}
+.ichat .ib .who{display:block;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:4px}
+.ichat .ib p{font-size:12.5px;line-height:1.55;color:var(--ink)}
+.ichat .ib p+p{margin-top:7px}
+.ichat .ib .meta{display:block;margin-top:6px;font-size:10px;color:var(--muted);text-align:right}
+.ichat .ib.sys p{font-size:11.5px;color:var(--muted)}
+.ichat .typing{align-self:flex-start;font-size:11.5px;color:var(--muted);padding:2px 4px}
+.ichat .comp{border-top:1px solid var(--line);padding:11px;display:grid;gap:8px;background:var(--canvas)}
+.ichat .comp textarea{width:100%;min-height:74px;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--ink);font:inherit;font-size:12.5px;line-height:1.5;padding:10px 11px;resize:vertical}
+.ichat .comp textarea:focus{outline:none;border-color:var(--brand)}
