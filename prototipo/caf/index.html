@@ -31,6 +31,7 @@
     <button class="navlink" data-screen="s6"><i>6</i>Paciente pede sozinho</button>
     <button class="navlink" data-screen="s7"><i>7</i>Espera na fila</button>
     <button class="navlink" data-screen="s8"><i>8</i>Vídeo no totem</button>
+    <button class="navlink" data-screen="s9"><i>9</i>Orientação registrada</button>
   </div>
 
   <div class="navgroup">
@@ -38,7 +39,6 @@
     <button class="navlink" data-screen="f1"><i>▦</i>Chamados da central</button>
     <button class="navlink" data-screen="f2"><i>◉</i>Sala de atendimento</button>
     <button class="navlink" data-screen="f3"><i>⇄</i>Interconsulta com o prescritor</button>
-    <button class="navlink" data-screen="s9"><i>9</i>Orientação registrada</button>
   </div>
 
   <div class="navgroup">
@@ -611,10 +611,15 @@
             <div class="thread" id="chatThread"></div>
             <div class="comp">
               <textarea id="chatTxt" placeholder="Escreva a pergunta ao prescritor…"></textarea>
+              <div class="row" style="gap:7px;flex-wrap:wrap">
+                <button class="tgl on" data-iqdo="agora">Paciente ainda no totem</button>
+                <button class="tgl" data-iqdo="depois">Paciente já foi embora</button>
+              </div>
               <div class="row between" style="gap:8px">
                 <span style="font-size:10.5px;color:var(--muted)">Receita, itens retidos e retirada do dia seguem anexados</span>
                 <button class="btn primary sm" id="chatEnviar">Enviar ao prescritor</button>
               </div>
+              <p style="font-size:10.5px;color:var(--muted);line-height:1.5;margin:0">⚠ As 4 h úteis são prazo de referência do piloto, não prazo contratado: o prescritor é da rede, não do FarmaConsulta.</p>
             </div>
           </div>
           <div class="card">
@@ -836,7 +841,7 @@
     ST = {
       itens: Proto.clone(BASE).map(function(c){ c.dec=null; c.conf=false; c.orient=true; c.res=null; return c; }),
       origem:'o1', upload:false, senha:null, caminho:null, hora:null, interModo:'viva',
-      imsgs:[], iresp:false, idigitando:false,
+      imsgs:[], iresp:false, idigitando:false, iquando:'agora', ireaberto:false,
       fila:2, seg:0, desfecho:'res', zap:false, modelo:'a', cob:25, tags:[]
     };
   }
@@ -1279,6 +1284,19 @@
   ];
   function renderChamados(){
     var box = $('chamados'); box.innerHTML = '';
+    if(ST.ireaberto){
+      var rb = document.createElement('button');
+      rb.className = 'item';
+      rb.style.borderLeft = '3px solid var(--alert)';
+      rb.innerHTML = '<div class="av">' + iniciais() + '</div>' +
+        '<div class="meta"><b>' + (ST.senha || 'CAF-18') + ' · ' + nome() + '</b>' +
+        '<small>Reaberto · o prescritor respondeu depois que o paciente saiu · ' +
+        incAbertas().length + ' item(ns) retido(s)' + (ST.zap ? ' · avisado por WhatsApp' : ' · paciente não avisado') + '</small></div>' +
+        '<div class="row" style="gap:7px;align-items:center"><span class="badge warn">reaberto</span>' +
+        '<span class="btn primary sm">Retomar</span></div>';
+      rb.addEventListener('click', function(){ show('f3'); });
+      box.appendChild(rb);
+    }
     var nosso = document.createElement('button');
     nosso.className = 'item';
     nosso.innerHTML = '<div class="av">' + iniciais() + '</div>' +
@@ -1297,7 +1315,7 @@
         '<span class="badge neutral">na fila</span>';
       box.appendChild(el);
     });
-    $('fNaFila').textContent = OUTROS.length + 1;
+    $('fNaFila').textContent = OUTROS.length + 1 + (ST.ireaberto ? 1 : 0);
   }
 
   function renderConsole(){
@@ -1413,35 +1431,61 @@
       t.className = 'typing'; t.textContent = 'Dr. Hélio Maciel está escrevendo…';
       th.appendChild(t);
     }
-    if(ST.iresp){
+    if(ST.iresp && !ST.ireaberto){
       var nota = document.createElement('div');
       nota.className = 'ib sys';
-      nota.innerHTML = '<p>Resposta recebida. A correção sai assinada pelo prescritor; registre a resolução item por item abaixo para liberar o que ficou retido.</p>';
+      nota.innerHTML = '<p>Resposta recebida ainda no atendimento. A correção sai assinada pelo prescritor; registre a resolução item por item abaixo para liberar o que ficou retido.</p>';
       th.appendChild(nota);
+    }
+    if(ST.ireaberto){
+      var re = document.createElement('div');
+      re.className = 'ib sys';
+      re.style.borderColor = 'var(--alert)';
+      re.innerHTML = '<p><b style="color:var(--alert)">Resposta fora do atendimento.</b> O paciente já tinha ido embora quando o prescritor respondeu. ' +
+        'O item segue retido na central, ninguém orientou ninguém e o caso não se resolveu em um único atendimento — ' +
+        'ele volta para a fila do farmacêutico como <b>reaberto</b>, e alguém precisa chamar o paciente de volta.</p>' +
+        '<div class="row mt" style="gap:7px;flex-wrap:wrap">' +
+        '<button class="btn secondary sm" id="chatReabrir">Reabrir na fila do farmacêutico</button>' +
+        '<button class="btn ghost sm" id="chatZap">Avisar o paciente por WhatsApp</button></div>';
+      th.appendChild(re);
+      re.querySelector('#chatReabrir').addEventListener('click', function(){ show('f1'); });
+      re.querySelector('#chatZap').addEventListener('click', function(){
+        ST.zap = true;
+        this.textContent = '✓ Aviso registrado';
+        this.disabled = true;
+      });
     }
     th.scrollTop = th.scrollHeight;
     var sla = $('chatSla');
-    sla.className = 'badge ' + (ST.iresp ? 'ok' : (ST.imsgs.length ? 'info' : 'warn'));
-    sla.textContent = ST.iresp ? 'respondido · prescritor assinou'
-      : (ST.imsgs.length ? 'enviada · aguardando resposta' : 'aguardando · até 4 h úteis');
+    sla.className = 'badge ' + (ST.ireaberto ? 'warn' : (ST.iresp ? 'ok' : (ST.imsgs.length ? 'info' : 'warn')));
+    sla.textContent = ST.ireaberto ? 'respondido fora do atendimento'
+      : (ST.iresp ? 'respondido · prescritor assinou'
+      : (ST.imsgs.length ? 'enviada · aguardando resposta' : 'aguardando · até 4 h úteis'));
+    document.querySelectorAll('[data-iqdo]').forEach(function(x){ x.classList.toggle('on', x.dataset.iqdo === ST.iquando); });
     var cx = $('chatTxt');
     if(!ST.imsgs.length && !cx.value) cx.value = chatRascunho();
-    cx.disabled = ST.iresp;
+    cx.placeholder = ST.imsgs.length ? 'Responder ao prescritor…' : 'Escreva a pergunta ao prescritor…';
     $('chatEnviar').textContent = ST.imsgs.length ? 'Enviar nova mensagem' : 'Enviar ao prescritor';
   }
   function chatEnviar(){
     var cx = $('chatTxt'); var txt = (cx.value || '').trim();
     if(!txt) return;
     ST.imsgs.push({de:'farm', txt:txt, hora:chatHora(0)});
-    cx.value = ''; ST.idigitando = true; renderChat();
+    cx.value = ''; ST.idigitando = true; ST.iresp = false; ST.ireaberto = false;
+    renderChat(); renderChamados();
     setTimeout(function(){
       if(ST.interModo !== 'assinc') { ST.idigitando = false; return; }
       ST.idigitando = false;
       var ab = incAbertas();
       var tipo = ab.length ? ab[0].inc.tipo : 'orientacao';
-      ST.imsgs.push({de:'presc', txt: CHAT_RESP[tipo] || CHAT_RESP.orientacao, hora: chatHora(2)});
-      ST.iresp = true;
-      renderChat(); renderInter();
+      var tarde = ST.iquando === 'depois';
+      ST.imsgs.push({
+        de:'presc',
+        txt: (CHAT_RESP[tipo] || CHAT_RESP.orientacao) + (tarde ? ' (Desculpe a demora, só vi agora entre consultas.)' : ''),
+        hora: chatHora(tarde ? 290 : 2)
+      });
+      ST.iresp = true; ST.ireaberto = tarde;
+      renderChat(); renderInter(); renderChamados();
     }, 2200);
   }
 
@@ -1487,6 +1531,9 @@
   }
   document.querySelectorAll('[data-imodo]').forEach(function(b){
     b.addEventListener('click', function(){ ST.interModo = b.dataset.imodo; renderInter(); });
+  });
+  document.querySelectorAll('[data-iqdo]').forEach(function(b){
+    b.addEventListener('click', function(){ ST.iquando = b.dataset.iqdo; renderChat(); });
   });
   $('chatEnviar').addEventListener('click', chatEnviar);
   $('chatTxt').addEventListener('keydown', function(e){
@@ -1580,6 +1627,7 @@
     document.querySelectorAll('[data-tag]').forEach(function(x){ x.classList.remove('on'); });
     $('refazerUpload') && $('refazerUpload').click();
     $('chatTxt').value = ''; $('chatTxt').disabled = false;
+    document.querySelectorAll('[data-iqdo]').forEach(function(x){ x.classList.toggle('on', x.dataset.iqdo === 'agora'); });
     document.querySelectorAll('[data-imodo]').forEach(function(x){ x.classList.toggle('on', x.dataset.imodo === 'viva'); });
     checaCpf(); renderManuais(); renderRx(); renderInc(); renderLib(); renderInter(); renderMetas(); renderModelo();
     show('s1');
