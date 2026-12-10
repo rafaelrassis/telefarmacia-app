@@ -2849,6 +2849,11 @@
     if(id === 'b6') renderDocs();
     if(id === 'b7') renderPag();
     if(id === 'b8'){ renderFila(); Proto.timers.every(1000, function(){ ST.seg++; renderFila(); }); }
+    // o paciente não tem botão: quem volta para a chamada é o farmacêutico
+    if(id === 'tw'){
+      var tws = 0;
+      Proto.timers.every(1000, function(){ if(++tws >= 15) show('t4'); });
+    }
     if(id === 't6') renderBalcao();
     if(id === 'cg'){ renderAgendada(); Proto.timers.every(1000, function(){ if(ST.cgSeg > 0) ST.cgSeg--; renderAgendada(); }); }
     if(id === 'cw'){ renderEspCel(); Proto.timers.every(1000, function(){ if(!ST.cwAceito) ST.cwSeg++; renderEspCel(); }); }
