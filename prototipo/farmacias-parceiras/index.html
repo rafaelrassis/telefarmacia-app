@@ -1557,16 +1557,32 @@
 
   <!-- ═══════ PB · SALA DO FARMACÊUTICO ═══════ -->
   <section class="screen" id="pb">
-    <div class="appbar">
-      <div class="brand"><div class="mark">F</div>FarmaConsulta · Atendimento</div>
-      <div class="who"><b>Dra. Juliana Prado</b>Farmacêutica clínica · CRF 00000</div>
+    <div class="navbar">
+      <div class="logo"><div class="mk">F</div><div class="wd">Farma<em>Consulta</em></div></div>
+      <div class="navr">
+        <span class="hi">Olá, <b>Juliana</b></span>
+        <span class="badge ok"><span class="dot"></span>Farmacêutico</span>
+        <div class="bell">◔<em>2</em></div>
+        <button class="chipbtn">Sair</button>
+      </div>
     </div>
-    <div class="body">
-      <div class="cmodal" style="max-width:none">
-        <div class="hd">
+    <div class="body dim" style="min-height:880px">
+      <div class="row between mb" style="align-items:flex-start">
+        <div><h2 class="title" style="margin:0">Olá, Juliana</h2><span class="badge ok mt"><span class="dot"></span>Ativo</span></div>
+        <div class="wstog" style="min-width:280px"><p>⚡ Disponível p/ urgências</p><button class="sw on"></button></div>
+      </div>
+      <div class="live-strip mb"><p><span class="dot"></span>Atendimento em andamento</p><span class="badge neutral">aberto</span></div>
+      <p class="kicker">Atendimentos</p>
+      <div class="card"><div class="row between"><b style="font-size:13px">⚡ Urgências aguardando</b><span class="badge neutral">↻ 5s</span></div></div>
+      <div class="card"><div class="row between"><b style="font-size:13px">⏱ Aceitas por você</b><span class="badge neutral">↻ 30s</span></div></div>
+    </div>
+
+    <div class="pmodal">
+      <div class="pm">
+        <div class="pmhd">
           <div style="flex:1;min-width:0">
             <div class="row" style="gap:8px;align-items:center;flex-wrap:wrap">
-              <h3 style="margin:0">Paciente Exemplo 3</h3><span style="font-size:12.5px;color:var(--muted)">· 33 anos</span>
+              <h3>Paciente Exemplo 3</h3><span style="font-size:12.5px;color:var(--muted)">· 33 anos</span>
               <span class="badge warn"><span class="dot"></span>⚡ Urgente</span>
               <span style="font-size:11.5px;color:var(--muted)">00/00/0000, 00:00</span>
               <span class="badge ok">Em atendimento</span>
@@ -1574,10 +1590,10 @@
             </div>
             <p style="font-size:11.5px;color:var(--muted);margin-top:5px">✉ paciente@exemplo.com · ✆ (00) 00000-0000 · <b class="sen" id="pbSenha">VP-016 · TOTEM-02</b></p>
           </div>
-          <div class="row" style="gap:7px"><button class="btn secondary sm">WhatsApp</button><button class="btn ghost sm" data-go="pa">✕</button></div>
+          <div class="row" style="gap:7px"><button class="btn ok sm">WhatsApp</button><button class="btn ghost sm" data-go="pa">✕</button></div>
         </div>
 
-        <div class="bd">
+        <div class="pmbd">
           <div class="grid g2" style="align-items:start;gap:16px">
             <div>
               <div class="video">
@@ -1671,22 +1687,19 @@
           </div>
         </div>
 
-        <div class="ft" style="flex-wrap:wrap;gap:8px">
+        <div class="pmft">
           <div class="row" style="gap:7px;flex-wrap:wrap">
             <button class="btn ghost sm" data-go="pa">↩ Devolver para fila</button>
             <button class="btn ghost sm" data-go="pa">Não consegui contato</button>
             <button class="btn ghost sm" data-go="pa">✕ Cancelar consulta</button>
           </div>
           <div class="row" style="gap:7px;flex-wrap:wrap">
-            <button class="btn primary sm" data-go="du">⇄ Falar com o médico</button>
+            <button class="btn secondary sm" data-go="du">⇄ Falar com o médico</button>
             <button class="btn secondary sm">Salvar rascunho</button>
-            <button class="btn primary sm" data-go="b11">✓ Concluir atendimento</button>
+            <button class="btn ok sm" data-go="b11">✓ Concluir atendimento</button>
           </div>
         </div>
       </div>
-
-      <div class="note warn mt2"><div>⚠ As quatro perguntas de finalização são as que o app já exige. Mantê-las obrigatórias no canal de farmácia é o que impede o atendimento de alto volume de virar registro vazio — e é esse registro que sustenta a cobrança do serviço.</div></div>
-      <div class="note info mt"><div>⌾ A tela é a mesma do app. O canal da farmácia acrescenta, à esquerda: <b>vídeo com o paciente no totem</b>, a triagem medida na loja, os documentos enviados na fila e a retaguarda médica. O lado direito, do registro clínico, não muda.</div></div>
     </div>
   </section>
 
