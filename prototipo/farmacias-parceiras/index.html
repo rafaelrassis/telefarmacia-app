@@ -1452,7 +1452,16 @@
               <div class="csec fold">
                 <h4>Ficha de triagem · RDC 44/2009 <em>mostrar</em></h4>
                 <div class="inner" id="pbFicha">
-                  <div class="row between mb"><span style="font-size:11.5px;color:var(--muted)">Preenche o farmacêutico — da loja ou você, durante o atendimento.</span><span id="pbFichaEstado"></span></div>
+                  <div class="row between mb" style="gap:8px;flex-wrap:wrap">
+                    <span style="font-size:11.5px;color:var(--muted)">Cada registro fica com o nome e o CRF de quem mediu.</span><span id="pbFichaEstado"></span>
+                  </div>
+                  <div class="row mb" style="gap:7px;flex-wrap:wrap">
+                    <button class="tgl on" data-fautor="loja">Registrando: farmacêutico da loja</button>
+                    <button class="tgl" data-fautor="remoto">Registrando: você (remoto)</button>
+                  </div>
+                  <div id="pbAutores"></div>
+                  <div class="row mb"><button class="btn secondary sm" id="pbPedirMed">⇧ Pedir medição no balcão</button></div>
+                  <div id="pbMedPed"></div>
 <div class="card">
         <div class="field"><label>Queixa do paciente*</label><textarea class="inp" id="ftQueixa" placeholder="Digite"></textarea></div>
       </div>
@@ -1620,7 +1629,31 @@
       <div class="brand"><div class="mark">F</div>FarmaConsulta · Plantão médico</div>
       <div class="who"><b>Dr. Ricardo Moura</b>Clínico · CRM 00000</div>
     </div>
-    <div class="body">
+    <div class="navbar">
+      <div class="logo"><div class="mk">F</div><div class="wd">Farma<em>Consulta</em></div></div>
+      <div class="navr"><span class="hi">Olá, <b>Ricardo</b></span><div class="bell">◔<em>2</em></div><button class="chipbtn">Sair</button></div>
+    </div>
+    <div class="body dim" style="min-height:900px">
+      <div class="row between mb" style="align-items:flex-start">
+        <div><h2 class="title" style="margin:0">Olá, Ricardo</h2><span class="badge ok mt"><span class="dot"></span>Ativo</span></div>
+      </div>
+      <p class="kicker">Atendimentos</p>
+      <div class="card"><div class="row between"><b style="font-size:13px">⚡ Urgências aguardando</b><span class="badge neutral">↻ 5s</span></div></div>
+      <div class="card"><div class="row between"><b style="font-size:13px">⏱ Aceitas por você</b><span class="badge neutral">↻ 30s</span></div></div>
+    </div>
+
+    <div class="pmodal">
+      <div class="pm">
+        <div class="pmhd">
+          <div style="flex:1;min-width:0">
+            <div class="row" style="gap:8px;align-items:center;flex-wrap:wrap">
+              <h3>Interconsulta com a farmacêutica</h3><span class="badge info"><span class="dot"></span>Entre profissionais</span><span class="badge neutral">Ao vivo</span>
+            </div>
+            <p style="font-size:11.5px;color:var(--muted);margin-top:5px">Caso: Paciente Exemplo 3 · Vida Plena · Centro · <b>o paciente não entra nesta sala</b></p>
+          </div>
+          <div class="row" style="gap:7px"><button class="btn ghost sm" data-go="fm">✕</button></div>
+        </div>
+        <div class="pmbd">
       <p class="kicker">Médico · sala de interconsulta</p>
       <h2 class="title">Interconsulta com o farmacêutico</h2>
       <p class="lead">O médico atende o farmacêutico, não o paciente. A tela foi desenhada para isso: o caso já montado de um lado, a resposta do outro, e nenhum campo de prescrição ao paciente.</p>
@@ -1682,6 +1715,18 @@
           <div class="ft">
             <button class="btn ghost">Devolver sem resposta</button>
             <div class="row"><button class="btn secondary">Salvar rascunho</button><button class="btn primary" data-go="ra">Enviar resposta</button></div>
+          </div>
+        </div>
+      </div>
+    
+        </div>
+        <div class="pmft">
+          <div class="row" style="gap:7px;flex-wrap:wrap">
+            <button class="btn ghost sm" data-go="fm">↩ Voltar à fila do médico</button>
+          </div>
+          <div class="row" style="gap:7px;flex-wrap:wrap">
+            <button class="btn secondary sm">▤ Salvar na base de dúvidas</button>
+            <button class="btn ok sm" data-go="pb">✓ Enviar orientação</button>
           </div>
         </div>
       </div>
@@ -1806,6 +1851,7 @@
       <div class="grid g2">
         <div class="card">
           <b style="font-size:13px;display:block;margin-bottom:9px">O que pede ação agora</b>
+          <div id="flPend"></div>
           <div class="list">
             <button class="item" data-go="b3"><div class="av">!</div><div class="meta"><b>Consentimento parado há mais de 5 min</b><small>Oferecer o aceite presencial no tablet.</small></div></button>
             <button class="item" data-go="b6"><div class="av">⇧</div><div class="meta"><b>QR de upload expirado</b><small>Gerar novo link sem perder o que já foi preenchido.</small></div></button>
@@ -1901,7 +1947,31 @@
       <div class="brand"><div class="mark">F</div>FarmaConsulta · Interconsulta</div>
       <span class="badge warn"><span class="dot"></span>Farmacêutico consultando o médico</span>
     </div>
-    <div class="body">
+    <div class="navbar">
+      <div class="logo"><div class="mk">F</div><div class="wd">Farma<em>Consulta</em></div></div>
+      <div class="navr"><span class="hi">Olá, <b>Juliana</b></span><div class="bell">◔<em>2</em></div><button class="chipbtn">Sair</button></div>
+    </div>
+    <div class="body dim" style="min-height:900px">
+      <div class="row between mb" style="align-items:flex-start">
+        <div><h2 class="title" style="margin:0">Olá, Juliana</h2><span class="badge ok mt"><span class="dot"></span>Ativo</span></div>
+      </div>
+      <p class="kicker">Atendimentos</p>
+      <div class="card"><div class="row between"><b style="font-size:13px">⚡ Urgências aguardando</b><span class="badge neutral">↻ 5s</span></div></div>
+      <div class="card"><div class="row between"><b style="font-size:13px">⏱ Aceitas por você</b><span class="badge neutral">↻ 30s</span></div></div>
+    </div>
+
+    <div class="pmodal">
+      <div class="pm">
+        <div class="pmhd">
+          <div style="flex:1;min-width:0">
+            <div class="row" style="gap:8px;align-items:center;flex-wrap:wrap">
+              <h3>Interconsulta · Paciente Exemplo 3</h3><span class="badge warn"><span class="dot"></span>Farmacêutico consultando o médico</span><span class="badge neutral" id="b10Crono">00m 00s</span>
+            </div>
+            <p style="font-size:11.5px;color:var(--muted);margin-top:5px">Farmacêutica Dra. Juliana Prado · médico de plantão Dr. Ricardo Moura · <b>sem o paciente na sala</b></p>
+          </div>
+          <div class="row" style="gap:7px"><button class="btn ghost sm" data-go="pb">✕</button></div>
+        </div>
+        <div class="pmbd">
       <p class="kicker">Duas salas ao mesmo tempo</p>
       <h2 class="title">Interconsulta farmacêutico–médico</h2>
       <p class="lead">O paciente fala só com o farmacêutico, do começo ao fim. Quando surge dúvida, o farmacêutico abre uma segunda sala com o médico, sem o paciente, e volta para transmitir a conduta. Médico e paciente nunca se falam.</p>
@@ -1969,6 +2039,18 @@
       <div class="note warn mt"><div>⚠ O limite a respeitar: o médico orienta o farmacêutico, não trata o paciente — portanto <b>não emite receita</b> para quem ele não atendeu. Se o caso precisar de prescrição médica, o desfecho é encaminhamento a consulta médica, não receita saída da sala paralela. Confirmar o enquadramento como teleinterconsulta (CFM nº 2.314/2022) antes de pôr no material de venda, porque é o ponto que um conselho vai olhar primeiro.</div></div>
 
       <div class="row end mt2"><button class="btn primary" data-go="b11">Voltar ao paciente e encerrar</button></div>
+    
+        </div>
+        <div class="pmft">
+          <div class="row" style="gap:7px;flex-wrap:wrap">
+            <button class="btn ghost sm" data-go="ra">✉ Passar para resposta por escrito</button>
+          </div>
+          <div class="row" style="gap:7px;flex-wrap:wrap">
+            <button class="btn secondary sm" data-go="px">℞ Prescrever com estoque</button>
+            <button class="btn ok sm" data-go="pb">✓ Voltar ao paciente com a conduta</button>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -2666,6 +2748,7 @@
              {t:'Receita anterior',    d:'JPG · foto no balcão'}],
       pag: null, pagOk: false, seg: 0, rx: [],
       fbSim: 'achado', fbBusca: null,
+      fAutor: 'loja', fReg: {}, medPedida: null,
       fim: null, tbImpresso: false, tcNome: '', tcNasc: '', tcCel: '',
       ttLido: false, ttOk: false, ttHora: null,
       teModo: 'escolha', teDocs: [], cwModo: 'escolha', cwDocs: [],
@@ -2776,9 +2859,40 @@
       if(cb && cb.checked) ST.procs[pr.querySelector('.hd').textContent.trim()] = true;
     });
   }
+  var F_AUTOR = {
+    loja:  {nome:'Dra. Mariana Alves', reg:'CRF-00 00000 · farmacêutica da loja'},
+    remoto:{nome:'Dra. Juliana Prado', reg:'CRF 00000 · farmacêutica remota'}
+  };
+  function marcarAutor(chave){
+    if(!ST.fReg[chave]) ST.fReg[chave] = {autor: ST.fAutor, hora: hora()};
+    else ST.fReg[chave] = {autor: ST.fAutor, hora: hora()};
+  }
+  function renderAutores(){
+    var box = $('pbAutores');
+    document.querySelectorAll('[data-fautor]').forEach(function(x){ x.classList.toggle('on', x.dataset.fautor === ST.fAutor); });
+    if(!box) return;
+    var chaves = Object.keys(ST.fReg);
+    box.innerHTML = chaves.length
+      ? '<div class="card" style="margin:0 0 11px"><b style="font-size:12.5px;display:block;margin-bottom:7px">Quem registrou o quê</b>' +
+        chaves.map(function(k){
+          var r = ST.fReg[k], a = F_AUTOR[r.autor];
+          return '<div class="kv"><span>' + k + '</span><b>' + a.nome + ' · ' + r.hora + '<br><small style="font-weight:500;color:var(--muted)">' + a.reg + '</small></b></div>';
+        }).join('') +
+        '<div class="note info mt"><div>⌾ Medição é ato de quem mediu. Numa fiscalização, a ficha precisa dizer qual CRF registrou cada linha — e os dois profissionais escrevem na mesma ficha, cada um no que fez.</div></div></div>'
+      : '<div class="note info mb"><div>⌾ Nada registrado ainda. Glicemia e sinais vitais são medidos na loja; orientação e indicação podem ser suas, daqui.</div></div>';
+  }
+  function renderMedPedida(){
+    var box = $('pbMedPed'); if(!box) return;
+    box.innerHTML = ST.medPedida
+      ? '<div class="note ok mb"><div>✓ Medição pedida ao balcão às ' + ST.medPedida.hora + '. A solicitação está na fila da loja, aguardando o farmacêutico presencial.</div></div>'
+      : '';
+    var bt = $('pbPedirMed');
+    if(bt){ bt.classList.toggle('off', !!ST.medPedida); bt.textContent = ST.medPedida ? 'Medição já pedida' : '⇧ Pedir medição no balcão'; }
+  }
   function renderTriagemHooks(){
     if(!$('pbFicha')) return;
     lerTriagem();
+    renderAutores(); renderMedPedida();
     var av = $('pbFichaEstado');
     if(av) av.innerHTML = ST.queixa.trim()
       ? '<span class="badge ok"><span class="dot"></span>Queixa registrada</span>'
@@ -3369,6 +3483,19 @@
   /* ── ligações ────────────────────────────────────────────────────────── */
   document.addEventListener('click', function(e){
     var t = e.target;
+    var fa = t.closest('[data-fautor]');
+    if(fa){ ST.fAutor = fa.dataset.fautor; renderAutores(); }
+    if(t.closest('#pbPedirMed') && !ST.medPedida){
+      ST.medPedida = {hora: hora()};
+      renderMedPedida();
+    }
+    var proc = t.closest('#pbFicha .proc .hd');
+    if(proc) setTimeout(function(){
+      var cb = proc.querySelector('input');
+      var nome = proc.textContent.trim();
+      if(cb && cb.checked) marcarAutor(nome); else delete ST.fReg[nome];
+      renderAutores();
+    }, 0);
     var sim = t.closest('[data-fbsim]');
     if(sim){ ST.fbSim = sim.dataset.fbsim; ST.fbBusca = null; renderRecepcao(); }
     if(t.closest('#fbBuscar')){ ST.fbBusca = ST.fbSim; renderRecepcao(); }
@@ -3454,7 +3581,12 @@
     if(t.closest('#raZap')){ ST.raZap = true; renderRa(); }
   });
   document.addEventListener('input', function(e){
-    if(e.target.closest('#pbFicha')) renderTriagemHooks();
+    if(e.target.closest('#pbFicha')){
+      var pr = e.target.closest('.proc');
+      if(pr) marcarAutor(pr.querySelector('.hd').textContent.trim());
+      else if(e.target.id === 'ftQueixa') marcarAutor('Queixa do paciente');
+      renderTriagemHooks();
+    }
     if(e.target.closest('#tc')) renderCadTotem();
   });
   document.addEventListener('change', function(e){
@@ -3468,6 +3600,7 @@
     ['ftQueixa','ftGlicV','ftPa','ftTemp','duPerg','duCond','raTxt','tcNome','tcNasc','tcCel'].forEach(function(id){ var el = $(id); if(el) el.value = ''; });
     var dc = $('duCat'); if(dc) dc.selectedIndex = 0;
     var to = $('ttOk'); if(to) to.checked = false;
+    document.querySelectorAll('[data-fautor]').forEach(function(x){ x.classList.toggle('on', x.dataset.fautor === 'loja'); });
     document.querySelectorAll('[data-raq]').forEach(function(x){ x.classList.toggle('on', x.dataset.raq === 'agora'); });
     document.querySelectorAll('[data-cwc]').forEach(function(x){ x.classList.toggle('on', x.dataset.cwc === 'aberto'); });
     var gp = $('ftGlicP'); if(gp) gp.selectedIndex = 0;
@@ -3521,6 +3654,13 @@
     }
     if(id === 'ra') renderRa();
     if(id === 'fl'){
+      var fp = $('flPend');
+      if(fp) fp.innerHTML = ST.medPedida
+        ? '<div class="list mb"><button class="item" data-go="pb"><div class="av" style="background:var(--alert-wash);color:var(--alert)">⇧</div>' +
+          '<div class="meta"><b>Medição pedida pelo farmacêutico remoto · ' + ST.medPedida.hora + '</b>' +
+          '<small>Glicemia ou sinais vitais do paciente que está no TOTEM-02. O farmacêutico da loja mede e registra na ficha.</small></div>' +
+          '<span class="badge warn">pendente</span></button></div>'
+        : '';
       var fls = 0;
       Proto.timers.every(1000, function(){
         fls++;
@@ -3530,6 +3670,14 @@
       });
     }
     if(id === 'ph'){ renderEstacao(); Proto.timers.every(1000, function(){ ST.seg++; renderEstacao(); }); }
+    if(id === 'b10'){
+      var b10s = 0;
+      Proto.timers.every(1000, function(){
+        b10s++;
+        var c = $('b10Crono');
+        if(c) c.textContent = Proto.pad(Math.floor(b10s / 60)) + 'm ' + Proto.pad(b10s % 60) + 's';
+      });
+    }
     if(id === 'pb'){
       renderSala();
       var pbs = 0;
