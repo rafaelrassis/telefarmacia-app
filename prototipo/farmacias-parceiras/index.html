@@ -47,15 +47,8 @@
     <button class="navlink" data-screen="b4"><i>4</i>Termo no celular</button>
     <button class="navlink" data-screen="b6"><i>6</i>Documentos</button>
     <button class="navlink" data-screen="b7"><i>7</i>Pagamento</button>
-    <button class="navlink" data-screen="b8"><i>8</i>Fila de espera</button>
-    <button class="navlink" data-screen="fl"><i>▦</i>Fila da loja</button>
-    <button class="navlink" data-screen="b9"><i>9</i>Atendimento no totem</button>
-    <button class="navlink" data-screen="du"><i>?</i>Abrir a dúvida</button>
-    <button class="navlink" data-screen="b10"><i>10</i>Interconsulta ao vivo</button>
-    <button class="navlink" data-screen="ra"><i>✉</i>Resposta assíncrona</button>
-    <button class="navlink" data-screen="fm"><i>▦</i>Fila do médico</button>
-    <button class="navlink" data-screen="px"><i>℞</i>Prescrever com estoque</button>
-    <button class="navlink" data-screen="b11"><i>11</i>Desfecho e retorno</button>
+    <button class="navlink" data-screen="fl"><i>8</i>Fila da loja</button>
+    <button class="navlink" data-screen="b11"><i>10</i>Desfecho e retorno</button>
     <button class="navlink" data-screen="t6"><i>▣</i>Balcão da farmácia</button>
   </div>
 
@@ -65,9 +58,18 @@
     <button class="navlink" data-screen="b5"><i>5</i>Ficha de triagem</button>
     <button class="navlink" data-screen="pa"><i>▦</i>Estação do farmacêutico</button>
     <button class="navlink" data-screen="pb"><i>◉</i>Sala de atendimento</button>
-    <button class="navlink" data-screen="pc"><i>⌥</i>Sala do médico</button>
+    <button class="navlink" data-screen="du"><i>?</i>Abrir a dúvida</button>
+    <button class="navlink" data-screen="b10"><i>9</i>Interconsulta ao vivo</button>
+    <button class="navlink" data-screen="ra"><i>✉</i>Resposta assíncrona</button>
     <button class="navlink" data-screen="pd"><i>▭</i>Atendimento no celular</button>
   </div>
+  <div class="navgroup">
+    <span>Médico</span>
+    <button class="navlink" data-screen="fm"><i>▦</i>Fila do médico</button>
+    <button class="navlink" data-screen="pc"><i>⌥</i>Sala do médico</button>
+    <button class="navlink" data-screen="px"><i>℞</i>Prescrever com estoque</button>
+  </div>
+
   <div class="navgroup">
     <span>Celular do paciente</span>
     <button class="navlink" data-screen="c1"><i>1</i>Entrar pela farmácia</button>
@@ -953,6 +955,9 @@
             <div class="item"><div class="av">2</div><div class="meta"><b>Chame o farmacêutico da loja</b><small>Triagem e sinais vitais são atos dele, não do atendente.</small></div></div>
             <div class="item"><div class="av">3</div><div class="meta"><b>Leve ao totem</b><small>A consulta acontece por vídeo e a receita volta para o balcão.</small></div></div>
           </div>
+          <div class="list mt">
+            <button class="item" data-go="fl"><div class="av">▦</div><div class="meta"><b>Fila da loja</b><small>Quem está esperando, em que etapa e o que precisa de ação agora.</small></div></button>
+          </div>
         </div>
 
         <div class="card">
@@ -961,6 +966,7 @@
           <div class="field mt"><label>Senha</label><input class="inp" type="password" value="000000"></div>
           <label class="check mt"><input type="checkbox" checked><span>Manter conectado neste equipamento durante o turno</span></label>
           <button class="btn primary block mt" data-go="b1">Entrar</button>
+          <button class="btn secondary block" data-go="fl">Ver a fila da loja</button>
           <button class="btn ghost block">Esqueci minha senha</button>
           <div class="kv mt"><span>Loja</span><b>Vida Plena · Centro · VIDAPLENA-01</b></div>
           <div class="kv"><span>Perfil</span><b>Atendente de balcão</b></div>
@@ -1394,33 +1400,7 @@
     </div>
   </section>
 
-  <!-- ═══════ B8 · FILA DE ESPERA ═══════ -->
-  <section class="screen" id="b8">
-    <div class="appbar">
-      <div class="brand"><div class="mark loja">V</div>Vida Plena</div>
-      <span class="badge neutral">Totem 01 · Centro</span>
-    </div>
-    <div class="body">
-      <div class="wait">
-        <span class="badge info"><span class="dot"></span>Na fila do FarmaConsulta</span>
-        <div class="tm" id="fqTempo">00:00</div>
-        <p style="font-size:13.5px;color:var(--muted)">Aguarde, um farmacêutico vai atender você.</p>
-        <p style="font-size:12px;color:var(--muted);margin-top:4px">Leve o paciente ao totem 1. A triagem e os documentos já estão com o farmacêutico.</p>
-        <div class="row mt2" style="justify-content:center">
-          <button class="btn primary" data-go="b9">Chamar no totem</button>
-          <button class="btn ghost">Cancelar consulta</button>
-        </div>
-        <span class="mock" style="margin-top:14px">tempo fictício</span>
-      </div>
-
-      <div class="card">
-        <div class="row between mb"><b style="font-size:13px">O que o farmacêutico já recebeu</b><span class="mock">dados fictícios</span></div>
-        <div id="fqResumo"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══════ PA · ESTAÇÃO DE TRABALHO DO FARMACÊUTICO ═══════ -->
+    <!-- ═══════ PA · ESTAÇÃO DE TRABALHO DO FARMACÊUTICO ═══════ -->
   <section class="screen" id="pa">
     <div class="appbar">
       <div class="brand"><div class="mark">F</div>FarmaConsulta</div>
@@ -1734,6 +1714,7 @@
         <button class="btn primary sm" data-go="b1">+ Novo atendimento</button>
       </div>
       <p class="lead">Loja movimentada tem três ou quatro atendimentos abertos ao mesmo tempo, em estágios diferentes. Esta é a tela em que o atendente passa o dia — não a do fluxo de um paciente só.</p>
+      <div class="note info mt">⌾ Senha, nome e CPF na mesma linha: o atendente chama pela senha, confere o nome em voz alta e confirma pelo final do CPF. Chamar só pelo nome troca paciente em loja cheia — e trocar paciente aqui significa entregar medicamento errado.</div>
 
       <div class="grid g4 mt2">
         <div class="card metric"><small>Na fila</small><b>00</b><p>Aguardando farmacêutico.</p></div>
@@ -1749,37 +1730,47 @@
         </div>
         <div class="scrollx">
           <table class="tb tight">
-            <tr><th>Paciente</th><th>Etapa</th><th>Situação</th><th>Espera</th><th>Totem</th><th>Ação do balcão</th></tr>
+            <tr><th>Senha</th><th>Paciente</th><th>CPF</th><th>Etapa</th><th>Situação</th><th>Espera</th><th>Totem</th><th>Ação do balcão</th></tr>
             <tr data-tag="pend">
+              <td><b class="sen">VP-011</b></td>
               <td><b>Paciente Exemplo 1</b><br><small style="font-size:11px;color:var(--muted)">Aberto às 00:00</small></td>
+              <td><small style="font-size:11.5px;color:var(--muted)">•••.•••.001-00</small></td>
               <td>Consentimento</td>
               <td><span class="badge warn"><span class="dot"></span>Aguardando aceite</span></td>
               <td>00:00</td><td>—</td>
               <td><button class="btn secondary sm" data-go="b3">Reenviar link</button></td>
             </tr>
             <tr data-tag="pend">
+              <td><b class="sen">VP-012</b></td>
               <td><b>Paciente Exemplo 2</b><br><small style="font-size:11px;color:var(--muted)">Aberto às 00:00</small></td>
+              <td><small style="font-size:11.5px;color:var(--muted)">•••.•••.002-00</small></td>
               <td>Triagem</td>
               <td><span class="badge info"><span class="dot"></span>Com a farmacêutica</span></td>
               <td>00:00</td><td>—</td>
               <td><button class="btn ghost sm" data-go="b5">Abrir ficha</button></td>
             </tr>
             <tr data-tag="fila">
+              <td><b class="sen">VP-013</b></td>
               <td><b>Paciente Exemplo 3</b><br><small style="font-size:11px;color:var(--muted)">Aberto às 00:00</small></td>
+              <td><small style="font-size:11.5px;color:var(--muted)">•••.•••.003-00</small></td>
               <td>Fila</td>
               <td><span class="badge info"><span class="dot"></span>Aguardando farmacêutico</span></td>
               <td>00:00</td><td>TOTEM-01</td>
-              <td><button class="btn primary sm" data-go="b9">Chamar</button></td>
+              <td><button class="btn primary sm" data-go="t4">Chamar</button></td>
             </tr>
             <tr data-tag="fila">
+              <td><b class="sen">VP-014</b></td>
               <td><b>Paciente Exemplo 4</b><br><small style="font-size:11px;color:var(--muted)">Aberto às 00:00</small></td>
+              <td><small style="font-size:11.5px;color:var(--muted)">•••.•••.004-00</small></td>
               <td>Atendimento</td>
               <td><span class="badge bad"><span class="dot"></span>Ao vivo</span></td>
               <td>—</td><td>TOTEM-02</td>
-              <td><button class="btn ghost sm" data-go="b9">Acompanhar</button></td>
+              <td><button class="btn ghost sm" data-go="t4">Acompanhar</button></td>
             </tr>
             <tr data-tag="fim">
+              <td><b class="sen">VP-015</b></td>
               <td><b>Paciente Exemplo 5</b><br><small style="font-size:11px;color:var(--muted)">Aberto às 00:00</small></td>
+              <td><small style="font-size:11.5px;color:var(--muted)">•••.•••.005-00</small></td>
               <td>Desfecho</td>
               <td><span class="badge ok"><span class="dot"></span>Receita emitida</span></td>
               <td>—</td><td>—</td>
@@ -1809,40 +1800,7 @@
     </div>
   </section>
 
-  <!-- ═══════ B9 · ATENDIMENTO NO TOTEM ═══════ -->
-  <section class="screen" id="b9">
-    <div class="appbar">
-      <div class="brand"><div class="mark loja">V</div>Vida Plena · Atendimento</div>
-      <span class="badge neutral">Totem 01 · Centro</span>
-    </div>
-    <div class="body">
-      <p class="kicker">Paciente · totem da loja</p>
-      <h2 class="title">Consulta com o farmacêutico</h2>
-
-      <div class="video mt">
-        <div class="live"><span class="dot"></span>Ao vivo · 06:40</div>
-        <div class="peer"><div class="av">JP</div><b style="font-size:14px">Dra. Juliana Prado</b><p style="font-size:11.5px;color:var(--muted);margin-top:3px">Farmacêutica clínica · CRF 00000</p></div>
-        <div class="self">você</div>
-      </div>
-
-      <div class="row mt" style="justify-content:center">
-        <button class="btn danger" data-go="b11">Encerrar</button>
-      </div>
-      <p style="font-size:11px;color:var(--muted);text-align:center;margin-top:7px">Câmera e microfone ficam ligados durante todo o atendimento. O totem não oferece controle de mídia ao paciente.</p>
-      <div class="note warn mt">⚠ <b>Atendimento registrado.</b> O farmacêutico registra a consulta em prontuário eletrônico, com data, hora e identificação profissional. A chamada em vídeo <b>não é gravada</b>; se um dia for, o aviso tem que mudar aqui e no consentimento — e o paciente precisa poder recusar sem perder o atendimento.</div>
-
-      <div class="card mt2">
-        <div class="row between mb"><b style="font-size:13px">Desfecho que o farmacêutico escolhe</b><span class="mock">lado do farmacêutico</span></div>
-        <div class="list">
-          <button class="item" data-go="px"><div class="av">✓</div><div class="meta"><b>Resolver aqui</b><small>Orientação, prescrição farmacêutica de MIP com estoque da loja na tela e declaração de serviço.</small></div></button>
-          <button class="item" data-go="du"><div class="av">⌥</div><div class="meta"><b>Consultar um médico</b><small>Escreve a dúvida e escolhe: sala ao vivo, com o paciente em espera, ou resposta por escrito.</small></div></button>
-        </div>
-        <div class="note info mt">⌾ O farmacêutico conduz o atendimento inteiro. Quando tem dúvida, busca retaguarda médica e volta com a conduta — o paciente não é transferido nem reconta a história.</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══════ DU · ABRIR A DÚVIDA ═══════ -->
+    <!-- ═══════ DU · ABRIR A DÚVIDA ═══════ -->
   <section class="screen" id="du">
     <div class="appbar">
       <div class="brand"><div class="mark">F</div>FarmaConsulta · Interconsulta</div>
@@ -2432,6 +2390,28 @@
       </div>
 
       <div class="card">
+        <div class="row between mb"><b style="font-size:13px">Quem pagou o atendimento</b><span class="mock">valores fictícios</span></div>
+        <p style="font-size:11.5px;color:var(--muted);line-height:1.5;margin-bottom:12px">A loja pode ter os dois modelos no mesmo mês: atendimento coberto pela assinatura dela e atendimento pago pelo paciente no totem. Somar os dois num total só esconde o que interessa — qual modelo está sustentando o canal.</p>
+        <div class="grid g2">
+          <div class="soft"><small style="font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)">Coberto pela assinatura da loja</small><b style="display:block;font-family:var(--font-heading);font-size:23px;font-weight:800;margin:4px 0 2px">00 atendimentos</b><p style="font-size:11px;color:var(--muted);line-height:1.45">Cortesia para o cliente · custo fixo mensal da loja · R$ 00 no total</p></div>
+          <div class="soft"><small style="font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)">Pago pelo paciente</small><b style="display:block;font-family:var(--font-heading);font-size:23px;font-weight:800;margin:4px 0 2px">R$ 00</b><p style="font-size:11px;color:var(--muted);line-height:1.45">00 atendimentos · PIX, caixa e cartão no balcão</p></div>
+        </div>
+        <div class="sep"></div>
+        <div class="scrollx">
+          <table class="tb tight">
+            <tr><th>Origem do pagamento</th><th>Atendimentos</th><th>Valor</th><th>Conversão em venda</th><th>Desistência antes da fila</th></tr>
+            <tr><td><b>Assinatura da loja</b></td><td>00</td><td>incluso na mensalidade</td><td>00%</td><td>00%</td></tr>
+            <tr><td><b>Pago pelo paciente · PIX</b></td><td>00</td><td>R$ 00,00</td><td>00%</td><td>00%</td></tr>
+            <tr><td><b>Pago pelo paciente · no caixa</b></td><td>00</td><td>R$ 00,00</td><td>00%</td><td>00%</td></tr>
+            <tr><td><b>Pago pelo paciente · cartão no balcão</b></td><td>00</td><td>R$ 00,00</td><td>00%</td><td>00%</td></tr>
+            <tr><td>Pendente de pagamento no caixa</td><td>00</td><td>R$ 00,00</td><td>—</td><td>—</td></tr>
+          </table>
+        </div>
+        <div class="note warn mt">⚠ A coluna de <b>desistência antes da fila</b> é a que decide o modelo. Se a desistência do paciente pagante for muito maior que a da assinatura, o preço no totem está custando mais caro do que arrecada.</div>
+        <div class="note info mt">⌾ "Pendente de pagamento no caixa" precisa de dono: atendimento feito e não pago é prejuízo de alguém. Definir no contrato se absorve a loja ou a plataforma.</div>
+      </div>
+
+      <div class="card">
         <div class="row between mb"><b style="font-size:13px">Receita por tipo de serviço</b><span class="mock">valores fictícios</span></div>
         <p style="font-size:11.5px;color:var(--muted);line-height:1.5;margin-bottom:12px">São três origens diferentes e não devem somar no mesmo total: a consulta é receita da plataforma, o serviço farmacêutico é receita da loja e a venda da receita é margem do balcão.</p>
         <div class="grid g3">
@@ -2801,21 +2781,6 @@
     if(pix) pix.style.opacity = ST.pag === 'pix' ? '1' : '.45';
   }
 
-  /* ── b8 · fila ───────────────────────────────────────────────────────── */
-  function renderFila(){
-    var t = $('fqTempo'); if(t) t.textContent = Proto.mmss(ST.seg);
-    var r = $('fqResumo'); if(!r) return;
-    var procs = Object.keys(ST.procs);
-    r.innerHTML =
-      kv('Paciente', pnome()) +
-      kv('Queixa', ST.queixa.trim() ? ST.queixa.trim() : '<span style="color:var(--error)">não registrada</span>') +
-      kv('Glicemia', ST.glicV ? ST.glicV + ' mg/dL · ' + (ST.glicP || 'sem período') : '—') +
-      kv('Pressão arterial', ST.pa || '—') +
-      kv('Procedimentos', procs.length ? procs.length + ' registrados' : 'nenhum') +
-      kv('Documentos', ST.docs.length + ' anexos') +
-      kv('Consentimento', ST.consent === 'ok' ? 'Aceito às ' + ST.consentHora : 'pendente');
-  }
-
   /* ── pa · fila do farmacêutico ───────────────────────────────────────── */
   function renderEstacao(){
     var tr = $('paLinha'); if(!tr) return;
@@ -3100,6 +3065,17 @@
         '<div class="tm" style="font-size:34px;margin:6px 0 2px">RX-7KQ92</div>' +
         '<div class="qrbox" style="margin:8px auto 0"><svg viewBox="0 0 29 29" id="qrcells4"></svg></div>' +
         '<p style="font-size:11.5px;color:var(--muted);margin-top:8px">Entregue esta via no balcão</p>' +
+        (ST.tpPago
+          ? '<div class="sep"></div>' +
+            '<p style="font-size:11px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase">Comprovante</p>' +
+            '<div style="text-align:left;margin-top:6px">' +
+              kv('Atendimento farmacêutico', 'R$ 00,00') +
+              kv('Forma', {pix:'PIX', caixa:'a pagar no caixa', card:'cartão no balcão'}[ST.tpForma] || '—') +
+              kv('Situação', ST.tpForma === 'caixa' ? 'a pagar no caixa' : 'pago') +
+            '</div>'
+          : (ST.tpContrato === 'cortesia'
+              ? '<div class="sep"></div><p style="font-size:11.5px;color:var(--muted)">Atendimento sem custo · cortesia Vida Plena</p>'
+              : '')) +
       '</div>' +
       '<div class="note ok mt">✓ Via impressa. A farmácia já recebeu a receita em tempo real.</div>';
     pintarQr('qrcells4', 3);
@@ -3351,7 +3327,7 @@
     }
     var pag = t.closest('#b7 [data-pag]');
     if(pag){ ST.pag = pag.dataset.pag; ST.pagOk = true; renderPag(); }
-    if(t.closest('#fpgGo') && ST.pag) show('b8');
+    if(t.closest('#fpgGo') && ST.pag) show('fl');
     var int = t.closest('#ftInt [data-int]');
     if(int){ ST.intervalo = +int.dataset.int; }
     var pbr = t.closest('[data-pbret]');
@@ -3370,7 +3346,21 @@
     var tpf = t.closest('[data-tpf]');
     if(tpf){ ST.tpForma = tpf.dataset.tpf; renderPag2(); }
     if(t.closest('#tpGo') && !t.closest('#tpGo').classList.contains('off')){
-      ST.tpPago = ST.tpContrato === 'paciente'; show('te');
+      if(ST.tpContrato !== 'paciente'){ ST.tpPago = false; show('te'); return; }
+      ST.tpPago = true;
+      var forma = {pix:'PIX', caixa:'a pagar no caixa', card:'cartão no balcão'}[ST.tpForma] || '—';
+      var corpo = $('tpCorpo');
+      if(corpo) corpo.innerHTML =
+        '<div class="card" style="text-align:center;padding:34px 20px">' +
+          '<div style="width:56px;height:56px;border-radius:999px;background:var(--success-wash);color:var(--success);display:grid;place-items:center;margin:0 auto 14px;font-size:25px">✓</div>' +
+          '<b style="font-family:var(--font-heading);font-size:20px;color:var(--ink);display:block">' +
+            (ST.tpForma === 'caixa' ? 'Atendimento liberado' : 'Pagamento aprovado') + '</b>' +
+          '<p style="font-size:12.5px;color:var(--muted);line-height:1.6;margin-top:7px">R$ 00,00 · ' + forma + ' · comprovante sai na via impressa no fim do atendimento.</p>' +
+          '<p style="font-size:11.5px;color:var(--muted);margin-top:9px">Entrando na fila…</p>' +
+        '</div>';
+      var go2 = $('tpGo'); if(go2){ go2.classList.add('off'); go2.textContent = 'Entrando na fila…'; }
+      Proto.timers.clear();
+      setTimeout(function(){ if(document.querySelector('.screen.on').id === 'tp') show('te'); }, 1700);
     }
     if(t.closest('#teAdd')){ ST.teModo = 'upload'; renderDocEspera(); }
     if(t.closest('#teSkip')){ ST.teModo = 'aguardando'; renderDocEspera(); }
@@ -3433,7 +3423,6 @@
     if(id === 'b5') renderTriagemHooks();
     if(id === 'b6') renderDocs();
     if(id === 'b7') renderPag();
-    if(id === 'b8'){ renderFila(); Proto.timers.every(1000, function(){ ST.seg++; renderFila(); }); }
     // o paciente não tem botão: quem volta para a chamada é o farmacêutico
     if(id === 'tw'){
       var tws = 0;
@@ -3480,7 +3469,8 @@
     if(id === 'b11') renderDesfecho();
   }
 
-  var order = ['a1','t1','t2','tc','tt','t3','tp','te','t4','tw','t5','tb','b0','b1','b2','b3','as','b4','b5','b6','b7','b8','fl','b9','du','b10','ra','fm','px','b11','t6','pa','pb','pc','pd',
+  var order = ['a1','t1','t2','tc','tt','t3','tp','te','t4','tw','t5','tb','b0','b1','b2','b3','as','b4','b5','b6','b7','fl','b11','t6',
+               'pa','pb','du','b10','ra','pd','fm','pc','px',
                'c1','c2','c3','cg','cw','c4','c5','ig','g1','g2','m1','m2'];
   var names = {
     a1:['0 · Backoffice','Cadastro da farmácia parceira'],
@@ -3512,13 +3502,11 @@
     b5:['5 · Farmacêutico da loja','Ficha de triagem · RDC 44/2009'],
     b6:['6 · Balcão assistido','Documentos do paciente'],
     b7:['7 · Balcão assistido','Pagamento'],
-    b8:['8 · Totem','Fila de espera'],
-    fl:['Balcão assistido','Fila da loja · pacientes de hoje'],
+    fl:['8 · Balcão assistido','Fila da loja · pacientes de hoje'],
     fm:['FarmaConsulta','Fila do médico · dúvidas dos farmacêuticos'],
     m2:['Comercial','Escalonamento e metas do piloto'],
-    b9:['9 · Totem','Atendimento com o farmacêutico'],
     du:['Interconsulta','Abrir a dúvida ao médico'],
-    b10:['10 · Interconsulta','Ao vivo · duas salas'],
+    b10:['9 · Interconsulta','Ao vivo · duas salas'],
     ra:['Interconsulta','Resposta assíncrona e retorno'],
     px:['Interconsulta','Prescrever com estoque da loja'],
     pa:['Farmacêutico','Estação de trabalho e fila'],
@@ -3526,7 +3514,7 @@
     pc:['Médico','Sala de interconsulta'],
     pd:['Celular','Atendimento pelo celular'],
     ig:['Admin','Conectar a API de estoque'],
-    b11:['11 · Desfecho','Receita, declaração e retorno'],
+    b11:['10 · Desfecho','Receita, declaração e retorno'],
     g1:['Gestão','Pacientes da loja'],
     g2:['Gestão','Relatório de faturamento'],
     m1:['Comercial','Modelos de remuneração']
