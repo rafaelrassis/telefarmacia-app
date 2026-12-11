@@ -344,25 +344,9 @@
       <div class="row mt2" style="gap:7px"><button class="tgl on" data-imodo="viva">Prescritor disponível · sala ao vivo</button><button class="tgl" data-imodo="assinc">Prescritor indisponível · pergunta escrita</button></div>
       <div class="note info mt" id="interModoTxt"></div>
 
-      <div class="grid g2 mt2" style="align-items:start">
-        <div>
-          <span class="badge neutral mb" id="interLadoPac">—</span>
-          <div class="video">
-            <div class="live"><span class="dot"></span><span id="interEspera">Chamada em espera · 00:42</span></div>
-            <div class="peer">
-              <div class="av">JR</div>
-              <b style="font-size:14px">Dra. Juliana R.</b>
-              <p style="font-size:11.5px;color:var(--muted);margin-top:3px">Está confirmando um ponto da sua receita com o médico.<br>Aguarde, já volto.</p>
-            </div>
-            <div class="self">você</div>
-          </div>
-          <div class="card">
-            <b style="font-size:13px;display:block;margin-bottom:9px">Por que o paciente fica numa sala só</b>
-            <p style="font-size:11.5px;color:var(--muted);line-height:1.6">Trazer o médico para a chamada criaria uma segunda consulta médica, à distância, com outras obrigações e outro preço. Aqui o médico não reatende: ele confirma ou corrige o que ele mesmo prescreveu. Quem conversa com o paciente, orienta, decide e registra continua sendo o farmacêutico.</p>
-          </div>
-          <div class="note warn mt">⚠ Enquadramento como teleinterconsulta (CFM nº 2.314/2022) é pendência de validação, e vale nos três pontos de cuidado.</div>
-        </div>
+      <div class="note warn mt2"><span>▲</span><div><b>O paciente não participa desta sala.</b> Não existe "o paciente só ouve": se ele está na chamada e o médico fala do caso dele, o médico atendeu — e aí é consulta médica à distância, com inscrição no CRM, diretor técnico médico, prontuário médico, guarda e assinatura. Por isso esta tela não tem a tela dele: enquanto a interconsulta acontece, o atendimento do paciente está em espera com o farmacêutico, que volta e transmite a conduta. Nenhuma imagem, áudio ou mensagem desta sala chega até ele.</div></div>
 
+      <div class="mt2">
         <div>
           <span class="badge info mb" id="interLadoTit">Sala paralela · farmacêutico e prescritor</span>
           <div class="video" id="interVideo">
@@ -403,6 +387,17 @@
             <div class="kv"><span>Relato do paciente</span><b>o que ele disse agora</b></div>
             <div class="kv"><span>Ponto de cuidado</span><b id="interPonto">—</b></div>
           </div>
+          <div class="grid g2 mt">
+            <div class="card">
+              <b style="font-size:13px;display:block;margin-bottom:9px">Onde está o paciente agora</b>
+              <p style="font-size:11.5px;color:var(--muted);line-height:1.6" id="interPacTxt">—</p>
+            </div>
+            <div class="card">
+              <b style="font-size:13px;display:block;margin-bottom:9px">Quem faz o quê</b>
+              <p style="font-size:11.5px;color:var(--muted);line-height:1.6">O médico não reatende: ele confirma ou corrige o que ele mesmo prescreveu. Quem conversa com o paciente, orienta, decide e registra continua sendo o farmacêutico — e é ele quem explica depois o que ficou decidido.</p>
+            </div>
+          </div>
+          <div class="note warn mt">⚠ Enquadramento como teleinterconsulta (CFM nº 2.314/2022) é pendência de validação, e vale nos três pontos de cuidado.</div>
         </div>
       </div>
 
@@ -1008,11 +1003,16 @@
     $('interModoTxt').textContent = viva
       ? '⌾ O prescritor é da rede e está alcançável. A sala paralela abre em segundos e o caso fecha no mesmo atendimento — é o cenário que o canal vende.'
       : '⌾ Sem prescritor disponível, a pergunta vai por escrito com receita e anexos. O paciente leva o que não depende da resposta; o que depende fica para a volta.';
-    $('interEspera').textContent = viva ? 'Chamada em espera · 00:42' : 'Paciente liberado · resposta em até 4 h úteis';
+
     $('interVideo').hidden = !viva;
     $('interChat').hidden = viva;
     $('interLadoTit').textContent = viva ? 'Sala paralela · farmacêutico e prescritor' : 'Pergunta escrita · farmacêutico e prescritor';
-    $('interLadoPac').textContent = ST.origem === 'casa' ? 'Celular do paciente · o que ele vê' : 'Totem · o que o paciente vê';
+    $('interPacTxt').textContent = (ST.origem === 'casa'
+      ? 'Em casa, no celular: a chamada com o farmacêutico fica em espera. '
+      : 'No totem ' + (ST.origem === 'central' ? 'da central' : 'da unidade') + ': a chamada com o farmacêutico fica em espera. ')
+      + (viva
+        ? 'São segundos a minutos — o farmacêutico volta na mesma chamada e transmite a conduta.'
+        : 'Como o prescritor não está disponível, o paciente é liberado com o que não depende da resposta e o farmacêutico retoma quando ela chegar.');
     $('interPonto').textContent = O().nome;
     document.querySelectorAll('[data-imodo]').forEach(function(x){ x.classList.toggle('on', x.dataset.imodo === ST.interModo); });
     if(!viva) renderChat();
