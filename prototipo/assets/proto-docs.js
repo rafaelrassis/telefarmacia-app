@@ -60,6 +60,19 @@ window.PROTO_DOCS = {
       '<ul><li>Modelar organização e vínculo antes de implementar a cobrança real</li><li>Validar o contexto ativo no servidor a cada requisição</li><li>Paciente único por CPF, nunca duplicado por organização</li></ul>' +
       '<p><i>Documento fictício, apenas para demonstração do protótipo.</i></p>'
   },
+  'municipio': {
+    name: 'Programa Municipal de Assistência Farmacêutica.doc',
+    html:
+      '<h1>Assistência Farmacêutica Municipal</h1>' +
+      '<p><b>Contrato:</b> piloto de 90 dias &nbsp; <b>Pontos habilitados:</b> central, UBS Jardim Esperança, programa domiciliar</p>' +
+      '<h2>O que se contrata</h2>' +
+      '<p>Orientação farmacêutica e avaliação de prescrição nos três pontos onde o município já dispensa medicamento, com fila única e plantão compartilhado.</p>' +
+      '<h2>Pontos de cuidado</h2>' +
+      '<ul><li>Central de Abastecimento — farmacêutico presente; o remoto orienta e resolve divergência</li><li>UBS sem farmacêutico presente — o remoto libera item por item antes da entrega</li><li>Domicílio — revisão do plano de uso junto da entrega</li></ul>' +
+      '<h2>Pendências antes de assinar</h2>' +
+      '<ul><li>Consulta formal ao CRF, separada por ponto de cuidado</li><li>Enquadramento da interconsulta farmacêutico-médico (CFM nº 2.314/2022)</li><li>Assinatura e guarda da prescrição corrigida pelo prescritor da rede</li></ul>' +
+      '<p><i>Documento fictício, apenas para demonstração do protótipo.</i></p>'
+  },
   'dispensacao-assistida': {
     name: 'Receita e Termo de Liberação.doc',
     html:

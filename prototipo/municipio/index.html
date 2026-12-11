@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assistência Farmacêutica Municipal — Protótipo FarmaConsulta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/proto.css">
+</head>
+<body data-device="desktop">
+<div class="shell">
+
+<aside class="nav" id="nav">
+  <a class="backlink" href="../">← Protótipos</a>
+  <h1 style="margin-top:14px">Assistência Farmacêutica Municipal</h1>
+  <p class="sub">Um contrato com a secretaria, três pontos de cuidado: a central, a unidade sem farmacêutico e o domicílio. O ponto de cuidado é um campo do cadastro, não um sistema novo.</p>
+
+  <div class="navgroup">
+    <span>A tese</span>
+    <button class="navlink" data-screen="t1"><i>◆</i>Um canal, três pontos</button>
+    <button class="navlink" data-screen="g1"><i>◧</i>Painel da secretaria</button>
+  </div>
+
+  <div class="navgroup">
+    <span>O paciente</span>
+    <button class="navlink" data-screen="c1"><i>1</i>Como o paciente chega</button>
+    <button class="navlink" data-screen="c2"><i>2</i>Receita e itens</button>
+  </div>
+
+  <div class="navgroup">
+    <span>Atendimento</span>
+    <button class="navlink" data-screen="q1"><i>3</i>Fila única do plantão</button>
+    <button class="navlink" data-screen="a1"><i>4</i>Sala de atendimento</button>
+    <button class="navlink" data-screen="a2"><i>5</i>Decisão item por item</button>
+    <button class="navlink" data-screen="a3"><i>⇄</i>Interconsulta com o prescritor</button>
+  </div>
+
+  <div class="navgroup">
+    <span>Desfecho</span>
+    <button class="navlink" data-screen="r1"><i>6</i>Plano de uso e liberação</button>
+    <button class="navlink" data-screen="r2"><i>7</i>Registro e adesão</button>
+  </div>
+
+  <div class="navgroup">
+    <span>Contrato</span>
+    <button class="navlink" data-screen="m1"><i>◧</i>Metas do piloto</button>
+    <button class="navlink" data-screen="m2"><i>$</i>Contrato único</button>
+  </div>
+
+  <div class="navgroup">
+    <span>Os canais de origem</span>
+    <a class="backlink" href="../caf/index.html" style="margin-left:9px">CAF · modo central →</a>
+    <a class="backlink" href="../dispensacao-assistida/index.html" style="margin-left:9px">CAF · modo unidade →</a>
+    <a class="backlink" href="../remedio-em-casa/index.html" style="margin-left:9px">Remédio em Casa →</a>
+  </div>
+
+  <div class="navtools">
+    <div class="tool"><span>Ponto de cuidado</span>
+      <div class="seg" id="segOrig">
+        <button data-org="central" class="on">Central</button>
+        <button data-org="unidade">Unidade</button>
+        <button data-org="casa">Domicílio</button>
+      </div>
+    </div>
+    <div class="tool"><span>Tema</span>
+      <div class="seg" id="segTheme">
+        <button data-theme="light" class="on">Claro</button>
+        <button data-theme="dark">Escuro</button>
+      </div>
+    </div>
+    <button class="btn secondary sm block" id="reset" style="margin-top:6px">↺ Zerar o fluxo</button>
+    <p style="font-size:10.5px;color:var(--muted);line-height:1.5;margin-top:4px">Protótipo clicável: troque o ponto de cuidado acima e as mesmas telas se reconfiguram. É a tese do canal único, demonstrada em vez de escrita.</p>
+  </div>
+</aside>
+
+<main class="stage">
+  <div class="stagebar">
+    <div style="display:flex;align-items:center;gap:10px">
+      <button class="navtoggle" id="navToggle">☰ Telas</button>
+      <p class="crumb" id="crumb"></p>
+    </div>
+    <div class="steps">
+      <button class="stepbtn" id="prev">← Anterior</button>
+      <button class="stepbtn" id="next">Próxima →</button>
+    </div>
+  </div>
+
+  <div class="device" id="device">
+
+  <!-- ═══════ A TESE ═══════ -->
+  <section class="screen" id="t1">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta · Município</div>
+      <span class="mock">◆ dados fictícios</span>
+    </div>
+    <div class="body">
+      <p class="kicker">A tese do canal único</p>
+      <h2 class="title">Um contrato, três pontos de cuidado</h2>
+      <p class="lead">A CAF, a unidade sem farmacêutico e o Remédio em Casa não são três produtos: são três lugares onde o mesmo município dispensa medicamento e onde falta a mesma coisa — alguém que oriente o paciente e avalie a receita. Mesmo paciente, mesmo CPF, mesma fila, mesmo farmacêutico. O que muda é onde o paciente está e quem o ajuda a chegar até a chamada.</p>
+
+      <div class="grid g3 mt2" id="tesePontos"></div>
+
+      <div class="card mt2">
+        <div class="row between mb"><b style="font-size:13px">O que é igual nos três e o que muda</b><span class="mock">quadro ilustrativo</span></div>
+        <div class="scrollx">
+          <table class="tb tight">
+            <tr><th>&nbsp;</th><th>Central</th><th>Unidade sem farmacêutico</th><th>Domicílio</th></tr>
+            <tr><td><b>Quem paga</b></td><td colspan="3" style="text-align:center;background:var(--success-wash)">Secretaria de saúde · um contrato, o paciente nunca paga</td></tr>
+            <tr><td><b>Acesso</b></td><td colspan="3" style="text-align:center;background:var(--success-wash)">CPF do paciente, sem e-mail e sem senha</td></tr>
+            <tr><td><b>Fila e farmacêutico</b></td><td colspan="3" style="text-align:center;background:var(--success-wash)">Fila única municipal, por ordem de chegada; plantão compartilhado</td></tr>
+            <tr><td><b>Receita divergente</b></td><td colspan="3" style="text-align:center;background:var(--success-wash)">Interconsulta com quem prescreveu, sem o paciente na sala</td></tr>
+            <tr><td><b>Quem recebe o paciente</b></td><td>Balconista da central</td><td>Auxiliar da unidade</td><td>Operador da farmácia central, por telefone</td></tr>
+            <tr><td><b>Onde é a chamada</b></td><td>Totem da central</td><td>Totem da unidade</td><td>Celular do paciente ou do cuidador</td></tr>
+            <tr><td><b>Quem decide a dispensação</b></td><td>Farmacêutico presente; o remoto orienta</td><td><b>Só o farmacêutico remoto</b>, item por item</td><td>Já dispensado; o farmacêutico revisa o plano</td></tr>
+            <tr><td><b>Agendamento</b></td><td>Nenhum · fila do dia</td><td>Nenhum · fila do dia</td><td>Agendado junto da entrega</td></tr>
+          </table>
+        </div>
+        <div class="note ok mt"><span>✓</span><div>Quatro linhas idênticas e quatro que mudam. As que mudam são campos do cadastro do ponto de cuidado — não ramos de código.</div></div>
+      </div>
+
+      <div class="note warn mt2"><span>▲</span><div><b>O que esta unificação ainda não resolve.</b> O risco regulatório dos três pontos não é o mesmo: orientar quem já recebeu o medicamento (central e domicílio) é diferente de decidir a dispensação à distância (unidade). Vender os três no mesmo contrato é bom comercialmente e perigoso juridicamente — a consulta ao CRF precisa cobrir os três separadamente.</div></div>
+
+      <div class="row end mt2"><button class="btn primary" data-go="g1">Ver o painel da secretaria →</button></div>
+    </div>
+  </section>
+
+  <!-- ═══════ PAINEL DA SECRETARIA ═══════ -->
+  <section class="screen" id="g1">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta · Gestão municipal</div>
+      <div class="who">Secretaria Municipal de Saúde<b>Coordenação de Assistência Farmacêutica</b></div>
+    </div>
+    <div class="body">
+      <p class="kicker">Gestão</p>
+      <h2 class="title">Um painel, todos os pontos de cuidado</h2>
+      <p class="lead">A coordenação vê o município inteiro: quem foi atendido em cada ponto, quanto tempo esperou e o que ficou pendente. Cada ponto é uma linha do cadastro, com os interruptores do canal — é assim que um ponto novo entra sem desenvolvimento.</p>
+
+      <div class="grid g3 mt2">
+        <div class="card"><div class="kv"><span>Pontos de cuidado ativos</span><b class="mock">3 fictícios</b></div><div class="kv"><span>Na fila agora</span><b id="gFila">—</b></div><div class="kv"><span>Pacientes do dia</span><b class="mock">fictício</b></div></div>
+        <div class="card"><div class="kv"><span>Farmacêuticos no plantão</span><b class="mock">fictício</b></div><div class="kv"><span>Fila</span><b>única, municipal</b></div><div class="kv"><span>Contrato</span><b>um, três pontos</b></div></div>
+        <div class="card"><div class="kv"><span>Interconsultas abertas</span><b id="gInter">—</b></div><div class="kv"><span>Itens retidos</span><b id="gRetidos">—</b></div><div class="kv"><span>Casos reabertos</span><b id="gReab">—</b></div></div>
+      </div>
+
+      <div class="card mt2">
+        <div class="row between mb"><b style="font-size:13px">Pontos de cuidado do município</b><span class="mock">◆ cadastro fictício</span></div>
+        <div class="list" id="gPontos"></div>
+        <p style="font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:11px">Clique num ponto para ver o fluxo daquele lugar nas telas seguintes. É o mesmo protótipo: muda o que o cadastro diz.</p>
+      </div>
+
+      <div class="card mt2">
+        <div class="row between mb"><b style="font-size:13px">Interruptores do ponto selecionado</b><span class="badge info" id="gPontoNome">—</span></div>
+        <div id="gSwitches"></div>
+        <div class="note info mt"><span>▪</span><div>São os mesmos interruptores dos outros protótipos. "Liberação item por item" é o que separa a unidade sem farmacêutico dos outros dois pontos — ligado, o farmacêutico remoto decide a dispensação; desligado, ele orienta sobre o que já foi entregue.</div></div>
+      </div>
+
+      <div class="row end mt2"><button class="btn primary" data-go="c1">Começar o atendimento →</button></div>
+    </div>
+  </section>
+
+  <!-- ═══════ 1 · COMO O PACIENTE CHEGA ═══════ -->
+  <section class="screen" id="c1">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta · <span id="c1Local">—</span></div>
+      <div class="who" id="c1Quem">—<b>—</b></div>
+    </div>
+    <div class="body">
+      <p class="kicker">Passo 1 · a mesma fila, três portas</p>
+      <h2 class="title" id="c1Tit">—</h2>
+      <p class="lead" id="c1Lead">—</p>
+
+      <div class="row mt2" style="gap:7px;flex-wrap:wrap" id="c1Seg"></div>
+
+      <div class="grid g2 mt2" style="align-items:start">
+        <div class="card">
+          <div class="row between mb"><b style="font-size:13px">Identificação do paciente</b><span class="mock">◆ fictício</span></div>
+          <div class="field"><label>CPF do paciente</label><input class="inp" id="cpf" value="000.000.000-00" maxlength="14"></div>
+          <div class="field mt"><label>Nome</label><input class="inp" id="nome" value="Paciente Exemplo"></div>
+          <div class="note info mt" id="c1Acesso"><span>▪</span><div>—</div></div>
+          <div class="kv mt"><span>Ponto de cuidado</span><b id="c1Ponto">—</b></div>
+          <div class="kv"><span>Quem opera esta tela</span><b id="c1Op">—</b></div>
+          <div class="kv"><span>Onde será a chamada</span><b id="c1Disp">—</b></div>
+        </div>
+        <div>
+          <span class="badge neutral mb">O que acontece neste ponto</span>
+          <div class="card" id="c1Passos"></div>
+          <div class="note warn mt" id="c1Limite"><span>▲</span><div>—</div></div>
+        </div>
+      </div>
+
+      <div class="row end mt2" style="gap:8px">
+        <button class="btn ghost" data-go="t1">Voltar à tese</button>
+        <button class="btn primary" data-go="c2">Receita e itens →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ 2 · RECEITA E ITENS ═══════ -->
+  <section class="screen" id="c2">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta · <span id="c2Local">—</span></div>
+      <div class="who" id="c2Quem">—<b>—</b></div>
+    </div>
+    <div class="body">
+      <p class="kicker">Passo 2</p>
+      <h2 class="title" id="c2Tit">—</h2>
+      <p class="lead" id="c2Lead">—</p>
+
+      <div class="card mt2">
+        <div class="row between mb"><b style="font-size:13px">Como a receita entrou</b><span class="mock">◆ fictício</span></div>
+        <div class="row" style="gap:7px;flex-wrap:wrap" id="c2Vias"></div>
+        <p style="font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:10px" id="c2ViaTxt">—</p>
+      </div>
+
+      <div class="card mt2">
+        <div class="row between mb"><b style="font-size:13px">Itens da receita</b><span class="badge warn" id="c2Status">—</span></div>
+        <div class="lib" id="c2Itens"></div>
+        <div class="note warn mt" id="c2Aviso" style="display:none"><span>▲</span><div>—</div></div>
+      </div>
+
+      <div class="row end mt2" style="gap:8px">
+        <button class="btn ghost" data-go="c1">Voltar</button>
+        <button class="btn primary" id="c2Enviar">Enviar para a fila municipal →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ 3 · FILA ÚNICA ═══════ -->
+  <section class="screen" id="q1">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta · Plantão municipal</div>
+      <div class="who">Plantão da assistência farmacêutica<b>Dra. Juliana R. · CRF 00000</b></div>
+    </div>
+    <div class="body">
+      <p class="kicker">Passo 3 · o coração da tese</p>
+      <h2 class="title">Uma fila só, com os três pontos misturados</h2>
+      <p class="lead">O farmacêutico do plantão não escolhe canal: ele atende por ordem de chegada. A ficha diz de onde o caso veio e o que ele precisa fazer ali — orientar na retirada, liberar item por item ou revisar o plano de uso. É isso que permite um plantão único atender o município inteiro.</p>
+
+      <div class="row mt2" style="gap:12px;flex-wrap:wrap">
+        <div class="card" style="flex:1;min-width:180px"><div class="kv"><span>Na fila</span><b id="qTotal">—</b></div><div class="kv"><span>Espera do primeiro</span><b id="qEspera">—</b></div></div>
+        <div class="card" style="flex:1;min-width:180px"><div class="kv"><span>Pontos representados</span><b>os três</b></div><div class="kv"><span>Ordenação</span><b>chegada, sem prioridade de canal</b></div></div>
+      </div>
+
+      <div class="card mt2">
+        <div class="row between mb"><b style="font-size:13px">Chamados aguardando</b><span class="mock">◆ fila fictícia</span></div>
+        <div class="list" id="qLista"></div>
+        <p style="font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:11px">Clique em qualquer caso: o protótipo passa a mostrar aquele ponto de cuidado do início ao fim. O seu caso é o destacado.</p>
+      </div>
+
+      <div class="note info mt2"><span>▪</span><div><b>Decisão de desenho:</b> fila única, sem prioridade por canal. Se a secretaria quiser priorizar a unidade sem farmacêutico (onde o paciente não leva o medicamento sem a decisão do farmacêutico), isso é um campo de prioridade no ponto de cuidado — não uma segunda fila.</div></div>
+
+      <div class="row end mt2"><button class="btn primary" data-go="a1">Atender o próximo →</button></div>
+    </div>
+  </section>
+
+  <!-- ═══════ 4 · SALA DE ATENDIMENTO ═══════ -->
+  <section class="screen" id="a1">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta · Sala de atendimento</div>
+      <div class="who">Atendimento em curso<b>Dra. Juliana R. · CRF 00000</b></div>
+    </div>
+    <div class="body">
+      <p class="kicker">Passo 4 · uma sala, três origens</p>
+      <h2 class="title">A mesma sala de atendimento</h2>
+      <p class="lead">Vídeo, ficha do paciente, histórico de dispensação e registro clínico são idênticos nos três pontos. O bloco de baixo é o único que muda: ele mostra o que aquele ponto produziu antes da chamada e o que o farmacêutico precisa decidir ali.</p>
+
+      <div class="grid g2 mt2" style="align-items:start">
+        <div>
+          <span class="badge neutral mb" id="a1Onde">—</span>
+          <div class="video">
+            <div class="live"><span class="dot"></span><span id="a1Crono">00:00</span> · ao vivo</div>
+            <div class="peer">
+              <div class="av" id="a1Ini">—</div>
+              <b style="font-size:14px" id="a1Nome">—</b>
+              <p style="font-size:11.5px;color:var(--muted);margin-top:3px" id="a1Sub">—</p>
+            </div>
+            <div class="self">Dra. Juliana</div>
+          </div>
+          <div class="card">
+            <div class="row between mb"><b style="font-size:13px">Ficha do paciente</b><span class="mock">◆ fictícia</span></div>
+            <div class="kv"><span>Ponto de cuidado</span><b id="a1Ponto">—</b></div>
+            <div class="kv"><span>Veio por</span><b id="a1Via">—</b></div>
+            <div class="kv"><span>Itens na receita</span><b id="a1Qtd">—</b></div>
+            <div class="kv"><span>Histórico de dispensação</span><b class="mock">12 meses, fictício</b></div>
+            <div class="kv"><span>Interconsulta</span><b id="a1Inter">—</b></div>
+          </div>
+        </div>
+
+        <div>
+          <span class="badge info mb">O que muda por ponto de cuidado</span>
+          <div class="card" id="a1Bloco"></div>
+          <div class="note ok mt"><span>✓</span><div><b>Igual nos três:</b> vídeo, ficha, prontuário, prescrição farmacêutica, retorno sugerido e a interconsulta com o prescritor. Um código, uma manutenção, um treinamento.</div></div>
+          <div class="row mt" style="gap:8px;flex-wrap:wrap">
+            <button class="btn secondary" data-go="a3">⇄ Interconsulta com o prescritor</button>
+            <button class="btn primary" data-go="a2" id="a1Avancar">Decidir item por item →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ 5 · DECISÃO ITEM POR ITEM ═══════ -->
+  <section class="screen" id="a2">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta · Sala de atendimento</div>
+      <div class="who">Decisão registrada<b>Dra. Juliana R. · CRF 00000</b></div>
+    </div>
+    <div class="body">
+      <p class="kicker">Passo 5</p>
+      <h2 class="title" id="a2Tit">—</h2>
+      <p class="lead" id="a2Lead">—</p>
+
+      <div class="card mt2">
+        <div class="row between mb"><b style="font-size:13px">Itens</b><span class="badge warn" id="a2Status">—</span></div>
+        <div class="lib" id="a2Itens"></div>
+        <div class="note warn mt" id="a2Aviso" style="display:none"><span>▲</span><div>—</div></div>
+        <p style="font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:11px" id="a2Nota">—</p>
+      </div>
+
+      <div class="card mt2">
+        <div class="row between mb"><b style="font-size:13px">Orientar e decidir são dois atos</b><span class="badge neutral">registro separado</span></div>
+        <p style="font-size:12px;color:var(--muted);line-height:1.6">A orientação farmacêutica e a decisão sobre o medicamento têm registro próprio, com hora e CRF. É essa separação que mostra, numa fiscalização, que houve avaliação — e não só entrega. Vale nos três pontos, mesmo onde o farmacêutico não decide a dispensação.</p>
+      </div>
+
+      <div class="row end mt2" style="gap:8px">
+        <button class="btn ghost" data-go="a1">Voltar à sala</button>
+        <button class="btn primary" id="a2Fechar">Registrar e fechar →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ INTERCONSULTA ═══════ -->
+  <section class="screen" id="a3">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta · Interconsulta</div>
+      <div class="who">Sem o paciente na sala<b>Dra. Juliana R. · CRF 00000</b></div>
+    </div>
+    <div class="body">
+      <p class="kicker">Transversal aos três pontos</p>
+      <h2 class="title">Interconsulta com o médico prescritor</h2>
+      <p class="lead">Receita com divergência não vira recusa no balcão nem item segurado sem explicação: o farmacêutico fala com quem prescreveu, sem o paciente na sala, e volta com a prescrição corrigida ou validada. O médico é da própria rede municipal — não é contratado nosso, e isso é o que muda o enquadramento em relação ao canal de farmácia.</p>
+
+      <div class="row mt2" style="gap:7px"><button class="tgl on" data-imodo="viva">Prescritor disponível · sala ao vivo</button><button class="tgl" data-imodo="assinc">Prescritor indisponível · pergunta escrita</button></div>
+      <div class="note info mt" id="interModoTxt"></div>
+
+      <div class="grid g2 mt2" style="align-items:start">
+        <div>
+          <span class="badge neutral mb" id="interLadoPac">—</span>
+          <div class="video">
+            <div class="live"><span class="dot"></span><span id="interEspera">Chamada em espera · 00:42</span></div>
+            <div class="peer">
+              <div class="av">JR</div>
+              <b style="font-size:14px">Dra. Juliana R.</b>
+              <p style="font-size:11.5px;color:var(--muted);margin-top:3px">Está confirmando um ponto da sua receita com o médico.<br>Aguarde, já volto.</p>
+            </div>
+            <div class="self">você</div>
+          </div>
+          <div class="card">
+            <b style="font-size:13px;display:block;margin-bottom:9px">Por que o paciente fica numa sala só</b>
+            <p style="font-size:11.5px;color:var(--muted);line-height:1.6">Trazer o médico para a chamada criaria uma segunda consulta médica, à distância, com outras obrigações e outro preço. Aqui o médico não reatende: ele confirma ou corrige o que ele mesmo prescreveu. Quem conversa com o paciente, orienta, decide e registra continua sendo o farmacêutico.</p>
+          </div>
+          <div class="note warn mt">⚠ Enquadramento como teleinterconsulta (CFM nº 2.314/2022) é pendência de validação, e vale nos três pontos de cuidado.</div>
+        </div>
+
+        <div>
+          <span class="badge info mb" id="interLadoTit">Sala paralela · farmacêutico e prescritor</span>
+          <div class="video" id="interVideo">
+            <div class="live"><span class="dot"></span>Ao vivo · 02:18 · sem o paciente</div>
+            <div class="peer">
+              <div class="av">HM</div>
+              <b style="font-size:14px">Dr. Hélio Maciel</b>
+              <p style="font-size:11.5px;color:var(--muted);margin-top:3px">CRM 000.000 · prescritor da receita</p>
+            </div>
+            <div class="self">Dra. Juliana</div>
+          </div>
+
+          <div class="ichat" id="interChat" hidden>
+            <div class="ih">
+              <div class="av">HM</div>
+              <div style="flex:1;min-width:0"><b>Dr. Hélio Maciel · CRM 000.000</b><small>prescritor da receita · sem o paciente</small></div>
+              <span class="badge warn" id="chatSla">aguardando · até 4 h úteis</span>
+            </div>
+            <div class="thread" id="chatThread"></div>
+            <div class="comp">
+              <textarea id="chatTxt" placeholder="Escreva a pergunta ao prescritor…"></textarea>
+              <div class="row" style="gap:7px;flex-wrap:wrap">
+                <button class="tgl on" data-iqdo="agora">Paciente ainda na chamada</button>
+                <button class="tgl" data-iqdo="depois">Paciente já saiu</button>
+              </div>
+              <div class="row between" style="gap:8px">
+                <span style="font-size:10.5px;color:var(--muted)">Receita, anexos e itens pendentes seguem anexados</span>
+                <button class="btn primary sm" id="chatEnviar">Enviar ao prescritor</button>
+              </div>
+              <p style="font-size:10.5px;color:var(--muted);line-height:1.5;margin:0">⚠ As 4 h úteis são prazo de referência do piloto, não prazo contratado: o prescritor é da rede, não do FarmaConsulta.</p>
+            </div>
+          </div>
+
+          <div class="card mt">
+            <div class="row between mb"><b style="font-size:13px">O que o prescritor recebe antes de atender</b><span class="mock">conteúdo fictício</span></div>
+            <div class="kv"><span>Receita</span><b>íntegra, como entrou no sistema</b></div>
+            <div class="kv"><span>Itens pendentes</span><b>com a divergência apontada</b></div>
+            <div class="kv"><span>Relato do paciente</span><b>o que ele disse agora</b></div>
+            <div class="kv"><span>Ponto de cuidado</span><b id="interPonto">—</b></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mt2">
+        <div class="row between mb"><b style="font-size:13px">Resolução item por item</b><span class="badge warn" id="interStatus">—</span></div>
+        <div class="inc" id="interItens"></div>
+        <p style="font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:11px">Só o prescritor altera a prescrição. O farmacêutico propõe; a alteração sai assinada por quem prescreveu, com registro de quem pediu, o que mudou e quando. Prescritor indisponível não vira alteração por conta do farmacêutico — vira pendência registrada.</p>
+        <div class="row end mt" style="gap:8px">
+          <button class="btn ghost" data-go="a1">Voltar à sala</button>
+          <button class="btn primary" data-go="a2">Registrar e decidir →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ 6 · PLANO DE USO E LIBERAÇÃO ═══════ -->
+  <section class="screen" id="r1">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta · <span id="r1Local">—</span></div>
+      <div class="who" id="r1Quem">—<b>—</b></div>
+    </div>
+    <div class="body">
+      <p class="kicker">Passo 6</p>
+      <h2 class="title" id="r1Tit">—</h2>
+      <p class="lead" id="r1Lead">—</p>
+
+      <div class="grid g2 mt2" style="align-items:start">
+        <div>
+          <span class="badge neutral mb" id="r1Saida">—</span>
+          <div class="stamp" id="r1Doc"></div>
+        </div>
+        <div>
+          <span class="badge info mb">Plano de uso</span>
+          <div class="card" id="r1Plano"></div>
+          <div class="note info mt" id="r1Nota"><span>▪</span><div>—</div></div>
+        </div>
+      </div>
+
+      <div class="row end mt2" style="gap:8px">
+        <button class="btn ghost" data-go="a2">Voltar</button>
+        <button class="btn primary" data-go="r2">Registro e adesão →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ 7 · REGISTRO E ADESÃO ═══════ -->
+  <section class="screen" id="r2">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta · Registro</div>
+      <span class="mock">◆ dados fictícios</span>
+    </div>
+    <div class="body">
+      <p class="kicker">Passo 7</p>
+      <h2 class="title">O que fica registrado, igual nos três pontos</h2>
+      <p class="lead">O mesmo registro em qualquer ponto de cuidado: quem atendeu, com qual CRF, o que foi orientado, o que foi decidido e o que ficou pendente. É o que a secretaria audita e o que sustenta a renovação do contrato.</p>
+
+      <div class="card mt2">
+        <div class="row between mb"><b style="font-size:13px">Registro do atendimento</b><span class="badge ok">assinado · CRF</span></div>
+        <div class="kv"><span>Paciente</span><b id="r2Pac">—</b></div>
+        <div class="kv"><span>Ponto de cuidado</span><b id="r2Ponto">—</b></div>
+        <div class="kv"><span>Ato praticado</span><b id="r2Ato">—</b></div>
+        <div class="kv"><span>Itens decididos</span><b id="r2Itens">—</b></div>
+        <div class="kv"><span>Interconsulta</span><b id="r2Inter">—</b></div>
+        <div class="kv"><span>Retorno sugerido</span><b id="r2Retorno">—</b></div>
+      </div>
+
+      <div class="card mt2">
+        <div class="row between mb"><b style="font-size:13px">Adesão — o que o canal existe para medir</b><span class="mock">◆ perguntas fictícias</span></div>
+        <div id="r2Adesao"></div>
+        <div class="note warn mt"><span>▲</span><div>As três perguntas de adesão são proposta nossa, não protocolo validado. Numa demo vendem bem; num piloto, cada pergunta a mais encarece o minuto do farmacêutico. Vale medir se elas mudam alguma conduta antes de exigi-las em todo atendimento.</div></div>
+      </div>
+
+      <div class="row end mt2" style="gap:8px">
+        <button class="btn ghost" data-go="q1">Voltar à fila</button>
+        <button class="btn primary" data-go="m1">Metas do piloto →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ METAS DO PILOTO ═══════ -->
+  <section class="screen" id="m1">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta · Gestão municipal</div>
+      <span class="badge warn"><span class="dot"></span>Metas, não resultados</span>
+    </div>
+    <div class="body">
+      <p class="kicker">Gestão</p>
+      <h2 class="title">Metas do piloto municipal</h2>
+      <p class="lead">O produto é pré-lançamento: nenhum número desta tela é resultado medido. São as metas que proporíamos num piloto de 90 dias, por ponto de cuidado, e os indicadores que a secretaria usaria para renovar ou encerrar.</p>
+
+      <div class="grid g3 mt2">
+        <div class="card"><span class="badge neutral mb">Central</span><div class="kv"><span>Pacientes orientados / mês</span><b class="mock">meta</b></div><div class="kv"><span>Espera até a chamada</span><b class="mock">meta</b></div><div class="kv"><span>Divergências resolvidas sem 2ª consulta</span><b class="mock">meta</b></div></div>
+        <div class="card"><span class="badge neutral mb">Unidade sem farmacêutico</span><div class="kv"><span>Unidades cobertas</span><b class="mock">meta</b></div><div class="kv"><span>Itens liberados no mesmo dia</span><b class="mock">meta</b></div><div class="kv"><span>Casos reabertos</span><b class="mock">meta</b></div></div>
+        <div class="card"><span class="badge neutral mb">Domicílio</span><div class="kv"><span>Pacientes acompanhados / mês</span><b class="mock">meta</b></div><div class="kv"><span>Revisões de plano concluídas</span><b class="mock">meta</b></div><div class="kv"><span>Sobras relatadas no ciclo</span><b class="mock">meta</b></div></div>
+      </div>
+
+      <div class="card mt2">
+        <div class="row between mb"><b style="font-size:13px">Indicadores que valem nos três</b><span class="mock">◆ estrutura, sem valores</span></div>
+        <div class="kv"><span>Tempo de espera na fila única</span><b>por ponto e consolidado</b></div>
+        <div class="kv"><span>Interconsultas abertas e resolvidas no mesmo atendimento</span><b>o argumento central do canal</b></div>
+        <div class="kv"><span>Casos reabertos por resposta fora do atendimento</span><b>o furo conhecido do assíncrono</b></div>
+        <div class="kv"><span>Itens não liberados, com motivo</span><b>o que a fiscalização olha</b></div>
+        <div class="kv"><span>Pacientes atendidos em mais de um ponto</span><b>a prova de que o cadastro é um só</b></div>
+      </div>
+
+      <div class="note warn mt2"><span>▲</span><div>O último indicador é o mais importante e o mais difícil: se um paciente aparece na central em março e no domicílio em junho sem que o sistema reconheça que é a mesma pessoa, a tese do canal único não se sustenta na prática.</div></div>
+
+      <div class="row end mt2"><button class="btn primary" data-go="m2">Contrato único →</button></div>
+    </div>
+  </section>
+
+  <!-- ═══════ CONTRATO ÚNICO ═══════ -->
+  <section class="screen" id="m2">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta · Comercial</div>
+      <span class="badge warn"><span class="dot"></span>Modelos em estudo</span>
+    </div>
+    <div class="body">
+      <p class="kicker">Comercial</p>
+      <h2 class="title">Um contrato com a secretaria, três pontos dentro dele</h2>
+      <p class="lead">Hoje os três pontos seriam três vendas, três licitações e três pilotos. Juntos, viram um contrato de assistência farmacêutica municipal, com preço por ponto habilitado. O município começa por onde já tem o problema mais visível e liga os outros depois, sem compra nova.</p>
+
+      <div class="grid g2 mt2">
+        <div class="model pick">
+          <span class="plat-ch c4">Contrato único</span>
+          <h4>Assistência farmacêutica municipal</h4>
+          <div class="pz">B2G<em> · a secretaria paga</em></div>
+          <ul><li>Um contrato, um CNPJ, uma nota — três pontos habilitáveis</li><li>Preço por ponto ativo, com teto mensal de atendimentos</li><li>Ponto novo entra por cadastro, sem processo de compra novo</li><li>O paciente nunca paga nada em nenhum dos três</li></ul>
+        </div>
+        <div class="model">
+          <span class="plat-ch">Por que isso ajuda a vender</span>
+          <h4>O que muda na conversa</h4>
+          <div class="pz">1<em> · porta de entrada</em></div>
+          <ul><li>A secretaria compra um programa, não três ferramentas</li><li>Começar pequeno fica barato: um ponto, um piloto</li><li>O farmacêutico do plantão já atende os três — custo marginal baixo</li><li>Expansão é configuração, e configuração não vai a licitação nova</li></ul>
+        </div>
+        <div class="model">
+          <span class="plat-ch">Risco</span>
+          <h4>Por que isso pode atrapalhar</h4>
+          <div class="pz">▲<em> · atenção</em></div>
+          <ul><li>Um contrato só junta o ponto de maior risco regulatório (a unidade) com os de menor</li><li>Se o CRF questionar a unidade, o contrato inteiro fica exposto</li><li>Alternativa: contrato único com <b>aditivo separado</b> para o ponto sem farmacêutico presente</li><li>É decisão jurídica antes de comercial</li></ul>
+        </div>
+        <div class="model">
+          <span class="plat-ch">Transversal</span>
+          <h4>O que sustenta os três</h4>
+          <div class="pz">1<em> · time e sistema</em></div>
+          <ul><li>Um repositório, um banco, um deploy</li><li>Um plantão de farmacêuticos para o município inteiro</li><li>Um treinamento, porque a sala de atendimento é a mesma</li><li>É aqui que a margem aparece</li></ul>
+        </div>
+      </div>
+
+      <div class="note warn mt2"><span>▲</span><div>Nenhum número desta página é resultado medido: o produto é pré-lançamento e não tem usuários reais. Valores e metas se definem contrato por contrato, no piloto.</div></div>
+
+      <div class="row end mt2" style="gap:8px">
+        <button class="btn ghost" data-go="t1">Voltar à tese</button>
+        <a class="btn secondary" href="../">Voltar aos protótipos</a>
+      </div>
+    </div>
+  </section>
+
+  </div>
+</main>
+</div>
+
+<script src="../assets/proto-state.js"></script>
+<script>
+(function(){
+  var $ = Proto.$;
+
+  // ═══════ pontos de cuidado: o canal é um, os pontos são cadastro ═══════
+  var ORIG = {
+    central: {
+      nome:'CAF · Central de Abastecimento', curto:'Central', local:'Balcão da central',
+      quem:['Central de Abastecimento Farmacêutico','Balconista · Marcos A.'],
+      op:'Balconista da central', disp:'Totem da central', acesso:'CPF digitado pelo balconista, sem senha',
+      c1tit:'O paciente vem retirar o medicamento',
+      c1lead:'Ele já passou pelo médico da rede e chega à central com a receita. O balcão identifica, confere os itens e entrega o que pode entregar na hora. A chamada com o farmacêutico acontece quando resta dúvida ou quando a receita tem divergência.',
+      passos:['Balcão identifica o paciente pelo CPF','Receita entra por API, upload ou digitação','Conferência item por item contra o estoque','Entrega do que não depende de conferência farmacêutica','Senha para o totem quando há dúvida ou divergência'],
+      limite:'Aqui existe farmacêutico presente: ele é o responsável técnico da central. O farmacêutico remoto orienta e resolve divergência de receita — não assume a responsabilidade técnica, que não pode ser exercida à distância (Resolução CFF nº 727/2022, art. 3º).',
+      c2tit:'Conferência dos itens no balcão', c2lead:'O balconista confere a receita contra o estoque da central. Item com divergência de dose ou de apresentação fica pendente até a conferência farmacêutica; os demais saem na hora.',
+      vias:[['api','Compartilhada por API'],['upload','Enviada por upload ou foto'],['manual','Listada pelo balconista']],
+      viatxt:'Prescrição eletrônica da rede, buscada pelo CPF do paciente. É a via que dispensa digitação e a única que permite comparar automaticamente a apresentação prescrita com o catálogo da central.',
+      ato:'Orientar na retirada e resolver divergência de receita',
+      a1sub:'No totem da central, depois de retirar o medicamento',
+      a1bloco:['Dúvida registrada pelo balcão','Itens já entregues e itens pendentes','Histórico de retiradas dos últimos 12 meses'],
+      a2tit:'Orientação item por item', a2lead:'O farmacêutico orienta o uso de cada item e registra o que ficou pendente. Quem entrega é o balcão; quem orienta e registra é ele.',
+      a2rot:['Orientado','Orientação parcial','Pendente'], a2nota:'A decisão de dispensar não é dele: na central existe farmacêutico presente. O que ele decide é a orientação e o encaminhamento da divergência.',
+      r1tit:'Plano de uso impresso no totem', r1lead:'O totem imprime o plano de uso com os horários e o que ficou pendente. O paciente sai da central com o medicamento e com a orientação no papel.',
+      saida:'Impresso no totem', doc:'PLANO DE USO · Central de Abastecimento',
+      retorno:'30 dias, para o item entregue parcial'
+    },
+    unidade: {
+      nome:'CAF · Unidade sem farmacêutico', curto:'Unidade',
+      local:'Tablet do auxiliar', quem:['UBS Jardim Esperança','Auxiliar · Carlos E.'],
+      op:'Auxiliar da unidade', disp:'Totem da unidade', acesso:'CPF digitado pelo auxiliar, sem senha',
+      c1tit:'A unidade dispensa sem farmacêutico presente',
+      c1lead:'O auxiliar recebe a receita e os documentos, fotografa e põe o caso na fila. Ele não decide nada sobre a medicação: separa e entrega o que o farmacêutico remoto liberar. É o ponto de maior mercado e de maior risco regulatório.',
+      passos:['Auxiliar identifica o paciente pelo CPF','Receita e documentos fotografados','Caso entra na fila municipal, com senha','Paciente é chamado ao totem da unidade','Separação e entrega só do que foi liberado'],
+      limite:'Aqui o farmacêutico remoto decide a dispensação item por item. É a leitura mais exposta do canal: há interpretação possível de que isso configure dispensação à distância, o que a Resolução CFF nº 727/2022 não abrange. A base de que a unidade sem farmacêutico não está irregular é o REsp 1.110.906/SP — mas ela não resolve a questão do ato remoto.',
+      c2tit:'Receita e documentos recebidos pelo auxiliar', c2lead:'O auxiliar só registra o que recebeu: receita fotografada, documento do paciente e o que ele relatou. Nenhum item é decidido nesta tela.',
+      vias:[['upload','Receita fotografada pelo auxiliar'],['api','Compartilhada por API'],['manual','Listada pelo auxiliar']],
+      viatxt:'Foto da receita em papel, tirada pelo tablet do auxiliar. É a via mais comum na atenção básica e a que mais depende do farmacêutico remoto para leitura, porque nada chega estruturado.',
+      ato:'Liberar item por item, antes da entrega',
+      a1sub:'No totem da unidade, antes de receber o medicamento',
+      a1bloco:['Receita fotografada e documentos anexados','Relato do paciente, colhido pelo auxiliar','Nenhum item foi entregue ainda'],
+      a2tit:'Avaliação e liberação item por item', a2lead:'Nada sai do dispensário sem decisão registrada. Para cada item: liberar, liberar parcial por estoque ou não liberar com motivo.',
+      a2rot:['Liberar','Parcial','Não liberar'], a2nota:'Aqui a decisão é dispensação, não orientação — é o ato que diferencia este ponto dos outros dois, e é o que precisa estar coberto pela consulta ao conselho antes de vender.',
+      r1tit:'Liberação enviada ao balcão', r1lead:'O auxiliar recebe a lista do que foi liberado, separa, confere e entrega. O que não foi liberado aparece com o motivo, para ele saber o que dizer ao paciente.',
+      saida:'Lista de separação para o auxiliar', doc:'LIBERAÇÃO FARMACÊUTICA · UBS Jardim Esperança',
+      retorno:'7 dias, para o item não liberado'
+    },
+    casa: {
+      nome:'Remédio em Casa · Domicílio', curto:'Domicílio',
+      local:'Operador da farmácia central', quem:['Farmácia Central · programa domiciliar','Operadora · Letícia M.'],
+      op:'Operador da farmácia central', disp:'Celular do paciente ou do cuidador', acesso:'CPF do paciente, mesmo quando o cuidador opera o celular',
+      c1tit:'O medicamento já foi entregue em casa',
+      c1lead:'Paciente acamado ou com mobilidade reduzida, que já recebe medicamento de uso contínuo em casa. Quem dispensa é quem agenda a consulta: a entrega passa a vir acompanhada de uma revisão farmacêutica, por vídeo, no celular.',
+      passos:['Operador seleciona o paciente da rota do mês','Consulta agendada junto da entrega','Mensagem no WhatsApp com o horário','Login por CPF do paciente no celular','Chamada no celular, com ou sem o cuidador'],
+      limite:'O paciente nunca agenda, e o acesso é sempre pelo CPF dele, mesmo quando é o cuidador que opera o celular. Programas municipais de entrega domiciliar já existem e nenhum inclui acompanhamento farmacêutico — é essa a brecha, e é também o ponto onde a receita costuma ser a mais antiga.',
+      c2tit:'Os medicamentos que o paciente recebe', c2lead:'A lista não vem de uma receita nova: vem da última dispensação do programa. O farmacêutico revisa o que o paciente está realmente tomando contra o que foi entregue.',
+      vias:[['manual','Última dispensação do programa'],['api','Compartilhada por API'],['upload','Receita antiga fotografada pelo cuidador']],
+      viatxt:'A lista parte do que a farmácia central entregou no ciclo anterior. É a via mais frágil das três: o que está no sistema é o que foi dispensado, não necessariamente o que o paciente está tomando.',
+      ato:'Revisar o plano de uso e medir adesão',
+      a1sub:'Em casa, no celular do paciente ou do cuidador',
+      a1bloco:['Itens entregues no último ciclo','Revisão por horário: jejum, manhã, almoço, noite, dormir','Adesão: está tomando, sobrou, houve efeito indesejado'],
+      a2tit:'Revisão por horário', a2lead:'Em vez de liberar, o farmacêutico confirma item por item o que o paciente está tomando e em que horário — e registra o que sobrou do ciclo anterior.',
+      a2rot:['Confirmado','Ajustado','Suspenso'], a2nota:'Nada é dispensado nesta tela: o medicamento já está na casa do paciente. O que se produz aqui é o plano de uso e o número de adesão — que é o que o canal existe para medir.',
+      r1tit:'Plano de uso no celular', r1lead:'O plano fica no celular do paciente e do cuidador, por horário, com o que mudou em relação ao ciclo anterior. A próxima entrega já sai com ele conferido.',
+      saida:'No celular, e impresso pela equipe na entrega', doc:'PLANO DE USO · Remédio em Casa',
+      retorno:'junto da próxima entrega, em 30 dias'
+    }
+  };
+
+  var BASE_ITENS = [
+    {nome:'Losartana 50 mg', pos:'1 comprimido pela manhã · uso contínuo', presc:60, disp:60, hora:'manhã',
+     inc:{tipo:'dose', txt:'Receita em 12/12h (100 mg ao dia), mas o paciente relata tomar 1 comprimido por dia e diz que o médico falou em "um por dia".', sug:'confirmar se é 50 mg 1x ao dia ou 50 mg de 12 em 12 horas'}},
+    {nome:'Hidroclorotiazida 25 mg', pos:'1 comprimido pela manhã', presc:30, disp:30, hora:'manhã'},
+    {nome:'Metformina 850 mg', pos:'1 comprimido após almoço e jantar', presc:90, disp:60, hora:'almoço e noite',
+     inc:{tipo:'apresentacao', txt:'Prescrita em 850 mg; o município dispensa 500 mg. Trocar a apresentação sem confirmar muda a dose diária.', sug:'confirmar 500 mg com ajuste de quantidade, mantendo a dose diária'}},
+    {nome:'Sinvastatina 20 mg', pos:'1 comprimido à noite', presc:30, disp:30, hora:'dormir'}
+  ];
+
+  var OUTROS = [
+    {sen:'CAF-21', nome:'Paciente Exemplo A', org:'central', esp:'04:12', ato:'dúvida na retirada'},
+    {sen:'UBS-07', nome:'Paciente Exemplo B', org:'unidade', esp:'02:48', ato:'liberação item por item'},
+    {sen:'DOM-03', nome:'Paciente Exemplo C', org:'casa', esp:'agendado 14:30', ato:'revisão do plano de uso'}
+  ];
+
+  var ST;
+  function zerar(){
+    ST = {
+      origem:'central',
+      nome:'Paciente Exemplo', cpf:'000.000.000-00',
+      via:null, senha:null, enviado:false,
+      itens: Proto.clone(BASE_ITENS),
+      interModo:'viva', imsgs:[], iresp:false, idigitando:false, iquando:'agora', ireaberto:false,
+      adesao:{}, fechado:false
+    };
+    ST.itens.forEach(function(i){ i.dec = null; i.res = null; });
+    ST.via = ORIG.central.vias[0][0];
+  }
+  zerar();
+
+  function O(){ return ORIG[ST.origem]; }
+  function incTodas(){ return ST.itens.filter(function(i){ return i.inc; }); }
+  function incAbertas(){ return ST.itens.filter(function(i){ return i.inc && !i.res; }); }
+  function pendentes(){ return ST.itens.filter(function(i){ return !i.dec; }); }
+  function retidos(){ return ST.origem === 'casa' ? [] : incAbertas(); }
+
+  // ═══════ tese ═══════
+  function renderTese(){
+    var box = $('tesePontos'); box.innerHTML = '';
+    ['central','unidade','casa'].forEach(function(k){
+      var o = ORIG[k];
+      var el = document.createElement('div');
+      el.className = 'card';
+      el.style.cursor = 'pointer';
+      if(k === ST.origem) el.style.borderColor = 'var(--brand)';
+      el.innerHTML = '<span class="badge ' + (k === ST.origem ? 'info' : 'neutral') + ' mb">' + o.curto + '</span>' +
+        '<h4 style="font-family:var(--font-heading);font-size:14.5px;font-weight:700;margin:0 0 6px">' + o.nome + '</h4>' +
+        '<p style="font-size:12px;color:var(--muted);line-height:1.55">' + o.c1lead + '</p>' +
+        '<div class="kv mt"><span>Ato do farmacêutico</span><b style="max-width:58%">' + o.ato + '</b></div>' +
+        '<div class="kv"><span>Chamada em</span><b>' + o.disp + '</b></div>';
+      el.addEventListener('click', function(){ setOrigem(k); });
+      box.appendChild(el);
+    });
+  }
+
+  // ═══════ painel da secretaria ═══════
+  function renderPainel(){
+    $('gFila').textContent = OUTROS.length + (ST.enviado ? 1 : 0) + (ST.ireaberto ? 1 : 0);
+    $('gInter').textContent = incAbertas().length ? incAbertas().length + ' aberta(s)' : 'nenhuma';
+    $('gRetidos').textContent = retidos().length || 'nenhum';
+    $('gReab').textContent = ST.ireaberto ? '1 hoje' : 'nenhum';
+
+    var box = $('gPontos'); box.innerHTML = '';
+    ['central','unidade','casa'].forEach(function(k){
+      var o = ORIG[k];
+      var b = document.createElement('button');
+      b.className = 'item' + (k === ST.origem ? ' sel' : '');
+      b.innerHTML = '<div class="av">' + o.curto.slice(0,2).toUpperCase() + '</div>' +
+        '<div class="meta"><b>' + o.nome + '</b><small>' + o.op + ' · chamada no ' + o.disp.toLowerCase() + '</small></div>' +
+        '<span class="badge ' + (k === ST.origem ? 'info' : 'neutral') + '">' + (k === ST.origem ? 'selecionado' : 'ativar') + '</span>';
+      b.addEventListener('click', function(){ setOrigem(k); });
+      box.appendChild(b);
+    });
+
+    $('gPontoNome').textContent = O().nome;
+    var sw = [
+      ['Acesso por CPF, sem senha', 'Nos três pontos', true, true],
+      ['Liberação item por item', 'O farmacêutico remoto decide a dispensação', ST.origem === 'unidade', false],
+      ['Agendamento pelo operador', 'O paciente nunca agenda', ST.origem === 'casa', false],
+      ['Atendimento em totem', 'Desligado quando a chamada é no celular', ST.origem !== 'casa', false],
+      ['Interconsulta com o prescritor', 'Transversal aos três', true, true],
+      ['Cobrança por crédito', 'Desligado em contrato público', false, true]
+    ];
+    $('gSwitches').innerHTML = sw.map(function(s){
+      return '<div class="plat-tog"><div><b>' + s[0] + '</b><br><span>' + s[1] + (s[3] ? '' : ' · definido pelo ponto') + '</span></div>' +
+        '<button class="sw' + (s[2] ? ' on' : '') + '" data-sw data-sw-own></button></div>';
+    }).join('');
+  }
+
+  // ═══════ 1 · chegada ═══════
+  function renderChegada(){
+    var o = O();
+    $('c1Local').textContent = o.local;
+    $('c1Quem').innerHTML = o.quem[0] + '<b>' + o.quem[1] + '</b>';
+    $('c1Tit').textContent = o.c1tit;
+    $('c1Lead').textContent = o.c1lead;
+    $('c1Acesso').querySelector('div').textContent = o.acesso;
+    $('c1Ponto').textContent = o.nome;
+    $('c1Op').textContent = o.op;
+    $('c1Disp').textContent = o.disp;
+    $('c1Limite').querySelector('div').innerHTML = '<b>Limite deste ponto.</b> ' + o.limite;
+    $('c1Passos').innerHTML = o.passos.map(function(t,i){
+      return '<div class="kv"><span>' + (i+1) + '</span><b style="max-width:84%;text-align:left">' + t + '</b></div>';
+    }).join('');
+
+    var seg = $('c1Seg'); seg.innerHTML = '';
+    ['central','unidade','casa'].forEach(function(k){
+      var b = document.createElement('button');
+      b.className = 'tgl' + (k === ST.origem ? ' on' : '');
+      b.textContent = ORIG[k].curto;
+      b.addEventListener('click', function(){ setOrigem(k); });
+      seg.appendChild(b);
+    });
+  }
+
+  // ═══════ 2 · receita e itens ═══════
+  function renderReceita(){
+    var o = O();
+    $('c2Local').textContent = o.local;
+    $('c2Quem').innerHTML = o.quem[0] + '<b>' + o.quem[1] + '</b>';
+    $('c2Tit').textContent = o.c2tit;
+    $('c2Lead').textContent = o.c2lead;
+
+    var vias = $('c2Vias'); vias.innerHTML = '';
+    o.vias.forEach(function(v,i){
+      var b = document.createElement('button');
+      b.className = 'tgl' + (ST.via === v[0] ? ' on' : '');
+      b.textContent = v[1];
+      b.addEventListener('click', function(){ ST.via = v[0]; renderReceita(); });
+      vias.appendChild(b);
+      if(i === 0 && !ST.via) ST.via = v[0];
+    });
+    $('c2ViaTxt').textContent = ST.via === o.vias[0][0] ? o.viatxt
+      : 'Via alternativa, também prevista no ponto de cuidado. O que muda é de onde a lista de itens vem — não o que o farmacêutico faz depois.';
+
+    var box = $('c2Itens'); box.innerHTML = '';
+    ST.itens.forEach(function(it){
+      var aberta = it.inc && !it.res && ST.origem !== 'casa';
+      var el = document.createElement('div');
+      el.className = 'ln' + (aberta ? ' hold' : '');
+      el.innerHTML = '<div class="qt">' + (aberta ? '⇄' : (it.presc < 100 ? it.presc : '—')) + '</div>' +
+        '<div class="tx"><b>' + it.nome + '</b><small>' + it.pos + (it.disp < it.presc ? ' · estoque: ' + it.disp + ' de ' + it.presc : '') + '</small>' +
+        (aberta ? '<small style="color:var(--alert)"><b>Divergência de ' + (it.inc.tipo === 'dose' ? 'dose' : 'apresentação') + ':</b> ' + it.inc.txt + '</small>' : '') +
+        (it.inc && it.res ? '<small style="color:var(--success)">✓ Resolvido na interconsulta</small>' : '') + '</div>';
+      box.appendChild(el);
+    });
+
+    var ab = incAbertas().length;
+    var tag = $('c2Status');
+    tag.className = 'badge ' + (ab && ST.origem !== 'casa' ? 'warn' : 'ok');
+    tag.textContent = ST.origem === 'casa' ? ST.itens.length + ' itens do último ciclo'
+      : (ab ? ab + ' divergência(s) a conferir' : 'receita conferida');
+    var av = $('c2Aviso');
+    if(ab && ST.origem !== 'casa'){
+      av.style.display = 'flex';
+      av.querySelector('div').innerHTML = '<b>' + ab + ' item(ns) não sai(em) daqui antes da conferência farmacêutica.</b> ' +
+        (ST.origem === 'central'
+          ? 'Os demais são entregues na hora: a pendência de um item não segura a receita inteira.'
+          : 'Nesta unidade nenhum item sai antes da decisão do farmacêutico remoto — a divergência só muda o que ele vai precisar resolver antes.');
+    } else { av.style.display = 'none'; }
+  }
+
+  // ═══════ 3 · fila ═══════
+  function renderFila(){
+    $('qTotal').textContent = OUTROS.length + (ST.enviado ? 1 : 0) + (ST.ireaberto ? 1 : 0);
+    $('qEspera').textContent = OUTROS[0].esp;
+
+    var box = $('qLista'); box.innerHTML = '';
+    if(ST.ireaberto){
+      var rb = document.createElement('button');
+      rb.className = 'item';
+      rb.style.borderLeft = '3px solid var(--alert)';
+      rb.innerHTML = '<div class="av sen">' + (ST.senha || 'MUN-01') + '</div>' +
+        '<div class="meta"><b>' + ST.nome + ' · reaberto</b><small>' + O().curto +
+        ' · o prescritor respondeu depois que o paciente saiu · ' + retidos().length + ' item(ns) pendente(s)</small></div>' +
+        '<span class="badge warn">reaberto</span>';
+      rb.addEventListener('click', function(){ show('a3'); });
+      box.appendChild(rb);
+    }
+    if(ST.enviado){
+      var meu = document.createElement('button');
+      meu.className = 'item sel';
+      meu.innerHTML = '<div class="av sen">' + (ST.senha || 'MUN-01') + '</div>' +
+        '<div class="meta"><b>' + ST.nome + '</b><small>' + O().curto + ' · ' + O().ato.toLowerCase() + ' · ' + ST.itens.length + ' itens</small></div>' +
+        '<span class="badge info">seu caso</span>';
+      meu.addEventListener('click', function(){ show('a1'); });
+      box.appendChild(meu);
+    }
+    OUTROS.forEach(function(c){
+      var b = document.createElement('button');
+      b.className = 'item';
+      b.innerHTML = '<div class="av sen">' + c.sen + '</div>' +
+        '<div class="meta"><b>' + c.nome + '</b><small>' + ORIG[c.org].curto + ' · ' + c.ato + ' · espera ' + c.esp + '</small></div>' +
+        '<span class="badge neutral">' + ORIG[c.org].curto + '</span>';
+      b.addEventListener('click', function(){ setOrigem(c.org); ST.nome = c.nome; ST.senha = c.sen; ST.enviado = true; show('a1'); });
+      box.appendChild(b);
+    });
+  }
+
+  // ═══════ 4 · sala ═══════
+  function renderSala(){
+    var o = O();
+    $('a1Onde').textContent = 'Chamada em ' + o.disp.toLowerCase();
+    $('a1Ini').textContent = Proto.iniciais(ST.nome, 2);
+    $('a1Nome').textContent = ST.nome;
+    $('a1Sub').textContent = o.a1sub;
+    $('a1Ponto').textContent = o.nome;
+    $('a1Via').textContent = (o.vias.filter(function(v){ return v[0] === ST.via; })[0] || o.vias[0])[1];
+    $('a1Qtd').textContent = ST.itens.length + ' itens';
+    $('a1Inter').textContent = incAbertas().length ? incAbertas().length + ' pendência(s)' : (incTodas().length ? 'resolvida' : 'não necessária');
+    $('a1Bloco').innerHTML = '<span class="badge info mb">' + o.curto + '</span>' +
+      '<h4 style="font-family:var(--font-heading);font-size:14.5px;font-weight:700;margin:0 0 8px">' + o.ato + '</h4>' +
+      o.a1bloco.map(function(t){ return '<div class="kv"><span>▪</span><b style="max-width:88%;text-align:left">' + t + '</b></div>'; }).join('');
+    $('a1Avancar').textContent = o.a2tit + ' →';
+  }
+
+  // ═══════ 5 · decisão item por item ═══════
+  function renderDecisao(){
+    var o = O();
+    $('a2Tit').textContent = o.a2tit;
+    $('a2Lead').textContent = o.a2lead;
+    $('a2Nota').textContent = o.a2nota;
+
+    var box = $('a2Itens'); box.innerHTML = '';
+    ST.itens.forEach(function(it){
+      var aberta = it.inc && !it.res && ST.origem !== 'casa';
+      var el = document.createElement('div');
+      el.className = 'ln' + (aberta ? ' hold' : (it.dec === o.a2rot[0] ? ' yes' : (it.dec === o.a2rot[2] ? ' no' : '')));
+      var html = '<div class="qt">' + (aberta ? '⇄' : (it.dec ? '✓' : '·')) + '</div>' +
+        '<div class="tx"><b>' + it.nome + '</b><small>' + it.pos +
+        (ST.origem === 'casa' ? ' · horário: ' + it.hora : (it.disp < it.presc ? ' · estoque: ' + it.disp + ' de ' + it.presc : '')) + '</small>';
+      if(aberta){
+        html += '<small style="color:var(--alert)">Divergência aberta: o item não é decidido antes da interconsulta.</small>' +
+          '<div class="decide"><button data-inter>⇄ Resolver com o prescritor</button></div>';
+      } else {
+        if(it.inc) html += '<small style="color:var(--success)">✓ Resolvido na interconsulta</small>';
+        html += '<div class="decide">' + o.a2rot.map(function(r,i){
+          return '<button data-d="' + r + '" class="' + (it.dec === r ? (i === 2 ? 'bad' : 'ok') : '') + '">' + r + '</button>';
+        }).join('') + '</div>';
+      }
+      el.innerHTML = html + '</div>';
+      var bi = el.querySelector('[data-inter]');
+      if(bi) bi.addEventListener('click', function(){ show('a3'); });
+      el.querySelectorAll('[data-d]').forEach(function(b){
+        b.addEventListener('click', function(){
+          it.dec = (it.dec === b.dataset.d) ? null : b.dataset.d;
+          renderDecisao();
+        });
+      });
+      box.appendChild(el);
+    });
+
+    var falta = pendentes().length, ab = retidos().length;
+    var tag = $('a2Status');
+    tag.className = 'badge ' + (ab || falta ? 'warn' : 'ok');
+    tag.textContent = ab ? ab + ' pendente(s) de interconsulta' : (falta ? falta + ' item(ns) sem decisão' : 'todos decididos');
+  }
+
+  // ═══════ interconsulta ═══════
+  var INC_TIPO = {dose:'dose', apresentacao:'apresentação', orientacao:'orientação'};
+  var CHAT_RESP = {
+    dose:'É 50 mg 1x ao dia — o 12/12h saiu errado na emissão. Corrijo a receita e assino agora pelo sistema; oriente a dose única da manhã.',
+    apresentacao:'Pode dispensar 500 mg, 2 comprimidos, mantendo a dose diária que prescrevi. Corrijo a apresentação e assino.',
+    orientacao:'Sem alteração na prescrição. Oriente conforme o plano de uso e registre o que o paciente relatou.'
+  };
+  function chatHora(min){
+    var d = new Date(Date.now() + (min || 0) * 60000);
+    return Proto.pad(d.getHours()) + ':' + Proto.pad(d.getMinutes());
+  }
+  function chatRascunho(){
+    var ab = incAbertas();
+    if(!ab.length) return '';
+    return 'Dr. Hélio, atendimento de hoje em ' + O().nome + ' (' + (ST.senha || 'MUN-01') + '). ' +
+      ab.map(function(it){ return it.nome + ': ' + it.inc.sug + '.'; }).join(' ') +
+      ' Pode confirmar ou corrigir?';
+  }
+  function renderChat(){
+    var th = $('chatThread'); if(!th) return;
+    th.innerHTML = '';
+    var sys = document.createElement('div');
+    sys.className = 'ib sys';
+    sys.innerHTML = '<p>Sem prescritor disponível agora. A pergunta segue por escrito, com a receita e os itens pendentes anexados. <span class="mock">conversa fictícia</span></p>';
+    th.appendChild(sys);
+    ST.imsgs.forEach(function(m){
+      var el = document.createElement('div');
+      el.className = 'ib' + (m.de === 'farm' ? ' me' : '');
+      el.innerHTML = '<span class="who">' + (m.de === 'farm' ? 'Dra. Juliana R. · farmacêutica' : 'Dr. Hélio Maciel · prescritor') + '</span>' +
+        '<p>' + m.txt + '</p><span class="meta">' + m.hora + (m.de === 'farm' ? ' · enviada' : ' · respondida') + '</span>';
+      th.appendChild(el);
+    });
+    if(ST.idigitando){
+      var t = document.createElement('div');
+      t.className = 'typing'; t.textContent = 'Dr. Hélio Maciel está escrevendo…';
+      th.appendChild(t);
+    }
+    if(ST.iresp && !ST.ireaberto){
+      var nota = document.createElement('div');
+      nota.className = 'ib sys';
+      nota.innerHTML = '<p>Resposta recebida ainda no atendimento. A correção sai assinada pelo prescritor; registre a resolução item por item abaixo.</p>';
+      th.appendChild(nota);
+    }
+    if(ST.ireaberto){
+      var re = document.createElement('div');
+      re.className = 'ib sys';
+      re.style.borderColor = 'var(--alert)';
+      re.innerHTML = '<p><b style="color:var(--alert)">Resposta fora do atendimento.</b> O paciente já tinha saído quando o prescritor respondeu. ' +
+        'O caso volta para a fila municipal como <b>reaberto</b>, e alguém do ponto de cuidado precisa chamá-lo de volta — na central o balcão, na unidade o auxiliar, no domicílio a equipe de entrega.</p>' +
+        '<div class="row mt" style="gap:7px;flex-wrap:wrap"><button class="btn secondary sm" id="chatReabrir">Ver na fila municipal</button>' +
+        '<button class="btn ghost sm" id="chatAviso">Registrar aviso ao paciente</button></div>';
+      th.appendChild(re);
+      re.querySelector('#chatReabrir').addEventListener('click', function(){ show('q1'); });
+      re.querySelector('#chatAviso').addEventListener('click', function(){ this.textContent = '✓ Aviso registrado'; this.disabled = true; });
+    }
+    th.scrollTop = th.scrollHeight;
+    var sla = $('chatSla');
+    sla.className = 'badge ' + (ST.ireaberto ? 'warn' : (ST.iresp ? 'ok' : (ST.imsgs.length ? 'info' : 'warn')));
+    sla.textContent = ST.ireaberto ? 'respondido fora do atendimento'
+      : (ST.iresp ? 'respondido · prescritor assinou'
+      : (ST.imsgs.length ? 'enviada · aguardando resposta' : 'aguardando · até 4 h úteis'));
+    document.querySelectorAll('[data-iqdo]').forEach(function(x){ x.classList.toggle('on', x.dataset.iqdo === ST.iquando); });
+    var cx = $('chatTxt');
+    if(!ST.imsgs.length && !cx.value) cx.value = chatRascunho();
+    cx.placeholder = ST.imsgs.length ? 'Responder ao prescritor…' : 'Escreva a pergunta ao prescritor…';
+    $('chatEnviar').textContent = ST.imsgs.length ? 'Enviar nova mensagem' : 'Enviar ao prescritor';
+  }
+  function chatEnviar(){
+    var cx = $('chatTxt'); var txt = (cx.value || '').trim();
+    if(!txt) return;
+    ST.imsgs.push({de:'farm', txt:txt, hora:chatHora(0)});
+    cx.value = ''; ST.idigitando = true; ST.iresp = false; ST.ireaberto = false;
+    renderChat();
+    setTimeout(function(){
+      if(ST.interModo !== 'assinc'){ ST.idigitando = false; return; }
+      ST.idigitando = false;
+      var ab = incAbertas();
+      var tipo = ab.length ? ab[0].inc.tipo : 'orientacao';
+      var tarde = ST.iquando === 'depois';
+      ST.imsgs.push({de:'presc', txt:(CHAT_RESP[tipo] || CHAT_RESP.orientacao) + (tarde ? ' (Desculpe a demora, só vi agora entre consultas.)' : ''), hora:chatHora(tarde ? 290 : 2)});
+      ST.iresp = true; ST.ireaberto = tarde;
+      renderChat(); renderInter(); renderFila(); renderPainel();
+    }, 2200);
+  }
+  function renderInter(){
+    var box = $('interItens'); if(!box) return;
+    box.innerHTML = '';
+    var todas = incTodas();
+    todas.forEach(function(it){
+      var el = document.createElement('div');
+      el.className = 'incit' + (it.res ? ' done' : '');
+      el.innerHTML = '<span class="tp">' + (INC_TIPO[it.inc.tipo] || it.inc.tipo) + '</span>' +
+        '<div class="bd"><b>' + it.nome + '</b><small>' + it.inc.txt + '</small>' +
+        '<small>Proposta do farmacêutico: ' + it.inc.sug + '</small>' +
+        '<div class="row mt" style="gap:7px;flex-wrap:wrap">' +
+        '<button class="tgl' + (it.res === 'corrigida' ? ' on' : '') + '" data-r="corrigida">Prescritor corrigiu</button>' +
+        '<button class="tgl' + (it.res === 'validada' ? ' on' : '') + '" data-r="validada">Validada como está</button>' +
+        '<button class="tgl' + (it.res === 'orientada' ? ' on' : '') + '" data-r="orientada">Resolvido na orientação</button>' +
+        '</div></div>';
+      el.querySelectorAll('[data-r]').forEach(function(b){
+        b.addEventListener('click', function(){
+          it.res = (it.res === b.dataset.r) ? null : b.dataset.r;
+          renderInter(); renderDecisao(); renderReceita(); renderSala(); renderPainel();
+        });
+      });
+      box.appendChild(el);
+    });
+    var ab = incAbertas().length;
+    var tag = $('interStatus');
+    tag.className = 'badge ' + (ab ? 'warn' : 'ok');
+    tag.textContent = ab ? ab + ' pendente(s)' : 'prescrição resolvida';
+
+    var viva = ST.interModo === 'viva';
+    $('interModoTxt').textContent = viva
+      ? '⌾ O prescritor é da rede e está alcançável. A sala paralela abre em segundos e o caso fecha no mesmo atendimento — é o cenário que o canal vende.'
+      : '⌾ Sem prescritor disponível, a pergunta vai por escrito com receita e anexos. O paciente leva o que não depende da resposta; o que depende fica para a volta.';
+    $('interEspera').textContent = viva ? 'Chamada em espera · 00:42' : 'Paciente liberado · resposta em até 4 h úteis';
+    $('interVideo').hidden = !viva;
+    $('interChat').hidden = viva;
+    $('interLadoTit').textContent = viva ? 'Sala paralela · farmacêutico e prescritor' : 'Pergunta escrita · farmacêutico e prescritor';
+    $('interLadoPac').textContent = ST.origem === 'casa' ? 'Celular do paciente · o que ele vê' : 'Totem · o que o paciente vê';
+    $('interPonto').textContent = O().nome;
+    document.querySelectorAll('[data-imodo]').forEach(function(x){ x.classList.toggle('on', x.dataset.imodo === ST.interModo); });
+    if(!viva) renderChat();
+  }
+
+  // ═══════ 6 · desfecho ═══════
+  function renderDesfecho(){
+    var o = O();
+    $('r1Local').textContent = o.local;
+    $('r1Quem').innerHTML = o.quem[0] + '<b>' + o.quem[1] + '</b>';
+    $('r1Tit').textContent = o.r1tit;
+    $('r1Lead').textContent = o.r1lead;
+    $('r1Saida').textContent = o.saida;
+
+    var dec = ST.itens.filter(function(i){ return i.dec; });
+    $('r1Doc').innerHTML = '<b>' + o.doc + '</b><br>' +
+      '<span style="color:var(--muted)">Paciente ' + ST.nome + ' · ' + ST.cpf + ' · senha ' + (ST.senha || 'MUN-01') + '</span>' +
+      '<div class="sep"></div>' +
+      (dec.length
+        ? dec.map(function(i){ return '▪ <b>' + i.nome + '</b> — ' + i.dec.toLowerCase() + '<br><span style="color:var(--muted)">' + i.pos + '</span>'; }).join('<br>')
+        : '<span style="color:var(--muted)">Nenhum item decidido ainda — volte ao passo 5.</span>') +
+      '<div class="sep"></div>' +
+      '<span style="color:var(--muted)">Dra. Juliana R. · CRF 00000 · ' + chatHora(0) + ' · documento fictício</span>';
+
+    var faixas = ['jejum','manhã','almoço','noite','dormir'];
+    $('r1Plano').innerHTML = (ST.origem === 'casa'
+      ? faixas.map(function(f){
+          var its = ST.itens.filter(function(i){ return (i.hora || '').indexOf(f) >= 0; });
+          return '<div class="kv"><span>' + f + '</span><b style="max-width:66%">' + (its.length ? its.map(function(i){ return i.nome; }).join(', ') : '—') + '</b></div>';
+        }).join('')
+      : ST.itens.map(function(i){
+          return '<div class="kv"><span>' + i.nome + '</span><b style="max-width:58%">' + i.pos + '</b></div>';
+        }).join('')) +
+      '<div class="kv"><span>Retorno sugerido</span><b>' + o.retorno + '</b></div>';
+
+    $('r1Nota').querySelector('div').textContent = ST.origem === 'casa'
+      ? 'A revisão por horário é a mecânica central deste ponto e não foi validada com farmacêutico clínico. É o que mais precisa de teste no piloto.'
+      : 'O plano sai com o que ficou pendente escrito, para o paciente não descobrir no balcão que falta item.';
+  }
+
+  // ═══════ 7 · registro ═══════
+  function renderRegistro(){
+    var o = O();
+    $('r2Pac').textContent = ST.nome + ' · ' + ST.cpf;
+    $('r2Ponto').textContent = o.nome;
+    $('r2Ato').textContent = o.ato;
+    $('r2Itens').textContent = ST.itens.filter(function(i){ return i.dec; }).length + ' de ' + ST.itens.length;
+    $('r2Inter').textContent = ST.ireaberto ? 'reaberta · resposta fora do atendimento'
+      : (incTodas().length ? (incAbertas().length ? incAbertas().length + ' pendente(s)' : 'resolvida no atendimento') : 'não necessária');
+    $('r2Retorno').textContent = o.retorno;
+
+    var qs = [
+      ['tomando','Está tomando todos os itens como orientado?'],
+      ['sobrou','Sobrou medicamento do ciclo anterior?'],
+      ['efeito','Houve algum efeito indesejado?']
+    ];
+    $('r2Adesao').innerHTML = qs.map(function(q){
+      return '<div class="kv"><span style="max-width:62%">' + q[1] + '</span>' +
+        '<b><span class="row" style="gap:6px;justify-content:flex-end">' +
+        ['Sim','Não','Não sabe'].map(function(r){
+          return '<button class="tgl' + (ST.adesao[q[0]] === r ? ' on' : '') + '" data-ad="' + q[0] + '" data-v="' + r + '">' + r + '</button>';
+        }).join('') + '</span></b></div>';
+    }).join('');
+    $('r2Adesao').querySelectorAll('[data-ad]').forEach(function(b){
+      b.addEventListener('click', function(){
+        ST.adesao[b.dataset.ad] = (ST.adesao[b.dataset.ad] === b.dataset.v) ? null : b.dataset.v;
+        renderRegistro();
+      });
+    });
+  }
+
+  // ═══════ troca de ponto de cuidado ═══════
+  function setOrigem(k){
+    if(!ORIG[k]) return;
+    ST.origem = k;
+    ST.via = ORIG[k].vias[0][0];
+    document.querySelectorAll('#segOrig button').forEach(function(b){ b.classList.toggle('on', b.dataset.org === k); });
+    renderTodos();
+  }
+
+  function renderTodos(){
+    renderTese(); renderPainel(); renderChegada(); renderReceita(); renderFila();
+    renderSala(); renderDecisao(); renderInter(); renderDesfecho(); renderRegistro();
+  }
+
+  // ═══════ navegação ═══════
+  var order = ['t1','g1','c1','c2','q1','a1','a2','a3','r1','r2','m1','m2'];
+  var names = {
+    t1:['A tese','Um canal, três pontos'],
+    g1:['Gestão','Painel da secretaria'],
+    c1:['1 · Paciente','Como o paciente chega'],
+    c2:['2 · Paciente','Receita e itens'],
+    q1:['3 · Plantão','Fila única do município'],
+    a1:['4 · Farmacêutico','Sala de atendimento'],
+    a2:['5 · Farmacêutico','Decisão item por item'],
+    a3:['Farmacêutico','Interconsulta com o prescritor'],
+    r1:['6 · Desfecho','Plano de uso e liberação'],
+    r2:['7 · Desfecho','Registro e adesão'],
+    m1:['Gestão','Metas do piloto'],
+    m2:['Comercial','Contrato único']
+  };
+
+  function show(id){
+    if(order.indexOf(id) < 0) id = order[0];
+    document.querySelectorAll('.screen').forEach(function(s){ s.classList.toggle('on', s.id === id); });
+    document.querySelectorAll('.navlink').forEach(function(b){ b.classList.toggle('on', b.dataset.screen === id); });
+    var n = names[id];
+    $('crumb').innerHTML = n[0] + ' · <b>' + n[1] + '</b>';
+    var i = order.indexOf(id);
+    $('prev').disabled = i === 0;
+    $('next').disabled = i === order.length - 1;
+    try{ history.replaceState(null, '', '#' + id); }catch(e){}
+    window.scrollTo({top:0, behavior:'smooth'});
+    $('nav').classList.remove('open');
+
+    Proto.timers.clear();
+    if(id === 't1') renderTese();
+    if(id === 'g1') renderPainel();
+    if(id === 'c1') renderChegada();
+    if(id === 'c2') renderReceita();
+    if(id === 'q1') renderFila();
+    if(id === 'a2') renderDecisao();
+    if(id === 'a3') renderInter();
+    if(id === 'r1') renderDesfecho();
+    if(id === 'r2') renderRegistro();
+    if(id === 'a1'){
+      renderSala();
+      var seg = 0;
+      Proto.timers.every(1000, function(){
+        seg++;
+        var c = $('a1Crono');
+        if(c) c.textContent = Proto.mmss(seg);
+      });
+    }
+  }
+
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('[data-go]');
+    if(!b || b.classList.contains('off')) return;
+    show(b.dataset.go);
+  });
+  document.querySelectorAll('.navlink[data-screen]').forEach(function(b){
+    b.addEventListener('click', function(){ show(b.dataset.screen); });
+  });
+  $('prev').addEventListener('click', function(){
+    var i = order.indexOf(document.querySelector('.screen.on').id);
+    if(i > 0) show(order[i - 1]);
+  });
+  $('next').addEventListener('click', function(){
+    var i = order.indexOf(document.querySelector('.screen.on').id);
+    if(i < order.length - 1) show(order[i + 1]);
+  });
+  $('navToggle').addEventListener('click', function(){ $('nav').classList.toggle('open'); });
+
+  // ═══════ ações ═══════
+  $('c2Enviar').addEventListener('click', function(){
+    ST.enviado = true;
+    ST.senha = ({central:'CAF-18', unidade:'UBS-12', casa:'DOM-05'})[ST.origem];
+    renderFila(); renderPainel(); show('q1');
+  });
+  $('a2Fechar').addEventListener('click', function(){
+    var av = $('a2Aviso');
+    if(retidos().length){
+      av.style.display = 'flex';
+      av.querySelector('div').innerHTML = '<b>Divergência de prescrição em aberto.</b> Resolva na interconsulta com o prescritor antes de fechar o atendimento.';
+      return;
+    }
+    if(pendentes().length){
+      av.style.display = 'flex';
+      av.querySelector('div').innerHTML = '<b>Faltam ' + pendentes().length + ' item(ns) sem decisão.</b> Cada item precisa de registro próprio — é o que sustenta a avaliação numa fiscalização.';
+      return;
+    }
+    av.style.display = 'none';
+    ST.fechado = true;
+    renderDesfecho(); renderRegistro(); show('r1');
+  });
+  document.querySelectorAll('#segOrig button').forEach(function(b){
+    b.addEventListener('click', function(){ setOrigem(b.dataset.org); });
+  });
+  document.querySelectorAll('[data-imodo]').forEach(function(b){
+    b.addEventListener('click', function(){ ST.interModo = b.dataset.imodo; renderInter(); });
+  });
+  document.querySelectorAll('[data-iqdo]').forEach(function(b){
+    b.addEventListener('click', function(){ ST.iquando = b.dataset.iqdo; renderChat(); });
+  });
+  $('chatEnviar').addEventListener('click', chatEnviar);
+  $('chatTxt').addEventListener('keydown', function(e){
+    if((e.metaKey || e.ctrlKey) && e.key === 'Enter'){ e.preventDefault(); chatEnviar(); }
+  });
+  ['cpf','nome'].forEach(function(id){
+    $(id).addEventListener('input', function(){
+      ST.cpf = $('cpf').value || '000.000.000-00';
+      ST.nome = $('nome').value || 'Paciente Exemplo';
+      renderSala(); renderFila(); renderDesfecho(); renderRegistro();
+    });
+  });
+
+  // ═══════ tema e reset ═══════
+  document.querySelectorAll('#segTheme button').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.documentElement.setAttribute('data-theme', b.dataset.theme);
+      document.querySelectorAll('#segTheme button').forEach(function(x){ x.classList.toggle('on', x === b); });
+      try{ localStorage.setItem('proto-theme', b.dataset.theme); }catch(e){}
+    });
+  });
+  try{
+    var saved = localStorage.getItem('proto-theme');
+    if(saved){
+      document.documentElement.setAttribute('data-theme', saved);
+      document.querySelectorAll('#segTheme button').forEach(function(x){ x.classList.toggle('on', x.dataset.theme === saved); });
+    }
+  }catch(e){}
+
+  $('reset').addEventListener('click', function(){
+    zerar();
+    $('cpf').value = ST.cpf; $('nome').value = ST.nome;
+    $('chatTxt').value = '';
+    $('a2Aviso').style.display = 'none';
+    document.querySelectorAll('#segOrig button').forEach(function(b){ b.classList.toggle('on', b.dataset.org === 'central'); });
+    document.querySelectorAll('[data-imodo]').forEach(function(x){ x.classList.toggle('on', x.dataset.imodo === 'viva'); });
+    document.querySelectorAll('[data-iqdo]').forEach(function(x){ x.classList.toggle('on', x.dataset.iqdo === 'agora'); });
+    renderTodos();
+    show('t1');
+  });
+
+  renderTodos();
+  show((window.location.hash || '').slice(1) || 't1');
+})();
+</script>
+<script src="../assets/vendor/mammoth.browser.min.js"></script>
+<script src="../assets/demo-mode.js"></script>
+<script src="../assets/proto-ui.js"></script>
+<script src="../assets/proto-docs.js"></script>
+<script>window.PROTO_DOC_KEY = "municipio";</script>
+<script src="../assets/text-editor.js"></script>
+</body>
+</html>

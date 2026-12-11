@@ -22,6 +22,7 @@ prototipo/
 ├── farmacias-parceiras/       loja: totem, balcão assistido, estoque (43 telas)
 ├── remedio-em-casa/           entrega domiciliar com consulta (12 telas)
 ├── dispensacao-assistida/     CAF modo unidade: sem farmacêutico presente (15 telas)
+├── municipio/                 canal unificado SUS: um contrato, tres pontos (12 telas)
 └── plataforma/                a tese: um sistema, quatro canais (9 telas)
 ```
 
