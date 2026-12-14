@@ -43,12 +43,31 @@
     for(var i = 0; i < links.length; i++){ if(links[i].dataset.screen === cur.id) return i; }
     return 0;
   }
-  function refresh(){ pos.textContent = (index() + 1) + ' / ' + links.length; }
+  // Roteiro opcional: a página pode definir window.DemoRoteiro = [{rotulo, fazer}]
+  // para a demo executar passos (trocar ponto de cuidado, preencher, avançar)
+  // em vez de só clicar em Próxima.
+  var ri = 0;
+  function rot(){ var r = window.DemoRoteiro; return (r && r.length) ? r : null; }
+  function runRot(i){
+    var r = rot(); ri = (i + r.length) % r.length;
+    try{ r[ri].fazer(); }catch(err){ if(window.console) console.error(err); }
+  }
+  function refresh(){
+    var r = rot();
+    pos.textContent = r ? (ri + 1) + ' / ' + r.length + (r[ri].rotulo ? ' · ' + r[ri].rotulo : '')
+                        : (index() + 1) + ' / ' + links.length;
+  }
+  function back(){
+    if(rot()) runRot(ri - 1);
+    else if(prev.disabled) links[links.length-1].click(); else prev.click();
+    restart(); refresh();
+  }
 
   function restart(){ t0 = Date.now(); scrolled = false; }
 
   function advance(){
-    if(next.disabled) links[0].click();
+    if(rot()) runRot(ri + 1);
+    else if(next.disabled) links[0].click();
     else next.click();
     restart();
     refresh();
@@ -75,6 +94,7 @@
     document.body.classList.add('demo-on');
     prog.classList.remove('paused');
     toggleBtn.textContent = '❚❚';
+    if(rot()) runRot(0);
     restart(); refresh(); wake();
     if(!raf) raf = requestAnimationFrame(tick);
   }
@@ -105,10 +125,7 @@
     if(d === 'out') stop();
     else if(d === 'toggle') pause(!paused);
     else if(d === 'next') advance();
-    else if(d === 'prev'){
-      if(prev.disabled) links[links.length-1].click(); else prev.click();
-      restart(); refresh();
-    }
+    else if(d === 'prev') back();
   });
 
   var btn = document.createElement('button');
@@ -134,7 +151,7 @@
     if(e.key === 'Escape'){ stop(); }
     else if(e.key === ' '){ e.preventDefault(); pause(!paused); }
     else if(e.key === 'ArrowRight'){ e.preventDefault(); advance(); }
-    else if(e.key === 'ArrowLeft'){ e.preventDefault(); if(prev.disabled) links[links.length-1].click(); else prev.click(); restart(); refresh(); }
+    else if(e.key === 'ArrowLeft'){ e.preventDefault(); back(); }
   });
 
   // a barra de controle some sozinha depois de alguns segundos parado

@@ -1600,6 +1600,54 @@
     }
   }catch(e){}
 
+
+  // ═══════ roteiro do modo demo: percorre os três pontos ═══════
+  (function(){
+    var P = [];
+    function passo(rotulo, fn){ P.push({rotulo:rotulo, fazer:fn}); }
+    var NOME = {central:'Central', unidade:'Unidade', casa:'Domicílio'};
+    passo('A tese', function(){ $('reset').click(); show('t1'); });
+    ['central','unidade','casa'].forEach(function(org){
+      var n = NOME[org];
+      passo(n + ' · chegada', function(){
+        zerar(); setOrigem(org); show('c1');
+      });
+      passo(n + ' · receita', function(){ show('c2'); });
+      if(org === 'casa'){
+        passo(n + ' · agendamento', function(){ $('c2Enviar').click(); });
+        passo(n + ' · paciente', function(){ $('agEnviar').click(); });
+      } else {
+        passo(n + ' · paciente', function(){ $('c2Enviar').click(); });
+      }
+      passo(n + ' · paciente', function(){ ST.pstep = 1; show('pc'); });
+      passo(n + ' · paciente', function(){ ST.pstep = 2; show('pc'); });
+      passo(n + ' · fila única', function(){ show('q1'); });
+      passo(n + ' · sala', function(){
+        if(org === 'casa') ST.adesao = {tomando:'Sim', sobrou:'Não', efeito:'Não'};
+        show('a1');
+      });
+      if(org !== 'casa'){
+        passo(n + ' · interconsulta', function(){ show('a3'); });
+        if(org === 'central') passo('Médico prescritor', function(){ show('md'); });
+        passo(n + ' · interconsulta resolvida', function(){
+          incAbertas().forEach(function(it){ it.res = it.inc.tipo === 'dose' ? 'corrigida' : 'validada'; });
+          show('a3');
+        });
+      }
+      passo(n + ' · decisão', function(){ show('a2'); });
+      passo(n + ' · decisão', function(){
+        var o = O();
+        ST.itens.forEach(function(it, i){ it.dec = (org === 'unidade' && it.disp < it.presc) ? o.a2rot[1] : o.a2rot[0]; });
+        renderDecisao();
+      });
+      passo(n + ' · desfecho', function(){ $('a2Fechar').click(); });
+      passo(n + ' · registro', function(){ show('r2'); });
+    });
+    passo('Painel da secretaria', function(){ show('g1'); });
+    passo('Metas', function(){ show('m1'); });
+    passo('Contrato', function(){ show('m2'); });
+    window.DemoRoteiro = P;
+  })();
   $('reset').addEventListener('click', function(){
     zerar();
     $('cpf').value = ST.cpf; $('nome').value = ST.nome;
