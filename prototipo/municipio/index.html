@@ -33,11 +33,12 @@
 
   <div class="navgroup">
     <span>Atendimento</span>
-    <button class="navlink" data-screen="q1"><i>3</i>Fila única do plantão</button>
+    <button class="navlink" data-screen="q1"><i>3</i>Tela inicial do farmacêutico</button>
     <button class="navlink" data-screen="a1"><i>4</i>Sala de atendimento</button>
+    <button class="navlink" data-screen="a3"><i>⇄</i>Interconsulta · farmacêutico pede</button>
+    <button class="navlink" data-screen="md"><i>⌂</i>Tela inicial do médico</button>
+    <button class="navlink" data-screen="ms"><i>℞</i>Sala do médico · decide</button>
     <button class="navlink" data-screen="a2"><i>5</i>Decisão item por item</button>
-    <button class="navlink" data-screen="a3"><i>⇄</i>Interconsulta com o prescritor</button>
-    <button class="navlink" data-screen="md"><i>⌂</i>Lado do médico prescritor</button>
   </div>
 
   <div class="navgroup">
@@ -292,36 +293,60 @@
       <div class="note info mt2" id="pcNota"><span>▪</span><div>—</div></div>
       <div class="row end mt2" style="gap:8px">
         <button class="btn ghost" id="pcVoltar">Voltar</button>
-        <button class="btn primary" data-go="q1">Ver a fila do farmacêutico →</button>
+        <button class="btn primary" data-go="q1">Ver a tela do farmacêutico →</button>
       </div>
     </div>
   </section>
 
   <!-- ═══════ 3 · FILA ÚNICA ═══════ -->
   <section class="screen" id="q1">
-    <div class="appbar">
-      <div class="brand"><div class="mark">F</div>FarmaConsulta · Plantão municipal</div>
-      <div class="who">Plantão da assistência farmacêutica<b>Dra. Juliana R. · CRF 00000</b></div>
+    <div class="navbar">
+      <div class="logo"><div class="mk">F</div><div class="wd">Farma<em>Consulta</em></div>
+        <button class="chipbtn" style="margin-left:8px">⇩ Instalar</button></div>
+      <div class="navr">
+        <span class="hi">Olá, <b>Juliana</b></span>
+        <span class="badge info"><span class="dot"></span>Plantão municipal</span>
+        <div class="bell">◔<em id="qBell">3</em></div>
+        <button class="chipbtn">Sair</button>
+      </div>
     </div>
     <div class="body">
-      <p class="kicker">Passo 3 · o coração da tese</p>
-      <h2 class="title">Uma fila só, com os três pontos misturados</h2>
-      <p class="lead">O farmacêutico do plantão não escolhe canal: ele atende por ordem de chegada, e o caso agendado do domicílio entra no horário marcado. A ficha diz de onde o caso veio e o que ele precisa fazer ali — orientar na retirada, liberar item por item ou revisar o plano de uso. É isso que permite um plantão único atender o município inteiro.</p>
-
-      <div class="row mt2" style="gap:12px;flex-wrap:wrap">
-        <div class="card" style="flex:1;min-width:180px"><div class="kv"><span>Na fila</span><b id="qTotal">—</b></div><div class="kv"><span>Espera do primeiro</span><b id="qEspera">—</b></div></div>
-        <div class="card" style="flex:1;min-width:180px"><div class="kv"><span>Pontos representados</span><b>os três</b></div><div class="kv"><span>Ordenação</span><b>chegada, sem prioridade de canal</b></div></div>
+      <div class="row between mb" style="align-items:flex-start">
+        <div>
+          <h2 class="title" style="margin:0">Olá, Juliana</h2>
+          <span class="badge ok mt"><span class="dot"></span>Ativo</span>
+        </div>
+        <div class="wstog" style="min-width:320px"><p>⚡ Disponível p/ atendimentos do município</p><button class="sw on" data-sw></button></div>
       </div>
 
-      <div class="card mt2">
-        <div class="row between mb"><b style="font-size:13px">Chamados aguardando</b><span class="mock">◆ fila fictícia</span></div>
+      <div class="card">
+        <div class="grid g3">
+          <div><small style="font-size:11.5px;color:var(--muted)">Atendimentos de hoje</small><b style="display:block;font-family:var(--font-heading);font-size:18px;font-weight:800;margin-top:2px" id="qHoje">—</b></div>
+          <div><small style="font-size:11.5px;color:var(--muted)">Na fila agora</small><b style="display:block;font-family:var(--font-heading);font-size:18px;font-weight:800;margin-top:2px" id="qTotal">—</b></div>
+          <div><small style="font-size:11.5px;color:var(--muted)">Espera do primeiro</small><b style="display:block;font-family:var(--font-heading);font-size:18px;font-weight:800;margin-top:2px" id="qEspera">—</b></div>
+        </div>
+        <span class="mock mt">dados fictícios</span>
+      </div>
+
+      <div class="live-strip mb mt" id="qLive" style="display:none">
+        <p><span class="dot"></span>Atendimento em andamento</p>
+        <button class="btn primary sm" data-go="a1">Reabrir</button>
+      </div>
+
+      <p class="kicker mt2">Atendimentos</p>
+
+      <div class="card">
+        <div class="row between mb"><b style="font-size:13px">⚡ Chamados aguardando · central e unidades</b><span class="badge neutral">🔊 ↻ 5s</span></div>
         <div class="list" id="qLista"></div>
-        <p style="font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:11px">Clique em qualquer caso: o protótipo passa a mostrar aquele ponto de cuidado do início ao fim. O seu caso é o destacado.</p>
+        <p style="font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:11px">Fila única por ordem de chegada, com a etiqueta do ponto de cuidado. Clique em um caso e o protótipo passa a mostrar aquele ponto do início ao fim.</p>
       </div>
 
-      <div class="note info mt2"><span>▪</span><div><b>Decisão de desenho:</b> fila única, sem prioridade por canal. Se a secretaria quiser priorizar a unidade sem farmacêutico (onde o paciente não leva o medicamento sem a decisão do farmacêutico), isso é um campo de prioridade no ponto de cuidado — não uma segunda fila.</div></div>
+      <div class="card mt">
+        <div class="row between mb"><b style="font-size:13px">⏰ Agendados para você · domicílio</b><span class="badge neutral">↻ 30s</span></div>
+        <div class="list" id="qAgenda"></div>
+      </div>
 
-      <div class="row end mt2"><button class="btn primary" data-go="a1">Atender o próximo →</button></div>
+      <div class="note info mt2"><span>▪</span><div><b>Mesma tela inicial do app que já está no ar.</b> O farmacêutico não escolhe canal: chamados do totem entram por chegada e consultas do domicílio entram no horário agendado. Priorizar a unidade sem farmacêutico, se a secretaria quiser, é um campo do ponto de cuidado — não uma segunda fila.</div></div>
     </div>
   </section>
 
@@ -517,11 +542,32 @@
 
   <!-- ═══════ INTERCONSULTA ═══════ -->
   <section class="screen" id="a3">
-    <div class="appbar">
-      <div class="brand"><div class="mark">F</div>FarmaConsulta · Interconsulta</div>
-      <div class="who">Sem o paciente na sala<b>Dra. Juliana R. · CRF 00000</b></div>
+    <div class="navbar">
+      <div class="logo"><div class="mk">F</div><div class="wd">Farma<em>Consulta</em></div></div>
+      <div class="navr"><span class="hi">Olá, <b>Juliana</b></span><div class="bell">◔<em>3</em></div><button class="chipbtn">Sair</button></div>
     </div>
-    <div class="body">
+    <div class="body dim" style="min-height:900px">
+      <div class="row between mb" style="align-items:flex-start">
+        <div><h2 class="title" style="margin:0">Olá, Juliana</h2><span class="badge ok mt"><span class="dot"></span>Ativo</span></div>
+      </div>
+      <p class="kicker">Atendimentos</p>
+      <div class="card"><div class="row between"><b style="font-size:13px">⚡ Chamados aguardando · central e unidades</b><span class="badge neutral">↻ 5s</span></div></div>
+    </div>
+
+    <div class="pmodal">
+      <div class="pm">
+        <div class="pmhd">
+          <div style="flex:1;min-width:0">
+            <div class="row" style="gap:8px;align-items:center;flex-wrap:wrap">
+              <h3>Interconsulta com o prescritor</h3>
+              <span class="badge warn"><span class="dot"></span>Sem o paciente na sala</span>
+              <span class="badge neutral" id="interBar">—</span>
+            </div>
+            <p style="font-size:11.5px;color:var(--muted);margin-top:5px">Dr. Hélio Maciel · CRM 000.000 · prescritor da receita · o paciente segue em espera na chamada com a farmacêutica</p>
+          </div>
+          <div class="row" style="gap:7px"><button class="btn ghost sm" data-go="a1">✕</button></div>
+        </div>
+        <div class="pmbd">
       <p class="kicker">Transversal aos três pontos</p>
       <h2 class="title">Interconsulta com o médico prescritor</h2>
       <p class="lead">Receita com divergência não vira recusa no balcão nem item segurado sem explicação: o farmacêutico fala com quem prescreveu, sem o paciente na sala, e volta com a prescrição corrigida ou validada. O médico é da própria rede municipal — não é contratado nosso, e isso é o que muda o enquadramento em relação ao canal de farmácia.</p>
@@ -531,7 +577,7 @@
 
       <div class="note warn mt2"><span>▲</span><div><b>O paciente não participa desta sala.</b> Não existe "o paciente só ouve": se ele está na chamada e o médico fala do caso dele, o médico atendeu — e aí é consulta médica à distância, com inscrição no CRM, diretor técnico médico, prontuário médico, guarda e assinatura. Por isso esta tela não tem a tela dele: enquanto a interconsulta acontece, o atendimento do paciente está em espera com o farmacêutico, que volta e transmite a conduta. Nenhuma imagem, áudio ou mensagem desta sala chega até ele.</div></div>
 
-      <div class="mt2">
+      <div class="cols mt2">
         <div>
           <span class="badge info mb" id="interLadoTit">Sala paralela · farmacêutico e prescritor</span>
           <div class="video" id="interVideo">
@@ -584,15 +630,27 @@
           </div>
           <div class="note warn mt">⚠ Enquadramento como teleinterconsulta (CFM nº 2.314/2022) é pendência de validação, e vale nos três pontos de cuidado.</div>
         </div>
-      </div>
-
-      <div class="card mt2">
-        <div class="row between mb"><b style="font-size:13px">Resolução item por item</b><span class="badge warn" id="interStatus">—</span></div>
+        <div>
+      <div class="csec">
+        <div class="row between mb"><h4 style="margin:0">Resolução item por item</h4><span class="badge warn" id="interStatus">—</span></div>
         <div class="inc" id="interItens"></div>
         <p style="font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:11px">Só o prescritor altera a prescrição. O farmacêutico propõe; a alteração sai assinada por quem prescreveu, com registro de quem pediu, o que mudou e quando. Prescritor indisponível não vira alteração por conta do farmacêutico — vira pendência registrada.</p>
-        <div class="row end mt" style="gap:8px">
-          <button class="btn ghost" data-go="a1">Voltar à sala</button>
-          <button class="btn primary" data-go="a2">Registrar e decidir →</button>
+      </div>
+      <div class="csec mt">
+        <h4>O fluxo da interconsulta</h4>
+        <div id="interFluxo"></div>
+      </div>
+        </div>
+      </div>
+        </div>
+        <div class="pmft">
+          <div class="row" style="gap:7px;flex-wrap:wrap">
+            <button class="btn wline sm" data-go="a1">↩ Voltar à sala</button>
+          </div>
+          <div class="row" style="gap:7px;flex-wrap:wrap">
+            <button class="btn secondary sm" data-go="md">⌂ Ver o lado do médico</button>
+            <button class="btn ok sm" data-go="a2">✓ Registrar e voltar ao paciente</button>
+          </div>
         </div>
       </div>
     </div>
@@ -638,6 +696,90 @@
 
       <div class="row end mt2" style="gap:8px">
         <button class="btn ghost" data-go="a3">Ver o lado do farmacêutico</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ SALA DO MÉDICO PRESCRITOR ═══════ -->
+  <section class="screen" id="ms">
+    <div class="navbar">
+      <div class="logo"><div class="mk">F</div><div class="wd">Farma<em>Consulta</em></div></div>
+      <div class="navr"><span class="hi">Olá, <b>Hélio</b></span><div class="bell">◔<em>1</em></div><button class="chipbtn">Sair</button></div>
+    </div>
+    <div class="body dim" style="min-height:900px">
+      <div class="row between mb" style="align-items:flex-start">
+        <div><h2 class="title" style="margin:0">Olá, Hélio</h2><span class="badge ok mt"><span class="dot"></span>Ativo</span></div>
+      </div>
+      <p class="kicker">Interconsultas</p>
+      <div class="card"><div class="row between"><b style="font-size:13px">⚡ Aguardando</b><span class="badge neutral">↻ 5s</span></div></div>
+    </div>
+
+    <div class="pmodal">
+      <div class="pm">
+        <div class="pmhd">
+          <div style="flex:1;min-width:0">
+            <div class="row" style="gap:8px;align-items:center;flex-wrap:wrap">
+              <h3>Interconsulta com a farmacêutica</h3>
+              <span class="badge info"><span class="dot"></span>Entre profissionais</span>
+              <span class="badge neutral" id="msBar">—</span>
+            </div>
+            <p style="font-size:11.5px;color:var(--muted);margin-top:5px"><span id="msOnde">—</span> · <b>receita emitida por você</b> · o paciente não entra nesta sala</p>
+          </div>
+          <div class="row" style="gap:7px"><button class="btn ghost sm" data-go="md">✕</button></div>
+        </div>
+        <div class="pmbd">
+          <div class="cols">
+            <div>
+              <div class="video">
+                <div class="live"><span class="dot"></span>Ao vivo · com a farmacêutica</div>
+                <div class="peer"><div class="av">JR</div><b style="font-size:14px">Dra. Juliana R.</b><p style="font-size:11.5px;color:var(--muted);margin-top:3px">Farmacêutica do plantão municipal · CRF 00000</p></div>
+                <div class="self">você</div>
+              </div>
+              <div class="row mt" style="justify-content:center">
+                <button class="btn secondary sm">Microfone</button>
+                <button class="btn secondary sm">Câmera</button>
+              </div>
+              <div class="note info mt"><span>▪</span><div id="msPac">—</div></div>
+
+              <div class="csec fold on mt">
+                <h4>A receita <em>esconder</em></h4>
+                <div class="inner">
+                  <div class="kv"><span>Emitida por</span><b>Você · CRM 000.000</b></div>
+                  <div class="kv"><span>Ponto de cuidado</span><b id="msPonto">—</b></div>
+                  <div class="kv"><span>Itens</span><b id="msQtd">—</b></div>
+                  <div class="kv"><span>Como entrou</span><b id="msVia">—</b></div>
+                  <span class="mock mt">conteúdo fictício</span>
+                </div>
+              </div>
+
+              <div class="csec">
+                <h4>O que esta tela não tem, de propósito</h4>
+                <div class="kv"><span>Chamada com o paciente</span><b>não existe · quem conversa é a farmacêutica</b></div>
+                <div class="kv"><span>Decisão de dispensação</span><b>é da farmacêutica, não sua</b></div>
+                <div class="kv"><span>Estoque como restrição</span><b>o município informa, não limita a conduta</b></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="csec">
+                <h4>Sua decisão, item por item <span class="badge bad">* Obrigatório</span></h4>
+                <div id="msItens"></div>
+              </div>
+              <div class="field mt"><label>Orientação à farmacêutica</label><textarea class="inp" placeholder="O que confirmar, o que ajustar, o que observar na dispensação..."></textarea></div>
+              <div class="note warn mt" id="msAviso" style="display:none"><span>▲</span><div>Decida todos os itens antes de assinar.</div></div>
+              <div class="note info mt"><span>▪</span><div>Aqui o médico corrige <b>a própria receita</b>. Não é prescrever para quem ele não atendeu: é consertar o que ele mesmo prescreveu, e a correção sai assinada por ele.</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="pmft">
+          <div class="row" style="gap:7px;flex-wrap:wrap">
+            <button class="btn wline sm" data-go="md">↩ Responder depois, por escrito</button>
+          </div>
+          <div class="row" style="gap:7px;flex-wrap:wrap">
+            <button class="btn secondary sm">▤ Salvar rascunho</button>
+            <button class="btn ok sm" id="msAssinar">✓ Assinar e devolver à farmacêutica</button>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -884,7 +1026,7 @@
       interModo:'viva', imsgs:[], iresp:false, idigitando:false, iquando:'agora', ireaberto:false,
       adesao:{}, fechado:false, agenda:null, pstep:0
     };
-    ST.itens.forEach(function(i){ i.dec = null; i.res = null; });
+    ST.itens.forEach(function(i){ i.dec = null; i.res = null; i.mres = null; });
     ST.via = ORIG.central.vias[0][0];
   }
   zerar();
@@ -996,6 +1138,40 @@
              : '<b>Junta a jornada da CAF · central:</b> retirada, comprovante, senha, fila e vídeo no totem. A pendência de um item não segura a receita inteira.');
   }
 
+
+  // ═══════ sala do médico prescritor ═══════
+  var MRES = [['corrigida','Corrijo a receita'],['validada','Mantenho como está'],['orientada','Resolver na orientação']];
+  function renderSalaMedico(){
+    var o = O(), ab = retidos();
+    $('msBar').textContent = (ST.origem === 'casa' ? 'agendado ' : 'senha ') + senhaTxt();
+    $('msOnde').textContent = o.nome;
+    $('msPonto').textContent = o.nome;
+    $('msQtd').textContent = ST.itens.length + ' itens · ' + ab.length + ' com divergência';
+    $('msVia').textContent = (o.vias.filter(function(v){ return v[0] === ST.via; })[0] || o.vias[0])[1];
+    $('msPac').innerHTML = 'Do outro lado está a <b>farmacêutica</b>. ' + (ST.origem === 'casa'
+      ? 'O paciente segue em casa, na chamada com ela, em espera.'
+      : 'O paciente segue no ' + o.disp.toLowerCase() + ', vendo a tela de espera.');
+    var box = $('msItens'); box.innerHTML = '';
+    if(!ab.length){
+      box.innerHTML = '<p style="font-size:12px;color:var(--muted);line-height:1.55">Nenhuma divergência aberta neste caso. ' +
+        (ST.origem === 'casa' ? 'No domicílio a lista vem da última dispensação; a interconsulta só abre quando a farmacêutica encontra receita antiga ou dose em dúvida.' : 'Tudo já foi respondido.') + '</p>';
+      return;
+    }
+    ab.forEach(function(it){
+      var el = document.createElement('div');
+      el.className = 'qrow';
+      el.innerHTML = '<span>' + it.nome + ' · divergência de ' + (it.inc.tipo === 'dose' ? 'dose' : 'apresentação') + '<i>*</i></span>' +
+        '<p style="font-size:11.5px;color:var(--muted);line-height:1.5;margin:0">' + it.inc.txt + '</p>' +
+        '<p style="font-size:11.5px;line-height:1.5;margin:0"><b>Pergunta da farmacêutica:</b> ' + it.inc.sug + '.</p>' +
+        '<div class="rgroup">' + MRES.map(function(r){ return '<button class="' + (it.mres === r[0] ? 'on' : '') + '" data-mr="' + r[0] + '">' + r[1] + '</button>'; }).join('') + '</div>' +
+        (it.mres === 'corrigida' ? '<div class="item"><div class="av">℞</div><div class="meta"><b>' + it.nome + ' · corrigido</b><small>Nova posologia assinada por você: ' + it.inc.sug.replace(/^confirmar /,'') + '.</small></div><span class="badge ok">assinado</span></div>' : '');
+      el.querySelectorAll('[data-mr]').forEach(function(b){
+        b.addEventListener('click', function(){ it.mres = b.dataset.mr; renderSalaMedico(); });
+      });
+      box.appendChild(el);
+    });
+  }
+
   // ═══════ lado do médico prescritor ═══════
   function renderMedico(){
     var lst = [];
@@ -1010,7 +1186,7 @@
     $('mdCorr').textContent = Proto.pad(ST.itens.filter(function(i){ return i.inc && i.res; }).length);
     $('mdLista').innerHTML = lst.map(function(c){
       return '<div class="item"><div class="av">' + c.av + '</div><div class="meta"><b>' + c.t + '</b><small>' + c.s + '</small></div>' +
-        (c.meu ? '<button class="btn primary sm" data-go="a3">Entrar na sala</button>' : '<button class="btn secondary sm">Responder por escrito</button>') + '</div>';
+        (c.meu ? '<button class="btn primary sm" data-go="ms">Entrar na sala</button>' : '<button class="btn secondary sm">Responder por escrito</button>') + '</div>';
     }).join('');
   }
 
@@ -1144,39 +1320,39 @@
 
   // ═══════ 3 · fila ═══════
   function renderFila(){
+    var casaMeu = ST.enviado && ST.origem === 'casa';
     $('qTotal').textContent = OUTROS.length + (ST.enviado ? 1 : 0) + (ST.ireaberto ? 1 : 0);
     $('qEspera').textContent = OUTROS[0].esp;
+    $('qHoje').textContent = (ST.fechado ? 1 : 0) + ' concluídos';
+    $('qBell').textContent = OUTROS.length + (ST.enviado ? 1 : 0);
+    $('qLive').style.display = (ST.naSala && !ST.fechado) ? 'flex' : 'none';
 
+    function linha(av, tit, sub, badge, cls, fn){
+      var b = document.createElement('button');
+      b.className = 'item' + (cls ? ' ' + cls : '');
+      b.innerHTML = '<div class="av sen">' + av + '</div><div class="meta"><b>' + tit + '</b><small>' + sub + '</small></div>' + badge;
+      b.addEventListener('click', fn);
+      return b;
+    }
     var box = $('qLista'); box.innerHTML = '';
+    var ag = $('qAgenda'); ag.innerHTML = '';
     if(ST.ireaberto){
-      var rb = document.createElement('button');
-      rb.className = 'item';
+      var rb = linha(senhaTxt(), ST.nome + ' · reaberto', O().curto + ' · o prescritor respondeu depois que o paciente saiu · ' + retidos().length + ' item(ns) pendente(s)',
+        '<span class="badge warn">reaberto</span>', '', function(){ show('a3'); });
       rb.style.borderLeft = '3px solid var(--alert)';
-      rb.innerHTML = '<div class="av sen">' + senhaTxt() + '</div>' +
-        '<div class="meta"><b>' + ST.nome + ' · reaberto</b><small>' + O().curto +
-        ' · o prescritor respondeu depois que o paciente saiu · ' + retidos().length + ' item(ns) pendente(s)</small></div>' +
-        '<span class="badge warn">reaberto</span>';
-      rb.addEventListener('click', function(){ show('a3'); });
       box.appendChild(rb);
     }
     if(ST.enviado){
-      var meu = document.createElement('button');
-      meu.className = 'item sel';
-      meu.innerHTML = '<div class="av sen">' + senhaTxt() + '</div>' +
-        '<div class="meta"><b>' + ST.nome + '</b><small>' + O().curto + ' · ' + O().ato.toLowerCase() + ' · ' + ST.itens.length + ' itens' +
-        (ST.origem === 'casa' ? ' · agendado ' + senhaTxt() + ', entra na fila no horário' : '') + '</small></div>' +
-        '<span class="badge info">' + (ST.origem === 'casa' ? 'seu caso · agendado' : 'seu caso') + '</span>';
-      meu.addEventListener('click', function(){ show('a1'); });
-      box.appendChild(meu);
+      (casaMeu ? ag : box).appendChild(linha(senhaTxt(), ST.nome,
+        O().curto + ' · ' + O().ato.toLowerCase() + ' · ' + ST.itens.length + ' itens' + (casaMeu ? ' · hoje às ' + senhaTxt() : ''),
+        '<span class="badge info">' + (casaMeu ? 'seu caso · agendado' : 'seu caso') + '</span>', 'sel', function(){ show('a1'); }));
     }
     OUTROS.forEach(function(c){
-      var b = document.createElement('button');
-      b.className = 'item';
-      b.innerHTML = '<div class="av sen">' + c.sen + '</div>' +
-        '<div class="meta"><b>' + c.nome + '</b><small>' + ORIG[c.org].curto + ' · ' + c.ato + ' · espera ' + c.esp + '</small></div>' +
-        '<span class="badge neutral">' + ORIG[c.org].curto + '</span>';
-      b.addEventListener('click', function(){ setOrigem(c.org); ST.nome = c.nome; if(c.org === 'casa') ST.agenda = c.sen; else ST.senha = c.sen; ST.enviado = true; show('a1'); });
-      box.appendChild(b);
+      var casa = c.org === 'casa';
+      (casa ? ag : box).appendChild(linha(c.sen, c.nome,
+        ORIG[c.org].curto + ' · ' + c.ato + (casa ? ' · ' + c.esp : ' · espera ' + c.esp),
+        '<span class="badge neutral">' + ORIG[c.org].curto + '</span>', '',
+        function(){ setOrigem(c.org); ST.nome = c.nome; if(casa) ST.agenda = c.sen; else ST.senha = c.sen; ST.enviado = true; show('a1'); }));
     });
   }
 
@@ -1336,6 +1512,18 @@
   function renderInter(){
     var box = $('interItens'); if(!box) return;
     box.innerHTML = '';
+    $('interBar').textContent = (ST.origem === 'casa' ? 'agendado ' : 'senha ') + senhaTxt() + ' · ' + O().curto;
+    var feito = incTodas().length && !incAbertas().length;
+    var etapas = [
+      ['Farmacêutica aponta a divergência', 'Na sala, com a pergunta escrita e a receita anexada.', true],
+      ['Prescritor recebe na tela inicial', 'Só receitas que ele mesmo emitiu. Ao vivo ou por escrito.', true],
+      ['Prescritor decide e assina', 'Corrige, mantém ou devolve para a orientação, item por item.', feito],
+      ['Farmacêutica volta ao paciente', 'Com a conduta. O item retido é liberado ou explicado.', feito]
+    ];
+    $('interFluxo').innerHTML = etapas.map(function(e, i){
+      return '<div class="kv"><span>' + (e[2] ? '✓' : (i + 1)) + '</span><b style="max-width:88%;text-align:left">' + e[0] +
+        '<br><small style="font-weight:400;color:var(--muted)">' + e[1] + '</small></b></div>';
+    }).join('') + (feito ? '' : '<button class="btn primary block mt" data-go="md">Ver o pedido chegar ao médico →</button>');
     var todas = incTodas();
     todas.forEach(function(it){
       var el = document.createElement('div');
@@ -1456,11 +1644,11 @@
   function renderTodos(){
     renderTese(); renderPainel(); renderChegada(); renderReceita(); renderFila();
     renderSala(); renderDecisao(); renderInter(); renderDesfecho(); renderRegistro();
-    renderAgenda(); renderPaciente(); renderMedico();
+    renderAgenda(); renderPaciente(); renderMedico(); renderSalaMedico();
   }
 
   // ═══════ navegação ═══════
-  var order = ['t1','g1','c1','c2','ag','pc','q1','a1','a2','a3','md','r1','r2','m1','m2'];
+  var order = ['t1','g1','c1','c2','ag','pc','q1','a1','a3','md','ms','a2','r1','r2','m1','m2'];
   var names = {
     t1:['A tese','Um canal, três pontos'],
     g1:['Gestão','Painel da secretaria'],
@@ -1468,11 +1656,12 @@
     c2:['2 · Paciente','Receita e itens'],
     ag:['2b · Domicílio','Agendamento da consulta'],
     pc:['Paciente','O que o paciente vê'],
-    q1:['3 · Plantão','Fila única do município'],
+    q1:['3 · Farmacêutico','Tela inicial do atendimento'],
     a1:['4 · Farmacêutico','Sala de atendimento'],
     a2:['5 · Farmacêutico','Decisão item por item'],
     a3:['Farmacêutico','Interconsulta com o prescritor'],
-    md:['Médico prescritor','Painel do prescritor'],
+    md:['Médico prescritor','Tela inicial do médico'],
+    ms:['Médico prescritor','Sala de interconsulta'],
     r1:['6 · Desfecho','Plano de uso e liberação'],
     r2:['7 · Desfecho','Registro e adesão'],
     m1:['Gestão','Metas do piloto'],
@@ -1500,12 +1689,14 @@
     if(id === 'ag') renderAgenda();
     if(id === 'pc') renderPaciente();
     if(id === 'md') renderMedico();
+    if(id === 'ms') renderSalaMedico();
     if(id === 'q1') renderFila();
     if(id === 'a2') renderDecisao();
     if(id === 'a3') renderInter();
     if(id === 'r1') renderDesfecho();
     if(id === 'r2') renderRegistro();
     if(id === 'a1'){
+      ST.naSala = true;
       renderSala();
       var seg = 0;
       Proto.timers.every(1000, function(){
@@ -1545,6 +1736,13 @@
   $('agEnviar').addEventListener('click', function(){
     ST.enviado = true; ST.pstep = 0;
     renderFila(); renderPainel(); show('pc');
+  });
+  $('msAssinar').addEventListener('click', function(){
+    var ab = retidos();
+    if(ab.some(function(it){ return !it.mres; })){ $('msAviso').style.display = 'flex'; return; }
+    $('msAviso').style.display = 'none';
+    ab.forEach(function(it){ it.res = it.mres; });
+    renderTodos(); show('a3');
   });
   $('agVerCasa').addEventListener('click', function(){ setOrigem('casa'); renderAgenda(); });
   $('a2Fechar').addEventListener('click', function(){
@@ -1621,18 +1819,20 @@
       }
       passo(n + ' · paciente', function(){ ST.pstep = 1; show('pc'); });
       passo(n + ' · paciente', function(){ ST.pstep = 2; show('pc'); });
-      passo(n + ' · fila única', function(){ show('q1'); });
+      passo(n + ' · tela inicial', function(){ show('q1'); });
       passo(n + ' · sala', function(){
         if(org === 'casa') ST.adesao = {tomando:'Sim', sobrou:'Não', efeito:'Não'};
         show('a1');
       });
       if(org !== 'casa'){
         passo(n + ' · interconsulta', function(){ show('a3'); });
-        if(org === 'central') passo('Médico prescritor', function(){ show('md'); });
-        passo(n + ' · interconsulta resolvida', function(){
-          incAbertas().forEach(function(it){ it.res = it.inc.tipo === 'dose' ? 'corrigida' : 'validada'; });
-          show('a3');
+        passo(n + ' · médico recebe', function(){ show('md'); });
+        passo(n + ' · médico decide', function(){ show('ms'); });
+        passo(n + ' · médico decide', function(){
+          retidos().forEach(function(it){ it.mres = it.inc.tipo === 'dose' ? 'corrigida' : 'validada'; });
+          renderSalaMedico();
         });
+        passo(n + ' · volta à farmacêutica', function(){ $('msAssinar').click(); });
       }
       passo(n + ' · decisão', function(){ show('a2'); });
       passo(n + ' · decisão', function(){
