@@ -31,8 +31,13 @@
   </div>
 
   <div class="navgroup">
-    <span>Paciente no totem · central e unidade</span>
-    <button class="navlink" data-screen="pc"><i>☺</i>Senha, fila e chamada</button>
+    <span>Paciente na CAF · central e unidade</span>
+    <button class="navlink" data-screen="k1"><i>▤</i>Balcão · comprovante</button>
+    <button class="navlink" data-screen="k2"><i>#</i>Senha emitida</button>
+    <button class="navlink" data-screen="k3"><i>☺</i>Pede sozinho no totem</button>
+    <button class="navlink" data-screen="k4"><i>◔</i>Espera na fila</button>
+    <button class="navlink" data-screen="k5"><i>◉</i>Chamada no totem</button>
+    <button class="navlink" data-screen="k6"><i>✓</i>Plano impresso · liberação</button>
   </div>
 
   <div class="navgroup">
@@ -296,25 +301,160 @@
     </div>
   </section>
 
-  <!-- ═══════ LADO DO PACIENTE ═══════ -->
-  <section class="screen" id="pc">
+  <!-- ═══════ CAF · PACIENTE NO BALCÃO E NO TOTEM ═══════ -->
+  <section class="screen" id="k1">
     <div class="appbar">
-      <div class="brand"><div class="mark">F</div>FarmaConsulta · <span id="pcOnde">—</span></div>
-      <div class="who" id="pcQuem">—<b>—</b></div>
+      <div class="brand"><div class="mark">F</div>FarmaConsulta · <span class="kLocal">—</span></div>
+      <div class="who"><b class="kNome">—</b><span class="kQuem">—</span></div>
     </div>
     <div class="body">
-      <p class="kicker">O que o paciente vê</p>
-      <h2 class="title" id="pcTit">—</h2>
-      <p class="lead" id="pcLead">—</p>
-      <div class="row mt2" style="gap:7px;flex-wrap:wrap" id="pcSteps"></div>
-      <div class="card mt2" id="pcBox" style="max-width:560px;margin-left:auto;margin-right:auto"></div>
-      <div class="note info mt2" id="pcNota"><span>▪</span><div>—</div></div>
-      <div class="row end mt2" style="gap:8px">
-        <button class="btn ghost" id="pcVoltar">Voltar</button>
-        <button class="btn primary" data-go="q1">Ver a tela do farmacêutico →</button>
+      <p class="kicker" id="k1Kick">—</p>
+      <h2 class="title" id="k1Tit">—</h2>
+      <p class="lead" id="k1Lead">—</p>
+      <div class="split mt2">
+        <div>
+          <div class="stamp" id="k1Comp"></div>
+        </div>
+        <div>
+          <div class="card">
+            <b style="font-size:13.5px;display:block;margin-bottom:5px" id="k1Perg">—</b>
+            <p style="font-size:12.5px;color:var(--muted);line-height:1.55;margin-bottom:13px" id="k1PergTxt">—</p>
+            <button class="btn primary block" id="k1Senha">Gerar senha para o farmacêutico</button>
+            <button class="btn secondary block" style="margin-top:8px" id="k1Sozinho">Não agora · o paciente pode pedir no totem</button>
+          </div>
+          <div class="note info mt" id="k1Nota"><span>▪</span><div>—</div></div>
+        </div>
       </div>
     </div>
   </section>
+
+  <section class="screen" id="k2">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta</div>
+      <div class="who"><b>Senha emitida</b><span class="kLocal">—</span></div>
+    </div>
+    <div class="call">
+      <p class="kicker" id="k2Orig">—</p>
+      <div class="sen kSenha">—</div>
+      <h2>Leve esta senha ao totem</h2>
+      <p id="k2Txt">—</p>
+      <div class="row" style="gap:9px;justify-content:center;margin-top:6px">
+        <span class="badge info"><span class="dot"></span>2 na frente</span>
+        <span class="badge neutral">espera ~6 min</span>
+        <span class="badge ok"><span class="dot"></span>plantão municipal online</span>
+      </div>
+      <button class="btn primary lg" data-go="k4">Paciente chegou ao totem</button>
+      <p style="font-size:11px;color:var(--muted)">A senha também sai impressa junto ao comprovante.</p>
+    </div>
+  </section>
+
+  <section class="screen" id="k3">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta</div>
+      <div class="who"><b>Totem</b>Autoatendimento · <span class="kLocal">—</span></div>
+    </div>
+    <div class="body" style="text-align:center">
+      <p class="kicker">Totem · o paciente pede sozinho</p>
+      <h2 class="title">Tem dúvida sobre seu medicamento?</h2>
+      <p class="lead" style="margin:0 auto">Fale com um farmacêutico agora, de graça, aqui mesmo. Digite seu CPF para entrar na fila.</p>
+      <div style="max-width:330px;margin:20px auto 0"><input class="inp big" id="kCpf" value="" placeholder="000.000.000-00" readonly></div>
+      <div class="kb mt" id="kKb">
+        <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+        <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+        <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+        <button class="wide" data-k="clear">Limpar</button><button data-k="0">0</button><button class="wide" data-k="back">Apagar</button>
+      </div>
+      <div style="max-width:330px;margin:16px auto 0"><button class="btn primary lg block" data-go="k4">Entrar na fila</button></div>
+      <p style="font-size:11px;color:var(--muted);margin-top:8px">O totem reconhece a retirada de hoje pelo CPF e já leva a receita ao farmacêutico. São dois caminhos para a mesma fila: o balcão encaminha, ou o próprio paciente pede.</p>
+    </div>
+  </section>
+
+  <section class="screen" id="k4">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta</div>
+      <div class="who"><b class="kSenha">—</b>Totem · na fila</div>
+    </div>
+    <div class="body">
+      <div class="queue">
+        <p class="kicker">Você está na fila</p>
+        <div class="num">2</div>
+        <p style="font-size:13px;color:var(--muted);margin-top:4px">pessoas à sua frente</p>
+        <div style="max-width:330px;margin:16px auto 0">
+          <div class="bar"><i style="width:45%"></i></div>
+          <p style="font-size:12px;color:var(--muted);margin-top:8px">Tempo estimado: <b style="color:var(--ink)">6 minutos</b></p>
+        </div>
+      </div>
+      <div class="split mt">
+        <div class="card">
+          <div class="row between" style="align-items:center">
+            <div><b style="font-size:12.5px;display:block">Sua senha</b><small style="font-size:11px;color:var(--muted)">acompanhe no painel do saguão</small></div>
+            <div style="font-family:var(--font-heading);font-size:26px;font-weight:800;color:var(--brand)" class="kSenha">—</div>
+          </div>
+          <div class="sep"></div>
+          <b style="font-size:12.5px;display:block;margin-bottom:7px">Enquanto você espera</b>
+          <p style="font-size:12.5px;color:var(--muted);line-height:1.6" id="k4Txt">—</p>
+        </div>
+        <div class="card">
+          <b style="font-size:12.5px;display:block;margin-bottom:7px">Quem vai te atender</b>
+          <p style="font-size:12.5px;color:var(--muted);line-height:1.6">Um farmacêutico do plantão municipal, por vídeo, neste totem. Ele já vê sua receita e o que foi retirado hoje.</p>
+        </div>
+      </div>
+      <div class="row end mt2"><button class="btn primary" data-go="k5">Chamada no totem →</button></div>
+    </div>
+  </section>
+
+  <section class="screen" id="k5">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta</div>
+      <div class="who"><b>Em atendimento</b><span class="kSenha">—</span></div>
+    </div>
+    <div class="body">
+      <div class="video">
+        <div class="live"><span class="dot"></span>AO VIVO</div>
+        <div class="peer">
+          <div class="av">JR</div>
+          <b style="font-size:14px;display:block">Dra. Juliana R.</b>
+          <small style="font-size:11.5px;color:var(--muted)">Farmacêutica do plantão municipal · CRF 00000</small>
+        </div>
+        <div class="self">você</div>
+      </div>
+      <div class="row mt" style="justify-content:center;gap:9px"><button class="btn danger sm">Encerrar</button></div>
+      <div class="card mt2">
+        <div class="field"><label>O que o paciente trouxe</label>
+          <textarea class="inp" style="height:auto;min-height:62px;padding:10px 14px;line-height:1.5" id="k5Txt"></textarea>
+        </div>
+      </div>
+      <div class="note info mt"><span>▪</span><div id="k5Nota">—</div></div>
+      <div class="row end mt2"><button class="btn primary" data-go="q1">Ver o lado da farmacêutica →</button></div>
+    </div>
+  </section>
+
+  <section class="screen" id="k6">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta · <span class="kLocal">—</span></div>
+      <div class="who"><b>Atendimento concluído</b><span class="kSenha">—</span></div>
+    </div>
+    <div class="body">
+      <p class="kicker" id="k6Kick">—</p>
+      <h2 class="title" id="k6Tit">—</h2>
+      <p class="lead" id="k6Lead">—</p>
+      <div class="split mt2">
+        <div class="card">
+          <div class="row between mb"><b style="font-size:13px" id="k6DocTit">—</b><span class="badge ok"><span class="dot"></span><span id="k6Badge">—</span></span></div>
+          <div class="lib" id="k6Itens"></div>
+        </div>
+        <div>
+          <div class="card">
+            <div class="row between mb"><b style="font-size:12.5px">Também chega por WhatsApp</b><button class="tgl">enviar</button></div>
+            <p style="font-size:12px;color:var(--muted);line-height:1.6">Se o paciente tiver celular, o plano de uso vai por mensagem. Não é condição: quem não tem sai com o papel do totem.</p>
+          </div>
+          <div class="note ok mt"><span>✓</span><div>Registro no prontuário do CPF: a próxima retirada já abre com esta orientação à vista do balcão.</div></div>
+        </div>
+      </div>
+      <div class="row end mt2"><button class="btn primary" data-go="r2">Registro e adesão →</button></div>
+    </div>
+  </section>
+
 
   <!-- ═══════ REMÉDIO EM CASA · PACIENTE NO CELULAR ═══════ -->
   <section class="screen" id="h1">
@@ -1213,7 +1353,7 @@
       via:null, senha:null, enviado:false,
       itens: Proto.clone(BASE_ITENS),
       interModo:'viva', imsgs:[], iresp:false, idigitando:false, iquando:'agora', ireaberto:false,
-      adesao:{}, fechado:false, agenda:null, pstep:0
+      adesao:{}, fechado:false, agenda:null, sozinho:false
     };
     ST.itens.forEach(function(i){ i.dec = null; i.res = null; i.mres = null; });
     ST.via = ORIG.central.vias[0][0];
@@ -1261,73 +1401,6 @@
     });
   }
 
-  // ═══════ lado do paciente ═══════
-  function renderPaciente(){
-    var casa = ST.origem === 'casa', o = O(), uni = ST.origem === 'unidade';
-    var steps = casa ? ['Mensagem no WhatsApp','Entrar pelo CPF','Sala de espera'] : ['Senha emitida','Espera na fila','Chamada no totem'];
-    if(!(ST.pstep >= 0 && ST.pstep <= 2)) ST.pstep = 0;
-    $('pcOnde').textContent = casa ? 'Celular do paciente' : o.disp;
-    $('pcQuem').innerHTML = (casa ? 'Em casa · celular da cuidadora' : o.quem[0]) + '<b>' + ST.nome + '</b>';
-    $('pcTit').textContent = casa ? 'O paciente recebe o horário e entra pelo celular' : 'O paciente vai ao totem com a senha';
-    $('pcLead').textContent = casa
-      ? 'Ninguém em casa precisa lembrar de nada nem procurar o sistema: o aviso chega junto com a caixa de medicamento e o link abre direto na entrada, só com o CPF.'
-      : (uni ? 'O auxiliar entrega a senha e o paciente espera no totem da unidade. Ele ainda não recebeu nenhum medicamento: o auxiliar só separa o que o farmacêutico liberar.'
-             : 'O balcão já entregou o que não tinha pendência e encaminhou a dúvida ou a divergência para o farmacêutico, pela senha no totem da central.');
-    $('pcVoltar').setAttribute('data-go', casa ? 'ag' : 'c2');
-
-    var seg = $('pcSteps'); seg.innerHTML = '';
-    steps.forEach(function(t,i){
-      var b = document.createElement('button');
-      b.className = 'tgl' + (i === ST.pstep ? ' on' : '');
-      b.textContent = (i + 1) + ' · ' + t;
-      b.addEventListener('click', function(){ ST.pstep = i; renderPaciente(); });
-      seg.appendChild(b);
-    });
-
-    var prox = ST.pstep < 2 ? '<button class="btn primary block mt" data-pstep="' + (ST.pstep + 1) + '">' + steps[ST.pstep + 1] + ' →</button>' : '';
-    var h = '';
-    if(!casa){
-      if(ST.pstep === 0) h = '<div class="call" style="padding:10px 0"><p class="kicker">Encaminhado ' + (uni ? 'pelo auxiliar' : 'pelo balcão') + '</p>' +
-        '<div class="sen">' + senhaTxt() + '</div><h2>Leve esta senha ao totem</h2>' +
-        '<p>O farmacêutico do plantão chama pela senha. A fila é municipal: ele atende a central, as unidades e o domicílio.</p>' +
-        '<div class="row" style="gap:9px;justify-content:center"><span class="badge info"><span class="dot"></span>2 na frente</span><span class="badge neutral">espera ~6 min</span></div></div>';
-      if(ST.pstep === 1) h = '<div class="queue"><p class="kicker">Você está na fila · ' + senhaTxt() + '</p><div class="num">2</div>' +
-        '<p style="font-size:13px;color:var(--muted);margin-top:4px">pessoas à sua frente</p>' +
-        '<div style="max-width:330px;margin:16px auto 0"><div class="bar"><i style="width:45%"></i></div></div></div>' +
-        '<div class="sep"></div><b style="font-size:12.5px;display:block;margin-bottom:7px">Enquanto você espera</b>' +
-        '<p style="font-size:12.5px;color:var(--muted);line-height:1.6">' + (uni
-          ? 'Tenha a receita e o documento à mão. O medicamento só é separado depois que o farmacêutico liberar.'
-          : 'Deixe à mão as caixas que você acabou de receber. O farmacêutico vai querer ver os nomes e as doses.') + '</p>';
-      if(ST.pstep === 2) h = '<div class="video"><div class="live"><span class="dot"></span>Ao vivo</div>' +
-        '<div class="peer"><div class="av">JR</div><b style="font-size:14px">Dra. Juliana R.</b><p style="font-size:11.5px;color:var(--muted);margin-top:3px">Farmacêutica do plantão municipal · CRF 00000</p></div>' +
-        '<div class="self">você</div></div>' +
-        '<p style="font-size:12px;color:var(--muted);line-height:1.55;margin-top:10px;text-align:center">' + o.disp + ' · ' + (uni ? 'a decisão de cada item chega ao tablet do auxiliar' : 'o plano de uso sai impresso aqui no fim') + '</p>' +
-        '<button class="btn primary block mt" data-go="a1">Ver o lado do farmacêutico →</button>';
-    } else {
-      if(ST.pstep === 0) h = '<div class="msg" style="padding:0"><div class="mhead"><div class="av">F</div><div><b>FarmaConsulta</b><small>Remédio em Casa · mensagem automática</small></div></div>' +
-        '<div class="bubble"><b>Olá! Aqui é a FarmaConsulta.</b><p>Os medicamentos de ' + ST.nome + ' foram entregues hoje.</p>' +
-        '<div class="soft" style="margin:11px 0 4px"><div class="kv"><span>Dia</span><b>Hoje</b></div><div class="kv"><span>Hora</span><b>' + senhaTxt() + '</b></div><div class="kv"><span>Farmacêutica</span><b>Plantão municipal</b></div></div>' +
-        '<p>No horário, toque no botão abaixo. Não precisa instalar nada.</p></div></div>';
-      if(ST.pstep === 1) h = '<p class="kicker">Entrar</p><h3 style="font-family:var(--font-heading);font-size:17px;font-weight:800;margin-bottom:6px">Digite o CPF do paciente</h3>' +
-        '<p style="font-size:12.5px;color:var(--muted);line-height:1.55">Quem segura o celular pode ser o cuidador, mas o acesso é sempre pelo CPF de quem recebe o medicamento. Sem senha e sem e-mail.</p>' +
-        '<div class="field mt"><label>CPF do paciente</label><input class="inp big" value="' + ST.cpf + '" readonly></div>';
-      if(ST.pstep === 2) h = '<div class="queue"><p class="kicker">Sua consulta é hoje às ' + senhaTxt() + '</p><div class="num">●</div>' +
-        '<p style="font-size:13px;color:var(--muted);margin-top:4px">A farmacêutica entra na sala no horário marcado</p></div>' +
-        '<div class="sep"></div><b style="font-size:12.5px;display:block;margin-bottom:7px">Enquanto espera</b>' +
-        '<p style="font-size:12.5px;color:var(--muted);line-height:1.6">Separe as caixas que chegaram hoje e as que sobraram do mês passado. A farmacêutica vai pedir para ver.</p>' +
-        '<button class="btn primary block mt" data-go="a1">Ver o lado do farmacêutico →</button>';
-    }
-    $('pcBox').innerHTML = h + prox;
-    $('pcBox').querySelectorAll('[data-pstep]').forEach(function(b){
-      b.addEventListener('click', function(){ ST.pstep = +b.dataset.pstep; renderPaciente(); });
-    });
-    $('pcNota').querySelector('div').innerHTML = casa
-      ? '<b>Junta a jornada do Remédio em Casa:</b> mensagem, login por CPF e sala de espera. A diferença para os outros pontos é que o horário é marcado, não por chegada.'
-      : (uni ? '<b>Junta a jornada da CAF · modo unidade:</b> o paciente espera sem o medicamento. Nada sai do dispensário antes da liberação.'
-             : '<b>Junta a jornada da CAF · central:</b> retirada, comprovante, senha, fila e vídeo no totem. A pendência de um item não segura a receita inteira.');
-  }
-
-
   // ═══════ sala do médico prescritor ═══════
   var MRES = [['corrigida','Corrijo a receita'],['validada','Mantenho como está'],['orientada','Resolver na orientação']];
   function renderSalaMedico(){
@@ -1364,9 +1437,10 @@
 
   // ═══════ remédio em casa · paciente no celular ═══════
   var SO_CASA = ['ag','h1','h2','h3','h4','h5','h6'];
-  var SO_TOTEM = ['pc','a3','md','ms'];
+  var SO_TOTEM = ['k1','k2','k3','k4','k5','k6','a3','md','ms'];
   function aplica(id){
     if(SO_CASA.indexOf(id) >= 0) return ST.origem === 'casa';
+    if(id === 'k3') return ST.origem === 'central' && !!ST.sozinho;
     if(SO_TOTEM.indexOf(id) >= 0) return ST.origem !== 'casa';
     return true;
   }
@@ -1386,6 +1460,61 @@
       });
     });
     $('hPlano').innerHTML = linhas.join('');
+  }
+
+
+  // ═══════ CAF · paciente no balcão e no totem ═══════
+  function renderTotem(){
+    var o = O(), uni = ST.origem === 'unidade';
+    if(ST.origem === 'casa') return;
+    document.querySelectorAll('.kLocal').forEach(function(e){ e.textContent = o.quem[0]; });
+    document.querySelectorAll('.kNome').forEach(function(e){ e.textContent = ST.nome; });
+    document.querySelectorAll('.kQuem').forEach(function(e){ e.textContent = o.quem[1]; });
+    document.querySelectorAll('.kSenha').forEach(function(e){ e.textContent = senhaTxt(); });
+    var ab = incAbertas();
+    // k1 · entrega e comprovante (central) / recepção (unidade)
+    $('k1Kick').textContent = uni ? 'Recepção · tablet do auxiliar' : 'Balcão · tablet da central';
+    $('k1Tit').textContent = uni ? 'Receita registrada, nada entregue ainda' : 'Entrega registrada';
+    $('k1Lead').textContent = uni
+      ? 'Na unidade sem farmacêutico, o auxiliar só registra a receita e emite a senha. Nenhum medicamento sai antes da liberação do farmacêutico remoto.'
+      : 'Saiu o que não depende de conferência. O item com divergência fica retido e encaminha o paciente sozinho para o farmacêutico — não espera a pergunta do balcão.';
+    $('k1Comp').innerHTML = '<b>' + (uni ? 'COMPROVANTE DE ENTRADA · ' : 'COMPROVANTE DE RETIRADA · ') + o.quem[0] + '</b><br>' +
+      '<span style="color:var(--muted)">' + ST.nome + ' · ' + ST.cpf + '</span><div class="sep"></div>' +
+      ST.itens.map(function(it){
+        var ret = it.inc && !it.res;
+        var st = uni ? 'aguardando liberação' : (ret ? 'retido · conferência farmacêutica' : (it.disp < it.presc ? 'entregue ' + it.disp + ' de ' + it.presc : 'entregue'));
+        return '▪ <b>' + it.nome + '</b> — ' + st;
+      }).join('<br>') + '<div class="sep"></div><span style="color:var(--muted)">' + o.quem[1] + ' · documento fictício</span>';
+    $('k1Perg').textContent = uni ? 'Senha para o totem da unidade' : (ab.length ? 'Há item retido: senha obrigatória' : 'O paciente tem dúvida sobre o uso?');
+    $('k1PergTxt').textContent = uni ? 'Todo paciente da unidade passa pelo farmacêutico remoto antes de receber.'
+      : (ab.length ? ab.length + ' item(ns) com divergência na receita. O paciente vai ao totem para a conferência farmacêutica.' : 'A orientação é oferecida, não imposta. Quem aceita entra na fila do farmacêutico sem sair da central.');
+    $('k1Sozinho').style.display = (uni || ab.length) ? 'none' : '';
+    $('k1Nota').querySelector('div').innerHTML = uni
+      ? 'É o ponto de maior risco regulatório: o farmacêutico remoto decide a dispensação item por item.'
+      : 'São dois caminhos para a mesma fila: o balcão encaminha, ou o próprio paciente pede no totem. O farmacêutico não vê diferença.';
+    // k2
+    $('k2Orig').textContent = uni ? 'Encaminhado pelo auxiliar' : 'Encaminhado pelo balcão';
+    $('k2Txt').textContent = 'O farmacêutico do plantão municipal chama pela senha. São duas pessoas na frente, cerca de 6 minutos.';
+    // k4/k5
+    $('k4Txt').textContent = uni ? 'Tenha a receita e o documento à mão. O medicamento só é separado depois que o farmacêutico liberar.'
+      : 'Deixe à mão as caixas que você acabou de receber. O farmacêutico vai querer ver os nomes e as doses.';
+    var t = $('k5Txt'); if(!t.value) t.value = uni ? 'Primeira vez com a metformina; não sei se tomo antes ou depois de comer.' : 'Horário dos remédios de pressão: posso tomar os dois juntos de manhã?';
+    $('k5Nota').innerHTML = uni ? 'Do outro lado, a farmacêutica vê a receita fotografada e o relato colhido pelo auxiliar.'
+      : 'Do outro lado, a farmacêutica vê a receita, o que saiu hoje e o histórico de retiradas — o dado que só a central tem.';
+    // k6
+    var dec = ST.itens.filter(function(i){ return i.dec; });
+    $('k6Kick').textContent = 'Totem · fim do atendimento';
+    $('k6Tit').textContent = uni ? 'Liberação no balcão e plano de uso' : 'Orientação registrada';
+    $('k6Lead').textContent = uni
+      ? 'O auxiliar recebe a lista do que foi liberado, separa e entrega. O que não saiu vem com o motivo, e o paciente leva o plano de uso impresso.'
+      : 'O paciente sai com o plano de uso impresso no totem e, se havia item retido, com ele liberado ou com o motivo por escrito.';
+    $('k6DocTit').textContent = uni ? 'Lista de separação e plano de uso' : 'Plano de uso';
+    $('k6Badge').textContent = 'impresso no totem';
+    $('k6Itens').innerHTML = (dec.length ? dec : ST.itens).map(function(it){
+      var cls = it.dec === o.a2rot[2] ? ' no' : (it.dec ? ' yes' : '');
+      return '<div class="ln' + cls + '"><div class="qt">' + (it.dec ? '✓' : '·') + '</div><div class="tx"><b>' + it.nome + '</b><small>' + it.pos +
+        (it.dec ? ' · ' + it.dec.toLowerCase() : ' · sem decisão — volte ao passo 5') + '</small></div></div>';
+    }).join('');
   }
 
   // ═══════ lado do médico prescritor ═══════
@@ -1781,8 +1910,8 @@
   // ═══════ 6 · desfecho ═══════
   function renderDesfecho(){
     var o = O();
-    $('r1Prox').setAttribute('data-go', ST.origem === 'casa' ? 'h6' : 'r2');
-    $('r1Prox').textContent = ST.origem === 'casa' ? 'Ver no celular do paciente →' : 'Registro e adesão →';
+    $('r1Prox').setAttribute('data-go', ST.origem === 'casa' ? 'h6' : 'k6');
+    $('r1Prox').textContent = ST.origem === 'casa' ? 'Ver no celular do paciente →' : 'Ver no totem do paciente →';
     $('r1Local').textContent = o.local;
     $('r1Quem').innerHTML = o.quem[0] + '<b>' + o.quem[1] + '</b>';
     $('r1Tit').textContent = o.r1tit;
@@ -1856,18 +1985,23 @@
   function renderTodos(){
     renderTese(); renderPainel(); renderChegada(); renderReceita(); renderFila();
     renderSala(); renderDecisao(); renderInter(); renderDesfecho(); renderRegistro();
-    renderAgenda(); renderPaciente(); renderMedico(); renderSalaMedico(); renderCasa();
+    renderAgenda(); renderMedico(); renderSalaMedico(); renderCasa(); renderTotem();
   }
 
   // ═══════ navegação ═══════
-  var order = ['t1','g1','c1','c2','ag','pc','h1','h2','h3','h4','h5','q1','a1','a3','md','ms','a2','r1','h6','r2','m1','m2'];
+  var order = ['t1','g1','c1','c2','ag','k1','k2','k3','k4','k5','h1','h2','h3','h4','h5','q1','a1','a3','md','ms','a2','r1','k6','h6','r2','m1','m2'];
   var names = {
     t1:['A tese','Um canal, três pontos'],
     g1:['Gestão','Painel da secretaria'],
     c1:['1 · Paciente','Como o paciente chega'],
     c2:['2 · Paciente','Receita e itens'],
     ag:['2b · Domicílio','Agendamento da consulta'],
-    pc:['Paciente no totem','Senha, fila e chamada'],
+    k1:['Paciente na CAF','Balcão · comprovante'],
+    k2:['Paciente na CAF','Senha emitida'],
+    k3:['Paciente na CAF','Pede sozinho no totem'],
+    k4:['Paciente na CAF','Espera na fila'],
+    k5:['Paciente na CAF','Chamada no totem'],
+    k6:['Paciente na CAF','Plano impresso · liberação'],
     h1:['Paciente no celular','Mensagem no WhatsApp'],
     h2:['Paciente no celular','Entrar pelo CPF'],
     h3:['Paciente no celular','Home do paciente'],
@@ -1889,6 +2023,7 @@
   function show(id){
     if(order.indexOf(id) < 0) id = order[0];
     // tela de um ponto só: troca o ponto de cuidado em vez de esconder a tela
+    if(id === 'k3'){ ST.sozinho = true; }
     if(!aplica(id)) setOrigem(SO_CASA.indexOf(id) >= 0 ? 'casa' : 'central');
     document.querySelectorAll('.screen').forEach(function(s){ s.classList.toggle('on', s.id === id); });
     document.querySelectorAll('.navlink').forEach(function(b){ b.classList.toggle('on', b.dataset.screen === id); });
@@ -1907,9 +2042,9 @@
     if(id === 'c1') renderChegada();
     if(id === 'c2') renderReceita();
     if(id === 'ag') renderAgenda();
-    if(id === 'pc') renderPaciente();
     if(id === 'md') renderMedico();
     if(/^h[1-6]$/.test(id)) renderCasa();
+    if(/^k[1-6]$/.test(id)) renderTotem();
     if(id === 'ms') renderSalaMedico();
     if(id === 'q1') renderFila();
     if(id === 'a2') renderDecisao();
@@ -1953,11 +2088,11 @@
     if(ST.origem === 'casa'){ show('ag'); return; }
     ST.enviado = true;
     ST.senha = ({central:'CAF-18', unidade:'UBS-12'})[ST.origem];
-    ST.pstep = 0;
-    renderFila(); renderPainel(); show('pc');
+    ST.sozinho = false;
+    renderFila(); renderPainel(); show('k1');
   });
   $('agEnviar').addEventListener('click', function(){
-    ST.enviado = true; ST.pstep = 0;
+    ST.enviado = true;
     renderFila(); renderPainel(); show('h1');
   });
   $('msAssinar').addEventListener('click', function(){
@@ -1970,6 +2105,15 @@
   document.querySelectorAll('#hKb [data-k]').forEach(function(b){
     b.addEventListener('click', function(){
       var inp = $('hCpf'), d = inp.value.replace(/\D/g,''), k = b.dataset.k;
+      if(k === 'clear') d = ''; else if(k === 'back') d = d.slice(0,-1); else if(d.length < 11) d += k;
+      inp.value = d.replace(/^(\d{3})(\d)/,'$1.$2').replace(/^(\d{3})\.(\d{3})(\d)/,'$1.$2.$3').replace(/\.(\d{3})(\d{1,2})$/,'.$1-$2');
+    });
+  });
+  $('k1Senha').addEventListener('click', function(){ ST.sozinho = false; show('k2'); });
+  $('k1Sozinho').addEventListener('click', function(){ ST.sozinho = true; show('k3'); });
+  document.querySelectorAll('#kKb [data-k]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var inp = $('kCpf'), d = inp.value.replace(/\D/g,''), k = b.dataset.k;
       if(k === 'clear') d = ''; else if(k === 'back') d = d.slice(0,-1); else if(d.length < 11) d += k;
       inp.value = d.replace(/^(\d{3})(\d)/,'$1.$2').replace(/^(\d{3})\.(\d{3})(\d)/,'$1.$2.$3').replace(/\.(\d{3})(\d{1,2})$/,'.$1-$2');
     });
@@ -2049,9 +2193,10 @@
         passo(n + ' · sala de espera', function(){ show('h4'); });
         passo(n + ' · paciente na chamada', function(){ show('h5'); });
       } else {
-        passo(n + ' · paciente', function(){ $('c2Enviar').click(); });
-        passo(n + ' · paciente', function(){ ST.pstep = 1; show('pc'); });
-        passo(n + ' · paciente', function(){ ST.pstep = 2; show('pc'); });
+        passo(n + ' · ' + (org === 'unidade' ? 'recepção' : 'entrega no balcão'), function(){ $('c2Enviar').click(); });
+        passo(n + ' · senha', function(){ show('k2'); });
+        passo(n + ' · espera no totem', function(){ show('k4'); });
+        passo(n + ' · chamada no totem', function(){ show('k5'); });
       }
       passo(n + ' · tela inicial', function(){ show('q1'); });
       passo(n + ' · sala', function(){
@@ -2076,6 +2221,7 @@
       });
       passo(n + ' · desfecho', function(){ $('a2Fechar').click(); });
       if(org === 'casa') passo(n + ' · plano no celular', function(){ show('h6'); });
+      else passo(n + ' · saída no totem', function(){ show('k6'); });
       passo(n + ' · registro', function(){ show('r2'); });
     });
     passo('Painel da secretaria', function(){ show('g1'); });
