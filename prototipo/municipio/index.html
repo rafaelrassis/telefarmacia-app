@@ -628,56 +628,7 @@
 
   <!-- ═══════ SÓ NO DOMICÍLIO / SÓ NO TOTEM ═══════ -->
   <!-- ═══════ 3 · FILA ÚNICA ═══════ -->
-  <section class="screen" id="q1">
-    <div class="navbar">
-      <div class="logo"><div class="mk">F</div><div class="wd">Farma<em>Consulta</em></div>
-        <button class="chipbtn" style="margin-left:8px">⇩ Instalar</button></div>
-      <div class="navr">
-        <span class="hi">Olá, <b>Juliana</b></span>
-        <span class="badge info"><span class="dot"></span>Plantão municipal</span>
-        <div class="bell">◔<em id="qBell">3</em></div>
-        <button class="chipbtn">Sair</button>
-      </div>
-    </div>
-    <div class="body">
-      <div class="row between mb" style="align-items:flex-start">
-        <div>
-          <h2 class="title" style="margin:0">Olá, Juliana</h2>
-          <span class="badge ok mt"><span class="dot"></span>Ativo</span>
-        </div>
-        <div class="wstog" style="min-width:320px"><p>⚡ Disponível p/ atendimentos do município</p><button class="sw on" data-sw></button></div>
-      </div>
-
-      <div class="card">
-        <div class="grid g3">
-          <div><small style="font-size:11.5px;color:var(--muted)">Atendimentos de hoje</small><b style="display:block;font-family:var(--font-heading);font-size:18px;font-weight:800;margin-top:2px" id="qHoje">—</b></div>
-          <div><small style="font-size:11.5px;color:var(--muted)">Na fila agora</small><b style="display:block;font-family:var(--font-heading);font-size:18px;font-weight:800;margin-top:2px" id="qTotal">—</b></div>
-          <div><small style="font-size:11.5px;color:var(--muted)">Espera do primeiro</small><b style="display:block;font-family:var(--font-heading);font-size:18px;font-weight:800;margin-top:2px" id="qEspera">—</b></div>
-        </div>
-        <span class="mock mt">dados fictícios</span>
-      </div>
-
-      <div class="live-strip mb mt" id="qLive" style="display:none">
-        <p><span class="dot"></span>Atendimento em andamento</p>
-        <button class="btn primary sm" data-go="a1">Reabrir</button>
-      </div>
-
-      <p class="kicker mt2">Atendimentos</p>
-
-      <div class="card">
-        <div class="row between mb"><b style="font-size:13px">⚡ Chamados aguardando · central e unidades</b><span class="badge neutral">🔊 ↻ 5s</span></div>
-        <div class="list" id="qLista"></div>
-        <p style="font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:11px">Fila única por ordem de chegada, com a etiqueta do ponto de cuidado. Clique em um caso e o protótipo passa a mostrar aquele ponto do início ao fim.</p>
-      </div>
-
-      <div class="card mt">
-        <div class="row between mb"><b style="font-size:13px">⏰ Agendados para você · domicílio</b><span class="badge neutral">↻ 30s</span></div>
-        <div class="list" id="qAgenda"></div>
-      </div>
-
-      <div class="note info mt2"><span>▪</span><div><b>Mesma tela inicial do app que já está no ar.</b> O farmacêutico não escolhe canal: chamados do totem entram por chegada e consultas do domicílio entram no horário agendado. Priorizar a unidade sem farmacêutico, se a secretaria quiser, é um campo do ponto de cuidado — não uma segunda fila.</div></div>
-    </div>
-  </section>
+  <section class="screen" id="q1"><div id="q1Home"></div></section>
 
   <!-- ═══════ 4 · SALA DE ATENDIMENTO ═══════ -->
   <section class="screen" id="a1">
@@ -986,48 +937,7 @@
   </section>
 
   <!-- ═══════ LADO DO MÉDICO PRESCRITOR ═══════ -->
-  <section class="screen" id="md">
-    <div class="navbar">
-      <div class="logo"><div class="mk">F</div><div class="wd">Farma<em>Consulta</em></div></div>
-      <div class="navr">
-        <span class="hi">Olá, <b>Hélio</b></span>
-        <span class="badge info"><span class="dot"></span>Médico prescritor · rede municipal</span>
-        <div class="bell">◔<em id="mdBell">0</em></div>
-        <button class="chipbtn">Sair</button>
-      </div>
-    </div>
-    <div class="body">
-      <div class="row between mb" style="align-items:flex-start">
-        <div>
-          <h2 class="title" style="margin:0">Olá, Hélio</h2>
-          <span class="badge ok mt"><span class="dot"></span>Ativo</span>
-        </div>
-        <div class="wstog" style="min-width:320px"><p>⚡ Disponível p/ interconsultas do município</p><button class="sw on" data-sw></button></div>
-      </div>
-      <p class="lead">O médico não atende paciente aqui: ele só responde sobre receitas que ele mesmo emitiu, quando o farmacêutico do plantão encontra divergência. Vale para os três pontos — inclusive o domicílio, onde a receita costuma ser a mais antiga.</p>
-
-      <div class="card mt2">
-        <div class="grid g3">
-          <div><small style="font-size:11.5px;color:var(--muted)">Aguardando agora</small><b style="display:block;font-family:var(--font-heading);font-size:18px;font-weight:800;margin-top:2px" id="mdAg">—</b></div>
-          <div><small style="font-size:11.5px;color:var(--muted)">Respondidas hoje</small><b style="display:block;font-family:var(--font-heading);font-size:18px;font-weight:800;margin-top:2px" id="mdResp">—</b></div>
-          <div><small style="font-size:11.5px;color:var(--muted)">Receitas corrigidas</small><b style="display:block;font-family:var(--font-heading);font-size:18px;font-weight:800;margin-top:2px" id="mdCorr">—</b></div>
-        </div>
-        <span class="mock mt">dados fictícios</span>
-      </div>
-
-      <p class="kicker mt2">Interconsultas sobre receitas que você emitiu</p>
-      <div class="card">
-        <div class="row between mb"><b style="font-size:13px">⚡ Aguardando</b><span class="badge neutral">↻ 5s</span></div>
-        <div class="list" id="mdLista"></div>
-      </div>
-
-      <div class="note warn mt2"><span>▲</span><div><b>Sem o paciente.</b> O médico vê a receita, a divergência e a pergunta do farmacêutico — nunca a chamada do paciente. Se ele precisar falar com o paciente, é consulta médica, fora desta plataforma.</div></div>
-
-      <div class="row end mt2" style="gap:8px">
-        <button class="btn ghost" data-go="a3">Ver o lado do farmacêutico</button>
-      </div>
-    </div>
-  </section>
+  <section class="screen" id="md"><div id="mdHome"></div></section>
 
   <!-- ═══════ SALA DO MÉDICO PRESCRITOR ═══════ -->
   <section class="screen" id="ms">
@@ -1519,22 +1429,78 @@
 
   // ═══════ lado do médico prescritor ═══════
   function renderMedico(){
-    var lst = [];
-    var ab = retidos();
-    if(ab.length) lst.push({av:'JR', t:'Dra. Juliana R. · CRF 00000 · ' + O().curto + ' · ' + senhaTxt(),
-      s: ab.map(function(i){ return i.nome + ': ' + i.inc.sug; }).join(' · '), meu:true});
-    lst.push({av:'RC', t:'Dr. Rogério C. · CRF 00000 · Unidade · UBS-04', s:'Amoxicilina 500 mg: confirmar a duração do tratamento', meu:false});
-    lst.push({av:'LS', t:'Dra. Lúcia S. · CRF 00000 · Domicílio · receita de 2025', s:'Omeprazol 20 mg: confirmar se segue em uso contínuo', meu:false});
-    $('mdAg').textContent = Proto.pad(lst.length);
-    $('mdBell').textContent = lst.length;
-    $('mdResp').textContent = Proto.pad(ST.itens.filter(function(i){ return i.inc && i.res; }).length);
-    $('mdCorr').textContent = Proto.pad(ST.itens.filter(function(i){ return i.inc && i.res; }).length);
-    $('mdLista').innerHTML = lst.map(function(c){
-      return '<div class="item"><div class="av">' + c.av + '</div><div class="meta"><b>' + c.t + '</b><small>' + c.s + '</small></div>' +
-        (c.meu ? '<button class="btn primary sm" data-go="ms">Entrar na sala</button>' : '<button class="btn secondary sm">Responder por escrito</button>') + '</div>';
-    }).join('');
+    var ab = retidos(), urg = [], acc = [], agd = [];
+    if(ab.length) urg.push(homeItem({nome:'Dra. Juliana R. · CRF 00000', sel:true, badge:O().curto, bcls:'warn',
+      sub:'Senha ' + senhaTxt() + ' · ' + ab.map(function(i){ return i.nome + ': ' + i.inc.sug; }).join(' · '), btn:['Entrar na sala','data-go="ms"']}));
+    urg.push(homeItem({nome:'Dr. Rogério C. · CRF 00000', badge:'Unidade', bcls:'neutral', sub:'UBS-04 · Amoxicilina 500 mg: confirmar a duração do tratamento', btn:['Responder por escrito','']}));
+    var resp = ST.itens.filter(function(i){ return i.inc && i.res; }).length;
+    if(resp) acc.push(homeItem({nome:'Dra. Juliana R. · ' + O().curto, badge:'Respondida', sub:resp + ' item(ns) decididos e assinados por você'}));
+    agd.push(homeItem({nome:'Dra. Lúcia S. · CRF 00000', badge:'Domicílio', bcls:'neutral', sub:'Pergunta escrita · receita de 2025 · Omeprazol 20 mg: confirmar se segue em uso contínuo', btn:['Responder por escrito','']}));
+    $('mdHome').innerHTML = homeTela({
+      nome:'Hélio', papel:'Médico prescritor', sino:urg.length + agd.length, toggle:'Disponível p/ interconsultas',
+      resumo:[['Interconsultas de hoje', resp ? '1 respondida' : '0 respondidas'], ['Ao vivo aguardando', urg.length], ['Por escrito', agd.length]],
+      live:'',
+      blocos:[
+        {ic:'⚡', tit:'Interconsultas ao vivo aguardando', ref:'🔊 ↻ 5s', itens:urg, vazio:'Nenhuma interconsulta no momento', vazioSub:'Verificando a cada 5s'},
+        {ic:'⏰', tit:'Respondidas por você', ref:'↻ 30s', itens:acc, vazio:'Nenhuma resposta hoje'},
+        {ic:'✎', tit:'Perguntas por escrito · até 4 h úteis', ref:'↻ 30s', itens:agd, vazio:'Nenhuma pergunta aguardando'}
+      ],
+      contadores:[[urg.length,'Ao vivo'], [resp ? 1 : 0,'Respondidas'], [urg.length + agd.length + (resp ? 1 : 0),'Total']],
+      eventos:[{dia:1,h:9,txt:'Interconsulta · central',tipo:'at'},{dia:1,h:10,txt:'Unidade · UBS-04',tipo:'urg'},{dia:3,h:8,txt:'Ambulatório',tipo:'ag'},{dia:3,h:9,txt:'Ambulatório',tipo:'ag'}],
+      nota:'<b>O médico não atende paciente aqui:</b> só responde sobre receitas que ele mesmo emitiu, ao vivo ou por escrito. Nenhuma chamada do paciente chega a esta tela.'
+    });
   }
 
+
+
+
+  // ═══════ tela inicial de atendimento (formato do app) ═══════
+  function homeItem(c){
+    return '<div class="card" style="margin:0 0 10px;padding:13px 15px' + (c.sel ? ';border-color:var(--brand)' : '') + '">' +
+      '<div class="row between" style="align-items:flex-start;gap:10px"><b style="font-size:13.5px">' + c.nome + '</b>' +
+      (c.badge ? '<span class="badge ' + (c.bcls || 'ok') + '">' + c.badge + '</span>' : '') + '</div>' +
+      '<p style="font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.5">' + c.sub + '</p>' +
+      (c.alerta ? '<p style="font-size:11.5px;color:var(--alert);font-weight:600;margin-top:2px">' + c.alerta + '</p>' : '') +
+      (c.btn ? '<button class="btn primary block sm mt" ' + c.btn[1] + '>' + c.btn[0] + '</button>' : '') + '</div>';
+  }
+  function homeTela(c){
+    var bloco = function(b){
+      return '<div class="card mt"><div class="row between mb"><b style="font-size:14px">' + b.ic + ' ' + b.tit + '</b><span style="font-size:11px;color:var(--muted)">' + b.ref + '</span></div>' +
+        (b.itens.length ? b.itens.join('') : '<div style="text-align:center;padding:26px 0"><b style="font-size:13px">' + b.vazio + '</b>' +
+          (b.vazioSub ? '<p style="font-size:11.5px;color:var(--muted);margin-top:4px">' + b.vazioSub + '</p>' : '') + '</div>') + '</div>';
+    };
+    var dias = ['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'], hoje = 1;
+    var cor = {ag:'var(--success)', urg:'var(--alert)', at:'var(--brand)'};
+    var cal = '<div style="display:grid;grid-template-columns:44px repeat(7,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:11px">' +
+      '<div></div>' + dias.map(function(d,i){ return '<div style="text-align:center;padding:7px 0;border-left:1px solid var(--line)' + (i === hoje ? ';background:var(--brand-wash)' : '') + '"><span style="color:var(--muted)">' + d + '</span><br><b style="font-size:14px;color:' + (i === hoje ? 'var(--brand)' : 'var(--ink)') + '">' + (14 + i) + '</b></div>'; }).join('');
+    for(var h = 6; h <= 13; h++){
+      cal += '<div style="padding:4px 6px;color:var(--muted);border-top:1px solid var(--line)">' + Proto.pad(h) + 'h</div>';
+      for(var d = 0; d < 7; d++){
+        var ev = c.eventos.filter(function(e){ return e.dia === d && e.h === h; })[0];
+        cal += '<div style="min-height:30px;border-top:1px solid var(--line);border-left:1px solid var(--line);padding:2px' + (d === hoje ? ';background:var(--brand-wash)' : '') + '">' +
+          (ev ? '<div style="border-left:3px solid ' + cor[ev.tipo] + ';background:var(--canvas);border-radius:4px;padding:2px 4px;font-size:10px;line-height:1.3">' + ev.txt + '</div>' : '') + '</div>';
+      }
+    }
+    cal += '</div>';
+    return '<div class="navbar">' +
+      '<div class="logo"><div class="mk">F</div><div class="wd">Farma<em>Consulta</em></div><button class="chipbtn" style="margin-left:8px">⇩ Instalar</button></div>' +
+      '<div class="navr"><span class="hi">Olá, <b>' + c.nome + '</b></span><span class="badge ok"><span class="dot"></span>' + c.papel + '</span>' +
+      '<button class="chipbtn">Trocar perfil ⌄</button><div class="bell">◔<em>' + c.sino + '</em></div><button class="chipbtn">Meu perfil</button><button class="chipbtn">Sair</button></div></div>' +
+      '<div class="body">' +
+      '<div class="row between mb" style="align-items:flex-start"><div><h2 class="title" style="margin:0">Olá, ' + c.nome + '</h2><span class="badge ok mt"><span class="dot"></span>Ativo</span></div>' +
+      '<div class="wstog" style="min-width:260px"><p>⚡ ' + c.toggle + '</p><button class="sw on" data-sw></button></div></div>' +
+      '<div class="card"><div class="row" style="gap:34px">' + c.resumo.map(function(r){ return '<div><small style="font-size:11.5px;color:var(--muted)">' + r[0] + '</small><b style="display:block;font-size:14px;margin-top:2px">' + r[1] + '</b></div>'; }).join('') + '</div></div>' +
+      (c.live ? '<div class="live-strip mt"><p><span class="dot"></span>Atendimento em andamento</p><button class="btn ghost sm" data-go="' + c.live + '" style="text-decoration:underline">Reabrir</button></div>' : '') +
+      '<p class="kicker mt2">Atendimentos</p>' + c.blocos.map(bloco).join('') +
+      '<div class="row mt2" style="gap:6px;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;padding:6px">' +
+        ['▦ Calendário','▤ Minha agenda','▧ Templates','▥ Consultas','◫ Ganhos','☆ Avaliações','▮ Métricas'].map(function(t,i){ return '<button class="tgl' + (i === 0 ? ' on' : '') + '">' + t + '</button>'; }).join('') + '</div>' +
+      '<div class="grid g3 mt">' + c.contadores.map(function(k){ return '<div class="card" style="text-align:center;margin:0"><b style="display:block;font-family:var(--font-heading);font-size:22px;color:var(--brand)">' + k[0] + '</b><small style="font-size:11.5px;color:var(--muted)">' + k[1] + '</small></div>'; }).join('') + '</div>' +
+      '<div class="row mt" style="gap:14px;font-size:11.5px;color:var(--muted)"><span><b style="color:var(--success)">▢</b> Agendada aceita</span><span><b style="color:var(--alert)">▢</b> Urgente aceita</span><span><b style="color:var(--brand)">▢</b> Em atendimento</span></div>' +
+      '<div class="card mt"><div class="row" style="gap:6px;margin-bottom:10px"><button class="tgl">Hoje</button><button class="tgl">2 dias</button><button class="tgl">5 dias</button><button class="tgl on">Semana (7 dias)</button></div>' +
+      '<div class="row between mb" style="font-size:12px"><span style="color:var(--muted)">← Anterior</span><b>14 de dez. – 20 de dez. de 2026</b><span style="color:var(--muted)">Próxima →</span></div>' + cal + '</div>' +
+      (c.nota ? '<div class="note info mt2"><span>▪</span><div>' + c.nota + '</div></div>' : '') +
+      '</div>';
+  }
 
   // ═══════ tese ═══════
   function renderTese(){
@@ -1666,39 +1632,38 @@
   // ═══════ 3 · fila ═══════
   function renderFila(){
     var casaMeu = ST.enviado && ST.origem === 'casa';
-    $('qTotal').textContent = OUTROS.length + (ST.enviado ? 1 : 0) + (ST.ireaberto ? 1 : 0);
-    $('qEspera').textContent = OUTROS[0].esp;
-    $('qHoje').textContent = (ST.fechado ? 1 : 0) + ' concluídos';
-    $('qBell').textContent = OUTROS.length + (ST.enviado ? 1 : 0);
-    $('qLive').style.display = (ST.naSala && !ST.fechado) ? 'flex' : 'none';
-
-    function linha(av, tit, sub, badge, cls, fn){
-      var b = document.createElement('button');
-      b.className = 'item' + (cls ? ' ' + cls : '');
-      b.innerHTML = '<div class="av sen">' + av + '</div><div class="meta"><b>' + tit + '</b><small>' + sub + '</small></div>' + badge;
-      b.addEventListener('click', fn);
-      return b;
-    }
-    var box = $('qLista'); box.innerHTML = '';
-    var ag = $('qAgenda'); ag.innerHTML = '';
-    if(ST.ireaberto){
-      var rb = linha(senhaTxt(), ST.nome + ' · reaberto', O().curto + ' · o prescritor respondeu depois que o paciente saiu · ' + retidos().length + ' item(ns) pendente(s)',
-        '<span class="badge warn">reaberto</span>', '', function(){ show('a3'); });
-      rb.style.borderLeft = '3px solid var(--alert)';
-      box.appendChild(rb);
-    }
+    var urg = [], acc = [], agd = [], acoes = [];
+    function caso(fn){ acoes.push(fn); return 'data-caso="' + (acoes.length - 1) + '"'; }
+    if(ST.ireaberto) urg.push(homeItem({nome:ST.nome + ' · reaberto', badge:'reaberto', bcls:'warn', sub:O().curto + ' · o prescritor respondeu depois que o paciente saiu', btn:['Abrir interconsulta','data-go="a3"']}));
     if(ST.enviado){
-      (casaMeu ? ag : box).appendChild(linha(senhaTxt(), ST.nome,
-        O().curto + ' · ' + O().ato.toLowerCase() + ' · ' + ST.itens.length + ' itens' + (casaMeu ? ' · hoje às ' + senhaTxt() : ''),
-        '<span class="badge info">' + (casaMeu ? 'seu caso · agendado' : 'seu caso') + '</span>', 'sel', function(){ show('a1'); }));
+      var it = {nome:ST.nome, sel:true, sub:O().curto + ' · ' + O().ato.toLowerCase() + ' · ' + ST.itens.length + ' itens' + (casaMeu ? ' · hoje às ' + senhaTxt() : ' · senha ' + senhaTxt()),
+        badge: ST.naSala && !ST.fechado ? 'Em atendimento' : (ST.fechado ? 'Concluído' : 'Aceita'), bcls: ST.fechado ? 'neutral' : 'ok',
+        btn:['Abrir atendimento','data-go="a1"']};
+      if(!ST.fechado && ST.naSala) it.alerta = 'em andamento · registre antes de chamar o próximo';
+      acc.push(homeItem(it));
     }
     OUTROS.forEach(function(c){
       var casa = c.org === 'casa';
-      (casa ? ag : box).appendChild(linha(c.sen, c.nome,
-        ORIG[c.org].curto + ' · ' + c.ato + (casa ? ' · ' + c.esp : ' · espera ' + c.esp),
-        '<span class="badge neutral">' + ORIG[c.org].curto + '</span>', '',
-        function(){ setOrigem(c.org); ST.nome = c.nome; if(casa) ST.agenda = c.sen; else ST.senha = c.sen; ST.enviado = true; show('a1'); }));
+      var h = homeItem({nome:c.nome, badge:ORIG[c.org].curto, bcls:'neutral', sub:(casa ? 'Agendado ' + c.esp.replace('agendado ','') : 'Senha ' + c.sen + ' · espera ' + c.esp) + ' · ' + c.ato,
+        btn:[casa ? 'Iniciar consulta' : 'Aceitar e atender', caso(function(){ setOrigem(c.org); ST.nome = c.nome; if(casa) ST.agenda = c.sen; else ST.senha = c.sen; ST.enviado = true; show('a1'); })]});
+      (casa ? agd : urg).push(h);
     });
+    var cont = OUTROS.length + (ST.enviado ? 1 : 0);
+    $('q1Home').innerHTML = homeTela({
+      nome:'Juliana', papel:'Farmacêutica', sino:cont, toggle:'Disponível p/ urgências',
+      resumo:[['Consultas de hoje', (ST.enviado ? 1 : 0) + ' aceitas'], ['Urgentes aguardando', urg.length], ['Na fila municipal', cont]],
+      live: (ST.naSala && !ST.fechado) ? 'a1' : '',
+      blocos:[
+        {ic:'⚡', tit:'Urgências aguardando · totem da central e das unidades', ref:'🔊 ↻ 5s', itens:urg, vazio:'Nenhuma urgência no momento', vazioSub:'Verificando a cada 5s'},
+        {ic:'⏰', tit:'Aceitas por você', ref:'↻ 30s', itens:acc, vazio:'Nenhum atendimento aceito'},
+        {ic:'▦', tit:'Fila de agendamentos · domicílio', ref:'↻ 30s', itens:agd, vazio:'Nenhuma consulta aguardando'}
+      ],
+      contadores:[[ST.naSala && !ST.fechado ? 1 : 0,'Em atendimento'], [ST.enviado ? 1 : 0,'Aceitas'], [cont,'Total']],
+      eventos:[{dia:1,h:9,txt:'CAF-21 · central',tipo:'urg'},{dia:1,h:10,txt:'UBS-07 · unidade',tipo:'urg'},{dia:1,h:13,txt:'14:30 · domicílio',tipo:'ag'},{dia:2,h:8,txt:'Domicílio · revisão',tipo:'ag'},{dia:4,h:11,txt:'Domicílio · revisão',tipo:'ag'}]
+        .concat(ST.enviado ? [{dia:1,h:casaMeu ? 13 : 8,txt:ST.nome,tipo:'at'}] : []),
+      nota:'<b>Mesma tela inicial do app que já está no ar.</b> Urgências são os chamados do totem, por ordem de chegada; a fila de agendamentos é o domicílio, no horário marcado. O farmacêutico não escolhe canal.'
+    });
+    $('q1Home').querySelectorAll('[data-caso]').forEach(function(b){ b.addEventListener('click', acoes[+b.dataset.caso]); });
   }
 
   // ═══════ 4 · sala ═══════
