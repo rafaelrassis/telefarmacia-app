@@ -1888,10 +1888,8 @@
 
   function show(id){
     if(order.indexOf(id) < 0) id = order[0];
-    if(!aplica(id)){
-      if(SO_CASA.indexOf(id) >= 0 && id !== 'ag') id = 'pc';
-      else if(id === 'pc') id = 'h1';
-    }
+    // tela de um ponto só: troca o ponto de cuidado em vez de esconder a tela
+    if(!aplica(id)) setOrigem(SO_CASA.indexOf(id) >= 0 ? 'casa' : 'central');
     document.querySelectorAll('.screen').forEach(function(s){ s.classList.toggle('on', s.id === id); });
     document.querySelectorAll('.navlink').forEach(function(b){ b.classList.toggle('on', b.dataset.screen === id); });
     var n = names[id];
