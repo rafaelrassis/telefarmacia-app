@@ -24,9 +24,10 @@
   </div>
 
   <div class="navgroup">
-    <span>O paciente</span>
-    <button class="navlink" data-screen="c1"><i>1</i>Como o paciente chega</button>
-    <button class="navlink" data-screen="c2"><i>2</i>Receita e itens</button>
+    <span>Balcão e recepção</span>
+    <button class="navlink" data-screen="c1"><i>1</i>Identificação e receita</button>
+    <button class="navlink" data-screen="c2"><i>2</i>Conferência dos itens</button>
+    <button class="navlink" data-screen="e1"><i>▤</i>Entrega · só central</button>
     <button class="navlink" data-screen="ag"><i>⏱</i>Agendamento · só domicílio</button>
   </div>
 
@@ -193,62 +194,95 @@
       <div class="who" id="c1Quem">—<b>—</b></div>
     </div>
     <div class="body">
-      <p class="kicker">Passo 1 · a mesma fila, três portas</p>
+      <p class="kicker" id="c1Kick">—</p>
       <h2 class="title" id="c1Tit">—</h2>
       <p class="lead" id="c1Lead">—</p>
-
       <div class="row mt2" style="gap:7px;flex-wrap:wrap" id="c1Seg"></div>
 
-      <div class="grid g2 mt2" style="align-items:start">
-        <div class="card">
-          <div class="row between mb"><b style="font-size:13px">Identificação do paciente</b><span class="mock">◆ fictício</span></div>
+      <div class="card mt2">
+        <div class="grid g2">
           <div class="field"><label>CPF do paciente</label><input class="inp" id="cpf" value="000.000.000-00" maxlength="14"></div>
-          <div class="field mt"><label>Nome</label><input class="inp" id="nome" value="Paciente Exemplo"></div>
-          <div class="note info mt" id="c1Acesso"><span>▪</span><div>—</div></div>
-          <div class="kv mt"><span>Ponto de cuidado</span><b id="c1Ponto">—</b></div>
-          <div class="kv"><span>Quem opera esta tela</span><b id="c1Op">—</b></div>
-          <div class="kv"><span>Onde será a chamada</span><b id="c1Disp">—</b></div>
+          <div class="field"><label>Nome</label><input class="inp" id="nome" value="Paciente Exemplo"></div>
         </div>
-        <div>
-          <span class="badge neutral mb">O que acontece neste ponto</span>
-          <div class="card" id="c1Passos"></div>
-          <div class="note warn mt" id="c1Limite"><span>▲</span><div>—</div></div>
+        <div class="row mt" style="align-items:center;gap:9px;flex-wrap:wrap">
+          <span class="badge ok"><span class="dot"></span>Cadastro encontrado</span>
+          <span style="font-size:11.5px;color:var(--muted)" id="c1Acesso">—</span>
         </div>
       </div>
 
-      <div class="row end mt2" style="gap:8px">
+      <div class="card">
+        <div class="row between mb"><b style="font-size:13px">Como a receita entra</b><span class="mock">as três vias funcionam no protótipo</span></div>
+        <div class="row" style="gap:8px;flex-wrap:wrap" id="c2Vias"></div>
+        <div id="c1ViaDet"></div>
+      </div>
+
+      <div class="note info mt"><span>▪</span><div>Qualquer uma das três vias gera a mesma ficha para o farmacêutico. O que muda é o esforço do balcão, não o atendimento.</div></div>
+      <div class="note warn mt" id="c1Limite"><span>▲</span><div>—</div></div>
+
+      <div class="row end mt2">
         <button class="btn ghost" data-go="t1">Voltar à tese</button>
-        <button class="btn primary" data-go="c2">Receita e itens →</button>
+        <button class="btn primary" data-go="c2">Conferir itens →</button>
       </div>
     </div>
   </section>
 
-  <!-- ═══════ 2 · RECEITA E ITENS ═══════ -->
+  <!-- ═══════ 2 · CONFERÊNCIA DOS ITENS ═══════ -->
   <section class="screen" id="c2">
     <div class="appbar">
       <div class="brand"><div class="mark">F</div>FarmaConsulta · <span id="c2Local">—</span></div>
       <div class="who" id="c2Quem">—<b>—</b></div>
     </div>
     <div class="body">
-      <p class="kicker">Passo 2</p>
+      <p class="kicker" id="c2Kick">—</p>
       <h2 class="title" id="c2Tit">—</h2>
       <p class="lead" id="c2Lead">—</p>
 
-      <div class="card mt2">
-        <div class="row between mb"><b style="font-size:13px">Como a receita entrou</b><span class="mock">◆ fictício</span></div>
-        <div class="row" style="gap:7px;flex-wrap:wrap" id="c2Vias"></div>
-        <p style="font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:10px" id="c2ViaTxt">—</p>
+      <div class="rx mt2">
+        <header>
+          <div><b id="c2RxTit">Receita</b><small id="c2ViaTxt">—</small></div>
+          <span class="mock">dados fictícios</span>
+        </header>
+        <div class="items" id="c2Itens"></div>
+        <footer>
+          <span id="c2Resumo"></span>
+          <button class="btn ghost sm" id="c2ConfTudo">Conferir todos</button>
+        </footer>
       </div>
 
-      <div class="card mt2">
-        <div class="row between mb"><b style="font-size:13px">Itens da receita</b><span class="badge warn" id="c2Status">—</span></div>
-        <div class="lib" id="c2Itens"></div>
-        <div class="note warn mt" id="c2Aviso" style="display:none"><span>▲</span><div>—</div></div>
+      <div class="card mt">
+        <div class="row between mb"><b style="font-size:12.5px">Inconsistências na prescrição</b><span class="badge warn" id="c2Status">—</span></div>
+        <div id="c2Inc"></div>
+        <p style="font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:10px" id="c2IncTxt">—</p>
       </div>
+      <div class="note warn mt" id="c2Aviso" style="display:none"><span>▲</span><div>—</div></div>
 
-      <div class="row end mt2" style="gap:8px">
+      <div class="row end mt2">
         <button class="btn ghost" data-go="c1">Voltar</button>
-        <button class="btn primary" id="c2Enviar">Enviar para a fila municipal →</button>
+        <button class="btn primary" id="c2Enviar">—</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ 2c · ENTREGA DO MEDICAMENTO (central) ═══════ -->
+  <section class="screen" id="e1">
+    <div class="appbar">
+      <div class="brand"><div class="mark">F</div>FarmaConsulta · Balcão da central</div>
+      <div class="who"><b class="kNome">—</b>Separação · Balconista Marcos A.</div>
+    </div>
+    <div class="body">
+      <p class="kicker">Balcão · tablet da central</p>
+      <h2 class="title">Entrega do medicamento</h2>
+      <p class="lead">O balconista marca o que sai do estoque. Cada linha registra quantidade entregue e, se for o caso, o motivo de não sair integral. Item com divergência fica retido e vai para o farmacêutico.</p>
+      <div class="lib mt2" id="e1Itens"></div>
+      <div class="card mt">
+        <div class="row between mb"><b style="font-size:12.5px">Resumo da dispensação</b><span class="badge neutral" id="e1Resumo">—</span></div>
+        <label class="check"><input type="checkbox" id="e1Ck" checked><span>Paciente conferiu os itens no balcão e recebeu as caixas.</span></label>
+        <label class="check" style="margin-top:9px"><input type="checkbox" checked><span>Registrar a dispensação no prontuário do paciente (CPF).</span></label>
+      </div>
+      <div class="note warn mt" id="e1Aviso" style="display:none"><span>▲</span><div>Decida todos os itens liberáveis e confirme a conferência do paciente para registrar a entrega.</div></div>
+      <div class="row end mt2">
+        <button class="btn ghost" data-go="c2">Voltar</button>
+        <button class="btn primary" id="e1Registrar">Registrar entrega →</button>
       </div>
     </div>
   </section>
@@ -1265,7 +1299,7 @@
       interModo:'viva', imsgs:[], iresp:false, idigitando:false, iquando:'agora', ireaberto:false,
       adesao:{}, fechado:false, agenda:null, sozinho:false
     };
-    ST.itens.forEach(function(i){ i.dec = null; i.res = null; i.mres = null; });
+    ST.itens.forEach(function(i){ i.dec = null; i.res = null; i.mres = null; i.conf = false; i.ent = null; });
     ST.via = ORIG.central.vias[0][0];
   }
   zerar();
@@ -1351,6 +1385,7 @@
   function aplica(id){
     if(SO_CASA.indexOf(id) >= 0) return ST.origem === 'casa';
     if(id === 'k3') return ST.origem === 'central' && !!ST.sozinho;
+    if(id === 'e1') return ST.origem === 'central';
     if(SO_TOTEM.indexOf(id) >= 0) return ST.origem !== 'casa';
     return true;
   }
@@ -1392,7 +1427,7 @@
       '<span style="color:var(--muted)">' + ST.nome + ' · ' + ST.cpf + '</span><div class="sep"></div>' +
       ST.itens.map(function(it){
         var ret = it.inc && !it.res;
-        var st = uni ? 'aguardando liberação' : (ret ? 'retido · conferência farmacêutica' : (it.disp < it.presc ? 'entregue ' + it.disp + ' de ' + it.presc : 'entregue'));
+        var st = uni ? 'aguardando liberação' : (ret ? 'retido · conferência farmacêutica' : (it.ent === 'Não sai' ? 'não saiu' : ((it.ent === 'Parcial' || (!it.ent && it.disp < it.presc)) ? 'entregue ' + it.disp + ' de ' + it.presc : 'entregue')));
         return '▪ <b>' + it.nome + '</b> — ' + st;
       }).join('<br>') + '<div class="sep"></div><span style="color:var(--muted)">' + o.quem[1] + ' · documento fictício</span>';
     $('k1Perg').textContent = uni ? 'Senha para o totem da unidade' : (ab.length ? 'Há item retido: senha obrigatória' : 'O paciente tem dúvida sobre o uso?');
@@ -1555,22 +1590,18 @@
     }).join('');
   }
 
-  // ═══════ 1 · chegada ═══════
+  // ═══════ 1 · identificação e receita (balcão) ═══════
+  var KICK = {central:'Balcão · tablet da central', unidade:'Recepção · tablet do auxiliar', casa:'Farmácia central · operação do programa'};
+  var TIT1 = {central:'Identificação e receita', unidade:'Identificação, receita e documentos', casa:'Paciente da rota e lista do mês'};
   function renderChegada(){
     var o = O();
     $('c1Local').textContent = o.local;
     $('c1Quem').innerHTML = o.quem[0] + '<b>' + o.quem[1] + '</b>';
-    $('c1Tit').textContent = o.c1tit;
+    $('c1Kick').textContent = KICK[ST.origem];
+    $('c1Tit').textContent = TIT1[ST.origem];
     $('c1Lead').textContent = o.c1lead;
-    $('c1Acesso').querySelector('div').textContent = o.acesso;
-    $('c1Ponto').textContent = o.nome;
-    $('c1Op').textContent = o.op;
-    $('c1Disp').textContent = o.disp;
+    $('c1Acesso').textContent = o.acesso + ' · sem cadastro? cria na hora, com o perfil do ponto';
     $('c1Limite').querySelector('div').innerHTML = '<b>Limite deste ponto.</b> ' + o.limite;
-    $('c1Passos').innerHTML = o.passos.map(function(t,i){
-      return '<div class="kv"><span>' + (i+1) + '</span><b style="max-width:84%;text-align:left">' + t + '</b></div>';
-    }).join('');
-
     var seg = $('c1Seg'); seg.innerHTML = '';
     ['central','unidade','casa'].forEach(function(k){
       var b = document.createElement('button');
@@ -1579,54 +1610,106 @@
       b.addEventListener('click', function(){ setOrigem(k); });
       seg.appendChild(b);
     });
+    var vias = $('c2Vias'); vias.innerHTML = '';
+    o.vias.forEach(function(v){
+      var b = document.createElement('button');
+      b.className = 'pill' + (ST.via === v[0] ? ' on' : '');
+      b.textContent = v[1];
+      b.addEventListener('click', function(){ ST.via = v[0]; renderChegada(); renderReceita(); });
+      vias.appendChild(b);
+    });
+    var det = '';
+    if(ST.via === 'api') det = '<div class="note ok mt"><span>✓</span><div>Prescrição eletrônica recebida da rede pelo CPF, assinada digitalmente. Nada é digitado.</div></div>' +
+      '<div class="kv mt"><span>Origem</span><b>Prescrição eletrônica da rede</b></div><div class="kv"><span>Prescritor</span><b>Dr. Hélio Maciel · CRM 000.000</b></div><div class="kv"><span>Recebida</span><b>há 12 minutos</b></div>';
+    else if(ST.via === 'upload') det = ST.upFeito
+      ? '<div class="row mt" style="gap:8px;align-items:center;flex-wrap:wrap"><span class="badge info"><span class="dot"></span>receita.jpg</span><span class="badge ok"><span class="dot"></span>' + ST.itens.length + ' itens lidos</span><button class="btn ghost sm" data-up="0">Trocar foto</button></div>' +
+        '<div class="note info mt"><span>▪</span><div>Itens lidos automaticamente — quem opera confirma na tela seguinte.</div></div>'
+      : '<div class="drop mt"><div class="ic">▣</div><b>Fotografar ou anexar a receita</b><small>Receita de papel, PDF ou foto da tela.</small><button class="btn secondary sm" style="margin-top:12px" data-up="1">Abrir câmera</button></div>';
+    else det = '<div class="note warn mt"><span>▲</span><div>' + (ST.origem === 'casa'
+        ? 'A lista parte da última dispensação do programa. O operador confere com o que foi entregue no ciclo anterior.'
+        : 'Via manual: usada quando não há prescrição eletrônica nem como anexar. Quem opera digita o que está na receita de papel, que fica guardada na unidade.') + '</div></div>' +
+      ST.itens.map(function(it){ return '<div class="kv"><span>' + it.nome + '</span><b>' + it.pos + '</b></div>'; }).join('');
+    $('c1ViaDet').innerHTML = det;
+    $('c1ViaDet').querySelectorAll('[data-up]').forEach(function(b){
+      b.addEventListener('click', function(){ ST.upFeito = b.dataset.up === '1'; renderChegada(); });
+    });
   }
 
-  // ═══════ 2 · receita e itens ═══════
+  // ═══════ 2 · conferência dos itens ═══════
   function renderReceita(){
-    var o = O();
+    var o = O(), casa = ST.origem === 'casa';
     $('c2Local').textContent = o.local;
-    $('c2Quem').innerHTML = o.quem[0] + '<b>' + o.quem[1] + '</b>';
-    $('c2Tit').textContent = o.c2tit;
-    $('c2Lead').textContent = o.c2lead;
-
-    var vias = $('c2Vias'); vias.innerHTML = '';
-    o.vias.forEach(function(v,i){
-      var b = document.createElement('button');
-      b.className = 'tgl' + (ST.via === v[0] ? ' on' : '');
-      b.textContent = v[1];
-      b.addEventListener('click', function(){ ST.via = v[0]; renderReceita(); });
-      vias.appendChild(b);
-      if(i === 0 && !ST.via) ST.via = v[0];
-    });
-    $('c2ViaTxt').textContent = ST.via === o.vias[0][0] ? o.viatxt
-      : 'Via alternativa, também prevista no ponto de cuidado. O que muda é de onde a lista de itens vem — não o que o farmacêutico faz depois.';
+    $('c2Quem').innerHTML = ST.nome + '<b>CPF ' + ST.cpf + '</b>';
+    $('c2Kick').textContent = KICK[ST.origem];
+    $('c2Tit').textContent = casa ? 'Conferência da lista do mês' : 'Conferência dos itens';
+    $('c2Lead').textContent = o.c2lead + (casa ? '' : ' Toque em cada linha para conferir. Quem opera confere, separa e aponta inconsistência — não decide nada sobre a medicação.');
+    $('c2RxTit').textContent = casa ? 'Lista · última dispensação do programa' : 'Receita · consulta de hoje';
+    $('c2ViaTxt').textContent = 'Dr. Hélio Maciel · CRM 000.000 · ' + (o.vias.filter(function(v){ return v[0] === ST.via; })[0] || o.vias[0])[1].toLowerCase();
 
     var box = $('c2Itens'); box.innerHTML = '';
     ST.itens.forEach(function(it){
-      var aberta = it.inc && !it.res && ST.origem !== 'casa';
+      var aberta = it.inc && !it.res && !casa;
       var el = document.createElement('div');
-      el.className = 'ln' + (aberta ? ' hold' : '');
-      el.innerHTML = '<div class="qt">' + (aberta ? '⇄' : (it.presc < 100 ? it.presc : '—')) + '</div>' +
-        '<div class="tx"><b>' + it.nome + '</b><small>' + it.pos + (it.disp < it.presc ? ' · estoque: ' + it.disp + ' de ' + it.presc : '') + '</small>' +
-        (aberta ? '<small style="color:var(--alert)"><b>Divergência de ' + (it.inc.tipo === 'dose' ? 'dose' : 'apresentação') + ':</b> ' + it.inc.txt + '</small>' : '') +
-        (it.inc && it.res ? '<small style="color:var(--success)">✓ Resolvido na interconsulta</small>' : '') + '</div>';
+      el.className = 'it' + (it.conf ? ' on' : '');
+      el.innerHTML = '<span class="ck">' + (it.conf ? '✓' : '') + '</span>' +
+        '<b>' + it.nome + ' · ' + it.presc + ' comprimidos</b>' +
+        '<small>' + it.pos + ' · ' + (it.disp < it.presc ? '<span style="color:var(--alert)">estoque parcial: ' + it.disp + ' disponíveis</span>' : 'em estoque') +
+        (aberta ? ' · <span style="color:var(--alert)">' + (it.inc.tipo === 'dose' ? 'dose' : 'apresentação') + ' divergente</span>' : '') +
+        (it.inc && it.res ? ' · <span style="color:var(--success)">resolvido na interconsulta</span>' : '') + '</small>';
+      el.addEventListener('click', function(){ it.conf = !it.conf; renderReceita(); });
       box.appendChild(el);
     });
+    var conf = ST.itens.filter(function(i){ return i.conf; }).length;
+    var parc = ST.itens.filter(function(i){ return i.disp < i.presc; }).length;
+    var ab = casa ? 0 : incAbertas().length;
+    $('c2Resumo').innerHTML = ST.itens.length + ' itens · <b>' + conf + ' conferidos</b>' +
+      (parc ? ' · <span style="color:var(--alert)">' + parc + ' com estoque parcial</span>' : '') +
+      (ab ? ' · <span style="color:var(--alert)">' + ab + ' com inconsistência</span>' : '');
+    $('c2ConfTudo').textContent = conf === ST.itens.length ? 'Desmarcar todos' : 'Conferir todos';
 
-    $('c2Enviar').textContent = ST.origem === 'casa' ? 'Agendar a consulta →' : 'Enviar para a fila municipal →';
-    var ab = incAbertas().length;
     var tag = $('c2Status');
-    tag.className = 'badge ' + (ab && ST.origem !== 'casa' ? 'warn' : 'ok');
-    tag.textContent = ST.origem === 'casa' ? ST.itens.length + ' itens do último ciclo'
-      : (ab ? ab + ' divergência(s) a conferir' : 'receita conferida');
-    var av = $('c2Aviso');
-    if(ab && ST.origem !== 'casa'){
-      av.style.display = 'flex';
-      av.querySelector('div').innerHTML = '<b>' + ab + ' item(ns) não sai(em) daqui antes da conferência farmacêutica.</b> ' +
-        (ST.origem === 'central'
-          ? 'Os demais são entregues na hora: a pendência de um item não segura a receita inteira.'
-          : 'Nesta unidade nenhum item sai antes da decisão do farmacêutico remoto — a divergência só muda o que ele vai precisar resolver antes.');
-    } else { av.style.display = 'none'; }
+    tag.className = 'badge ' + (ab ? 'warn' : 'ok');
+    tag.textContent = casa ? 'não se aplica' : (ab ? ab + ' encontrada(s)' : 'nenhuma');
+    $('c2Inc').innerHTML = casa ? '' : incTodas().map(function(it){
+      return '<div class="kv"><span>' + it.nome + '</span><b style="max-width:66%;' + (it.res ? 'color:var(--success)' : 'color:var(--alert)') + '">' +
+        (it.res ? 'resolvida' : (it.inc.tipo === 'dose' ? 'Divergência de dose' : 'Divergência de apresentação') + ' · retido') + '</b></div>';
+    }).join('');
+    $('c2IncTxt').innerHTML = casa
+      ? 'No domicílio não há conferência de receita nova: a divergência aparece na consulta, quando a farmacêutica compara o que foi entregue com o que o paciente toma.'
+      : 'Dose, apresentação ou necessidade de orientação. Item com inconsistência fica <b>retido</b> e puxa o farmacêutico antes de o paciente sair com a caixa.';
+    $('c2Enviar').textContent = casa ? 'Agendar a consulta →' : (ST.origem === 'central' ? 'Separar e entregar →' : 'Emitir senha para o totem →');
+    $('c2Aviso').style.display = 'none';
+  }
+
+  // ═══════ 2c · entrega (central) ═══════
+  function renderEntrega(){
+    if(ST.origem !== 'central') return;
+    var box = $('e1Itens'); box.innerHTML = '';
+    ST.itens.forEach(function(it){
+      var el = document.createElement('div');
+      if(it.inc && !it.res){
+        el.className = 'ln hold';
+        el.innerHTML = '<div class="qt">—</div><div class="tx"><b>' + it.nome + '</b>' +
+          '<small>retido · ' + (it.inc.tipo === 'dose' ? 'dose' : 'apresentação') + ' divergente · não sai do balcão antes da conferência farmacêutica</small></div>';
+        box.appendChild(el); return;
+      }
+      var q = it.ent === 'Não sai' ? 0 : (it.ent === 'Parcial' ? it.disp : it.presc);
+      el.className = 'ln' + (it.ent === 'Entregar' ? ' yes' : (it.ent === 'Não sai' ? ' no' : ''));
+      el.innerHTML = '<div class="qt">' + (it.ent ? q : '·') + '</div><div class="tx"><b>' + it.nome + '</b>' +
+        '<small>' + it.pos + ' · lote fictício · validade 00/00' + (it.disp < it.presc ? ' · prescritos ' + it.presc + ', disponíveis ' + it.disp : '') + '</small>' +
+        '<div class="decide">' + ['Entregar','Parcial','Não sai'].map(function(r,i){
+          return '<button data-e="' + r + '" class="' + (it.ent === r ? (i === 2 ? 'bad' : 'ok') : '') + '">' + r + '</button>'; }).join('') + '</div></div>';
+      el.querySelectorAll('[data-e]').forEach(function(b){
+        b.addEventListener('click', function(){ it.ent = it.ent === b.dataset.e ? null : b.dataset.e; renderEntrega(); });
+      });
+      box.appendChild(el);
+    });
+    var livres = ST.itens.filter(function(i){ return !(i.inc && !i.res); });
+    var dec = livres.filter(function(i){ return i.ent; }).length;
+    var ret = ST.itens.length - livres.length;
+    var tag = $('e1Resumo');
+    tag.className = 'badge ' + (dec === livres.length ? 'ok' : 'neutral');
+    tag.textContent = dec + ' de ' + livres.length + ' liberáveis decididos' + (ret ? ' · ' + ret + ' retido(s)' : '');
   }
 
   // ═══════ 3 · fila ═══════
@@ -1950,16 +2033,17 @@
   function renderTodos(){
     renderTese(); renderPainel(); renderChegada(); renderReceita(); renderFila();
     renderSala(); renderDecisao(); renderInter(); renderDesfecho(); renderRegistro();
-    renderAgenda(); renderMedico(); renderSalaMedico(); renderCasa(); renderTotem();
+    renderAgenda(); renderMedico(); renderSalaMedico(); renderCasa(); renderTotem(); renderEntrega();
   }
 
   // ═══════ navegação ═══════
-  var order = ['t1','g1','c1','c2','ag','k1','k2','k3','k4','k5','h1','h2','h3','h4','h5','q1','a1','a3','md','ms','a2','r1','k6','h6','r2','m1','m2'];
+  var order = ['t1','g1','c1','c2','ag','e1','k1','k2','k3','k4','k5','h1','h2','h3','h4','h5','q1','a1','a3','md','ms','a2','r1','k6','h6','r2','m1','m2'];
   var names = {
     t1:['A tese','Um canal, três pontos'],
     g1:['Gestão','Painel da secretaria'],
-    c1:['1 · Paciente','Como o paciente chega'],
-    c2:['2 · Paciente','Receita e itens'],
+    c1:['1 · Balcão','Identificação e receita'],
+    c2:['2 · Balcão','Conferência dos itens'],
+    e1:['2c · Balcão da central','Entrega do medicamento'],
     ag:['2b · Domicílio','Agendamento da consulta'],
     k1:['Paciente na CAF','Balcão · comprovante'],
     k2:['Paciente na CAF','Senha emitida'],
@@ -2010,6 +2094,7 @@
     if(id === 'md') renderMedico();
     if(/^h[1-6]$/.test(id)) renderCasa();
     if(/^k[1-6]$/.test(id)) renderTotem();
+    if(id === 'e1') renderEntrega();
     if(id === 'ms') renderSalaMedico();
     if(id === 'q1') renderFila();
     if(id === 'a2') renderDecisao();
@@ -2054,7 +2139,7 @@
     ST.enviado = true;
     ST.senha = ({central:'CAF-18', unidade:'UBS-12'})[ST.origem];
     ST.sozinho = false;
-    renderFila(); renderPainel(); show('k1');
+    renderFila(); renderPainel(); show(ST.origem === 'central' ? 'e1' : 'k1');
   });
   $('agEnviar').addEventListener('click', function(){
     ST.enviado = true;
@@ -2073,6 +2158,17 @@
       if(k === 'clear') d = ''; else if(k === 'back') d = d.slice(0,-1); else if(d.length < 11) d += k;
       inp.value = d.replace(/^(\d{3})(\d)/,'$1.$2').replace(/^(\d{3})\.(\d{3})(\d)/,'$1.$2.$3').replace(/\.(\d{3})(\d{1,2})$/,'.$1-$2');
     });
+  });
+  $('c2ConfTudo').addEventListener('click', function(){
+    var todos = ST.itens.every(function(i){ return i.conf; });
+    ST.itens.forEach(function(i){ i.conf = !todos; });
+    renderReceita();
+  });
+  $('e1Registrar').addEventListener('click', function(){
+    var livres = ST.itens.filter(function(i){ return !(i.inc && !i.res); });
+    if(livres.some(function(i){ return !i.ent; }) || !$('e1Ck').checked){ $('e1Aviso').style.display = 'flex'; return; }
+    $('e1Aviso').style.display = 'none';
+    show('k1');
   });
   $('k1Senha').addEventListener('click', function(){ ST.sozinho = false; show('k2'); });
   $('k1Sozinho').addEventListener('click', function(){ ST.sozinho = true; show('k3'); });
@@ -2158,7 +2254,12 @@
         passo(n + ' · sala de espera', function(){ show('h4'); });
         passo(n + ' · paciente na chamada', function(){ show('h5'); });
       } else {
-        passo(n + ' · ' + (org === 'unidade' ? 'recepção' : 'entrega no balcão'), function(){ $('c2Enviar').click(); });
+        passo(n + ' · conferência', function(){ ST.itens.forEach(function(i){ i.conf = true; }); renderReceita(); });
+        if(org === 'central'){
+          passo(n + ' · entrega no balcão', function(){ $('c2Enviar').click(); });
+          passo(n + ' · entrega no balcão', function(){ ST.itens.forEach(function(i){ i.ent = i.disp < i.presc ? 'Parcial' : 'Entregar'; }); renderEntrega(); });
+          passo(n + ' · comprovante', function(){ $('e1Registrar').click(); });
+        } else passo(n + ' · recepção', function(){ $('c2Enviar').click(); });
         passo(n + ' · senha', function(){ show('k2'); });
         passo(n + ' · espera no totem', function(){ show('k4'); });
         passo(n + ' · chamada no totem', function(){ show('k5'); });
