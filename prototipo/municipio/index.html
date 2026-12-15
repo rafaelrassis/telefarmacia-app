@@ -32,13 +32,17 @@
   </div>
 
   <div class="navgroup">
-    <span>Atendimento</span>
-    <button class="navlink" data-screen="q1"><i>3</i>Tela inicial do farmacêutico</button>
+    <span>Atendimento · farmacêutico</span>
+    <button class="navlink" data-screen="q1"><i>3</i>Tela inicial</button>
     <button class="navlink" data-screen="a1"><i>4</i>Sala de atendimento</button>
-    <button class="navlink" data-screen="a3"><i>⇄</i>Interconsulta · farmacêutico pede</button>
-    <button class="navlink" data-screen="md"><i>⌂</i>Tela inicial do médico</button>
-    <button class="navlink" data-screen="ms"><i>℞</i>Sala do médico · decide</button>
+    <button class="navlink" data-screen="a3"><i>⇄</i>Pedido de interconsulta</button>
     <button class="navlink" data-screen="a2"><i>5</i>Decisão item por item</button>
+  </div>
+
+  <div class="navgroup">
+    <span>Atendimento · médico prescritor</span>
+    <button class="navlink" data-screen="md"><i>⌂</i>Tela inicial</button>
+    <button class="navlink" data-screen="ms"><i>℞</i>Sala de interconsulta</button>
   </div>
 
   <div class="navgroup">
@@ -634,7 +638,7 @@
       <div class="csec">
         <div class="row between mb"><h4 style="margin:0">Resolução item por item</h4><span class="badge warn" id="interStatus">—</span></div>
         <div class="inc" id="interItens"></div>
-        <p style="font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:11px">Só o prescritor altera a prescrição. O farmacêutico propõe; a alteração sai assinada por quem prescreveu, com registro de quem pediu, o que mudou e quando. Prescritor indisponível não vira alteração por conta do farmacêutico — vira pendência registrada.</p>
+        <p style="font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:11px"><b>Esta é a tela da farmacêutica:</b> ela pergunta e acompanha, mas não marca a decisão do médico — quem decide e assina é ele, na tela dele. Só o prescritor altera a prescrição. O farmacêutico propõe; a alteração sai assinada por quem prescreveu, com registro de quem pediu, o que mudou e quando. Prescritor indisponível não vira alteração por conta do farmacêutico — vira pendência registrada.</p>
       </div>
       <div class="csec mt">
         <h4>O fluxo da interconsulta</h4>
@@ -1530,18 +1534,12 @@
       el.className = 'incit' + (it.res ? ' done' : '');
       el.innerHTML = '<span class="tp">' + (INC_TIPO[it.inc.tipo] || it.inc.tipo) + '</span>' +
         '<div class="bd"><b>' + it.nome + '</b><small>' + it.inc.txt + '</small>' +
-        '<small>Proposta do farmacêutico: ' + it.inc.sug + '</small>' +
-        '<div class="row mt" style="gap:7px;flex-wrap:wrap">' +
-        '<button class="tgl' + (it.res === 'corrigida' ? ' on' : '') + '" data-r="corrigida">Prescritor corrigiu</button>' +
-        '<button class="tgl' + (it.res === 'validada' ? ' on' : '') + '" data-r="validada">Validada como está</button>' +
-        '<button class="tgl' + (it.res === 'orientada' ? ' on' : '') + '" data-r="orientada">Resolvido na orientação</button>' +
+        '<small>Pergunta da farmacêutica: ' + it.inc.sug + '</small>' +
+        '<div class="row mt" style="gap:7px;flex-wrap:wrap;align-items:center">' +
+        (it.res
+          ? '<span class="badge ok">✓ ' + ({corrigida:'Prescritor corrigiu e assinou', validada:'Prescritor manteve como está', orientada:'Prescritor devolveu para a orientação'})[it.res] + '</span>'
+          : '<span class="badge warn">aguardando o prescritor</span><button class="tgl" data-go="md">Ver o pedido do lado do médico →</button>') +
         '</div></div>';
-      el.querySelectorAll('[data-r]').forEach(function(b){
-        b.addEventListener('click', function(){
-          it.res = (it.res === b.dataset.r) ? null : b.dataset.r;
-          renderInter(); renderDecisao(); renderReceita(); renderSala(); renderPainel();
-        });
-      });
       box.appendChild(el);
     });
     var ab = incAbertas().length;
