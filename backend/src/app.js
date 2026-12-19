@@ -7,11 +7,8 @@ import helmet from 'helmet';
 import cors from 'cors';
 import rateLimit from 'express-rate-limit';
 import crypto from 'crypto';
-import path from 'path';
-import { fileURLToPath } from 'url';
 import { logger } from './utils/logger.js';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
 import authRoutes from './routes/authRoutes.js';
 import contaRoutes from './routes/contaRoutes.js';
 import userRoutes from './routes/userRoutes.js';
@@ -31,6 +28,7 @@ import assinaturaRoutes from './routes/assinaturaRoutes.js';
 import { getDocumentoUpload, getAnexoReceita } from './controllers/ConsultaController.js';
 import { getDocumentoIdentidade, DOC_IDENTIDADE_REGEX } from './controllers/PharmacistController.js';
 import { authMiddleware } from './middlewares/authMiddleware.js';
+import { pipeObject, storageDriver } from './utils/storage.js';
 
 const app = express();
 
@@ -97,24 +95,48 @@ const authLimiter = rateLimit({
   message: { error: 'Muitas tentativas de login. Tente novamente em 15 minutos.' },
 });
 
-const UPLOAD_DIR = process.env.UPLOAD_DIR || path.join(__dirname, '../../uploads');
+// Todos os arquivos vivem na camada de storage (S3 em produção, disco em
+// dev/teste — ver utils/storage.js). As rotas abaixo preservam exatamente as
+// URLs `/uploads/...` já persistidas no banco; nada é servido diretamente do
+// sistema de arquivos.
 
 // Receitas/encaminhamentos contêm dados de saúde — exigem checagem de dono,
-// por isso são interceptados ANTES do static.
+// por isso são interceptados ANTES da rota genérica.
 app.get('/uploads/receitas/:filename', authMiddleware, getDocumentoUpload);
 
 // Anexo de receita enviado pelo paciente (interpretação de receita) — mesma
 // checagem de dono/farmacêutico responsável, mesmo motivo.
 app.get('/uploads/anexos/:filename', authMiddleware, getAnexoReceita);
 
-// Documentos de identidade (RG/CRF) do onboarding de farmacêutico também são
-// PII sensível — mesma estratégia. Fotos de perfil (padrão diferente de nome
-// de arquivo) seguem para o static abaixo, sem exigir auth.
+// Foto de perfil: `${userId}_photo_${timestamp}.ext` (padrão do multerConfig).
+const PHOTO_REGEX = /^[0-9a-f-]{36}_photo_\d+\.(jpe?g|png|pdf)$/i;
+const PHOTO_MIME  = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', pdf: 'application/pdf' };
+
+async function servePhoto(req, res) {
+  const { filename } = req.params;
+  const ext = filename.split('.').pop().toLowerCase();
+  try {
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    await pipeObject(res, filename, { contentType: PHOTO_MIME[ext] });
+  } catch (err) {
+    logger.error({ err, filename }, 'servePhoto error');
+    if (!res.headersSent) res.status(500).json({ error: 'Erro ao buscar arquivo.' });
+  }
+}
+
+// `:filename` nunca contém `/`, então esta rota só alcança a raiz do storage:
+// documentos de identidade (RG/CRF), que exigem auth, e fotos de perfil, que
+// são públicas como antes.
 app.get('/uploads/:filename', (req, res, next) => {
-  if (!DOC_IDENTIDADE_REGEX.test(req.params.filename)) return next();
-  return authMiddleware(req, res, () => getDocumentoIdentidade(req, res));
+  const { filename } = req.params;
+  if (DOC_IDENTIDADE_REGEX.test(filename)) {
+    return authMiddleware(req, res, () => getDocumentoIdentidade(req, res));
+  }
+  if (!PHOTO_REGEX.test(filename)) return next();
+  return servePhoto(req, res);
 });
-app.use('/uploads', express.static(UPLOAD_DIR));
+
+logger.info({ storageDriver }, 'storage driver ativo');
 
 app.get('/api/health', (req, res) => {
   res.status(200).json({ status: 'OK', timestamp: new Date().toISOString(), message: 'API operante.' });

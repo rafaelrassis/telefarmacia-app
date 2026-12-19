@@ -33,7 +33,7 @@ nº 727/2022**.
 | Backend | Node.js + Express + Prisma 5.22 + PostgreSQL — deploy Railway |
 | Auth | Google OAuth 2.0, JWT, TOTP (`otplib`) opcional |
 | Pagamento | PIX (hoje simulado), Mercado Pago planejado |
-| Infra | Volume persistente `/data/uploads`, Sentry, GitHub Actions + Vitest/Supertest |
+| Infra | Uploads em S3 privado (`sa-east-1`, SSE + versionamento) via `utils/storage.js`; Sentry; GitHub Actions + Vitest/Supertest |
 | Pacotes | **npm** (nunca yarn/pnpm) |
 
 Mudar qualquer item desta tabela exige emenda a esta constituição.

@@ -1,11 +1,9 @@
 import { PrismaClient } from '@prisma/client';
 import { notifyAdminNewPharmacist } from '../services/emailService.js';
-import { createReadStream, existsSync } from 'fs';
-import { join, dirname, extname } from 'path';
-import { fileURLToPath } from 'url';
+import { extname } from 'path';
+import { pipeObject } from '../utils/storage.js';
 
 const prisma    = new PrismaClient();
-const __dirname = dirname(fileURLToPath(import.meta.url));
 
 const MIME_BY_EXT = { '.pdf': 'application/pdf', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg' };
 
@@ -945,10 +943,11 @@ export const getDocumentoIdentidade = async (req, res) => {
     return res.status(403).json({ error: 'Acesso negado.' });
   }
 
-  const UPLOAD_DIR = process.env.UPLOAD_DIR || join(__dirname, '../../../uploads');
-  const filepath   = join(UPLOAD_DIR, filename);
-  if (!existsSync(filepath)) return res.status(404).json({ error: 'Arquivo não encontrado.' });
-
-  res.setHeader('Content-Type', MIME_BY_EXT[extname(filename).toLowerCase()] || 'application/octet-stream');
-  createReadStream(filepath).pipe(res);
+  const contentType = MIME_BY_EXT[extname(filename).toLowerCase()] || 'application/octet-stream';
+  try {
+    await pipeObject(res, filename, { contentType });
+  } catch (err) {
+    console.error('getDocumentoIdentidade error:', err);
+    if (!res.headersSent) return res.status(500).json({ error: 'Erro ao buscar documento.' });
+  }
 };
